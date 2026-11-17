@@ -28,3 +28,11 @@ export function evidenceSource(projectNo, subjectNo, type, id) {
   const matches = sourcesForCase(projectNo, subjectNo, type).filter(s => s.id === id)
   return matches.length === 1 ? matches[0] : null
 }
+
+// Resolve both ends within the same unique synthetic case before offering navigation.
+export function linkedVisit(projectNo, subjectNo, drugId) {
+  const drug = evidenceSource(projectNo, subjectNo, 'drug', drugId)
+  if (!drug || !valid(drug.visitId)) return null
+  const visit = evidenceSource(projectNo, subjectNo, 'visit', drug.visitId)
+  return visit ? { drug, visit } : null
+}
