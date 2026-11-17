@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict'
+import { demoCases, evaluateDemoCase, supplementalEvidence } from '../../src/data/recruitmentEvidenceDemo.js'
+const cases = Object.fromEntries(demoCases.map(item => [item.id, item]))
+assert.equal(evaluateDemoCase(cases['DEMO-01']).summary, '未发现示例规则冲突')
+assert.equal(evaluateDemoCase(cases['DEMO-01']).clauses[1].value, '未触发排除')
+assert.equal(evaluateDemoCase(cases['DEMO-02']).summary, '发现示例规则冲突')
+assert.match(evaluateDemoCase(cases['DEMO-02']).clauses[1].evidence.excerpt, /明确存在/)
+assert.equal(evaluateDemoCase(cases['DEMO-03']).clauses[0].result, '待复核')
+assert.equal(evaluateDemoCase(cases['DEMO-03']).clauses[0].evidence, null)
+assert.equal(evaluateDemoCase(cases['DEMO-04']).summary, '待复核')
+assert.equal(evaluateDemoCase(cases['DEMO-04']).clauses[1].evidence, null)
+const reviewed = evaluateDemoCase(cases['DEMO-04'], true)
+assert.equal(reviewed.summary, '未发现示例规则冲突')
+assert.equal(reviewed.clauses[1].value, '未触发排除')
+assert.equal(reviewed.clauses[1].evidence.id, supplementalEvidence.id)
+assert.equal(evaluateDemoCase(cases['DEMO-03'], true).summary, '待复核')
+assert.equal(evaluateDemoCase({ ...cases['DEMO-02'], lab: null }).summary, '发现示例规则冲突', 'confirmed conflict takes priority over missing data')
+console.log('Synthetic evidence rules distinguish missing, negative and positive findings')

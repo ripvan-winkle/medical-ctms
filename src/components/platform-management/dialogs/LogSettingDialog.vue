@@ -1,0 +1,5 @@
+<script setup>
+import { computed } from 'vue'
+const props=defineProps({modelValue:Boolean,row:Object});const emit=defineEmits(['update:modelValue']);const visible=computed({get:()=>props.modelValue,set:v=>emit('update:modelValue',v)})
+</script>
+<template><el-dialog v-model="visible" title="操作日志详情" width="620px" destroy-on-close><el-descriptions v-if="row" :column="1" border size="small"><el-descriptions-item label="操作时间">{{row.time}}</el-descriptions-item><el-descriptions-item label="操作人">{{row.user}}</el-descriptions-item><el-descriptions-item label="模块">{{row.module}}</el-descriptions-item><el-descriptions-item label="操作类型">{{row.action}}</el-descriptions-item><el-descriptions-item label="业务对象">{{row.target}}</el-descriptions-item><el-descriptions-item label="IP 地址">{{row.ip}}</el-descriptions-item><el-descriptions-item label="结果">{{row.result}}</el-descriptions-item></el-descriptions><template #footer><el-button type="primary" @click="visible=false">关闭</el-button></template></el-dialog></template>

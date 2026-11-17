@@ -1,0 +1,1269 @@
+/* ==========================================================================
+ * CTMS 主题样式（medical-ui-contract@0.1.0 Vue 适配）
+ * --------------------------------------------------------------------------
+ * 用途：Vue3 + Element Plus 项目的**通用主题层**，纯 CSS、无预处理器依赖。
+ *
+ * 引入方式（必须在 element-plus 样式之后）：
+ *   import 'element-plus/dist/index.css'
+ *   import './styles/ctms-theme.css'
+ *
+ * 分层：
+ *   1. 设计令牌  :root            —— 颜色/字号/圆角/阴影/尺寸，改这里就够了
+ *   2. EP 变量映射 :root --el-*   —— 一处覆盖，全站 el-* 组件跟随
+ *   3. 基础层     html/body/滚动条
+ *   4. 组件层     el-button / el-input / el-table / el-dialog …
+ *   5. 版式层     顶栏 / 页头 / 卡片 / 状态 / 空状态（与具体业务无关的通用骨架）
+ *
+ * 约定：
+ *   · 组件层只用 Element Plus 的官方类名，不写业务类名 —— 保证可移植
+ *   · 版式层用 .ctms-* 前缀 —— 换项目时按需取用
+ *   · 所有颜色/圆角/字号一律引用令牌，不写死十六进制
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. 设计令牌
+ * ========================================================================== */
+:root {
+  /* ---- 品牌色 ---- */
+  --ctms-primary: var(--color-primary);
+  --ctms-primary-dark: #0031a9;        /* 顶栏选中态 / 按下态 */
+  --ctms-primary-hover: var(--color-primary-hover);
+  --ctms-primary-active: #0052c4;
+  --ctms-primary-light: var(--color-primary-soft);       /* 浅底：选中项、hover 行 */
+  --ctms-primary-lighter: #f0f6ff;
+
+  /* ---- 语义色（取自规范中的状态标签 / 动作按钮） ---- */
+  --ctms-success: var(--color-success);
+  --ctms-success-light: var(--color-success-soft);
+  --ctms-warning: var(--color-warning);
+  --ctms-warning-light: var(--color-warning-soft);
+  --ctms-danger: var(--color-danger);
+  --ctms-danger-light: var(--color-danger-soft);
+  --ctms-info: #006d75;
+  --ctms-info-light: #e6fffb;
+  --ctms-purple: #8938f4;
+  --ctms-purple-light: #efe2fa;
+  --ctms-orange: #d17411;
+  --ctms-orange-light: #faefe3;
+
+  /* ---- 文字 ---- */
+  --ctms-text-1: var(--color-slate-900);              /* 标题 / 主文本 */
+  --ctms-text-2: var(--color-text-muted);              /* 表单标签 / 次要文本 */
+  --ctms-text-3: var(--color-text-muted);              /* 占位符 / 辅助说明 */
+  --ctms-text-4: #b4b7be;              /* 禁用 */
+
+  /* ---- 描边与填充 ---- */
+  --ctms-border: var(--border-default);              /* 输入框 / 强描边 */
+  --ctms-border-light: var(--border-default);        /* 卡片 / 分隔线 */
+  --ctms-border-lighter: var(--border-subtle);
+  --ctms-page-bg: var(--color-bg);             /* 页面底色 */
+  --ctms-fill: var(--color-bg-subtle);                /* 卡内信息块 / 斑马纹 */
+  --ctms-fill-weak: var(--color-bg-subtle);
+  --ctms-table-head: var(--color-bg-subtle);          /* 表头底色 */
+  --ctms-table-line: var(--border-default);
+  --ctms-highlight: #f9f4c6;           /* 小计列 / 合计行 */
+  --ctms-mask: rgba(0, 0, 0, 0.45);
+
+  /* ---- 圆角 ---- */
+  --ctms-radius-sm: 2px;
+  --ctms-radius: var(--radius-md);                  /* 按钮 / 输入框 / 标签 */
+  --ctms-radius-lg: var(--radius-sm);
+  --ctms-radius-card: var(--radius-lg);             /* 卡片 */
+  --ctms-radius-dialog: 14px;          /* 弹窗 / 消息框（规范实测 ≈14） */
+
+  /* ---- 阴影 ---- */
+  --ctms-shadow-card: var(--shadow-card);
+  --ctms-shadow-dialog: 0 6px 24px rgba(36, 36, 45, 0.16);
+  --ctms-shadow-pop: 0 4px 16px rgba(36, 36, 45, 0.12);
+
+  /* ---- 字号 ---- */
+  --ctms-fs-page-title: 24px;          /* 页面标题 */
+  --ctms-fs-section-title: 16px;       /* 区块标题 */
+  --ctms-fs-title: 16px;               /* 弹窗与紧凑标题 */
+  --ctms-fs-card: 15px;                /* 卡片标题 */
+  --ctms-fs-block: 14px;               /* 区块标题 */
+  --ctms-fs-body: 14px;                /* 正文 / 表单 */
+  --ctms-fs-table: 13px;               /* 表格文字 */
+  --ctms-fs-aux: 12px;                 /* 辅助说明 */
+  --ctms-fs-min: 11px;                 /* 下限 */
+
+  /* ---- 尺寸与间距 ---- */
+  --ctms-header-h: var(--app-header-height);               /* 顶部导航高度 */
+  --ctms-pagehead-h: 60px;             /* 页头高度 */
+  --ctms-gap: var(--space-3);                    /* 卡片栅格间距 */
+  --ctms-pad: var(--space-5);                    /* 内容区左右留白 */
+  --ctms-control-h: 34px;              /* 默认控件高度 */
+  --ctms-control-h-small: 28px;        /* 小型控件高度 */
+
+  /* ---- 兼容旧引用：顶栏为 90° 渐变（左深 #002a9e → 右浅 #005ce6） ---- */
+  --ctms-nav-grad: linear-gradient(90deg, #002a9e 0%, #005ce6 100%);
+  --ctms-nav-active-bar: #cfe2ff;      /* 选中项底部的浅蓝指示条 */
+}
+
+/* ==========================================================================
+ * 2. Element Plus 变量映射
+ * ========================================================================== */
+:root {
+  --el-color-primary: var(--ctms-primary);
+  --el-color-primary-light-3: #4d94f6;
+  --el-color-primary-light-5: #80b3f9;
+  --el-color-primary-light-7: #b3d1fb;
+  --el-color-primary-light-8: #cce0fc;
+  --el-color-primary-light-9: var(--ctms-primary-light);
+  --el-color-primary-dark-2: var(--ctms-primary-active);
+
+  --el-color-success: var(--ctms-success);
+  --el-color-success-light-9: var(--ctms-success-light);
+  --el-color-warning: var(--ctms-warning);
+  --el-color-warning-light-9: var(--ctms-warning-light);
+  --el-color-danger: var(--ctms-danger);
+  --el-color-danger-light-9: var(--ctms-danger-light);
+  --el-color-error: var(--ctms-danger);
+  --el-color-info: var(--ctms-text-3);
+  --el-color-info-light-9: var(--ctms-fill);
+
+  --el-text-color-primary: var(--ctms-text-1);
+  --el-text-color-regular: var(--ctms-text-2);
+  --el-text-color-secondary: var(--ctms-text-3);
+  --el-text-color-placeholder: var(--ctms-text-3);
+  --el-text-color-disabled: var(--ctms-text-4);
+
+  --el-border-color: var(--ctms-border);
+  --el-border-color-light: var(--ctms-border-light);
+  --el-border-color-lighter: var(--ctms-border-lighter);
+  --el-border-color-extra-light: #f2f3f5;
+  --el-border-color-hover: var(--ctms-primary);
+
+  --el-fill-color: var(--ctms-fill);
+  --el-fill-color-light: var(--ctms-fill-weak);
+  --el-fill-color-lighter: #fafafb;
+  --el-fill-color-blank: #fff;
+  --el-bg-color: #fff;
+  --el-bg-color-page: var(--ctms-page-bg);
+  --el-bg-color-overlay: #fff;
+
+  --el-border-radius-base: var(--ctms-radius);
+  --el-border-radius-small: var(--ctms-radius);
+  --el-border-radius-round: 999px;
+
+  --el-component-size: var(--ctms-control-h);
+  --el-component-size-small: var(--ctms-control-h-small);
+  --el-component-size-large: 36px;
+
+  --el-font-size-base: var(--ctms-fs-body);
+  --el-font-size-small: var(--ctms-fs-aux);
+  --el-font-size-extra-small: var(--ctms-fs-min);
+
+  --el-box-shadow: var(--ctms-shadow-card);
+  --el-box-shadow-light: var(--ctms-shadow-card);
+  --el-box-shadow-lighter: var(--ctms-shadow-card);
+  --el-box-shadow-dark: var(--ctms-shadow-dialog);
+
+  --el-mask-color: var(--ctms-mask);
+  --el-overlay-color-lighter: var(--ctms-mask);
+
+  --el-table-header-bg-color: var(--ctms-table-head);
+  --el-table-header-text-color: var(--ctms-text-1);
+  --el-table-border-color: var(--ctms-table-line);
+  --el-table-text-color: var(--ctms-text-1);
+  --el-table-row-hover-bg-color: var(--ctms-primary-lighter);
+  --el-table-current-row-bg-color: var(--ctms-primary-light);
+}
+
+/* ==========================================================================
+ * 3. 基础层
+ * ========================================================================== */
+html,
+body {
+  color: var(--ctms-text-1);
+  background: var(--ctms-page-bg);
+  font-size: var(--ctms-fs-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ctms-primary-light);
+  color: var(--ctms-text-1);
+}
+
+/* 细滚动条：规范里的界面没有粗滚动条 */
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #dbe3ee;
+  border-radius: var(--radius-pill);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #b9bcc2;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================================================
+ * 4. 组件层
+ * ========================================================================== */
+
+/* ---- 4.1 按钮 ---------------------------------------------------------- */
+.el-button {
+  --el-button-border-color: var(--ctms-border);
+  --el-button-text-color: var(--ctms-text-1);
+  --el-button-bg-color: #fff;
+  --el-button-hover-text-color: var(--ctms-primary);
+  --el-button-hover-bg-color: #fff;
+  --el-button-hover-border-color: var(--ctms-primary);
+  --el-button-active-text-color: var(--ctms-primary-active);
+  --el-button-active-border-color: var(--ctms-primary-active);
+  border-radius: var(--ctms-radius);
+  font-size: var(--ctms-fs-body);
+  font-weight: 400;
+}
+/* Link and text buttons stay compact in table operation columns. */
+.el-button:not(.el-button--small):not(.el-button--large):not(.is-link):not(.is-text) {
+  --el-button-size: var(--ctms-control-h);
+  height: var(--el-button-size);
+}
+.el-button--small:not(.is-link):not(.is-text) {
+  --el-button-size: var(--ctms-control-h-small);
+  height: var(--el-button-size);
+}
+.el-button.is-circle:not(.is-link):not(.is-text) { width: var(--el-button-size); }
+.el-select__wrapper { min-height: var(--ctms-control-h); }
+.el-select--small .el-select__wrapper { min-height: var(--ctms-control-h-small); }
+
+.el-button > span {
+  gap: 4px;
+}
+.el-button .el-icon + span {
+  margin-left: 4px;
+}
+
+/* 主按钮：共享主题的低阴影 */
+.el-button--primary {
+  --el-button-bg-color: var(--ctms-primary);
+  --el-button-border-color: var(--ctms-primary);
+  --el-button-text-color: #fff;
+  --el-button-hover-bg-color: var(--ctms-primary-hover);
+  --el-button-hover-border-color: var(--ctms-primary-hover);
+  --el-button-hover-text-color: #fff;
+  --el-button-active-bg-color: var(--ctms-primary-active);
+  --el-button-active-border-color: var(--ctms-primary-active);
+  box-shadow: 0 8px 18px rgba(22, 119, 255, 0.14);
+}
+.el-button--primary.is-plain,
+.el-button--primary.is-text,
+.el-button--primary.is-link {
+  box-shadow: none;
+}
+
+/* 语义实心按钮（申请结题 / 申请终止 这类） */
+.el-button--success {
+  --el-button-bg-color: var(--ctms-success);
+  --el-button-border-color: var(--ctms-success);
+  --el-button-hover-bg-color: #33901f;
+  --el-button-hover-border-color: #33901f;
+  --el-button-hover-text-color: #fff;
+  --el-button-active-bg-color: #226a13;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+}
+.el-button--danger {
+  --el-button-bg-color: var(--ctms-danger);
+  --el-button-border-color: var(--ctms-danger);
+  --el-button-hover-bg-color: #b32a44;
+  --el-button-hover-border-color: #b32a44;
+  --el-button-hover-text-color: #fff;
+  --el-button-active-bg-color: #8a142f;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+}
+.el-button--warning {
+  --el-button-bg-color: var(--ctms-warning);
+  --el-button-border-color: var(--ctms-warning);
+  --el-button-hover-bg-color: #e0aa10;
+  --el-button-hover-border-color: #e0aa10;
+  --el-button-hover-text-color: #fff;
+}
+
+/* 描边按钮（新建 / 录入 / 上传 这类） */
+.el-button.is-plain,
+.el-button--primary.is-plain {
+  --el-button-bg-color: #fff;
+  --el-button-text-color: var(--ctms-primary);
+  --el-button-border-color: var(--ctms-primary);
+  --el-button-hover-bg-color: var(--ctms-primary-lighter);
+  --el-button-hover-text-color: var(--ctms-primary);
+  --el-button-hover-border-color: var(--ctms-primary);
+}
+
+/* 文字按钮 / 链接按钮：表格操作列大量使用 */
+.el-button.is-link,
+.el-button.is-text {
+  --el-button-text-color: var(--ctms-primary);
+  --el-button-hover-text-color: var(--ctms-primary-hover);
+  --el-button-active-text-color: var(--ctms-primary-active);
+  padding: 0;
+  font-weight: 400;
+}
+.el-button.is-link.is-danger,
+.el-button.is-text.is-danger {
+  --el-button-text-color: var(--ctms-danger);
+  --el-button-hover-text-color: #b32a44;
+}
+
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+  --el-button-disabled-bg-color: var(--ctms-fill-weak);
+  --el-button-disabled-border-color: var(--ctms-border-light);
+  --el-button-disabled-text-color: var(--ctms-text-4);
+  box-shadow: none;
+}
+
+.el-button.is-link:not(.is-danger) {
+  --el-button-text-color: #13c2c2;
+  --el-button-hover-text-color: var(--ctms-info);
+  --el-button-active-text-color: var(--ctms-info);
+}
+
+.el-input { --el-input-height: var(--ctms-control-h); }
+
+/* ---- 4.2 输入类 -------------------------------------------------------- */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: var(--ctms-radius);
+  box-shadow: 0 0 0 1px var(--ctms-border) inset;
+  background: #fff;
+}
+.el-input__wrapper:hover,
+.el-textarea__inner:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px #b9d7ff inset;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--color-sky-500) inset, var(--focus-ring);
+}
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-body);
+}
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: var(--ctms-text-3);
+}
+.el-textarea__inner {
+  padding: 6px 10px;
+  line-height: 1.6;
+}
+
+/* 只读 / 禁用：规范里用**虚线描边 + 透明底**，与可编辑态一眼可辨 */
+.el-input.is-disabled .el-input__wrapper,
+.el-select.is-disabled .el-select__wrapper,
+.el-textarea.is-disabled .el-textarea__inner,
+.el-input__wrapper.is-disabled,
+.el-select__wrapper.is-disabled {
+  background: transparent;
+  box-shadow: none;
+  border: 1px dashed var(--ctms-border);
+  border-radius: var(--ctms-radius);
+}
+.el-input.is-disabled .el-input__inner,
+.el-textarea.is-disabled .el-textarea__inner,
+.el-select__wrapper.is-disabled .el-select__selected-item {
+  color: var(--ctms-text-2);
+  -webkit-text-fill-color: var(--ctms-text-2);
+}
+.el-select__wrapper.is-disabled .el-select__caret,
+.el-input.is-disabled .el-input__icon {
+  display: none;
+}
+
+/* 表单：标签在上、灰字、14px */
+.el-form-item__label {
+  color: var(--ctms-text-2);
+  font-size: var(--ctms-fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  padding-bottom: 6px;
+}
+/* 必填星号：规范放在标签**后面**（p4「拟延期至 *」），EP 默认在前面（.asterisk-left）。
+ * EP 2.8 本身支持 asterisk-position="right"，这里把默认的左星号在样式层改成右星号，
+ * 免得 55 个弹窗逐个加 prop；显式写了 asterisk-position="right" 的表单不受影响（不重复加星）。 */
+.el-form-item.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label::before,
+.el-form-item.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label-wrap > .el-form-item__label::before {
+  content: none;
+}
+.el-form-item.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label::after,
+.el-form-item.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label-wrap > .el-form-item__label::after {
+  content: '*';
+  color: var(--ctms-danger);
+  margin-left: 4px;
+}
+.el-form-item {
+  margin-bottom: 16px;
+}
+/* 出错时把行距撑开：EP 的 __error 是绝对定位（top:100%），16px 的间距装不下，
+   会压到下一项的标签上 */
+.el-form-item.is-error {
+  margin-bottom: 28px;
+}
+.el-form-item__error {
+  font-size: var(--ctms-fs-aux);
+  padding-top: 4px;
+  color: var(--ctms-danger);
+}
+
+/* ---- 4.2.1 弹窗 / 抽屉内的表单：标签统一在上 ------------------------------
+ * 规范里表单一律「标签在上、控件在下」（见 p4/p5/p7/p8），EP 默认是右标签。
+ * 这里对 dialog / drawer 内的表单统一纠正 —— 新写的弹窗自动生效，不用逐个改模板。
+ * 豁免：给 el-form 加 class="ctms-label-left" 即可保留左标签；
+ *       inline 表单（.el-form--inline）不参与纠正，否则会被拆成竖排。
+ * label 的 width 与 content 的 margin-left 是 EP 写在元素上的内联样式，必须 !important。
+ */
+.el-dialog :is(.el-form--label-right, .el-form--label-left):not(.el-form--inline):not(.ctms-label-left) .el-form-item,
+.el-drawer :is(.el-form--label-right, .el-form--label-left):not(.el-form--inline):not(.ctms-label-left) .el-form-item {
+  display: block;
+}
+.el-dialog :is(.el-form--label-right, .el-form--label-left):not(.el-form--inline):not(.ctms-label-left) .el-form-item__label,
+.el-drawer :is(.el-form--label-right, .el-form--label-left):not(.el-form--inline):not(.ctms-label-left) .el-form-item__label {
+  display: block;
+  width: auto !important;
+  height: auto;
+  line-height: 1.5;
+  padding: 0 0 6px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.el-dialog :is(.el-form--label-right, .el-form--label-left):not(.el-form--inline):not(.ctms-label-left) .el-form-item__content,
+.el-drawer :is(.el-form--label-right, .el-form--label-left):not(.el-form--inline):not(.ctms-label-left) .el-form-item__content {
+  margin-left: 0 !important;
+  line-height: 1.5;
+}
+
+/* ---- 4.3 表格 ---------------------------------------------------------- */
+.el-table {
+  font-size: var(--ctms-fs-table);
+  color: var(--ctms-text-1);
+  background: #fff;
+}
+.el-table th.el-table__cell {
+  background: var(--ctms-table-head);
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-table);
+  font-weight: 500;
+  height: 40px;
+  padding: 0;
+}
+/* 固定列（fixed="left/right"）的表头默认走 --el-table-header-bg-color，
+   而普通表头被上面那条规则强制为 --ctms-table-head ⇒ 同一行表头**深浅不一** ✗
+   ⇒ 显式对齐，保证任何带固定列的表格表头同色。 */
+.el-table th.el-table__cell.el-table-fixed-column--left,
+.el-table th.el-table__cell.el-table-fixed-column--right {
+  background: var(--ctms-table-head);
+}
+/* 行高对齐规范：规范表格行高实测 40px（RP p19/p22），
+   13px 字 × 1.5 行高 + 上下各 8px ≈ 40px。原来是 10px ⇒ 44px。 */
+.el-table td.el-table__cell {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ctms-table-line);
+}
+.el-table--border .el-table__cell,
+.el-table--border::after,
+.el-table--border::before {
+  border-color: var(--ctms-table-line);
+}
+.el-table__inner-wrapper::before {
+  background-color: var(--ctms-table-line);
+}
+.el-table__empty-block {
+  background: #fff;
+}
+.el-table__empty-text {
+  color: var(--ctms-text-3);
+  font-size: var(--ctms-fs-body);
+}
+/* 表内小标签不要撑高行 */
+.el-table .el-tag {
+  vertical-align: middle;
+}
+
+/* ---- 4.4 标签 ---------------------------------------------------------- */
+.el-tag {
+  border: 0;
+  border-radius: var(--ctms-radius);
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--ctms-fs-aux);
+  font-weight: 400;
+  line-height: 22px;
+}
+.el-tag--small {
+  height: 20px;
+  line-height: 20px;
+  padding: 0 6px;
+  font-size: var(--ctms-fs-min);
+}
+.el-tag--large {
+  height: 26px;
+  line-height: 26px;
+  padding: 0 10px;
+  font-size: var(--ctms-fs-body);
+}
+.el-tag--primary {
+  background: var(--ctms-primary-light);
+  color: var(--ctms-primary);
+}
+.el-tag--success {
+  background: var(--ctms-success-light);
+  color: var(--ctms-success);
+}
+.el-tag--warning {
+  background: var(--ctms-warning-light);
+  color: var(--ctms-warning);
+}
+.el-tag--danger {
+  background: var(--ctms-danger-light);
+  color: var(--ctms-danger);
+}
+.el-tag--info {
+  background: var(--ctms-fill);
+  color: var(--ctms-text-2);
+}
+/* 规范里状态一律是「浅底 + 同色字」的实心片，plain 也照此渲染 */
+.el-tag--plain.el-tag--primary,
+.el-tag--plain.el-tag--success,
+.el-tag--plain.el-tag--warning,
+.el-tag--plain.el-tag--danger,
+.el-tag--plain.el-tag--info {
+  border: 0;
+}
+.el-tag--plain.el-tag--primary {
+  background: var(--ctms-primary-light);
+  color: var(--ctms-primary);
+}
+.el-tag--plain.el-tag--success {
+  background: var(--ctms-success-light);
+  color: var(--ctms-success);
+}
+.el-tag--plain.el-tag--warning {
+  background: var(--ctms-warning-light);
+  color: var(--ctms-warning);
+}
+.el-tag--plain.el-tag--danger {
+  background: var(--ctms-danger-light);
+  color: var(--ctms-danger);
+}
+.el-tag--plain.el-tag--info {
+  background: var(--ctms-fill);
+  color: var(--ctms-text-2);
+}
+.el-tag .el-tag__close {
+  color: inherit;
+  opacity: 0.6;
+}
+
+/* EP 只有 primary/success/info/warning/danger 五类，但规范的状态色还需要青 / 紫 / 橙，
+   这三类用工具类补上：<el-tag class="is-teal">申报审核</el-tag> */
+.el-tag.is-teal {
+  background: var(--ctms-info-light);
+  color: var(--ctms-info);
+  border-color: transparent;
+}
+.el-tag.is-purple {
+  background: var(--ctms-purple-light);
+  color: var(--ctms-purple);
+  border-color: transparent;
+}
+.el-tag.is-orange {
+  background: var(--ctms-orange-light);
+  color: var(--ctms-orange);
+  border-color: transparent;
+}
+
+/* ---- 4.5 分页 ---------------------------------------------------------- */
+.el-pagination {
+  --el-pagination-button-color: var(--ctms-text-1);
+  --el-pagination-hover-color: var(--ctms-primary);
+  --el-pagination-font-size: var(--ctms-fs-body);
+  font-weight: 400;
+  color: var(--ctms-text-1);
+}
+.el-pagination .el-pager li,
+.el-pagination button {
+  min-width: 28px;
+  height: 28px;
+  line-height: 28px;
+  border-radius: var(--ctms-radius);
+  font-weight: 400;
+  color: var(--ctms-text-1);
+  background: transparent;
+}
+.el-pagination .el-pager li:hover,
+.el-pagination button:hover:not(:disabled) {
+  color: var(--ctms-primary);
+  background: var(--ctms-primary-lighter);
+}
+.el-pagination .el-pager li.is-active {
+  color: var(--ctms-primary);
+  font-weight: 500;
+  background: #fff;
+  box-shadow: 0 0 0 1px #b9d7ff inset;
+}
+.el-pagination__total,
+.el-pagination__jump {
+  color: var(--ctms-text-2);
+}
+.el-pagination .el-select__wrapper {
+  min-height: 28px;
+}
+
+/* ---- 4.6 弹窗 / 抽屉 / 消息框 ------------------------------------------ */
+.el-dialog {
+  border-radius: var(--ctms-radius-dialog);
+  box-shadow: var(--ctms-shadow-dialog);
+  padding: 0;
+  overflow: hidden;
+}
+.el-dialog__header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin: 0;
+  border-bottom: 1px solid var(--ctms-border-light);
+}
+.el-dialog__title {
+  font-size: var(--ctms-fs-title);
+  font-weight: 600;
+  color: var(--ctms-text-1);
+  line-height: 1;
+}
+.el-dialog__headerbtn {
+  position: static;
+  width: 20px;
+  height: 20px;
+  font-size: 16px;
+  color: var(--ctms-text-3);
+}
+.el-dialog__headerbtn:hover .el-dialog__close {
+  color: var(--ctms-text-1);
+}
+.el-dialog__body {
+  padding: 20px;
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-body);
+}
+.el-dialog__footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--ctms-border-light);
+  text-align: right;
+}
+.el-dialog__footer .el-button + .el-button {
+  margin-left: 8px;
+}
+.el-dialog.is-fullscreen {
+  border-radius: 0;
+}
+
+.el-drawer {
+  border-radius: 0;
+}
+.el-drawer__header {
+  height: 48px;
+  align-items: center;
+  padding: 0 20px;
+  margin: 0;
+  border-bottom: 1px solid var(--ctms-border-light);
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-title);
+  font-weight: 600;
+}
+.el-drawer__body {
+  padding: 20px;
+  font-size: var(--ctms-fs-body);
+}
+.el-drawer__footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--ctms-border-light);
+}
+
+.el-message-box {
+  border-radius: var(--ctms-radius-dialog);
+  padding: 0;
+  box-shadow: var(--ctms-shadow-dialog);
+}
+.el-message-box__header {
+  padding: 16px 20px 8px;
+}
+.el-message-box__title {
+  font-size: var(--ctms-fs-card);
+  font-weight: 600;
+  color: var(--ctms-text-1);
+}
+.el-message-box__content {
+  padding: 0 20px 12px;
+  color: var(--ctms-text-2);
+  font-size: var(--ctms-fs-body);
+}
+.el-message-box__btns {
+  padding: 8px 20px 16px;
+}
+.el-message-box__btns .el-button + .el-button {
+  margin-left: 8px;
+}
+.el-overlay {
+  background-color: var(--ctms-mask);
+}
+
+/* 轻提示 */
+.el-message {
+  border-radius: var(--ctms-radius);
+  border: 1px solid var(--ctms-border-light);
+  box-shadow: var(--ctms-shadow-pop);
+  min-width: 220px;
+}
+.el-message--success {
+  background: var(--ctms-success-light);
+  border-color: #cfe4ca;
+}
+.el-message--success .el-message__content {
+  color: var(--ctms-success);
+}
+.el-message--warning {
+  background: var(--ctms-warning-light);
+  border-color: #f0e3bd;
+}
+.el-message--warning .el-message__content {
+  color: var(--ctms-warning);
+}
+.el-message--error {
+  background: var(--ctms-danger-light);
+  border-color: #e8ccd4;
+}
+.el-message--error .el-message__content {
+  color: var(--ctms-danger);
+}
+.el-message--info {
+  background: #fff;
+}
+
+/* ---- 4.7 气泡 / 下拉 / 提示 -------------------------------------------- */
+.el-popper,
+.el-popover.el-popper {
+  border-radius: var(--ctms-radius-lg);
+  border: 1px solid var(--ctms-border-light);
+  box-shadow: var(--ctms-shadow-pop);
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-body);
+}
+.el-popover.el-popper {
+  padding: 12px;
+}
+.el-select__popper.el-popper {
+  padding: 4px;
+}
+.el-select-dropdown__item {
+  height: 30px;
+  line-height: 30px;
+  font-size: var(--ctms-fs-body);
+  color: var(--ctms-text-1);
+  border-radius: var(--ctms-radius);
+  margin: 2px 4px;
+  padding: 0 8px;
+}
+.el-select-dropdown__item.is-hovering {
+  background: var(--ctms-primary-lighter);
+}
+.el-select-dropdown__item.is-selected {
+  color: var(--ctms-primary);
+  font-weight: 500;
+  background: var(--ctms-primary-light);
+}
+.el-dropdown-menu {
+  padding: 4px;
+}
+.el-dropdown-menu__item {
+  border-radius: var(--ctms-radius);
+  font-size: var(--ctms-fs-body);
+  padding: 6px 10px;
+  color: var(--ctms-text-1);
+}
+.el-dropdown-menu__item:not(.is-disabled):hover {
+  background: var(--ctms-primary-lighter);
+  color: var(--ctms-primary);
+}
+/* 规范里的 tooltip 是深色小气泡 */
+.el-popper.is-dark {
+  background: #2b2b33;
+  border-color: #2b2b33;
+  color: #fff;
+  border-radius: var(--ctms-radius);
+  font-size: var(--ctms-fs-aux);
+  padding: 5px 8px;
+}
+.el-popper.is-dark .el-popper__arrow::before {
+  background: #2b2b33;
+  border-color: #2b2b33;
+}
+
+/* ---- 4.8 选项卡 -------------------------------------------------------- */
+.el-tabs__header {
+  margin-bottom: 16px;
+}
+.el-tabs__nav-wrap::after {
+  background-color: var(--ctms-border-light);
+  height: 1px;
+}
+.el-tabs__item {
+  font-size: var(--ctms-fs-body);
+  color: var(--ctms-text-2);
+  font-weight: 400;
+  height: 40px;
+  line-height: 40px;
+}
+.el-tabs__item.is-active {
+  color: var(--ctms-primary);
+  font-weight: 500;
+}
+.el-tabs__item:hover {
+  color: var(--ctms-primary);
+}
+.el-tabs__active-bar {
+  background-color: var(--ctms-primary);
+  height: 2px;
+  border-radius: 1px;
+}
+
+/* 分段式选项卡（论文 / 专著 / 专利 …）：浅灰槽 + 白色选中块 */
+.ctms-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--ctms-fill);
+  border-radius: var(--ctms-radius);
+}
+.ctms-segment__item {
+  height: 26px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--ctms-radius);
+  background: transparent;
+  color: var(--ctms-text-2);
+  font-size: var(--ctms-fs-body);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ctms-segment__item:hover {
+  color: var(--ctms-text-1);
+}
+.ctms-segment__item.is-active {
+  background: #fff;
+  color: var(--ctms-text-1);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(36, 36, 45, 0.1);
+}
+
+/* ---- 4.9 其它 ---------------------------------------------------------- */
+/* 勾选框：选中只变方块，**文字保持常规色**（EP 默认会把选中项的 label 染成主色） */
+.el-checkbox {
+  --el-checkbox-checked-text-color: var(--ctms-text-1);
+  --el-checkbox-checked-input-border-color: var(--ctms-primary);
+}
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--ctms-primary);
+  border-color: var(--ctms-primary);
+}
+.el-checkbox__inner,
+.el-radio__inner {
+  border-color: var(--ctms-border);
+}
+.el-switch.is-checked .el-switch__core {
+  background-color: var(--ctms-primary);
+  border-color: var(--ctms-primary);
+}
+.el-divider {
+  border-color: var(--ctms-border-light);
+}
+.el-divider__text {
+  background: #fff;
+  color: var(--ctms-text-2);
+  font-size: var(--ctms-fs-aux);
+}
+.el-descriptions__label.el-descriptions__cell.is-bordered-label {
+  background: var(--ctms-fill-weak);
+  color: var(--ctms-text-2);
+  font-weight: 400;
+}
+.el-descriptions__body .el-descriptions__table.is-bordered .el-descriptions__cell {
+  border-color: var(--ctms-border-light);
+}
+/* 空状态：规范（p24）是「浅蓝底圆角框 + 插画 + 说明 + CTA」，
+   不是 EP 默认的灰色插画裸放在白底上 */
+.el-empty {
+  padding: 44px 0;
+}
+.el-empty__image {
+  background-color: var(--ctms-primary-lighter);
+  border-radius: var(--ctms-radius-card);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 42%;
+  /* ⚠️ EP 的 .el-empty__image 只设了宽度，高度由内部 svg 撑开；
+     把 svg 藏起来后高度会塌成 0，必须给宽高比 */
+  aspect-ratio: 4 / 3;
+  height: auto;
+  /* EP 默认插画是浅灰的，放在浅蓝底上几乎看不见 —— 换成品牌色线性插画。
+     用了自定义 #image 插槽的地方请给容器加 class="ctms-empty-keep-img" 保留原图。 */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%230066f2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 9h21l11 11v35a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z' opacity='.55'/><path d='M37 9v11h11' opacity='.55'/><path d='M21 31h22M21 41h22M21 51h13' opacity='.32'/></g></svg>");
+}
+.el-empty__image svg {
+  display: none;
+}
+.el-empty__image.ctms-empty-keep-img {
+  background-image: none;
+}
+.el-empty__image.ctms-empty-keep-img svg {
+  display: block;
+}
+.el-empty__description {
+  margin-top: 14px;
+}
+.el-empty__description p {
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-block);
+  line-height: 1.5;
+}
+.el-empty__bottom {
+  margin-top: 12px;
+}
+/* 带副标题的空状态：说明行用辅助色 */
+.el-empty__description p + p {
+  margin-top: 4px;
+  color: var(--ctms-text-3);
+  font-size: var(--ctms-fs-aux);
+}
+.el-breadcrumb__inner,
+.el-breadcrumb__separator {
+  color: var(--ctms-text-3);
+  font-size: var(--ctms-fs-aux);
+}
+.el-tree {
+  --el-tree-node-hover-bg-color: var(--ctms-primary-lighter);
+  font-size: var(--ctms-fs-body);
+  color: var(--ctms-text-1);
+}
+.el-tree-node__content {
+  height: 30px;
+  border-radius: var(--ctms-radius);
+}
+.el-tree-node.is-current > .el-tree-node__content {
+  background: var(--ctms-primary-light);
+  color: var(--ctms-primary);
+}
+.el-progress-bar__outer {
+  background-color: var(--ctms-border-lighter);
+}
+.el-alert {
+  border-radius: var(--ctms-radius);
+  padding: 10px 14px;
+}
+.el-alert--warning.is-light {
+  background: var(--ctms-warning-light);
+  color: var(--ctms-warning);
+}
+.el-alert--error.is-light {
+  background: var(--ctms-danger-light);
+  color: var(--ctms-danger);
+}
+.el-alert--success.is-light {
+  background: var(--ctms-success-light);
+  color: var(--ctms-success);
+}
+.el-alert--info.is-light {
+  background: var(--ctms-primary-lighter);
+  color: var(--ctms-text-2);
+}
+.el-card {
+  border-radius: var(--ctms-radius-card);
+  border-color: var(--ctms-border-light);
+  box-shadow: var(--ctms-shadow-card);
+}
+.el-card__header {
+  border-bottom-color: var(--ctms-border-light);
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+ * 5. 版式层（通用骨架，可选）
+ * ========================================================================== */
+
+/* ---- 5.1 顶部导航：40px 渐变条，选中项为整高深色块 -------------------- */
+.ctms-topbar {
+  height: var(--ctms-header-h);
+  background: var(--ctms-nav-grad);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.ctms-topbar__nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ctms-topbar__nav::-webkit-scrollbar {
+  display: none;
+}
+.ctms-topbar__item {
+  flex: 0 0 auto;
+  height: 100%;
+  --nav-pad: 14px;
+  padding: 0 var(--nav-pad);
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--ctms-fs-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  position: relative;
+}
+.ctms-topbar__item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+/* 选中项不铺色块：底部一条 4px 浅蓝指示条（上圆角，宽度=文字宽） */
+.ctms-topbar__item.is-active {
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+.ctms-topbar__item.is-active::after {
+  content: '';
+  position: absolute;
+  left: var(--nav-pad);
+  right: var(--nav-pad);
+  bottom: 0;
+  height: 4px;
+  background: var(--ctms-nav-active-bar);
+  border-radius: 4px 4px 0 0;
+}
+
+/* ---- 5.2 页头：白底 60px + 1px 分隔线 -------------------------------- */
+.ctms-pagehead {
+  min-height: var(--ctms-pagehead-h);
+  background: #fff;
+  border-bottom: 1px solid #d7d7da;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--ctms-pad);
+}
+.ctms-pagehead__title {
+  margin: 0;
+  font-size: var(--ctms-fs-page-title);
+  font-weight: 600;
+  color: var(--ctms-text-1);
+  line-height: 1.3;
+}
+.ctms-pagehead__sub {
+  margin: 4px 0 0;
+  font-size: var(--ctms-fs-aux);
+  color: var(--ctms-text-3);
+}
+.ctms-pagehead__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- 5.3 卡片 ---------------------------------------------------------- */
+.ctms-card {
+  background: #fff;
+  border: 1px solid var(--ctms-border-light);
+  border-radius: var(--ctms-radius-card);
+  box-shadow: var(--ctms-shadow-card);
+  padding: 16px;
+}
+.ctms-card__title {
+  margin: 0 0 8px;
+  font-size: var(--ctms-fs-section-title);
+  font-weight: 600;
+  color: var(--ctms-text-1);
+  line-height: 1.4;
+}
+.ctms-card__meta {
+  font-size: var(--ctms-fs-body);
+  color: var(--ctms-text-2);
+  line-height: 1.5;
+}
+/* 卡内信息块（状态 / 距关闭 这类两列小块） */
+.ctms-statbox {
+  background: var(--ctms-fill);
+  border-radius: var(--ctms-radius-lg);
+  padding: 8px 12px;
+}
+.ctms-statbox__label {
+  font-size: var(--ctms-fs-aux);
+  color: var(--ctms-text-3);
+  line-height: 1.4;
+}
+.ctms-statbox__value {
+  font-size: var(--ctms-fs-card);
+  color: var(--ctms-text-1);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* 卡片栅格：规范为 auto-fill + 最小宽度 300 + 间距 12 */
+.ctms-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--ctms-gap);
+}
+
+/* ---- 5.4 状态色（7 种课题生命周期状态） ------------------------------- */
+.ctms-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ctms-fs-body);
+  line-height: 1.4;
+}
+.ctms-status--draft {
+  color: var(--ctms-warning);
+}      /* 未申报 */
+.ctms-status--doing {
+  color: var(--ctms-primary);
+}      /* 进行中 */
+.ctms-status--review {
+  color: var(--ctms-info);
+}      /* 申报审核 / 结题审核 */
+.ctms-status--reject {
+  color: var(--ctms-danger);
+}      /* 申报驳回 */
+.ctms-status--done {
+  color: var(--ctms-text-2);
+}      /* 已结题 */
+.ctms-status--end {
+  color: var(--ctms-purple);
+}      /* 已终止 */
+
+/* ---- 5.5 空状态 -------------------------------------------------------- */
+.ctms-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px;
+  gap: 8px;
+}
+.ctms-empty__art {
+  width: 132px;
+  height: 108px;
+  border-radius: var(--ctms-radius-card);
+  background: var(--ctms-primary-lighter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ctms-primary);
+  font-size: 40px;
+  margin-bottom: 4px;
+}
+.ctms-empty__title {
+  font-size: var(--ctms-fs-block);
+  color: var(--ctms-text-1);
+}
+.ctms-empty__desc {
+  font-size: var(--ctms-fs-aux);
+  color: var(--ctms-text-3);
+}
+
+/* ---- 5.6 分区标题（左右横线的「申请内容」式分隔） -------------------- */
+.ctms-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: var(--ctms-text-1);
+  font-size: var(--ctms-fs-body);
+  font-weight: 600;
+}
+.ctms-section-title::before,
+.ctms-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ctms-border-light);
+}
+
+/* ---- 5.7 可折叠搜索面板（规范 p6） ------------------------------------
+ * 字段横排 + 展开/收起 + 查询/重置；筛选是显式提交。
+ * 配套组件 components/common/SearchPanel.vue。
+ * ---------------------------------------------------------------------- */
+.ctms-search-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--ctms-border-light);
+}
+.ctms-search-panel__fields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.ctms-search-panel__ops {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.ctms-search-panel__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ctms-primary);
+  font-size: var(--ctms-fs-body);
+  cursor: pointer;
+}
+.ctms-search-panel__toggle:hover {
+  color: var(--ctms-primary-hover);
+}
+.ctms-search-panel__arrow {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  margin-top: 2px;
+  transition: transform .15s;
+}
+.ctms-search-panel__arrow.is-up {
+  transform: rotate(180deg);
+  margin-top: -2px;
+}

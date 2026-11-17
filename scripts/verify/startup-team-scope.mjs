@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+const { userRows } = await import('../../src/data/platformManagement.js')
+const { teamRows, teamRowsForProject, upsertTeamMember, removeTeamMember, syncProjectRole } = await import('../../src/data/studyTeam.js')
+const { personnelChangeRows, submitPersonnelChange, reviewPersonnelChange } = await import('../../src/data/personnelChange.js')
+const user = userRows.find(row => row.email && row.account)
+assert(user)
+const a = 'TEST-PROJECT-A', b = 'TEST-PROJECT-B'
+const before = (user.projectRoles || []).some(row => row.projectId === a && row.roles.includes('CRC'))
+const memberA = upsertTeamMember({ account: user.account, role: 'CRC', authStatus: '待授权' }, a).member
+assert.equal(memberA.projectNo, a)
+assert.equal((user.projectRoles || []).some(row => row.projectId === a && row.roles.includes('CRC')), before, 'pending authorization does not grant a project role')
+const memberB = upsertTeamMember({ account: user.account, role: 'CRA', authStatus: '待授权' }, b).member
+assert.notEqual(memberA.id, memberB.id)
+assert.deepEqual(teamRowsForProject(a), [memberA])
+assert.deepEqual(teamRowsForProject(b), [memberB])
+assert.equal(teamRowsForProject('').length, 0)
+syncProjectRole(user, memberA.role, a)
+assert((user.projectRoles || []).some(row => row.projectId === a && row.roles.includes('CRC')))
+assert.equal(removeTeamMember(user.account, b)?.projectNo, b)
+assert.equal(teamRowsForProject(a).length, 1)
+const newcomer = userRows.find(row => row.account !== user.account && row.email)
+assert.equal(submitPersonnelChange({ type: '新增人员', account: newcomer.account, email: newcomer.email, permissions: ['数据录入'], reason: '项目需要', role: 'CRC' }, a), true)
+const change = personnelChangeRows.at(-1)
+assert.equal(change.projectNo, a)
+assert.equal(reviewPersonnelChange(change, true, '', b), '')
+assert.equal(change.status, '待机构审核')
+assert.match(reviewPersonnelChange(change, true, '', a), /审核通过/)
+assert(teamRowsForProject(a).some(row => row.account === newcomer.account))
+assert(!teamRowsForProject(b).some(row => row.account === newcomer.account))
+assert(teamRows.some(row => !row.projectNo), 'unattributed legacy rows remain preserved')
+console.log('Team and personnel changes remain project-scoped; pending roles are not granted')
