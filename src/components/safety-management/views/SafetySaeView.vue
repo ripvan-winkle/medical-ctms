@@ -44,7 +44,7 @@ useRoleListState(role, JSON.stringify([currentAccount, ownerProjectId, 'safety',
   searchOpen, currentPage, pageSize
 }, total)
 
-/** 时效统计：SAE 法定 24 小时首次报告 */
+/** 时效统计：仅用于演示的内部提醒分类 */
 const deadlineStats = computed(() => ({
   danger: saeRows.value.filter(r => r.deadlineLevel === 'danger').length,
   warning: saeRows.value.filter(r => r.deadlineLevel === 'warning').length,
@@ -59,8 +59,8 @@ function viewDetail(row) { emit('view-detail', row) }
 
 function exportSae() {
   if (!rows.value.length) return ElMessage.warning('没有可导出的 SAE')
-  const header = ['事件编号', '筛选号', '试验参与者', '事件名称', '发生时间', '严重程度', '相关性', '上报时效', '流程状态', '报告对象']
-  downloadCsv(`SAE上报时效_${workspaceProjectNo.value || '项目'}.csv`, header, rows.value.map(r => [r.eventNo, r.subjectNo, r.subjectName, r.eventName, r.occurredAt, r.severity, r.relationship, r.deadlineStatus, r.status, r.reportTarget || '—']))
+  const header = ['事件编号', '筛选号', '试验参与者', '事件名称', '发生时间', '严重程度', '相关性', '模拟提醒状态', '流程状态', '报告对象']
+  downloadCsv(`SAE模拟提醒状态_${workspaceProjectNo.value || '项目'}.csv`, header, rows.value.map(r => [r.eventNo, r.subjectNo, r.subjectName, r.eventName, r.occurredAt, r.severity, r.relationship, r.deadlineStatus, r.status, r.reportTarget || '—']))
   ElMessage.success(`已导出 ${rows.value.length} 条 SAE（CSV）`)
 }
 </script>
@@ -68,24 +68,23 @@ function exportSae() {
 <template>
   <div class="management-table-wrap">
     <div class="saf-sae-note">
-      <b>SAE 上报法定时限</b>：获知之日起 <b>24 小时内</b>首次报告；危及生命或死亡的 SUSAR
-      须在 <b>7 日内</b>、其他 SUSAR 在 <b>15 日内</b>递交药监。
-      本页按时限紧迫度排序，超时事件置顶，流程推进均写入审计留痕。
+      <span>所属项目：{{ workspaceProjectNo || '待核对' }}。</span>
+      <b>SAE 报告要求</b>：除方案或研究者手册规定不需立即报告的情形外，主要研究者获知后立即向申办者和伦理审查委员会书面报告，并及时提供详尽书面随访报告。申办者负责持续安全性评估及按适用要求报告 SUSAR。页面的 24 小时仅为模拟提醒阈值；流程状态和统计均为会话演示，内部审批不是对外报告前置条件。依据：<a href="https://ypjg.ln.gov.cn/ypjg/ztzl/ypyfcxxxfw/zcfgzq/flfg/2026071921180223928/index.shtml" target="_blank" rel="noopener noreferrer">2026 年修订药物 GCP 第二十六条、第四十四条</a>。
     </div>
 
     <div class="saf-sae-kpis">
-      <div class="saf-kpi danger"><span>已超时限</span><b>{{ deadlineStats.danger }}<em>例</em></b></div>
+      <div class="saf-kpi danger"><span>超模拟阈值</span><b>{{ deadlineStats.danger }}<em>例</em></b></div>
       <div class="saf-kpi warn"><span>时效预警</span><b>{{ deadlineStats.warning }}<em>例</em></b></div>
-      <div class="saf-kpi ok"><span>已按时上报</span><b>{{ deadlineStats.ok }}<em>例</em></b></div>
-      <div class="saf-kpi"><span>待审批</span><b>{{ deadlineStats.pending }}<em>例</em></b></div>
+      <div class="saf-kpi ok"><span>模拟已处理</span><b>{{ deadlineStats.ok }}<em>例</em></b></div>
+      <div class="saf-kpi"><span>待模拟审批</span><b>{{ deadlineStats.pending }}<em>例</em></b></div>
       <div class="saf-kpi"><span>随访中</span><b>{{ deadlineStats.followup }}<em>例</em></b></div>
-      <div class="saf-kpi"><span>报告及时率</span><b>{{ kpis.timelyRate }}<em>%</em></b></div>
+      <div class="saf-kpi"><span>模拟及时率</span><b>{{ kpis.timelyRate }}<em>%</em></b></div>
     </div>
 
     <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
       <el-input v-model="draft.keyword" clearable placeholder="事件编号 / 试验参与者 / 事件名称" :prefix-icon="Search" style="width: 240px" />
-      <el-select v-if="searchOpen" v-model="draft.deadlineFilter" clearable placeholder="上报时效" style="width: 130px">
-        <el-option label="已超时限" value="danger" />
+      <el-select v-if="searchOpen" v-model="draft.deadlineFilter" clearable placeholder="模拟提醒状态" style="width: 130px">
+        <el-option label="超模拟阈值" value="danger" />
         <el-option label="时效预警" value="warning" />
         <el-option label="已完成" value="success" />
       </el-select>
@@ -109,7 +108,7 @@ function exportSae() {
         <el-table-column prop="relationship" label="相关性" width="104" align="center" />
         <el-table-column prop="reportTarget" label="报告对象" min-width="130" show-overflow-tooltip />
         <el-table-column prop="severity" label="严重程度" width="92" align="center" fixed="right" />
-        <el-table-column label="上报时效" width="104" align="center" fixed="right">
+        <el-table-column label="模拟提醒状态" width="104" align="center" fixed="right">
           <template #default="s">
             <el-tag :type="deadlineType(s.row)" effect="plain" size="small">{{ s.row.deadlineStatus }}</el-tag>
           </template>

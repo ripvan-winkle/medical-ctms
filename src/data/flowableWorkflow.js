@@ -245,7 +245,7 @@ export const flowableProcessDefinitions = [
     latest: true,
     projectType: '全部类型',
     sopVersion: 'SOP-CTMS-12 V1.4',
-    description: '研究者提交 → CRA 审核 → 申办方评估与上报 → 上报递交 → 随访报告 → 结束事件。依据 GCP 与《药物警戒质量管理规范》：SAE 获知后 24 小时内首次报告，SUSAR 危及生命 / 死亡 7 日、其他 15 日内完成递交。'
+    description: '研究者提交 → CRA 审核 → 申办方评估与上报 → 上报递交 → 随访报告 → 结束事件。研究者按适用要求立即书面报告 SAE 并随访；申办者评估并按要求报告 SUSAR。节点时限仅为模拟提醒，内部节点不作为对外报告前置条件。'
   },
   {
     id: 'CTMS_PersonnelChange:1:9001',
@@ -465,10 +465,10 @@ export const flowableNodeConfigs = {
    * ⚠️ 改节点 id / 顺序时，useSafetyManagement 的 ENGINE_STATUS_BY_NODE 必须同步。 */
   CTMS_SaeReporting: [
     { id: 'startEvent', name: '开始', type: 'startEvent', assignee: '', candidateGroups: [], candidateUsers: [], multiInstance: null, formKey: '', dueDate: '', note: '研究者获知严重不良事件后发起' },
-    { id: 'submitEvent', name: '研究者提交事件报告', type: 'userTask', assignee: '${initiator}', candidateGroups: [], candidateUsers: [], multiInstance: null, formKey: 'form://sae-report', dueDate: 'P1D', note: 'SAE 获知之日起 24 小时内完成首次提交（法规时限）' },
+    { id: 'submitEvent', name: '研究者提交事件报告', type: 'userTask', assignee: '${initiator}', candidateGroups: [], candidateUsers: [], multiInstance: null, formKey: 'form://sae-report', dueDate: 'P1D', note: '24 小时为模拟提醒阈值；研究者应按适用要求立即书面报告' },
     { id: 'craReview', name: 'CRA 审核', type: 'userTask', assignee: '', candidateGroups: ['ROLE_CRA'], candidateUsers: [], multiInstance: null, formKey: 'form://sae-cra-review', dueDate: 'P1D', note: '核对严重性、相关性判定与源数据一致性，确认是否升级为 SUSAR' },
     { id: 'sponsorReview', name: '申办方评估与上报', type: 'userTask', assignee: '', candidateGroups: ['ROLE_SPONSOR'], candidateUsers: [], multiInstance: null, formKey: 'form://sae-sponsor-review', dueDate: 'P1D', note: '评估是否符合 SUSAR 标准，确认上报对象与法规时限' },
-    { id: 'reportSubmission', name: '上报递交与凭证留存', type: 'userTask', assignee: '', candidateGroups: ['ROLE_ORG_SECRETARY'], candidateUsers: [], multiInstance: null, formKey: 'form://sae-submission', dueDate: 'P1D', note: '向机构 / 伦理 / 药监完成递交并留存递交凭证' },
+    { id: 'reportSubmission', name: '上报递交与凭证留存', type: 'userTask', assignee: '', candidateGroups: ['ROLE_ORG_SECRETARY'], candidateUsers: [], multiInstance: null, formKey: 'form://sae-submission', dueDate: 'P1D', note: '模拟记录递交及凭证；具体报告责任按适用要求区分' },
     { id: 'followup', name: '随访报告', type: 'userTask', assignee: '', candidateGroups: ['ROLE_CRA'], candidateUsers: [], multiInstance: null, formKey: 'form://sae-followup', dueDate: 'P15D', note: '持续随访至事件转归，更新随访报告；完成后流程结束' },
     { id: 'endEvent', name: '结束', type: 'endEvent', assignee: '', candidateGroups: [], candidateUsers: [], multiInstance: null, formKey: '', dueDate: '', note: '事件转归确认并归档' }
   ],

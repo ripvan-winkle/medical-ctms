@@ -139,7 +139,7 @@ function viewDetail(row) { emit('view-detail', row) }
 
 function exportList() {
   if (!rows.value.length) return ElMessage.warning('没有可导出的事件')
-  const header = ['事件编号', '类型', '筛选号', '试验参与者', '事件名称', '发生时间', '来源', '严重程度', '相关性', '上报时效', '流程状态', 'EDC同步']
+  const header = ['事件编号', '类型', '筛选号', '试验参与者', '事件名称', '发生时间', '来源', '严重程度', '相关性', '模拟提醒状态', '模拟流程状态', 'EDC同步']
   downloadCsv(`安全事件台账_${workspaceProjectNo.value || '项目'}.csv`, header, rows.value.map(r => [r.eventNo, r.eventType, r.subjectNo, r.subjectName, r.eventName, r.occurredAt, r.source, r.severity, r.relationship, r.deadlineStatus, r.status, r.edcSync]))
   ElMessage.success(`已导出 ${rows.value.length} 条事件（CSV）`)
 }
@@ -147,6 +147,7 @@ function exportList() {
 
 <template>
   <div class="safety-events-root">
+    <el-alert title="安全事件和流程状态均为前端模拟，不代表实际对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
   <div v-show="!formVisible" class="management-table-wrap">
     <el-alert class="safety-mock-notice" title="安全事件、上报流程及 EDC 同步均为前端模拟，不会提交至真实系统；会话刷新后重置。" type="info" :closable="false" show-icon />
     <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
@@ -154,7 +155,7 @@ function exportList() {
       <el-select v-if="searchOpen" v-model="draft.eventType" clearable placeholder="事件类型" style="width: 130px">
         <el-option v-for="i in safetyTypeOptions" :key="i" :label="i" :value="i" />
       </el-select>
-      <el-select v-if="searchOpen" v-model="draft.statusFilter" clearable placeholder="流程状态" style="width: 130px">
+      <el-select v-if="searchOpen" v-model="draft.statusFilter" clearable placeholder="模拟流程状态" style="width: 130px">
         <el-option v-for="i in safetyStatusOptions" :key="i" :label="i" :value="i" />
       </el-select>
       <el-select v-if="searchOpen" v-model="draft.sourceFilter" clearable placeholder="来源" style="width: 130px">
@@ -185,12 +186,12 @@ function exportList() {
         <el-table-column prop="occurredAt" label="发生时间" width="134" />
         <el-table-column prop="source" label="来源" width="68" />
         <el-table-column prop="severity" label="严重程度" width="80" align="center" fixed="right" />
-        <el-table-column label="上报时效" width="86" align="center" fixed="right">
+        <el-table-column label="模拟提醒状态" width="86" align="center" fixed="right">
           <template #default="s">
             <el-tag :type="deadlineType(s.row)" effect="plain" size="small">{{ s.row.deadlineStatus }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="流程状态" width="90" align="center" fixed="right">
+        <el-table-column label="模拟流程状态" width="90" align="center" fixed="right">
           <template #default="s"><el-tag :type="statusType(s.row.status)" effect="plain" size="small">{{ s.row.status }}</el-tag></template>
         </el-table-column>
         <el-table-column label="EDC 同步" width="76" align="center" fixed="right">

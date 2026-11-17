@@ -26,7 +26,7 @@ export const REPORT_FIELD_GROUPS = [
   { key: 'E', label: '事件描述', hint: '严重性、起止、转归与处理措施' },
   { key: 'F', label: '因果评价', hint: '关联性判定方法与依据' },
   { key: 'G', label: '报告者', hint: '研究者与机构信息' },
-  { key: 'H', label: '时限与随访', hint: '法规时限状态与随访情况' }
+  { key: 'H', label: '时限与随访', hint: '模拟提醒状态与随访情况' }
 ]
 
 export const reportFieldDict = [
@@ -202,19 +202,19 @@ export const safetyRows = [
     cra: 'CRA-孙某',
     sponsorReviewer: '申办方PV-孔某',
     status: '已上报',
-    deadlineStatus: '法规时限内',
+    deadlineStatus: '模拟阈值内',
     deadlineLevel: 'success',
     edcSync: '已同步',
     edcRecordNo: 'EDC-SUSAR-00021',
     reportTarget: '申办方 / 机构 / 伦理 / 药监',
     followup: '持续随访至事件转归',
-    craOpinion: '事件判定符合 SUSAR 标准，建议 7 日内上报。',
+    craOpinion: '事件判定符合 SUSAR 标准，申办者按适用要求评估并报告。',
     sponsorOpinion: '已完成 SUSAR 首次报告并递交药监与伦理。',
     updatedAt: '2026-09-02 16:40',
     history: [
       { time: '2026-08-28 22:15', action: '研究者新增院内 SUSAR 事件', user: '钱某' },
       { time: '2026-08-29 08:10', action: 'CRA 审核确认符合 SUSAR 判定标准', user: '孙某' },
-      { time: '2026-09-02 16:40', action: '申办方完成 SUSAR 首次报告（7 日时限内）', user: '孔某' }
+      { time: '2026-09-02 16:40', action: '申办方模拟记录 SUSAR 首次报告', user: '孔某' }
     ]
   },
   {
@@ -270,7 +270,7 @@ export const safetyRows = [
     updatedAt: '2026-09-01 10:05',
     history: [
       { time: '2026-08-15 09:30', action: '研究者新增院内 SAE 事件', user: '沈某' },
-      { time: '2026-08-15 14:20', action: 'CRA 审核通过并上报申办方（24h 时限内）', user: '孙某' },
+      { time: '2026-08-15 14:20', action: '模拟 CRA 审核记录（内部审批不作为对外报告前置）', user: '孙某' },
       { time: '2026-09-01 10:05', action: '完成随访并结束安全事件', user: '钱某' }
     ]
   },
@@ -487,7 +487,7 @@ export const safetyRows = [
     cra: 'CRA-郑某',
     sponsorReviewer: '申办方PV-邹某',
     status: '已结束',
-    deadlineStatus: '法规时限内',
+    deadlineStatus: '模拟阈值内',
     deadlineLevel: 'success',
     edcSync: '已同步',
     edcRecordNo: 'EDC-SUSAR-0031',

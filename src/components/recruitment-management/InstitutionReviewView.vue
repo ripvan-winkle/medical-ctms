@@ -1,4 +1,5 @@
 <script setup>
+import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { downloadCsv } from '../../utils/csvExport.js'
 import { computed, ref, watch } from 'vue'
@@ -148,6 +149,7 @@ const filtered = computed(() => {
 
 <template>
   <div class="startup-detail-root">
+    <InterviewEvidencePanel v-if="detailAllowed && projectNo === 'CTMS-2026-001'" inline :project-no="projectNo" />
   <div v-show="!detailOpen && !createVisible && !approvalVisible" class="startup-page">
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示明确归属当前项目的审查记录；历史未归属记录不显示。' : '当前项目无法唯一确认。'" :closable="false" show-icon />
     <div class="page-header">

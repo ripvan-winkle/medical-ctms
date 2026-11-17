@@ -375,7 +375,7 @@ export function useSafetyManagement() {
         break
       case 'sponsorApprove':
         row.sponsorOpinion = payload.opinion; row.status = '已上报'
-        row.deadlineStatus = row.eventType === 'SUSAR' ? '法规时限内' : '已上报'; row.deadlineLevel = 'success'
+        row.deadlineStatus = row.eventType === 'SUSAR' ? '模拟阈值内' : '已上报'; row.deadlineLevel = 'success'
         row.history.push({ time, action: row.eventType === 'SUSAR' ? '申办方审核并完成 SUSAR 上报' : '申办方审核通过并完成 SAE 上报', user: row.sponsorReviewer || '申办方' })
         auditAction = row.eventType === 'SUSAR' ? 'SUSAR 递交药监' : 'SAE 首次上报'
         auditDetail = `申办方审核通过并完成${row.eventType}上报；上报对象：${row.reportTarget || '—'}；意见：${payload.opinion}`

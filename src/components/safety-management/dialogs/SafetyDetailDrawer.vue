@@ -14,7 +14,7 @@ const emit = defineEmits(['update:modelValue'])
         <div class="span-2"><span>事件名称</span><b>{{record.eventName}}</b></div>
         <div><span>事件来源</span><b>{{record.source}}</b></div><div><span>发生时间</span><b>{{record.occurredAt}}</b></div>
         <div><span>严重程度</span><b>{{record.severity}}</b></div><div><span>因果关系</span><b>{{record.relationship}}</b></div>
-        <div><span>当前状态</span><b>{{record.status}}</b></div><div><span>时效状态</span><b>{{record.deadlineStatus}}</b></div>
+        <div><span>流程状态（会话模拟）</span><b>{{record.status}}</b></div><div><span>模拟提醒状态</span><b>{{record.deadlineStatus}}</b></div>
         <div><span>EDC同步</span><b>{{record.edcSync}}</b></div><div><span>EDC记录号</span><b>{{record.edcRecordNo || '-'}}</b></div>
         <div class="span-2"><span>上报对象</span><b>{{record.reportTarget}}</b></div>
       </div>

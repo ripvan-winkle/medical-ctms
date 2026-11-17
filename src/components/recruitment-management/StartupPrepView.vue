@@ -1,4 +1,8 @@
 <script setup>
+import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
+import { resolveInterviewEvidence } from '../../data/interviewProjectEvidence.js'
+import { financeSessionContracts } from '../../data/financeSessionStore.js'
+import { dayText } from '../../utils/datetime.js'
 import { downloadCsv } from '../../utils/csvExport.js'
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -13,6 +17,7 @@ import { startupApprovalGateFor, startupLaunchState, startupChecklistState, mark
 import { useRoleManagement } from '../../composables/useRoleManagement.js'
 import { defaultRolePermissionKeys } from '../../data/platformManagement.js'
 import { keepItem } from '../../composables/useMenuAccess.js'
+import { roleChangeDestination } from '../../utils/roleTransition.js'
 
 /** 批件未就绪时点「去处理」→ 让父级切到对应的审批页 */
 const emit = defineEmits(['go'])
@@ -24,6 +29,8 @@ const { role } = useRoleManagement()
 const allowed = computed(() => validScope.value && keepItem(role.value, 'startup', { key: 'startup-prep' }))
 const writeAllowed = computed(() => allowed.value && (defaultRolePermissionKeys[role.value] || []).includes('startup.startup-prep.edit'))
 const approvalGate = computed(() => startupApprovalGateFor(validScope.value ? workspaceProjectNo.value : ''))
+const interviewGate = computed(() => workspaceProjectNo.value === 'CTMS-2026-001' ? resolveInterviewEvidence(workspaceProjectNo.value, projectRows, financeSessionContracts.value, undefined, dayText()) : null)
+const canViewEvidence = (segment, view) => !roleChangeDestination(router.resolve({ path: `/workspace/${projectId.value}/${segment}`, query: { view } }), role.value)
 const currentProject = computed(() => validScope.value ? projectRows.find(p => String(p.id) === projectId.value) || null : null)
 
 
@@ -34,7 +41,7 @@ const baseThresholdItems = computed(() => {
     { id: 'team', label: '中心与研究团队' },
     { id: 'protocol', label: '方案与访视' },
     { id: 'drug', label: '药品与物资' }
-  ].map(item => ({ ...item, done: saved[item.id] === true, desc: saved[item.id] ? '已人工核对（本会话）' : '尚未人工核对' }))
+  ].map(item => item.id === 'contract' && interviewGate.value ? ({ ...item, done: interviewGate.value.ready, desc: interviewGate.value.ready ? (canViewEvidence('finance', 'contract') ? `共享财务主合同 ${interviewGate.value.contract.contractNo} · 已生效` : '合同依据已核对') : '前置证据待核对', evidence: true }) : ({ ...item, done: saved[item.id] === true, desc: saved[item.id] ? '已人工核对（本会话）' : '尚未人工核对' }))
 })
 
 /**
@@ -42,13 +49,14 @@ const baseThresholdItems = computed(() => {
  * 机构 / 伦理 / 遗传办 三道批件，状态**由批件登记结果派生**，不再写死 done: true。
  * 判定口径见 data/startupApprovals.js：有批件号 + 未过期。
  */
-const approvalItems = computed(() => approvalGate.value.map(g => ({
-  id: g.key,
-  done: g.ok,
-  label: g.label,
-  desc: g.reason,
-  approval: true
-})))
+const approvalItems = computed(() => approvalGate.value.map(g => {
+  if (interviewGate.value && ['institution', 'ethics'].includes(g.key)) {
+    const row = g.key === 'institution' ? interviewGate.value.institution : interviewGate.value.ethics
+    const canView = canViewEvidence('startup', g.key === 'institution' ? 'institution-review' : 'ethics-review')
+    return { id: g.key, done: !!row, label: g.label, desc: row ? (canView ? `合成证据：${row.approvalNo || row.id} · ${row.status}` : '相关依据已核对') : '合成来源缺失、冲突或失效，待核对', approval: true }
+  }
+  return { id: g.key, done: g.ok, label: g.label, desc: g.reason, approval: true }
+}))
 
 /** 启动会：会议管理是唯一来源（不再在本页写死「已完成」） */
 const kickoffMeeting = computed(() => validScope.value ? kickoffMeetingOf(workspaceProjectNo.value) : null)
@@ -72,11 +80,14 @@ const thresholdItems = computed(() => [...approvalItems.value, ...baseThresholdI
 
 /** 启动清单是否全部核对通过 */
 const allChecked = computed(() => validScope.value && thresholdItems.value.every(i => i.done))
+// Only the 001 interview case adds evidence gating to the approval panel.
+const engineActionable = computed(() => writeAllowed.value && (!interviewGate.value || allChecked.value))
+const validateEngineAction = () => engineActionable.value && !!currentProject.value
 const statCards = computed(() => {
   const members = validScope.value ? teamRowsForProject(workspaceProjectNo.value) : []
   const checked = thresholdItems.value.filter(item => item.done).length
   return [
-    { icon: '批', label: '批件门槛', value: `${approvalGate.value.filter(item => item.ok).length} / ${approvalGate.value.length}`, sub: '已登记且未过期', color: 'blue' },
+    { icon: '批', label: '批件门槛', value: `${approvalItems.value.filter(item => item.done).length} / ${approvalItems.value.length}`, sub: '已登记且未过期', color: 'blue' },
     { icon: '人', label: '研究团队', value: String(members.length), sub: `已授权 ${members.filter(member => member.authStatus === '已授权').length} 人`, color: 'green' },
     { icon: '会', label: '启动会', value: kickoffMeeting.value?.status || '未创建', sub: '来自会议管理', color: 'blue' },
     { icon: '核', label: '启动核对', value: `${checked} / ${thresholdItems.value.length}`, sub: '含人工核对项', color: 'green' }
@@ -100,9 +111,9 @@ function updatePlan() {
     ElMessage.info('本会话已模拟标记项目启动')
     return
   }
-  const blocked = approvalGate.value.filter(g => !g.ok)
+  const blocked = approvalItems.value.filter(g => !g.done)
   if (blocked.length) {
-    ElMessage.warning(`启动前置批件未就绪：${blocked.map(g => `${g.label}（${g.reason}）`).join('；')}`)
+    ElMessage.warning(`启动前置批件未就绪：${blocked.map(g => `${g.label}（${g.desc}）`).join('；')}`)
     return
   }
   if (!allChecked.value) {
@@ -133,6 +144,7 @@ function resolveCheckItem(id) {
   const APPROVAL_ROUTE = { institution: 'institution-review', ethics: 'ethics-review', hgrac: 'hgrac-approval' }
   if (APPROVAL_ROUTE[id]) { emit('go', APPROVAL_ROUTE[id]); return }
   const item = baseThresholdItems.value.find(c => c.id === id)
+  if (item?.evidence) return ElMessage.warning('合同与立项、伦理证据需核对，不能人工绕过')
   if (writeAllowed.value && item && !item.done) {
     const openedProject = workspaceProjectNo.value
     const openedRole = role.value
@@ -145,6 +157,7 @@ function resolveCheckItem(id) {
 
 <template>
   <div class="startup-page">
+    <InterviewEvidencePanel v-if="allowed && workspaceProjectNo === 'CTMS-2026-001'" inline :project-no="workspaceProjectNo" />
     <el-alert v-if="!validScope" title="当前项目无法唯一确认，启动核对暂不可用。" type="warning" :closable="false" show-icon />
     <!-- 页面标题栏 -->
     <div class="page-header">
@@ -209,7 +222,7 @@ function resolveCheckItem(id) {
     <!-- 启动审批流 -->
     <div class="launch-approval-section">
       <div class="section-title">启动审批流</div>
-      <EngineApprovalPanel v-if="validScope" :actionable="writeAllowed" :validate-action="() => writeAllowed && !!currentProject"
+      <EngineApprovalPanel v-if="validScope" :actionable="engineActionable" :validate-action="validateEngineAction"
         process-definition-key="CTMS_StartupApproval"
         :business-key="workspaceProjectNo || ''"
         :business-name="currentProject?.name || ''"

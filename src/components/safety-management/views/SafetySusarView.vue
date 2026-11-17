@@ -57,7 +57,7 @@ useRoleListState(role, JSON.stringify([currentAccount, ownerProjectId, 'safety',
   appliedKeyword: toRef(applied, 'keyword'), draftKeyword: toRef(draft, 'keyword'), typeFilter, searchOpen, currentPage, pageSize
 }, total)
 
-/** SUSAR 递交时限：危及生命/死亡 7 日，其他 15 日 */
+/** 模拟提醒分类，实际申办者报告应依适用要求 */
 const deadlineHint = computed(() => {
   const list = susarRows.value
   const urgent = list.filter(r => ['危及生命', '死亡'].includes(r.severity)).length
@@ -70,7 +70,7 @@ function viewDetail(row) { emit('view-detail', row) }
 
 function exportList() {
   if (!rows.value.length) return ElMessage.warning('没有可导出的记录')
-  const header = ['事件编号', '类型', '筛选号', '试验参与者', '事件名称', '发生时间', '严重程度', '相关性', '上报对象', '上报时效', '状态']
+  const header = ['事件编号', '类型', '筛选号', '试验参与者', '事件名称', '发生时间', '严重程度', '相关性', '上报对象', '模拟提醒状态', '状态']
   downloadCsv(`${typeFilter.value}报告_${workspaceProjectNo.value || '项目'}.csv`, header, rows.value.map(r => [r.eventNo, r.eventType, r.subjectNo, r.subjectName, r.eventName, r.occurredAt, r.severity, r.relationship, r.reportTarget || '—', r.deadlineStatus, r.status]))
   ElMessage.success(`已导出 ${rows.value.length} 条记录（CSV）`)
 }
@@ -79,17 +79,14 @@ function exportList() {
 <template>
   <div class="management-table-wrap">
     <div class="saf-susar-note">
-      <b>SUSAR</b>（可疑且非预期严重不良反应）须在确认后按规定时限递交药监：
-      <b>危及生命或死亡 7 日内</b>（{{ deadlineHint.urgent }} 例），<b>其他 15 日内</b>（{{ deadlineHint.normal }} 例）。
-      <b>DSUR</b>（研发期间安全性更新报告）按年度递交并完成机构/伦理签收。
-      报告生成与递交均写入审计留痕，是核查第一顺位证据。
+      <b>SUSAR</b>（可疑且非预期严重不良反应）由申办者持续评估，并按适用要求和时限向相关方报告。页面时效和状态为模拟提醒，不代表已实际递交。<b>DSUR</b> 为年度安全性更新报告演示。
     </div>
 
     <div class="saf-susar-kpis">
       <div class="saf-kpi danger"><span>SUSAR</span><b>{{ kpis.susar }}<em>例</em></b></div>
       <div class="saf-kpi"><span>DSUR</span><b>{{ kpis.dsur }}<em>例</em></b></div>
       <div class="saf-kpi danger"><span>危及生命/死亡</span><b>{{ kpis.fatal }}<em>例</em></b></div>
-      <div class="saf-kpi ok"><span>报告及时率</span><b>{{ kpis.timelyRate }}<em>%</em></b></div>
+      <div class="saf-kpi ok"><span>模拟及时率</span><b>{{ kpis.timelyRate }}<em>%</em></b></div>
     </div>
 
     <div class="project-table-toolbar susar-head">
@@ -123,7 +120,7 @@ function exportList() {
         <el-table-column prop="relationship" label="相关性" width="104" align="center" />
         <el-table-column prop="reportTarget" label="上报对象" min-width="130" show-overflow-tooltip />
         <el-table-column prop="severity" label="严重程度" width="92" align="center" fixed="right" />
-        <el-table-column label="上报时效" width="104" align="center" fixed="right">
+        <el-table-column label="模拟提醒状态" width="104" align="center" fixed="right">
           <template #default="s">
             <el-tag :type="deadlineType(s.row)" effect="plain" size="small">{{ s.row.deadlineStatus }}</el-tag>
           </template>

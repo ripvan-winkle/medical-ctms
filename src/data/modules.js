@@ -244,7 +244,7 @@ export const modules = {
     rows: [
       {eventNo:'SAE-260903-001',subject:'S001-018',project:'CT-101晚期实体瘤I期',event:'III级中性粒细胞减少',occurred:'2026-09-03 05:42',deadline:'剩余 2h 39m',status:'待CRA审核',sync:'已同步'},
       {eventNo:'SAE-260902-004',subject:'S002-006',project:'新型抗凝药房颤研究',event:'消化道出血',occurred:'2026-09-02 14:20',deadline:'已上报',status:'随访中',sync:'已同步'},
-      {eventNo:'SUSAR-260901-01',subject:'S004-031',project:'CT-201淋巴瘤多中心研究',event:'严重过敏反应',occurred:'2026-09-01 09:11',deadline:'法规时限内',status:'已上报',sync:'已同步'},
+      {eventNo:'SUSAR-260901-01',subject:'S004-031',project:'CT-201淋巴瘤多中心研究',event:'严重过敏反应',occurred:'2026-09-01 09:11',deadline:'模拟阈值内',status:'已上报',sync:'已同步'},
       {eventNo:'SAE-260831-003',subject:'S003-014',project:'疫苗V21临床试验',event:'高热伴惊厥',occurred:'2026-08-31 20:05',deadline:'已完成',status:'已结束',sync:'已同步'}
     ],
     actions: ['查看事件', '流程处理']

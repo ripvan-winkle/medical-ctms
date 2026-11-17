@@ -70,7 +70,7 @@ function viewDetail(row) { emit('view-detail', row) }
 
 function exportRisk() {
   if (!riskRecords.value.length) return ElMessage.warning('当前没有需关注的安全事件')
-  const header = ['事件编号', '类型', '试验参与者', '事件名称', '严重程度', '相关性', '状态', '上报时效', '发生时间']
+  const header = ['事件编号', '类型', '试验参与者', '事件名称', '严重程度', '相关性', '状态', '模拟提醒状态', '发生时间']
   downloadCsv(`安全事件风险清单_${workspaceProjectNo.value || '项目'}.csv`, header, riskRecords.value.map(r => [r.eventNo, r.eventType, `${r.subjectNo} ${r.subjectName}`, r.eventName, r.severity, r.relationship, r.status, r.deadlineStatus, r.occurredAt]))
   ElMessage.success(`已导出 ${riskRecords.value.length} 条记录（CSV）`)
 }
@@ -78,6 +78,7 @@ function exportRisk() {
 
 <template>
   <div class="management-table-wrap saf-overview-view">
+    <el-alert title="安全事件、流程与时效统计均为模拟；24 小时仅为模拟提醒阈值，内部审批不是对外报告前置条件。" type="info" :closable="false" show-icon />
     <div class="saf-overview">
       <div class="saf-kpis">
         <div class="saf-kpi"><span>安全事件</span><b>{{ kpis.total }}<em>例</em></b></div>
@@ -85,9 +86,9 @@ function exportRisk() {
         <div class="saf-kpi danger"><span>SUSAR</span><b>{{ kpis.susar }}<em>例</em></b></div>
         <div class="saf-kpi"><span>DSUR</span><b>{{ kpis.dsur }}<em>例</em></b></div>
         <div class="saf-kpi warn"><span>时效预警</span><b>{{ kpis.warning }}<em>项</em></b></div>
-        <div class="saf-kpi danger"><span>已超时限</span><b>{{ kpis.overdue }}<em>项</em></b></div>
+        <div class="saf-kpi danger"><span>超模拟阈值</span><b>{{ kpis.overdue }}<em>项</em></b></div>
         <div class="saf-kpi ok"><span>已结束</span><b>{{ kpis.closed }}<em>例</em></b></div>
-        <div class="saf-kpi"><span>报告及时率</span><b>{{ kpis.timelyRate }}<em>%</em></b></div>
+        <div class="saf-kpi"><span>模拟及时率</span><b>{{ kpis.timelyRate }}<em>%</em></b></div>
       </div>
       <div class="saf-dists">
         <div class="saf-dist">
@@ -113,13 +114,13 @@ function exportRisk() {
       <div class="prominent-warning-title">
         <span class="prominent-warning-icon">!</span>
         <div>
-          <strong>上报时限预警</strong>
-          <span>{{ overdueRows.length }} 例已超出法规上报时限，请立即处理（SAE 24 小时 / SUSAR 7·15 日）</span>
+          <strong>模拟提醒预警</strong>
+          <span>{{ overdueRows.length }} 例超出模拟提醒阈值；研究者 SAE 报告与申办者 SUSAR 评估按适用要求及时执行</span>
         </div>
       </div>
       <div class="prominent-warning-metrics">
-        <div class="prominent-warning-metric danger"><span>已超时限</span><b>{{ kpis.overdue }}</b><em>例</em></div>
-        <div class="prominent-warning-metric warning"><span>待审批</span><b>{{ kpis.pending }}</b><em>例</em></div>
+        <div class="prominent-warning-metric danger"><span>超模拟阈值</span><b>{{ kpis.overdue }}</b><em>例</em></div>
+        <div class="prominent-warning-metric warning"><span>待模拟审批</span><b>{{ kpis.pending }}</b><em>例</em></div>
       </div>
     </div>
 
@@ -141,7 +142,7 @@ function exportRisk() {
           <el-table-column label="严重程度" width="92" align="center" fixed="right">
             <template #default="s">{{ s.row.severity }}</template>
           </el-table-column>
-          <el-table-column label="上报时效" width="106" align="center" fixed="right">
+          <el-table-column label="模拟提醒状态" width="106" align="center" fixed="right">
             <template #default="s">
               <el-tag :type="deadlineType(s.row)" effect="plain" size="small">{{ s.row.deadlineStatus }}</el-tag>
             </template>

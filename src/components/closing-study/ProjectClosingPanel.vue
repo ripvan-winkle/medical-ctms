@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Download, Upload, Check, Warning, DocumentChecked, Money, Box } from '@element-plus/icons-vue'
 import { subjectRows } from '../../data/subjectManagement.js'
-import { drugInventoryRows } from '../../data/drugManagement.js'
+import { closingDrugEvidence, assessClosingDrugEvidence } from '../../data/closingDrugReconciliation.js'
 import { documentLibrary } from '../../data/documentManagement.js'
 import { projectFilesOf } from '../../utils/fileUtils.js'
 import { closingRecordOf } from '../../data/closingManagement.js'
@@ -53,9 +53,7 @@ const subjectClosing = computed(() => {
   return { total: list.length, ended }
 })
 
-/** 待清点药品（隔离/待回收数量） */
-const pendingDrugs = computed(() =>
-  drugInventoryRows.filter(d => d.projectNo === projectNo.value).reduce((s, d) => s + (Number(d.isolatedQty) || 0), 0))
+const drugAssessment = computed(() => assessClosingDrugEvidence(projectNo.value, closingDrugEvidence))
 
 const highRiskIssues = computed(() => issues.value.filter(i => i.level === '高').length)
 
@@ -67,13 +65,13 @@ const checklist = computed(() => {
   const s = subjectClosing.value
   const items = [
     { id: 'subject', label: '试验参与者结题', desc: `${s.ended}/${s.total} 例已完成研究结束或退出`, done: s.total > 0 && s.ended === s.total },
-    { id: 'drug', label: '药品清点', desc: pendingDrugs.value ? `待回收 ${pendingDrugs.value} 盒` : '已全部回收', done: pendingDrugs.value === 0 },
+    { id: 'drug', label: '药品清点', desc: drugAssessment.value.reason, done: drugAssessment.value.done },
     { id: 'issue', label: '遗留问题', desc: issues.value.length ? `${issues.value.length} 个问题未关闭（高风险 ${highRiskIssues.value}）` : '无未关闭问题', done: issues.value.length === 0 },
     { id: 'report', label: '监查报告', desc: '待核实结题监查报告归档情况', done: false },
     { id: 'finance', label: '经费结算', desc: record.value.finance?.note || '—', done: (record.value.finance?.pending || '¥ 0') === '¥ 0' },
     { id: 'doc', label: '文件完整性', desc: t.total ? `TMF 完整率 ${t.rate}%（缺失 ${t.missing} 份）` : '暂无项目文件', done: t.total > 0 && t.missing === 0 }
   ]
-  return items.map(i => ({ ...i, done: i.done || resolved.value.includes(i.id) }))
+  return items.map(i => ({ ...i, done: i.id === 'drug' ? i.done : i.done || resolved.value.includes(i.id) }))
 })
 const checklistDone = computed(() => checklist.value.filter(i => i.done).length)
 /** 门槛未全绿时不允许提交结题申请（与里程碑门控同一口径） */
@@ -83,6 +81,7 @@ function resolveCheckItem(item) {
   const context = actionContext.capture()
   const snapshot = JSON.stringify(item)
   if (!actionContext.matches(context) || item.done) return
+  if (item.id === 'drug') return ElMessage.warning('药品清点须由全部批次证据核对，不能人工绕过')
   ElMessageBox.confirm(`确认在本会话中将「${item.label}」标记为完成？此操作不会更改相关业务数据。`, '确认检查项', { type: 'info', confirmButtonText: '确认标记', cancelButtonText: '取消', closeOnHashChange: false })
     .then(() => {
       const current = checklist.value.find(entry => entry.id === item.id)
@@ -176,8 +175,8 @@ function submitClosingApplication() {
         <div class="pc-stat-icon is-purple"><el-icon><Box /></el-icon></div>
         <div class="pc-stat-body">
           <div class="pc-stat-label">待清点药品</div>
-          <div class="pc-stat-value">{{ pendingDrugs }}<span class="pc-stat-unit">盒</span></div>
-          <div class="pc-stat-note">含空包装</div>
+          <div class="pc-stat-value is-text">{{ drugAssessment.done ? '已核对' : '待核对' }}</div>
+          <div class="pc-stat-note">独立合成批次 · 按单位核对</div>
         </div>
       </div>
       <div class="pc-stat">
@@ -190,6 +189,7 @@ function submitClosingApplication() {
       </div>
     </div>
 
+    <section class="pc-evidence"><h3>药品清点证据 · {{ projectNo }}</h3><p>独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。</p><p v-if="!drugAssessment.rows.length">没有可核实批次，待核对。</p><article v-for="row in drugAssessment.rows" :key="`${row.projectNo}:${row.batch}:${row.unit}`"><strong>{{ row.batch }} · {{ row.unit }} · {{ row.result }}</strong><p>接收 {{ row.receipt }}（{{ row.sources?.receipt || '来源缺失' }}） · 发放 {{ row.dispensed }}（{{ row.sources?.dispensed || '来源缺失' }}） · 参与者回收 {{ row.recovered }}（{{ row.sources?.recovered || '来源缺失' }}） · 参与者使用 {{ row.participantUsed }}（{{ row.sources?.participantUsed || '来源缺失' }}）</p><p>退回申办方 {{ row.returned }}（{{ row.sources?.returned || '来源缺失' }}） · 处置 {{ row.disposed }}（{{ row.sources?.disposed || '来源缺失' }}） · 库存 {{ row.stock }}（{{ row.sources?.stock || '来源缺失' }}） · 隔离 {{ row.isolated }}（{{ row.sources?.isolated || '来源缺失' }}）</p><p>清点：{{ row.counted ? '已清点' : '未清点' }}（{{ row.sources?.counted || '凭证缺失' }}） · {{ row.reason }}</p></article></section>
     <!-- 结题门槛 -->
     <div class="pc-block-title">
       <span>结题门槛</span>
@@ -217,6 +217,7 @@ function submitClosingApplication() {
 </template>
 
 <style scoped>
+.pc-evidence{padding:14px;border:1px solid var(--ctms-border);border-radius:8px;overflow-wrap:anywhere}.pc-evidence h3{font-size:15px}.pc-evidence p{font-size:13px;color:var(--ctms-text-2);line-height:1.6}.pc-evidence article{border-top:1px solid var(--ctms-border);padding-top:10px}
 .pc-panel { display: flex; flex-direction: column; gap: 10px; }
 .pc-actions { display: flex; align-items: center; gap: 8px; }
 .pc-actions-note { margin-right: auto; font-size: var(--ctms-fs-aux); color: var(--ctms-text-3); }

@@ -1,4 +1,5 @@
 <script setup>
+import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { downloadCsv } from '../../utils/csvExport.js'
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
@@ -102,8 +103,9 @@ function exportContracts() {
 
 <template>
   <div class="contract-root">
+    <InterviewEvidencePanel v-if="allowed && projectNo === 'CTMS-2026-001'" inline :project-no="projectNo" />
   <div v-show="!detailOpen && !createVisible" class="startup-page">
-    <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '仅显示当前项目的会话合同；未归属历史演示记录不显示，合同数据与财务台账尚未关联。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
+    <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '旧会话合同台账仅显示当前项目；未归属历史记录不显示。上方合成主线单独引用财务会话主合同。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
     <div class="page-header">
       <div class="page-title">
         <span class="breadcrumb">

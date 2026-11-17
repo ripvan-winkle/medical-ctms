@@ -59,6 +59,7 @@ function act(type) { if (props.available && props.editable) emit('action', { typ
 
       <!-- SAE / SUSAR：流程配置驱动的审批流 -->
       <template v-if="record && !isDsur">
+        <el-alert title="本页为会话模拟流程，不发送对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
         <div class="drawer-subtitle">上报审批流程</div>
         <EngineApprovalPanel
           ref="approvalPanel"

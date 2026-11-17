@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict'
+import { closingDrugEvidence, assessClosingDrugEvidence } from '../../src/data/closingDrugReconciliation.js'
+const no='CTMS-2026-001'; const [full, missing] = structuredClone(closingDrugEvidence)
+assert.equal(assessClosingDrugEvidence(no,[full]).done,true)
+assert.equal(assessClosingDrugEvidence(no,[full,missing]).done,false)
+assert.equal(assessClosingDrugEvidence(no,[]).done,false)
+assert.equal(assessClosingDrugEvidence('CTMS-2026-003',[full]).done,false)
+assert.equal(assessClosingDrugEvidence(no,[full,{...full}]).done,false)
+const balanceWithStock = {...full,returned:4,stock:10}; assert.equal(assessClosingDrugEvidence(no,[balanceWithStock]).done,false)
+const mismatch = {...full,returned:13}; assert.equal(assessClosingDrugEvidence(no,[mismatch]).done,false)
+const unresolvedParticipant = {...full,participantUsed:0}; assert.equal(assessClosingDrugEvidence(no,[unresolvedParticipant]).done,false)
+const missingSource = {...full,sources:{...full.sources,returned:''}}; assert.equal(assessClosingDrugEvidence(no,[missingSource]).done,false)
+const otherUnit = {...full,batch:'DEMO-B',unit:'支',sources:Object.fromEntries(Object.entries(full.sources).map(([k,v]) => [k,`${v}-B`]))}; assert.equal(assessClosingDrugEvidence(no,[full,otherUnit]).done,true)
+const conflictingSource = {...full,batch:'DEMO-C',sources:{...full.sources}}; assert.equal(assessClosingDrugEvidence(no,[full,conflictingSource]).done,false)
+console.log('Closing drug evidence rejects empty, ambiguous, unbalanced and uncleared batches')

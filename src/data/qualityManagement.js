@@ -328,7 +328,7 @@ export const monitoringRows = [
     issues: [
       // 重大问题先进「待审批」：审批通过才进整改（2026-10-27 让演示能看到审批环节）
       { item: '试验用药品储存温度记录存在 2 天空白', level: '重大', category: '研究药物', label: '检查意见', code: 'INS-IP-001', suggestedAction: '调取温控设备原始记录补全，说明空白原因并评估药品可用性。', status: '待审批' },
-      { item: '1 例试验参与者不良事件上报超时限（超 24 小时）', level: '重大', category: '安全事件', label: '检查意见', code: 'INS-AE-002', suggestedAction: '说明迟报原因，完善 AE 上报时限的提醒机制。', status: '待整改' },
+      { item: '1 例试验参与者不良事件超出模拟 24 小时提醒阈值', level: '重大', category: '安全事件', label: '检查意见', code: 'INS-AE-002', suggestedAction: '说明迟报原因，完善 AE 上报时限的提醒机制。', status: '待整改' },
       { item: '研究者授权分工表未及时更新（新增 Sub-I 未授权）', level: '一般', category: '文件管理', label: '检查意见', code: 'INS-FILE-003', suggestedAction: '补签授权分工表并完成培训记录。', status: '待整改' }
     ],
     suggestedAction: '按检查意见书逐项整改，10 个工作日内提交书面回复。',
@@ -479,8 +479,8 @@ export const AUDIT_CHECKLIST = [
     { item: '盲态药品的揭盲记录符合规定', basis: 'GCP 第五十三条' }
   ] },
   { topic: '安全性事件上报', items: [
-    { item: 'SAE 在 24 小时内上报并留痕', basis: 'GCP 第二十六条' },
-    { item: 'SUSAR 按 7 / 15 日时限递交监管与伦理', basis: '《药物警戒质量管理规范》' },
+    { item: '核对 SAE 按适用要求立即书面报告及后续随访', basis: 'GCP 第二十六条' },
+    { item: '核对申办者按适用要求评估并报告 SUSAR', basis: '《药物警戒质量管理规范》' },
     { item: '随访报告完整，转归明确', basis: 'GCP 第二十六条' }
   ] },
   { topic: '文件体系（TMF / ISF）', items: [

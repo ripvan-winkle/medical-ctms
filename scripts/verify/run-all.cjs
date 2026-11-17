@@ -2,6 +2,8 @@ const { spawnSync } = require('node:child_process')
 const path = require('node:path')
 const root = path.resolve(__dirname, '../..')
 const checks = [
+  ['interview project evidence', ['scripts/verify/interview-project-evidence.mjs']],
+  ['closing drug reconciliation', ['scripts/verify/closing-drug-evidence.mjs']],
   ['dispensing strategy sources', ['scripts/verify/dispensing-strategy-demo.mjs']],
   ['system home scope and totals', ['scripts/verify/system-home.mjs']],
   ['returned synthetic evidence', ['scripts/verify/returned-evidence-demo.mjs']],

@@ -342,7 +342,7 @@ export const remoteVisits = [
     findings: [
       {
         no: 'F-001', category: 'AE/SAE', severity: '一般', subject: 'S001-018',
-        description: 'SAE 上报时间距事件发生超过 24 小时，需核实原因',
+        description: '模拟 SAE 记录超出内部 24 小时提醒阈值，需按获知时间和适用要求核实',
         action: '补充上报延迟说明并归档', owner: '孙某', due: '2026-09-10', status: '待整改'
       }
     ]

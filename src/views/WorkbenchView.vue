@@ -89,13 +89,13 @@ const metrics = computed(() =>
 /* ---------------- 跨模块风险预警 ---------------- */
 const risks = computed(() => {
   const out = []
-  if (safKpis.value.overdue) out.push({ level: 'danger', text: `${safKpis.value.overdue} 例安全事件已超出法规上报时限（SAE 24 小时 / SUSAR 7·15 日）`, to: 'safety' })
+  if (safKpis.value.overdue) out.push({ level: 'danger', text: `${safKpis.value.overdue} 例安全事件超出模拟提醒阈值；SAE 应按适用要求立即报告`, to: 'safety' })
   if (qcKpis.value.overdue) out.push({ level: 'danger', text: `${qcKpis.value.overdue} 项质控任务已逾期，需立即处理`, to: 'quality' })
   const overdueVisit = METRIC_VALUE.value.visitOverdue
   if (overdueVisit) out.push({ level: 'danger', text: `${overdueVisit} 项访视已超时间窗，可能构成方案偏离`, to: 'visit' })
   if (qcKpis.value.rectifying) out.push({ level: 'warning', text: `${qcKpis.value.rectifying} 项质控问题处于整改中，待复核闭环`, to: 'quality' })
   if (subjRisk.value.length) out.push({ level: 'warning', text: `${subjRisk.value.length} 例试验参与者需关注（筛选中未决策 / 退出未记录原因）`, to: 'subject' })
-  if (safKpis.value.pending) out.push({ level: 'warning', text: `${safKpis.value.pending} 例安全事件待审批，影响上报时效`, to: 'safety' })
+  if (safKpis.value.pending) out.push({ level: 'warning', text: `${safKpis.value.pending} 例安全事件待模拟审批；对外报告不以内部审批为前置条件`, to: 'safety' })
   return out
 })
 
