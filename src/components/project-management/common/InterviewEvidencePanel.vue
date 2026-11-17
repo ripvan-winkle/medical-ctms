@@ -7,6 +7,7 @@ import { projectRows } from '../../../data/projectManagement.js'
 import { financeSessionContracts } from '../../../data/financeSessionStore.js'
 import { resolveInterviewEvidence } from '../../../data/interviewProjectEvidence.js'
 import { dayText } from '../../../utils/datetime.js'
+import { interviewFinanceSource } from '../../../utils/interviewFinanceReturn.js'
 const props = defineProps({ inline: { type: Boolean, default: false }, projectNo: { type: String, default: 'CTMS-2026-001' } })
 const route = useRoute(), router = useRouter(), { role } = useRoleManagement()
 const validRecord = computed(() => props.inline || (route.query.detail === 'interview-case' && route.query.record === 'DEMO-APP-001'))
@@ -24,7 +25,14 @@ function target(item) {
   const dest = { path:`/workspace/${evidence.value.project.id}/${item.segment}`, query:{ view:item.view, ...(item.label === '财务主合同' ? { detail:'finance-contract', record:String(evidence.value.contract.id) } : {}) } }
   return roleChangeDestination(router.resolve(dest), role.value) ? null : dest
 }
-function go(item) { const dest = target(item); if (dest) router.push(dest) }
+function go(item) {
+  const dest = target(item)
+  if (!dest) return
+  const source = item.label === '财务主合同' ? interviewFinanceSource(route, evidence.value.project?.id) : ''
+  if (source && !roleChangeDestination(router.resolve(route.fullPath), role.value)) {
+    router.push({ ...dest, query: { ...dest.query, interviewFrom: source }, state: { ctmsInterviewSource: source } })
+  } else router.push(dest)
+}
 const caseRoute = { path:'/project', query:{ view:'application', detail:'interview-case', record:'DEMO-APP-001' } }
 const canSeeApplication = computed(() => !roleChangeDestination(router.resolve(caseRoute), role.value))
 const visibleDestinations = computed(() => destinations.filter(item => !!target(item)))

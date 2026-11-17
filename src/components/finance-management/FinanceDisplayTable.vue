@@ -1,6 +1,10 @@
 <script setup>
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
+import { interviewFinanceReturn } from '../../utils/interviewFinanceReturn.js'
+import { resolveInterviewEvidence } from '../../data/interviewProjectEvidence.js'
+import { roleChangeDestination } from '../../utils/roleTransition.js'
+import { dayText } from '../../utils/datetime.js'
 import { financeProgress } from '../../utils/financeStatistics.js'
 import { financeMenuItems as financeMenus } from '../../data/sidebarMenus.js'
 import { computed, ref, watch } from 'vue'
@@ -178,10 +182,21 @@ const detailContract = computed(() => {
 })
 function openContractDetail(row) {
   if (!detailAllowed.value || row?.id == null || !currentContracts.value.includes(row) || currentContracts.value.filter(item => String(item.id) === String(row.id)).length !== 1) return ElMessage.warning('合同不存在、编号不唯一或当前无权访问')
-  router.push({ query: { ...route.query, detail: 'finance-contract', record: String(row.id) } })
+  const { interviewFrom, ...query } = route.query
+  router.push({ query: { ...query, detail: 'finance-contract', record: String(row.id) } })
 }
+const interviewReturn = computed(() => {
+  const evidence = resolveInterviewEvidence(workspaceProjectNo.value, projectRows, contracts.value, undefined, dayText())
+  return interviewFinanceReturn({ source: route.query.interviewFrom, stateSource: globalThis.window?.history?.state?.ctmsInterviewSource, projectId: projectId.value, projectNo: workspaceProjectNo.value, record: route.query.record, contractNo: detailContract.value?.contractNo, evidenceValid: detailAllowed.value && evidence.contract === detailContract.value, canAccess: target => !roleChangeDestination(router.resolve(target), role.value) })
+})
 function closeContractDetail() {
-  const { detail, record, mode, tab, ...query } = route.query
+  const target = interviewReturn.value
+  if (target) {
+    if (window.history.state?.back === router.resolve(target).fullPath) router.back()
+    else router.replace(target)
+    return
+  }
+  const { detail, record, mode, tab, interviewFrom, ...query } = route.query
   router.replace({ query })
 }
 const detailIncomes = computed(() => detailContract.value ? currentIncomes.value.filter(x => x.contractId != null && String(x.contractId) === String(detailContract.value.id)) : [])
@@ -274,7 +289,7 @@ function openIncome() { openEntry('income') }
 function openExpense() { openEntry('expense') }
 function openContractFund(row) {
   if (!validScope.value || !visibleMenus.value.some(item => item.key === 'fund') || !row || row.id == null || !row.contractNo || currentContracts.value.filter(item => String(item.id) === String(row.id)).length !== 1 || currentContracts.value.filter(item => item.contractNo === row.contractNo).length !== 1 || !currentContracts.value.includes(row)) return ElMessage.warning('合同不存在、编号不唯一或无权访问经费管理')
-  const { detail, record, mode, tab, ...query } = route.query
+  const { detail, record, mode, tab, interviewFrom, ...query } = route.query
   return router.push({ query: { ...query, view: 'fund', financeContract: String(row.id) } })
 }
 function clearFundScope() {
@@ -660,7 +675,7 @@ function exportStats() {
         <el-empty v-if="!budgetAvailable" :description="budgetContext ? '项目或角色已变化，试算草稿已保留；恢复原上下文后可继续。' : '当前项目不存在或无权查看预算试算'" />
       </section>
       <section v-if="contractDetailOpen" class="finance-detail-page">
-        <header><el-button link type="primary" @click="closeContractDetail">← 返回合同列表</el-button><h1>合同详情</h1></header>
+        <header><el-button link type="primary" @click="closeContractDetail">← {{ interviewReturn ? '返回证据来源' : '返回合同列表' }}</el-button><h1>合同详情</h1></header>
         <FinanceContractDetailDrawer v-if="detailContract" :contract="detailContract" :incomes="detailIncomes" :expenses="detailExpenses" :can-view-fund="visibleMenus.some(item => item.key === 'fund')" @view-fund="openContractFund(detailContract)" />
         <el-empty v-else description="合同不存在、编号不唯一、所属项目不匹配或当前角色无权查看" />
       </section>
