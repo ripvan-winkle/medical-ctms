@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -94,7 +96,8 @@ function savePlanWithSum() {
 
 <template>
   <div class="management-table-wrap subj-enroll-view">
-    <div v-show="!editOpen" class="subj-enroll-list">
+    <PageFrame v-show="!editOpen" class="subj-enroll-list">
+    <PageHeader title="入组计划" />
     <div class="subj-enroll-note">
       本页登记<b>本项目的计划入组总量与实际入组</b>，<b>不涉及分组</b> ——
       分组与各组计划例数以「启动管理 · 方案与研究设计」为准，避免两处各设一套。
@@ -193,9 +196,9 @@ function savePlanWithSum() {
 
     <el-empty v-else description="当前项目暂无入组计划" />
 
-    </div>
-    <section v-if="editOpen" class="enrollment-edit-page">
-      <el-button link type="primary" @click="closePlan">← 返回入组计划</el-button><h1>编辑入组计划</h1>
+    </PageFrame>
+    <PageFrame kind="workspace" v-if="editOpen" class="enrollment-edit-page">
+      <PageHeader title="编辑入组计划"><template #actions><el-button link type="primary" @click="closePlan">← 返回入组计划</el-button></template></PageHeader>
       <div v-if="draft" v-show="editAvailable">
         <div class="plan-edit-header">
           <span>{{ draft.projectName }}</span>
@@ -238,40 +241,39 @@ function savePlanWithSum() {
         <el-button type="primary" @click="savePlanWithSum">保存计划</el-button>
       </div>
       <el-empty v-else description="入组计划不存在、项目或角色已变化，或当前无权访问" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .subj-enroll-list { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
-.enrollment-edit-page { overflow: auto; padding: 20px; background: #fff; }
-.enrollment-edit-page h1 { font-size: var(--ctms-fs-page-title); margin: 12px 0 20px; }
+.enrollment-edit-page { overflow: auto; background: #fff; }
 .enrollment-edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .subj-enroll-view { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
-.subj-plan-source { font-size: 11.5px; color: #898c95; margin-left: 12px; }
+.subj-plan-source { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 12px; }
 .subj-plan-source b { color: #24242d; }
-.plan-edit-source { margin-left: 12px; font-size: 11.5px; color: #898c95; font-weight: 400; }
+.plan-edit-source { margin-left: 12px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); font-weight: 400; }
 .plan-edit-source b { color: #24242d; }
 .subj-enroll-note {
   padding: 11px 13px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .enrollment-plan-title { flex-wrap: wrap; gap: 8px; }
-.subj-enroll-summary { font-size: 12.5px; color: #50505b; }
+.subj-enroll-summary { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
 .subj-enroll-summary b { color: #24242d; }
 .subj-over-text { color: #a01838; font-weight: 600; }
-.subj-ok-text { color: #2a8018; }
+.subj-ok-text { color: var(--el-color-success); }
 .subj-enroll-panel { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column; }
 .subj-enroll-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #e6e6e7; }
 .subj-enroll-head strong { font-size: 13px; }
-.subj-enroll-head span { font-size: 11.5px; color: #898c95; }
-.plan-edit-header { margin-bottom: 10px; font-size: 12.5px; color: #50505b; }
+.subj-enroll-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.plan-edit-header { margin-bottom: 10px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; }
 .subj-rate { display: flex; align-items: center; gap: 8px; }
 .subj-kpi-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; }
 .subj-kpi { flex: 1 1 120px; border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 12px; }
 .subj-kpi b { display: block; font-size: 20px; line-height: 1.2; }
-.subj-kpi span { font-size: 11.5px; color: #898c95; }
+.subj-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 @media (max-width: 767px) {
   .subj-enroll-view :deep(.el-table__cell.el-table-fixed-column--left),
   .subj-enroll-view :deep(.el-table__cell.el-table-fixed-column--right) { position: static !important; }

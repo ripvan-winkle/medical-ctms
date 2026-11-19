@@ -8,7 +8,7 @@ const template = computed(() => props.sopTemplates.find(x => x.id === props.reco
 function resultType(v){return v==='符合'?'success':v==='不符合'?'danger':v==='不适用'?'info':'warning'}
 </script>
 <template>
-  <component :is="page ? 'section' : drawerComponent" :model-value="page ? undefined : modelValue" :title="page ? undefined : '质控详情'" :size="page ? undefined : '720px'" :class="{ 'subject-detail-page': page }" @close="emit('update:modelValue',false)">
+  <component :is="page ? 'section' : drawerComponent" :model-value="page ? undefined : modelValue" :title="page ? undefined : '质控详情'" :size="page ? undefined : '720px'" :class="{ 'oversight-detail-body': page }" @close="emit('update:modelValue',false)">
     <template v-if="record">
       <div class="detail-grid quality-detail-grid">
         <div><span>质控编号</span><b>{{record.taskNo}}</b></div><div><span>状态</span><b>{{record.status}}</b></div>
@@ -34,3 +34,13 @@ function resultType(v){return v==='符合'?'success':v==='不符合'?'danger':v=
     </template>
   </component>
 </template>
+
+<style scoped>
+.oversight-detail-body { min-width: 0; }
+@media (max-width: 767px) {
+  .oversight-detail-body .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .oversight-detail-body .detail-grid > div { min-width: 0; grid-template-columns: 88px minmax(0, 1fr); border-right: 0; }
+  .oversight-detail-body .detail-grid > div.span-2 { grid-column: auto; }
+  .oversight-detail-body .detail-grid b { min-width: 0; overflow-wrap: anywhere; }
+}
+</style>

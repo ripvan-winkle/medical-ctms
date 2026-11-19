@@ -158,13 +158,13 @@ function onSigned() {
 .pc-intro {
   display: flex; gap: 9px; padding: 10px 12px; border-radius: 6px;
   background: #eef4fe; border: 1px solid #d6e2f8; color: #2f5d9e;
-  font-size: 12.5px; line-height: 1.8; margin-bottom: 14px;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin-bottom: 14px;
 }
 .pc-intro .el-icon { margin-top: 3px; flex: none; }
 .pc-form :deep(.el-form-item) { margin-bottom: 12px; }
 .pc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 767px) { .protocol-change-page { padding: 12px; } .pc-row { grid-template-columns: minmax(0, 1fr); } }
-.pc-hint { margin-top: 4px; font-size: 11.5px; color: #898c95; line-height: 1.6; }
+.pc-hint { margin-top: 4px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .pc-sections { display: flex; flex-wrap: wrap; gap: 6px; }
 .pc-sections :deep(.el-checkbox) { margin-right: 0; }
 
@@ -173,12 +173,12 @@ function onSigned() {
   padding-top: 10px; border-top: 1px dashed #e6e6e7;
 }
 .pc-impact-head b { font-size: 13px; color: #24242d; }
-.pc-impact-head span { font-size: 12px; color: #898c95; }
+.pc-impact-head span { font-size: 12px; color: var(--ctms-text-2); }
 .pc-block { color: #c45656; }
 
 .pc-impact-body { max-height: 300px; overflow: auto; border: 1px solid #eceef2; border-radius: 6px; padding: 10px 12px; }
 .pc-group { margin-bottom: 8px; }
-.pc-group-name { font-size: 11.5px; color: #898c95; margin: 4px 0 5px; }
+.pc-group-name { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin: 4px 0 5px; }
 .pc-item {
   display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
   padding: 5px 8px; border-radius: 4px; font-size: 12px; background: #fafbfc; margin-bottom: 4px;
@@ -186,5 +186,5 @@ function onSigned() {
 .pc-item.is-block { background: #fdf4f4; }
 .pc-item-name { font-weight: 500; color: #24242d; }
 .pc-item-owner { color: #50505b; }
-.pc-item-why { flex: 1; min-width: 200px; color: #898c95; font-size: 11.5px; }
+.pc-item-why { flex: 1; min-width: 200px; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

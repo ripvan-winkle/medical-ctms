@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed } from 'vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { ElMessage } from 'element-plus'
@@ -40,7 +42,8 @@ function exportRisk() {
 </script>
 
 <template>
-  <div class="management-table-wrap visit-overview">
+  <PageFrame kind="overview" class="management-table-wrap visit-overview">
+    <PageHeader title="访视总览" />
     <div class="visit-kpis">
       <div class="visit-kpi"><span>计划访视</span><b>{{ kpis.total }}<em>次</em></b></div>
       <div class="visit-kpi ok"><span>已完成</span><b>{{ kpis.done }}<em>次</em></b></div>
@@ -128,7 +131,7 @@ function exportRisk() {
       </div>
     </div>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -140,7 +143,7 @@ function exportRisk() {
   padding: 9px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .visit-panel-head strong { font-size: 13px; }
-.visit-panel-head span { font-size: 11.5px; color: #898c95; }
+.visit-panel-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .visit-days { font-size: 12px; color: #50505b; }
 .visit-days.warn { color: #d69e00; font-weight: 600; }
 .visit-days.danger { color: #a01838; font-weight: 600; }

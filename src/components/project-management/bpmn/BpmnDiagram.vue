@@ -188,10 +188,10 @@ function subtitleOf(n) {
 .bpmn-accessible { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .bpmn-empty { margin: 0; text-align: center; color: var(--el-text-color-secondary); font-size: 13px; }
 .bpmn-img { width: 100%; border: 1px solid #e6e6e7; border-radius: 8px; }
-.bpmn-legend { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: #50505b; flex-wrap: wrap; }
+.bpmn-legend { display: flex; align-items: center; gap: 14px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; flex-wrap: wrap; }
 .bpmn-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .lg { width: 12px; height: 12px; border-radius: 3px; border: 2px solid; display: inline-block; }
-.lg.passed { background: #e6f1e4; border-color: #2a8018; }
+.lg.passed { background: #e6f1e4; border-color: var(--el-color-success); }
 .lg.current { background: #f0f6ff; border-color: #0066f2; }
 .lg.rejected { background: #f4e4e8; border-color: #a01838; }
 .lg.pending { background: #f7f7f8; border-color: #d0d5dd; }

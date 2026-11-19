@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 /**
  * 随访计划维护（2026-10-27）
@@ -175,11 +178,14 @@ function anchorText(n) {
 function windowText(n) {
   return `-${n.windowBefore} / +${n.windowAfter} 天`
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
   <div class="followup-plan-root">
-  <div v-show="!planVisible" class="management-table-wrap fup-view">
+  <PageFrame v-show="!planVisible" class="management-table-wrap fup-view">
+    <PageHeader title="随访计划" />
     <el-alert v-if="!scopeAllowed" title="当前项目无法唯一确认或无权访问随访计划。" type="warning" :closable="false" show-icon />
     <template v-else>
     <div class="fup-kpis">
@@ -188,11 +194,12 @@ function windowText(n) {
       <div class="fup-kpi"><span>随访节点</span><b>{{ stats.nodes }}<em>个</em></b></div>
     </div>
 
-    <div class="fup-toolbar">
+    <div class="fup-toolbar ctms-filter-strip">
       <span class="fup-toolbar-tip">
         计划定义随访节点；当前原型的任务需手工登记。当前项目：{{ projectName || wsProjectNo || '—' }}
       </span>
-      <el-input v-model="keyword" clearable placeholder="搜索计划" style="width: 200px" size="small" />
+      <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索计划" style="width: 200px" size="small" />
+      <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       <el-button type="primary" size="small" :icon="Plus" @click="openCreate">新增计划</el-button>
     </div>
 
@@ -200,7 +207,7 @@ function windowText(n) {
       <!-- 左：计划列表 -->
       <div class="fup-col-left">
         <div class="fup-col-head">计划列表</div>
-        <button
+        <el-button text
           v-for="p in rows"
           :key="p.id"
           class="fup-plan-item"
@@ -212,7 +219,7 @@ function windowText(n) {
             <el-tag size="small" effect="plain" :type="p.status === '启用中' ? 'success' : 'info'">{{ p.status }}</el-tag>
           </div>
           <div class="fup-plan-meta">{{ p.nodes.length }} 个节点 · {{ p.updatedAt }} · {{ p.by }}</div>
-        </button>
+        </el-button>
         <el-empty v-if="!rows.length" description="暂无随访计划" :image-size="60" />
       </div>
 
@@ -254,7 +261,7 @@ function windowText(n) {
     </template>
 
     <!-- 计划编辑 -->
-    </div>
+    </PageFrame>
     <!-- 改计划的受影响任务确认 -->
     <el-dialog v-model="impactVisible" title="本次修改影响已生成的随访任务" width="760px" destroy-on-close>
       <el-alert v-if="!editorAvailable" title="项目、角色或计划已变化，请返回检查" type="warning" :closable="false" />
@@ -280,8 +287,8 @@ function windowText(n) {
       </template>
     </el-dialog>
 
-    <section v-if="planVisible" class="followup-plan-editor">
-      <header><el-button link type="primary" @click="closePlan">← 返回随访计划</el-button><h1>{{ planForm.id ? '编辑随访计划' : '新增随访计划' }}</h1></header>
+    <PageFrame kind="workspace" v-if="planVisible" class="followup-plan-editor">
+      <PageHeader :title="planForm.id ? '编辑随访计划' : '新增随访计划'"><template #actions><el-button link type="primary" @click="closePlan">← 返回随访计划</el-button></template></PageHeader>
       <div v-show="editorAvailable">
       <el-form label-width="88px">
         <div class="fup-form-grid">
@@ -359,25 +366,24 @@ function windowText(n) {
       </div>
       </div>
       <el-empty v-if="!editorAvailable" :description="planContext ? '项目、角色或计划已变化，草稿已保留；恢复原上下文后可继续。' : '计划不存在或当前无权访问'" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .followup-plan-root { height: 100%; min-height: 0; }
-.followup-plan-editor { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.followup-plan-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.followup-plan-editor { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .followup-editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .followup-plan-editor { padding: 12px; } .fup-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .fup-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fup-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .fup-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 12px; }
-.fup-kpi span { display: block; font-size: 11.5px; color: #898c95; }
+.fup-kpi span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .fup-kpi b { display: block; margin-top: 4px; font-size: 20px; color: #24242d; }
-.fup-kpi b em { font-style: normal; font-size: 12px; color: #898c95; margin-left: 2px; }
+.fup-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 2px; }
 .fup-kpi.ok b { color: #2e7d32; }
 
 .fup-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.fup-toolbar-tip { flex: 1; font-size: 12px; color: #898c95; }
+.fup-toolbar-tip { flex: 1; font-size: 12px; color: var(--ctms-text-2); }
 
 .fup-split { display: grid; grid-template-columns: 320px 1fr; gap: 14px; }
 .fup-col-left, .fup-col-right { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px; min-width: 0; }
@@ -386,7 +392,7 @@ function windowText(n) {
   margin-bottom: 10px; font-size: 13px; color: #24242d;
 }
 .fup-col-head b { font-weight: 600; }
-.fup-col-head em { display: block; margin-top: 3px; font-style: normal; font-size: 11.5px; color: #898c95; }
+.fup-col-head em { display: block; margin-top: 3px; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .fup-col-ops { display: flex; gap: 6px; flex: none; }
 
 .fup-plan-item {
@@ -399,7 +405,7 @@ function windowText(n) {
 .fup-plan-item.active { border-color: #0065f2; background: #f0f6ff; }
 .fup-plan-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fup-plan-name b { font-size: 13px; color: #24242d; }
-.fup-plan-meta { margin-top: 5px; font-size: 11.5px; color: #898c95; }
+.fup-plan-meta { margin-top: 5px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 .fup-note { margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: #f7f8fa; font-size: 12px; line-height: 1.7; color: #50505b; }
 

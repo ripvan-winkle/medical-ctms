@@ -1,5 +1,7 @@
 <script setup>
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import { keepItem } from '../../../composables/useMenuAccess.js'
@@ -75,13 +77,25 @@ watch([groups, dialogVisible, thresholdVisible], ([list, editingRow, editingThre
  *   其余 → 进工作台，由人工确认「待确认」项或豁免可豁免项。
  */
 const thresholdForm = reactive({ low: 40, high: 80 })
-let thresholdGroup = null, thresholdSnapshot = '', thresholdProject = '', thresholdRole = ''
-const thresholdAllowed = computed(() => canEdit.value && role.value === thresholdRole && activeGroup.value === thresholdGroup && effectiveProjectNo.value === thresholdProject && JSON.stringify(activeGroup.value) === thresholdSnapshot)
+const thresholdContext = shallowRef(null)
+const thresholdAllowed = computed(() => {
+  const context = thresholdContext.value
+  const group = activeGroup.value
+  return !!context && canEdit.value && role.value === context.role &&
+    group === context.group && effectiveProjectNo.value === context.projectNo &&
+    JSON.stringify(group) === context.snapshot
+})
 const { markBaseline: markThreshold, close: closeThreshold, dirty: thresholdDirty } = useFormLeaveGuard(thresholdForm, () => thresholdVisible.value, () => { thresholdVisible.value = false })
 function openThreshold() {
-  if (!canEdit.value || !activeGroup.value) return ElMessage.warning('请先选择可用条件组')
-  thresholdGroup = activeGroup.value; thresholdSnapshot = JSON.stringify(thresholdGroup); thresholdProject = effectiveProjectNo.value; thresholdRole = role.value
-  const c = activeGroup.value.criteria || {}
+  const group = activeGroup.value
+  if (!canEdit.value || !group) return ElMessage.warning('请先选择可用条件组')
+  thresholdContext.value = {
+    group,
+    snapshot: JSON.stringify(group),
+    projectNo: effectiveProjectNo.value,
+    role: role.value
+  }
+  const c = group.criteria || {}
   thresholdForm.low = Number(c.scoreLow ?? 40)
   thresholdForm.high = Number(c.scoreHigh ?? 80)
   thresholdVisible.value = true
@@ -358,7 +372,8 @@ function verTagType(s) {
 
 <template>
   <div class="cm-view">
-    <div v-show="!dialogVisible" class="cm-list">
+    <PageFrame v-show="!dialogVisible" class="cm-list">
+    <PageHeader title="纳排标准维护" />
     <!-- 顶部：方案 + 版本 + 操作 -->
     <div class="cm-head">
       <div class="cm-head-left">
@@ -373,7 +388,7 @@ function verTagType(s) {
         <el-select v-model="activeGroupId" size="small" style="width: 240px" placeholder="选择条件组">
           <el-option v-for="(g, index) in groups" :key="`${String(g.id)}-${index}`" :label="g.name" :value="g.id" :disabled="!groupIsUnique(g)">
             <span>{{ g.name }}</span>
-            <span style="float:right;font-size:11px;color:#898c95">{{ g.status === '实时监听' ? '使用中' : '已停用' }}</span>
+            <span style="float:right;font-size:var(--ctms-fs-aux);line-height:var(--ctms-lh-aux);color:var(--ctms-text-2)">{{ g.status === '实时监听' ? '使用中' : '已停用' }}</span>
           </el-option>
         </el-select>
         <el-tag v-if="isActiveGroup" type="success" effect="plain" size="small">当前使用</el-tag>
@@ -468,13 +483,9 @@ function verTagType(s) {
       </TableScrollRegion>
     </div>
 
-    </div>
-    <section v-if="dialogVisible" class="cm-editor">
-      <header class="cm-editor-head">
-        <el-button link type="primary" @click="closeRow()">← 返回标准列表</el-button>
-        <h1>{{ !editing ? '标准不可用' : (editing.index >= 0 ? '编辑标准' : '新增标准') }}</h1>
-        <p v-if="editing">{{ editing.side === 'inc' ? '纳入标准' : '排除标准' }} · {{ editGroup?.name }}</p>
-      </header>
+    </PageFrame>
+    <PageFrame kind="workspace" v-if="dialogVisible" class="cm-editor">
+      <PageHeader :title="!editing ? '标准不可用' : (editing.index >= 0 ? '编辑标准' : '新增标准')"><template #actions><el-button link type="primary" @click="closeRow()">← 返回标准列表</el-button></template></PageHeader>
       <el-alert v-if="!rowAllowed" :title="editing ? '项目、角色或标准已变化，草稿已保留；恢复原上下文后可继续。' : '项目、角色或标准不可用，请返回列表重新选择。'" type="warning" :closable="false" show-icon />
       <el-form v-if="editing && rowAllowed" label-position="top">
         <el-form-item label="标准原文（方案语言，面向医生）" required>
@@ -542,7 +553,7 @@ function verTagType(s) {
         <el-button @click="closeRow()">取消</el-button>
         <el-button type="primary" @click="saveRow">保存</el-button>
       </div>
-    </section>
+    </PageFrame>
 
     <el-dialog :model-value="!!versionDetail" title="演示版本信息" width="560px" align-center @close="versionDetail = null">
       <el-alert title="此记录仅供演示，未保存规则快照，不能用于版本比对或追溯。" type="info" :closable="false" show-icon />
@@ -593,45 +604,44 @@ function verTagType(s) {
 <style scoped>
 @media (max-width: 767px) { .cm-columns { grid-template-columns: 1fr !important; } .cm-form-row { flex-wrap: wrap; } }
 
-.cm-tip { margin-top: 3px; font-size: 11.5px; color: #898c95; line-height: 1.5; }
+.cm-tip { margin-top: 3px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .cm-tip.warn { color: #d69e00; }
 .cm-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 .cm-list { display: flex; flex-direction: column; gap: 12px; }
-.cm-editor { width: min(100%, 860px); margin: 0 auto; padding: 20px 24px; background: var(--ctms-surface, #fff); border: 1px solid var(--ctms-border, #e4e7ed); border-radius: 8px; }
+.cm-editor { width: min(100%, 860px); margin: 0 auto; background: var(--ctms-surface, #fff); border: 1px solid var(--ctms-border, #e4e7ed); border-radius: 8px; }
 .cm-editor-head { margin-bottom: 20px; }
-.cm-editor-head h1 { margin: 12px 0 4px; font-size: var(--ctms-fs-page-title); color: var(--ctms-text-1, #202a38); }
 .cm-editor-head p { margin: 0; color: var(--ctms-text-2, #667085); }
 .cm-editor-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .cm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .cm-head-left { display: flex; align-items: center; gap: 9px; }
 .cm-head-left strong { font-size: 14px; color: #24242d; }
-.cm-head-meta { font-size: 11.5px; color: #898c95; }
+.cm-head-meta { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .cm-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .cm-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #dbe6ff; color: #0066f2;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .cm-note .el-icon { margin-top: 3px; }
 .cm-progress { padding: 0 2px; }
-.cm-progress-text { font-size: 11.5px; color: #898c95; margin-bottom: 6px; }
+.cm-progress-text { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-bottom: 6px; }
 
 .cm-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1600px) { .cm-columns { grid-template-columns: minmax(0, 1fr); } }
 .cm-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .cm-card-head { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; }
 .cm-card-head strong { font-size: 13px; color: #24242d; }
-.cm-card-head span { font-size: 11px; color: #898c95; margin-left: auto; }
+.cm-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: auto; }
 
 .cm-rule {
-  font-family: Menlo, Consolas, monospace; font-size: 11px; color: #5b3fd0;
+  font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0;
   background: #f0ecfe; padding: 1px 6px; border-radius: 4px; display: inline-block;
 }
-.cm-rule-sub { font-size: 10.5px; color: #898c95; margin-top: 3px; }
-.cm-hard { font-size: 11px; font-weight: 600; }
+.cm-rule-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 3px; }
+.cm-hard { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 600; }
 .cm-hard.on { color: #0d7a54; }
-.cm-hard.off { color: #898c95; }
+.cm-hard.off { color: var(--ctms-text-2); }
 
 .cm-form-row { display: flex; gap: 12px; }
 .cm-form-row .el-form-item { flex: 1; }
@@ -639,7 +649,6 @@ function verTagType(s) {
 .cm-version-detail dt { color: var(--ctms-text-2); }
 .cm-version-detail dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
-  .cm-editor { padding: 16px; }
   .cm-form-row { display: block; }
 }
 </style>

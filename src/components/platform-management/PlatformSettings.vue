@@ -16,6 +16,7 @@ import {
 } from '../../data/platformManagement.js'
 import PlatformSecondaryMenu from './PlatformSecondaryMenu.vue'
 import PlatformOptionList from './PlatformOptionList.vue'
+import PlatformEditorFrame from './PlatformEditorFrame.vue'
 import PlatformLogView from './views/PlatformLogView.vue'
 import RoleSettingDialog from './dialogs/RoleSettingDialog.vue'
 import UserSettingDialog from './dialogs/UserSettingDialog.vue'
@@ -257,10 +258,9 @@ function handleSave(payload) {
       @update:model-value="closeRoleEditor"
       @save="saveRole"
     />
-    <section v-else-if="roleEditorOpen && activeAllowed" class="platform-role-editor">
-      <el-button link type="primary" @click="closeRoleEditor(false)">← 返回角色管理</el-button>
+    <PlatformEditorFrame v-else-if="roleEditorOpen && activeAllowed" title="角色设置" back-label="返回角色管理" @back="closeRoleEditor(false)">
       <el-empty description="角色不存在或编号不唯一" />
-    </section>
+    </PlatformEditorFrame>
 
     <UserSettingDialog
       v-if="userEditorOpen && (roleCreate || userRecord || coreContext)"
@@ -274,10 +274,9 @@ function handleSave(payload) {
       @update:model-value="closeRoleEditor"
       @save="saveUser"
     />
-    <section v-else-if="userEditorOpen && activeAllowed" class="platform-role-editor">
-      <el-button link type="primary" @click="closeRoleEditor(false)">← 返回用户管理</el-button>
+    <PlatformEditorFrame v-else-if="userEditorOpen && activeAllowed" title="用户设置" back-label="返回用户管理" @back="closeRoleEditor(false)">
       <el-empty description="用户不存在或编号不唯一" />
-    </section>
+    </PlatformEditorFrame>
 
     <component
       v-if="settingEditorOpen && (roleCreate || settingRecord || settingContext)"
@@ -291,10 +290,9 @@ function handleSave(payload) {
       @update:model-value="closeRoleEditor"
       @save="saveSetting"
     />
-    <section v-else-if="settingEditorOpen && activeAllowed" class="platform-role-editor">
-      <el-button link type="primary" @click="closeRoleEditor(false)">← 返回列表</el-button>
+    <PlatformEditorFrame v-else-if="settingEditorOpen && activeAllowed" :title="activeMenu?.label || '系统平台'" back-label="返回列表" @back="closeRoleEditor(false)">
       <el-empty description="记录不存在或编号不唯一" />
-    </section>
+    </PlatformEditorFrame>
 
     <component
       v-if="!editorOpen && activeKey === 'log'"

@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -53,11 +56,14 @@ function createTask(plan, context) {
   if (!canEdit.value || (context && (context.role !== role.value || context.project !== workspaceProjectNo.value)) || !generateTaskFromPlan(plan)) return ElMessage.warning('项目、权限或计划已变化，请重新检查')
   ElMessage.success(`已按计划 ${plan.planNo} 生成质控任务，可在「质控任务」中查看`)
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
   <div class="quality-plan-root">
-  <div v-show="!planVisibleLocal" class="management-table-wrap">
+  <PageFrame v-show="!planVisibleLocal" class="management-table-wrap">
+    <PageHeader title="质控计划" />
     <el-alert v-if="!allowed" title="当前项目无法确认或无权访问" type="warning" :closable="false" show-icon />
     <div class="qc-note">
       质控计划是任务的来源：计划定义「查什么、多久查一次、由谁负责」，
@@ -69,8 +75,9 @@ function createTask(plan, context) {
         <strong>质控计划</strong>
         <span>共 {{ rows.length }} 条</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-input v-model="keyword" clearable placeholder="计划编号 / 类型 / 阶段 / 负责人" class="management-search quality-search" />
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="计划编号 / 类型 / 阶段 / 负责人" class="management-search quality-search" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button v-if="canEdit" type="primary" :icon="Setting" @click="openConfig">计划配置</el-button>
       </div>
     </div>
@@ -111,7 +118,7 @@ function createTask(plan, context) {
       </el-table>
     </TableScrollRegion>
 
-  </div>
+  </PageFrame>
     <QualityPlanDialog
       v-if="planVisibleLocal"
       :model-value="planVisibleLocal"
@@ -133,11 +140,11 @@ function createTask(plan, context) {
 .qc-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
-.qc-sop-code { font-size: 12.5px; color: #24242d; }
-.qc-sop-name { margin-left: 6px; font-size: 11.5px; color: #898c95; }
-.qc-muted { color: #898c95; font-size: 12px; }
+.qc-sop-code { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.qc-sop-name { margin-left: 6px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.qc-muted { color: var(--ctms-text-2); font-size: 12px; }
 .qc-plan-action-id { display: none; }
-@media (max-width: 767px) { .qc-plan-action-id { display: block; font-size: 11px; color: var(--ctms-text-2); } }
+@media (max-width: 767px) { .qc-plan-action-id { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); } }
 </style>

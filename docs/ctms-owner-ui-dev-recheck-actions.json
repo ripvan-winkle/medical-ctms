@@ -1,0 +1,656 @@
+[
+  {
+    "id": "hospital-project.detail.application-form",
+    "source": "#/project?view=application",
+    "actions": [
+      "新建立项申请"
+    ],
+    "expected": "detail=application-form",
+    "width": 1440,
+    "hash": "#/project?view=application&detail=application-form&mode=new",
+    "headings": [
+      "立项申请"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true,
+    "screenshot": "docs/ui-screenshots/ep-owner-repair-application-1440.png"
+  },
+  {
+    "id": "hospital-project.detail.application-detail",
+    "source": "#/project?view=application",
+    "actions": [
+      "查看"
+    ],
+    "expected": "detail=application-detail",
+    "width": 1440,
+    "hash": "#/project?view=application&detail=application-detail&record=APP-260903-01",
+    "headings": [
+      "立项申请详情 · APP-260903-01"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.project-doc-upload",
+    "source": "#/project?view=documents",
+    "actions": [
+      "批量上传"
+    ],
+    "expected": "detail=project-doc-upload",
+    "width": 1440,
+    "hash": "#/project?view=documents&detail=project-doc-upload&record=CTMS-2026-001",
+    "headings": [
+      "批量上传立项资料"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true,
+    "screenshot": "docs/ui-screenshots/ep-owner-repair-upload-1440.png"
+  },
+  {
+    "id": "hospital-project.detail.project-document",
+    "source": "#/project?view=documents",
+    "actions": [
+      "详情"
+    ],
+    "expected": "detail=project-document",
+    "width": 1440,
+    "hash": "#/project?view=documents&detail=project-document&record=application&fileTarget=CTMS-2026-001",
+    "headings": [
+      "资料详情 · 项目立项申请表"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.project-document-versions",
+    "source": "#/project?view=documents",
+    "actions": [
+      "详情",
+      "版本历史"
+    ],
+    "expected": "detail=project-document-versions",
+    "width": 1440,
+    "hash": "#/project?view=documents&detail=project-document-versions&record=application&fileTarget=CTMS-2026-001",
+    "headings": [
+      "版本历史 · 项目立项申请表"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.intention-create",
+    "source": "#/project?view=intention",
+    "actions": [
+      "新建材料评审"
+    ],
+    "expected": "detail=intention-create",
+    "width": 1440,
+    "hash": "#/project?view=intention&detail=intention-create",
+    "headings": [
+      "新建材料评审"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.intention-review",
+    "source": "#/project?view=intention",
+    "actions": [
+      "材料与详情"
+    ],
+    "expected": "detail=intention-review",
+    "width": 1440,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+    "headings": [
+      "材料评审详情 · INT-260901-01"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.tab.mode-evaluate",
+    "source": "#/project?view=intention",
+    "actions": [
+      "评审"
+    ],
+    "expected": "mode=evaluate",
+    "width": 1440,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=evaluate",
+    "headings": [
+      "材料评估 · INT-260901-01"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.certificate-package",
+    "source": "#/project?view=certificate",
+    "actions": [
+      "资料包"
+    ],
+    "expected": "detail=certificate-package",
+    "width": 1440,
+    "hash": "#/project?view=certificate&detail=certificate-package&record=GCP-LX-2026-026",
+    "headings": [
+      "立项批件 · 资料包 · GCP-LX-2026-026"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.certificate-archive",
+    "source": "#/project?view=certificate",
+    "actions": [
+      "归档记录"
+    ],
+    "expected": "detail=certificate-archive",
+    "width": 1440,
+    "hash": "#/project?view=certificate&detail=certificate-archive&record=GCP-LX-2026-026",
+    "headings": [
+      "立项批件 · 归档记录"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.workflow-create",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "新建流程"
+    ],
+    "expected": "detail=workflow-create",
+    "width": 1440,
+    "hash": "#/project?view=workflow&detail=workflow-create",
+    "headings": [
+      "新建流程"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.report-designer",
+    "source": "#/project?view=report",
+    "actions": [
+      "设计报表"
+    ],
+    "expected": "detail=report-designer",
+    "width": 1440,
+    "hash": "#/project?view=report&detail=report-designer&mode=edit",
+    "headings": [
+      "设计报表"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-startup.detail.startup-protocol-create",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "actions": [
+      "登记方案"
+    ],
+    "expected": "detail=startup-protocol-create",
+    "width": 1440,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-protocol-create",
+    "headings": [
+      "登记方案文档"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-startup.detail.startup-institution-create",
+    "source": "#/workspace/1/startup?view=institution-review",
+    "actions": [
+      "提交申请"
+    ],
+    "expected": "detail=startup-institution-create",
+    "width": 1440,
+    "hash": "#/workspace/1/startup?view=institution-review&detail=startup-institution-create",
+    "headings": [
+      "立项与启动证据 · CTMS-2026-001",
+      "提交审查申请"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-startup.detail.startup-ethics-create",
+    "source": "#/workspace/1/startup?view=ethics-review",
+    "actions": [
+      "提交伦理申请"
+    ],
+    "expected": "detail=startup-ethics-create",
+    "width": 1440,
+    "hash": "#/workspace/1/startup?view=ethics-review&detail=startup-ethics-create",
+    "headings": [
+      "立项与启动证据 · CTMS-2026-001",
+      "提交伦理申请"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-subject.detail.enrollment-plan-edit",
+    "source": "#/workspace/1/subject?view=enrollment",
+    "actions": [
+      "编辑计划"
+    ],
+    "expected": "detail=enrollment-plan-edit",
+    "width": 1440,
+    "hash": "#/workspace/1/subject?view=enrollment&detail=enrollment-plan-edit",
+    "headings": [
+      "编辑入组计划"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-subject.tab.evidence-overview",
+    "source": "#/workspace/1/subject?view=subjects",
+    "actions": [
+      "关联证据概览"
+    ],
+    "expected": "evidence=overview",
+    "width": 1440,
+    "hash": "#/workspace/1/subject?view=subjects&evidence=overview",
+    "headings": [
+      "关联证据概览",
+      "当前项目 · CTMS-2026-001"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-quality.detail.quality-plan-config",
+    "source": "#/workspace/1/quality?view=plans",
+    "actions": [
+      "计划配置"
+    ],
+    "expected": "detail=quality-plan-config",
+    "width": 1440,
+    "hash": "#/workspace/1/quality?view=plans&detail=quality-plan-config",
+    "headings": [
+      "质控计划配置"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-quality.detail.quality-problem-config",
+    "source": "#/workspace/1/quality?view=problemConfig",
+    "actions": [
+      "目录配置"
+    ],
+    "expected": "detail=quality-problem-config",
+    "width": 1440,
+    "hash": "#/workspace/1/quality?view=problemConfig&detail=quality-problem-config",
+    "headings": [
+      "质控问题配置"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-startup.detail.startup-design-edit",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "actions": [
+      "编辑设计"
+    ],
+    "expected": "detail=startup-design-edit",
+    "width": 1440,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-design-edit",
+    "headings": [
+      "分组与随机化设计"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-startup.detail.startup-contract-create",
+    "source": "#/workspace/1/startup?view=contract-budget",
+    "actions": [
+      "新建合同"
+    ],
+    "expected": "detail=startup-contract-create",
+    "width": 1440,
+    "hash": "#/workspace/1/startup?view=contract-budget&detail=startup-contract-create",
+    "headings": [
+      "立项与启动证据 · CTMS-2026-001",
+      "新建合同"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-startup.detail.startup-hgrac-create",
+    "source": "#/workspace/1/startup?view=hgrac-approval",
+    "actions": [
+      "新建申报"
+    ],
+    "expected": "detail=startup-hgrac-create",
+    "width": 1440,
+    "hash": "#/workspace/1/startup?view=hgrac-approval&detail=startup-hgrac-create",
+    "headings": [
+      "新建遗传办申报"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-meeting.detail.meeting-create",
+    "source": "#/workspace/1/meeting",
+    "actions": [
+      "新建会议"
+    ],
+    "expected": "detail=meeting-create",
+    "width": 1440,
+    "hash": "#/workspace/1/meeting?detail=meeting-create",
+    "headings": [
+      "新建会议"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-meeting.detail.meeting",
+    "source": "#/workspace/1/meeting",
+    "actions": [
+      "详情 / 审批"
+    ],
+    "expected": "detail=meeting",
+    "width": 1440,
+    "hash": "#/workspace/1/meeting?detail=meeting&record=3",
+    "headings": [
+      "会议详情"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-visit.detail.visit-activity-import",
+    "source": "#/workspace/1/visit?view=activity",
+    "actions": [
+      "导入模板"
+    ],
+    "expected": "detail=visit-activity-import",
+    "width": 1440,
+    "hash": "#/workspace/1/visit?view=activity&detail=visit-activity-import",
+    "headings": [
+      "导入访视活动项"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-visit.detail.visit-version",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "发布"
+    ],
+    "expected": "detail=visit-version",
+    "width": 1440,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+    "headings": [
+      "访视版本配置"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-visit.detail.visit-plan-import",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "方案导入"
+    ],
+    "expected": "detail=visit-plan-import",
+    "width": 1440,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-plan-import",
+    "headings": [
+      "方案导入 · 在 CTMS 组装"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-safety.detail.safety-event-edit",
+    "source": "#/workspace/1/safety?view=events",
+    "actions": [
+      "新增事件"
+    ],
+    "expected": "detail=safety-event-edit",
+    "width": 1440,
+    "hash": "#/workspace/1/safety?view=events&detail=safety-event-edit&record=new",
+    "headings": [
+      "新建安全事件"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-safety.detail.safety-template",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "actions": [
+      "新建模板"
+    ],
+    "expected": "detail=safety-template",
+    "width": 1440,
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template&record=new",
+    "headings": [
+      "新建报告模板"
+    ],
+    "empty": [
+      "从左侧字段字典勾选字段",
+      "未选择任何报告字段"
+    ],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-safety.detail.safety-template-history",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "actions": [
+      "版本"
+    ],
+    "expected": "detail=safety-template-history",
+    "width": 1440,
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template-history&record=RPT-SUSAR-CIOMS",
+    "headings": [
+      "版本历史 · CIOMS-I 格式 SUSAR 报告"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-document.detail.document-batch-upload",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "批量上传"
+    ],
+    "expected": "detail=document-batch-upload",
+    "width": 1440,
+    "hash": "#/workspace/1/document?view=files&detail=document-batch-upload",
+    "headings": [
+      "批量上传文档"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-document.detail.document-permission-edit",
+    "source": "#/workspace/1/document?view=permission",
+    "actions": [
+      "配置"
+    ],
+    "expected": "detail=document-permission-edit",
+    "width": 1440,
+    "hash": "#/workspace/1/document?view=permission&detail=document-permission-edit&record=project-root",
+    "headings": [
+      "文档权限配置"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "hospital-project.detail.application-form",
+    "source": "#/project?view=application",
+    "actions": [
+      "新建立项申请"
+    ],
+    "expected": "detail=application-form",
+    "width": 390,
+    "hash": "#/project?view=application&detail=application-form&mode=new",
+    "headings": [
+      "立项申请"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 390,
+    "ok": true,
+    "screenshot": "docs/ui-screenshots/ep-owner-repair-application-390.png"
+  },
+  {
+    "id": "hospital-project.detail.project-doc-upload",
+    "source": "#/project?view=documents",
+    "actions": [
+      "批量上传"
+    ],
+    "expected": "detail=project-doc-upload",
+    "width": 390,
+    "hash": "#/project?view=documents&detail=project-doc-upload&record=CTMS-2026-001",
+    "headings": [
+      "批量上传立项资料"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 390,
+    "ok": true,
+    "screenshot": "docs/ui-screenshots/ep-owner-repair-upload-390.png"
+  },
+  {
+    "id": "hospital-recruitment.detail.recruitment-review",
+    "source": "#/recruitment?view=review",
+    "actions": [
+      "查看详情"
+    ],
+    "expected": "detail=recruitment-review",
+    "width": 1440,
+    "pageText": "项目外招募\n方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过时才选择项目\n不绑定项目\n待我审核\n推荐待人工复核 —— 下列为模拟候选与本地工作台操作示例，未连接真实病历或模型；复核以示例记录为准。 审核通过时需选择该患者归属的已立项项目，随后转入该项目的试验参与者管理（生成筛选号）；驳回原因保留在当前演示会话的推荐记录中。\n审核队列\n按候选对应条件组重新计算；推荐时分数为历史快照\n0 项待处理\n序号\n\t\n候选编号\n\t\n患者编号\n\t\n姓名\n\t\n数据源\n\t\n关键特征\n\t\n判定理由\n\t\n推荐时符合度\n\t\n规则判定\n\t\n归属项目\n\t\n审核\n暂无数据",
+    "ok": false,
+    "error": "未显示可操作按钮 查看详情"
+  },
+  {
+    "id": "workspace-recruitment.detail.recruitment-review",
+    "source": "#/workspace/1/recruitment?view=review",
+    "actions": [
+      "查看详情"
+    ],
+    "expected": "detail=recruitment-review",
+    "width": 1440,
+    "hash": "#/workspace/1/recruitment?view=review&detail=recruitment-review&record=REC-20260902-001",
+    "headings": [
+      "候选判定详情"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-subject.tab.tab-files",
+    "source": "#/workspace/1/subject?view=subjects",
+    "actions": [
+      "查看",
+      "tab:试验参与者文件"
+    ],
+    "expected": "tab=files",
+    "width": 1440,
+    "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+    "headings": [
+      "试验参与者详情"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  },
+  {
+    "id": "workspace-quality.detail.monitoring-workbench",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [
+      "执行监查"
+    ],
+    "expected": "detail=monitoring-workbench",
+    "width": 1440,
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "headings": [
+      "监查工作台"
+    ],
+    "empty": [],
+    "role": "系统管理员",
+    "viewport": 1440,
+    "ok": true
+  }
+]

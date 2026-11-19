@@ -89,11 +89,11 @@ const subtitle = computed(() => props.header?.subtitle || '')
   border-bottom: 1px solid #f1f1f2;
 }
 .rp-section h4 em {
-  font-style: normal; font-size: var(--ctms-fs-min); font-weight: 500;
-  width: 16px; height: 16px; line-height: 16px; text-align: center;
+  font-style: normal; font-size: var(--ctms-fs-aux); font-weight: 500;
+  width: 16px; height: 16px; line-height: var(--ctms-lh-aux); text-align: center;
   border-radius: var(--ctms-radius); background: var(--ctms-primary-light); color: var(--ctms-primary);
 }
-.rp-section h4 i { margin-left: auto; font-style: normal; font-size: var(--ctms-fs-min); font-weight: 400; color: var(--ctms-text-3); }
+.rp-section h4 i { margin-left: auto; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400; color: var(--ctms-text-3); }
 
 .rp-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #f1f1f2; border: 1px solid #f1f1f2; border-radius: var(--ctms-radius-card); overflow: hidden; }
 .rp-row { display: flex; gap: 8px; padding: 6px 9px; background: #fff; font-size: var(--ctms-fs-aux); }
@@ -111,6 +111,6 @@ const subtitle = computed(() => props.header?.subtitle || '')
 }
 
 .rp-foot { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--ctms-border); display: flex; gap: 16px; justify-content: space-between; }
-.rp-foot-statement { flex: 1; font-size: var(--ctms-fs-min); color: var(--ctms-text-3); line-height: 1.7; }
-.rp-foot-sign { flex: 0 0 auto; font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
+.rp-foot-statement { flex: 1; font-size: var(--ctms-fs-aux); color: var(--ctms-text-3); line-height: var(--ctms-lh-aux); }
+.rp-foot-sign { flex: 0 0 auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 </style>

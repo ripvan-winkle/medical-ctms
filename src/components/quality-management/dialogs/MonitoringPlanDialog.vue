@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 新建 / 编辑监查计划
  *
@@ -120,8 +122,8 @@ function save() {
 </script>
 
 <template>
-  <section class="monitoring-editor">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查记录</el-button><h1>{{ isEdit ? '编辑监查计划' : '新建监查计划' }}</h1></header>
+  <PageFrame kind="workspace" class="monitoring-editor">
+    <PageHeader :title="isEdit ? '编辑监查计划' : '新建监查计划'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查记录</el-button></template></PageHeader>
     <el-form v-if="available" label-width="110px">
       <div class="mp-grid">
         <el-form-item label="监查类型" required>
@@ -193,22 +195,21 @@ function save() {
       <el-button v-if="available" type="primary" @click="save">{{ isEdit ? '保存' : '创建监查计划' }}</el-button>
     </div>
     <el-empty v-if="!available" description="监查记录不存在、项目无法确认或无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.monitoring-editor { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.monitoring-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.monitoring-editor { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .monitoring-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .monitoring-editor { padding: 12px; } .mp-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 767px) { .mp-grid { grid-template-columns: 1fr !important; } }
 
 .mp-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 .mp-sdv { margin-top: 6px; padding: 12px; border: 1px solid #d9e6f5; background: #f0f6ff; }
 .mp-sdv-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
 .mp-sdv-title b { color: #1a5fb4; font-size: 13px; font-weight: 500; }
-.mp-sdv-title span { color: #50505b; font-size: 11.5px; }
+.mp-sdv-title span { color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .mp-sdv-off { color: #8a6d1f !important; }
 .mp-sdv :deep(.el-form-item) { margin-bottom: 12px; }
 .mp-sdv :deep(.el-form-item:last-child) { margin-bottom: 0; }
-.mp-unit { margin-left: 8px; color: #7d8894; font-size: 11.5px; }
+.mp-unit { margin-left: 8px; color: #7d8894; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

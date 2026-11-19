@@ -133,11 +133,11 @@ function confirm() {
   background: #f7f7f8; border: 1px solid #e6e6e7; border-radius: 6px;
 }
 .rad-summary > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.rad-summary span { font-size: 11px; color: #898c95; }
-.rad-summary b { font-size: 12.5px; color: #24242d; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rad-summary span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.rad-summary b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rad-select { width: 100%; }
-.rad-selected-meta { margin-top: 6px; font-size: 11.5px; color: #898c95; line-height: 1.5; }
+.rad-selected-meta { margin-top: 6px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .rad-footer { width: 100%; display: flex; align-items: center; justify-content: space-between; }
-.rad-footer > span { font-size: 11px; color: #898c95; }
+.rad-footer > span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 @media (max-width: 767px) { .rad-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rad-footer { flex-wrap: wrap; gap: 8px; } }
 </style>

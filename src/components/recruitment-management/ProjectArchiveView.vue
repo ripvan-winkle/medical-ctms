@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -97,28 +100,21 @@ const stats = computed(() => {
     pending: byStatus['待归档'] || 0
   }
 })
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
-  <div class="startup-page">
+  <PageFrame class="startup-page">
     <el-alert v-if="!allowed" title="当前项目无法唯一确认或当前角色无权访问。" type="warning" :closable="false" show-icon />
     <!-- 页面标题栏 -->
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb">
-          <span>启动管理</span><span class="sep">/</span>
-          <span class="current">项目档案</span>
-        </span>
-        <h2>项目档案</h2>
-        <p class="page-desc">
-          汇总本项目文档管理中的 TMF 文件（本页只读）；
-          新增档案请到 <b>文档管理 → 上传文档</b>
-        </p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="项目档案">
+      <template #description>汇总本项目文档管理中的 TMF 文件（本页只读）；
+          新增档案请到 <b>文档管理 → 上传文档</b></template>
+      <template #actions>
         <el-button :disabled="!filesAvailable" @click="exportArchive"><el-icon><Download /></el-icon>导出</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <!-- 项目基本信息 -->
     <div v-if="projectInfo" class="project-info-card">
@@ -168,7 +164,7 @@ const stats = computed(() => {
         <div class="info-item">
           <span class="info-label">项目进度</span>
           <span class="info-value">
-            <el-progress :percentage="projectInfo.progress" :status="projectInfo.progress === 100 ? 'success' : ''" :stroke-width="12" />
+            <el-progress :percentage="projectInfo.progress" :status="projectInfo.progress === 100 ? 'success' : ''" :stroke-width="12"><span class="ctms-progress-value">{{ projectInfo.progress }}%</span></el-progress>
           </span>
         </div>
       </div>
@@ -207,9 +203,10 @@ const stats = computed(() => {
     <!-- 文档列表 -->
     <div v-if="allowed" class="file-section">
       <el-alert v-if="allowed && folderCount !== 1" :title="folderCount ? '项目目录不唯一，无法安全展示文件。' : '未找到当前项目的文件目录。'" type="warning" :closable="false" show-icon />
-      <div v-if="filesAvailable" class="section-header">
+      <div v-if="filesAvailable" class="section-header ctms-filter-strip">
         <span class="section-title">项目文件明细</span>
-        <el-input v-model="keyword" clearable placeholder="搜索文档" :prefix-icon="Search" style="width:200px" />
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索文档" :prefix-icon="Search" style="width:200px" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
       <TableScrollRegion v-if="filesAvailable" label="项目档案文档">
       <el-table data-ctms-table-id="03b336e7-1" :data="filteredFiles" border stripe size="small" class="project-display-table" empty-text="暂无文档">
@@ -241,7 +238,7 @@ const stats = computed(() => {
       :meta-columns="1"
       :meta="previewRow ? { 所属目录: fileDirectories.get(previewRow) || '—', 责任人: previewRow.owner, 文档日期: previewRow.docDate || '—', 更新时间: previewRow.updatedAt || '—', 归档状态: previewRow.status } : {}"
     />
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -249,14 +246,7 @@ const stats = computed(() => {
 @media (max-width: 767px) {
   .archive-file-action { display: block; color: var(--ctms-text-2); font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
 }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: transparent; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.startup-page { display: flex; flex-direction: column; background: transparent; min-height: 100%; }
 
 /* 项目基本信息卡片 */
 .project-info-card {
@@ -274,7 +264,8 @@ const stats = computed(() => {
   border-bottom: 1px solid #f0f2f5;
 }
 .project-info-title {
-  font-size: 15px;
+  font-size: var(--ctms-fs-section-title);
+  line-height: 24px;
   font-weight: 600;
   color: #24242d;
 }
@@ -290,7 +281,7 @@ const stats = computed(() => {
 }
 .info-label {
   font-size: 12px;
-  color: #898C95;
+  color: var(--ctms-text-2);
 }
 .info-value {
   font-size: 13px;
@@ -304,14 +295,14 @@ const stats = computed(() => {
 
 .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .stat-card { background: #fff; border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.stat-label { font-size: 12px; color: #898C95; margin-bottom: 6px; }
+.stat-label { font-size: 12px; color: var(--ctms-text-2); margin-bottom: 6px; }
 .stat-value { font-size: 24px; font-weight: 700; color: #24242d; }
-.stat-value.success { color: #2a8018; }
+.stat-value.success { color: var(--el-color-success); }
 .stat-value.warning { color: #d69e00; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
-.section-hint { font-size: 12px; color: #898C95; }
+.section-hint { font-size: 12px; color: var(--ctms-text-2); }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 @media (max-width: 1024px) { .project-info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .startup-page { padding: 12px; } .page-header, .section-header { flex-wrap: wrap; gap: 10px; } .project-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .page-header, .section-header { flex-wrap: wrap; gap: 10px; } .project-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

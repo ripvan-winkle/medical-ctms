@@ -1,5 +1,7 @@
 # CTMS 界面变量与组件使用说明
 
+2026-11-19 全站优化采用[Element Plus 改版规划](ctms-element-plus-rollout.md)。现行实现按该规划的 CTMS 字号、颜色与密度表执行。实现与验收范围见[全站收口](ctms-element-plus-s4-dev-check.md)。
+
 前端外壳、视觉变量、基础组件和页型遵循 `medical-ui-contract@0.1.0`（2026-11-14 草案）。本机基准包位于 `/Users/winkle/project/medical_ai/medical-llm/ui-contract/`，包含 `UI-SPEC.md`、tokens、组件及参考截图。来源应用提交为 `ff958bfe44f717dfdd39699363118f9f5a45cb85`，以[来源文件散列](ui-contract/medical-ui-contract-0.1.0.sha256)固定当时的基准包内容。CTMS 的路由、权限、数据和模拟交互仍由本仓库负责。
 
 ## 主题变量与复用
@@ -13,7 +15,9 @@
 
 [MainLayout.vue](../src/components/MainLayout.vue) 和 `shell.css` 提供真实路由外壳。品牌位于左侧栏顶部，64px 顶栏位于右侧。桌面侧栏展开 236px、收起 72px，769–991px 默认收起，768px 及以下使用 280px 抽屉。工作区与导航分别滚动，菜单来源于运行时权限。保留全院、项目上下文和折叠态子菜单。
 
-路由采用 Hash 模式，详情和编辑应保留项目、`view` 与记录参数。信息量大的详情、表单和设计器优先放在主内容区；确认、短表单和文件预览可以使用弹层。进入详情后应能返回原列表并保留适当的筛选状态；找不到记录或无权限时显示明确状态。
+页框左右内距在 992 px 及以上为 24 px，769–991 px 为 16 px，768 px 及以下为 12 px。主区保留自身的纵向滚动，宽表的横向滚动留在表格区。登录与激活共享 `ctms-auth-layout` 和 `AuthBrandPanel`。
+
+路由采用 Hash 模式，详情和编辑应保留项目、`view` 与记录参数。信息量大的详情、表单和设计器优先放在主内容区；确认、短表单和文件预览可以使用弹层。进入详情后应能返回原列表并保留适当的筛选状态；找不到记录、未知 Hash 或无权限时显示明确状态。权限拒绝仍由原守卫判断，外壳在可用目的地显示原因。
 
 ## 通用组件
 
@@ -26,5 +30,7 @@
 - [SignatureDialog.vue](../src/components/common/SignatureDialog.vue)：仅为前端模拟签署；调用方提供真实对应的操作含义和待签内容。它不提供真实身份认证、持久化或防篡改保障。
 
 ## 验证与参考
+
+根路径和相对 base 的生产构建都生成 `index.html` 与独立的 `styleguide.html`，两者共用主题入口。交互、构建及源码证据的计数口径见[最终逐项对照](ctms-element-plus-s4-coverage.json)。
 
 改动按风险运行 `npm run build` 和相关 `scripts/verify/` 检查；涉及交互、权限或草稿时在临时会话验证实际路径。当前 PC MVP 的已验证内容和后续范围见 [PC 验收总表](pc-ui-status.md)，详细记录与截图见 [迁移记录](ui-migration-inventory.md)。代表截图包括 [项目列表](ui-screenshots/project-list-1440.png)、[项目工作台](ui-screenshots/workbench-1440.png) 和 [参与者档案](ui-screenshots/subject-list-pc-1280-updated.png)。

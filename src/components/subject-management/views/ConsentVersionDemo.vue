@@ -1,4 +1,5 @@
 <script setup>
+import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import DemoScopeBadge from '../../common/DemoScopeBadge.vue'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -30,7 +31,16 @@ function reset() { keyword.value = ''; status.value = '' }
       <div class="ctms-surface consent-toolbar"><el-input v-model="keyword" clearable placeholder="搜索匿名参与者编号" aria-label="搜索匿名参与者编号" /><el-select v-model="status" clearable placeholder="查验状态" aria-label="查验状态"><el-option v-for="item in statuses" :key="item" :label="item" :value="item" /></el-select><el-button @click="reset">重置</el-button></div>
       <div class="ctms-surface consent-list">
         <el-empty v-if="!rows.length" :description="consentDemoRecords.some(item => item.projectId === projectId) ? '没有符合筛选条件的合成记录' : '当前项目暂无合成演示记录'" />
-        <table v-else class="consent-table"><thead><tr><th>项目</th><th>匿名参与者编号</th><th>最近已签版本</th><th>当前要求版本</th><th>查验状态</th><th>操作</th></tr></thead><tbody><tr v-for="item in rows" :key="item.id"><td>{{ currentProject?.shortName }}<br><small>{{ currentProject?.projectNo }}</small></td><td>{{ item.id }}</td><td>{{ item.signed }}</td><td>{{ item.required || '待核对' }}</td><td>{{ consentReviewStatus(item) }}</td><td><el-button link type="primary" :aria-label="`查看 ${item.id} 来源`" @click="open(item)">查看来源</el-button></td></tr></tbody></table>
+        <TableScrollRegion v-else label="知情同意版本查验记录">
+          <el-table data-ctms-table-id="consent-version-audit" :data="rows" row-key="id" size="small">
+            <el-table-column label="项目" min-width="190"><template #default>{{ currentProject?.shortName }} · {{ currentProject?.projectNo }}</template></el-table-column>
+            <el-table-column prop="id" label="匿名参与者编号" min-width="155" />
+            <el-table-column prop="signed" label="最近已签版本" width="125" />
+            <el-table-column label="当前要求版本" min-width="135"><template #default="{ row }">{{ row.required || '待核对' }}</template></el-table-column>
+            <el-table-column label="查验状态" min-width="120"><template #default="{ row }">{{ consentReviewStatus(row) }}</template></el-table-column>
+            <el-table-column label="操作" width="96"><template #default="{ row }"><el-button link type="primary" :aria-label="`查看 ${row.id} 来源`" @click="open(row)">查看来源</el-button></template></el-table-column>
+          </el-table>
+        </TableScrollRegion>
       </div>
     </template>
     <template v-else-if="current">
@@ -42,6 +52,13 @@ function reset() { keyword.value = ''; status.value = '' }
 </template>
 
 <style scoped>
-.consent-scroll { height: 100%; min-height: 0; overflow: auto; }.consent-toolbar { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; }.consent-toolbar :deep(.el-input),.consent-toolbar :deep(.el-select) { width: 220px; }.consent-list { overflow: auto; }.consent-table { border-collapse: collapse; width: 100%; text-align: left; font-size: 13px; }.consent-table th,.consent-table td { padding: 12px; border-bottom: 1px solid var(--ctms-border); vertical-align: top; }.consent-table th,.consent-table small { color: var(--ctms-text-2); }.consent-summary,.consent-source { padding: 18px; line-height: 1.6; overflow-wrap: anywhere; }.consent-summary h2,.consent-source h2 { font-size: 15px; margin: 0 0 10px; }.consent-summary p,.consent-source p { margin: 6px 0; }.consent-source strong { color: var(--ctms-text-2); font-size: 12px; }.consent-missing { color: var(--el-color-warning-dark-2); }
-@media (max-width: 767px) { .consent-toolbar :deep(.el-input),.consent-toolbar :deep(.el-select) { width: 100%; }.consent-table,.consent-table tbody,.consent-table tr,.consent-table td { display: block; }.consent-table thead { display: none; }.consent-table tr { padding: 12px 16px; border-bottom: 1px solid var(--ctms-border); }.consent-table td { padding: 4px 0; border: 0; overflow-wrap: anywhere; }.consent-table td:nth-child(1)::before { content: '项目：'; }.consent-table td:nth-child(2)::before { content: '匿名参与者编号：'; }.consent-table td:nth-child(3)::before { content: '最近已签版本：'; }.consent-table td:nth-child(4)::before { content: '当前要求版本：'; }.consent-table td:nth-child(5)::before { content: '查验状态：'; } }
+.consent-scroll { height: 100%; min-height: 0; overflow: auto; }
+.consent-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-4); }
+.consent-toolbar :deep(.el-input), .consent-toolbar :deep(.el-select) { width: min(100%, 220px); }
+.consent-list { min-width: 0; }
+.consent-summary, .consent-source { padding: var(--space-4); overflow-wrap: anywhere; }
+.consent-summary h2, .consent-source h2 { font-size: var(--ctms-fs-section-title); line-height: 24px; margin: 0 0 var(--space-2); }
+.consent-summary p, .consent-source p { margin: var(--space-2) 0; }
+.consent-source strong { color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); }
+.consent-missing { color: var(--ctms-warning); }
 </style>

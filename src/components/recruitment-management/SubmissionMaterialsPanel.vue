@@ -66,9 +66,9 @@ const shown = computed(() => sorted.value.slice(0, props.limit))
 .sm-panel { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .sm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .sm-head strong { font-size: 14px; color: #24242d; }
-.sm-sub { font-size: 12px; color: #898c95; }
-.sm-count { margin-left: auto; font-size: 12px; color: #898c95; }
-.sm-more { margin-top: 8px; font-size: 12px; color: #898c95; }
+.sm-sub { font-size: 12px; color: var(--ctms-text-2); }
+.sm-count { margin-left: auto; font-size: 12px; color: var(--ctms-text-2); }
+.sm-more { margin-top: 8px; font-size: 12px; color: var(--ctms-text-2); }
 @media (max-width: 767px) {
   .sm-head { flex-wrap: wrap; }
   .sm-sub { flex: 1 1 100%; order: 1; }

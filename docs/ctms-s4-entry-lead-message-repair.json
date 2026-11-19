@@ -1,0 +1,216 @@
+{
+  "preview": "http://127.0.0.1:5313/",
+  "assets": {
+    "js": "app-gu6G-RoQ.js",
+    "jsSha256": "4c602fca183f7910f6b0aa4cf321b7251f7c330f01f522aa2c8f3a62704412cb",
+    "sharedCss": "FormRenderer-bAGyKflg.css",
+    "sharedCssSha256": "9832eaaa8ffaef1d93a204d7f879da7909cea0eb48acafbcc654ab26eefbf34c",
+    "mainCss": "app-DETWPmmw.css"
+  },
+  "baseline": {
+    "preview": "http://127.0.0.1:5312/",
+    "desktopPromptWidth": 1408
+  },
+  "compiledDifference": "独立请求两版入口 JS 和 FormRenderer JS，归一引用名后分别相同；主 CSS 字节相同；共享 CSS 去除消息框限宽一条后字节相同。",
+  "scope": "系统管理员，001 合成记录。实际业务控件的 click 事件，打开查看并取消。未重命名或变更访视。",
+  "entries": [
+    {
+      "role": "系统管理员",
+      "kind": "重命名文件夹",
+      "width": 1440,
+      "hash": "#/workspace/1/document?view=files",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ],
+      "measurement": {
+        "width": 420,
+        "left": 510,
+        "right": 930,
+        "inner": 1440,
+        "root": 1440,
+        "max": "420px",
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "input": true
+      },
+      "returnState": {
+        "hash": "#/workspace/1/document?view=files",
+        "inner": 1440,
+        "root": 1440
+      },
+      "ok": true
+    },
+    {
+      "role": "系统管理员",
+      "kind": "批量登记完成",
+      "width": 1440,
+      "hash": "#/workspace/1/visit?view=schedule",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ],
+      "measurement": {
+        "width": 420,
+        "left": 510,
+        "right": 930,
+        "inner": 1440,
+        "root": 1440,
+        "max": "420px",
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "input": false
+      },
+      "returnState": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "inner": 1440,
+        "root": 1440
+      },
+      "ok": true
+    },
+    {
+      "role": "系统管理员",
+      "kind": "重命名文件夹",
+      "width": 390,
+      "hash": "#/workspace/1/document?view=files",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ],
+      "measurement": {
+        "width": 358,
+        "left": 16,
+        "right": 374,
+        "inner": 390,
+        "root": 390,
+        "max": "366px",
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "input": true
+      },
+      "returnState": {
+        "hash": "#/workspace/1/document?view=files",
+        "inner": 390,
+        "root": 390
+      },
+      "ok": true
+    },
+    {
+      "role": "系统管理员",
+      "kind": "批量登记完成",
+      "width": 390,
+      "hash": "#/workspace/1/visit?view=schedule",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ],
+      "measurement": {
+        "width": 358,
+        "left": 16,
+        "right": 374,
+        "inner": 390,
+        "root": 390,
+        "max": "366px",
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "input": false
+      },
+      "returnState": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "inner": 390,
+        "root": 390
+      },
+      "ok": true
+    },
+    {
+      "role": "系统管理员",
+      "kind": "重命名文件夹",
+      "width": 320,
+      "hash": "#/workspace/1/document?view=files",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ],
+      "measurement": {
+        "width": 288,
+        "left": 16,
+        "right": 304,
+        "inner": 320,
+        "root": 320,
+        "max": "296px",
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "input": true
+      },
+      "returnState": {
+        "hash": "#/workspace/1/document?view=files",
+        "inner": 320,
+        "root": 320
+      },
+      "ok": true
+    },
+    {
+      "role": "系统管理员",
+      "kind": "批量登记完成",
+      "width": 320,
+      "hash": "#/workspace/1/visit?view=schedule",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ],
+      "measurement": {
+        "width": 288,
+        "left": 16,
+        "right": 304,
+        "inner": 320,
+        "root": 320,
+        "max": "296px",
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "input": false
+      },
+      "returnState": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "inner": 320,
+        "root": 320
+      },
+      "ok": true
+    }
+  ]
+}

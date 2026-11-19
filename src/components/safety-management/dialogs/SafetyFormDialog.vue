@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { reactive, ref, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import {
@@ -47,8 +49,9 @@ async function submit() {
 </script>
 
 <template>
-  <section class="safety-form-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回事件台账</el-button><h1>{{ record ? '修改安全事件' : '新建安全事件' }}</h1></header>
+  <PageFrame kind="workspace" class="safety-form-page">
+    <PageHeader :title="record ? '修改安全事件' : '新建安全事件'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回事件台账</el-button></template></PageHeader>
+    <el-alert title="安全事件和流程状态均为前端模拟，不代表实际对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
     <el-form v-if="available" ref="formRef" :model="form" :rules="rules" label-width="100px" class="management-form">
       <div class="form-grid-2">
         <el-form-item label="事件类型" prop="eventType"><el-select v-model="form.eventType" style="width:100%"><el-option v-for="item in safetyTypeOptions" :key="item" :label="item" :value="item" /></el-select></el-form-item>
@@ -72,12 +75,11 @@ async function submit() {
     <div v-if="available" class="dialog-tip">当前为前端模拟，保存仅在本次会话生效，不会向真实系统上报。SAE/SUSAR 可来源于院内、院外或模拟 EDC 同步；DSUR 由申办方新增并上报研究者、机构、伦理等角色。</div>
     <div class="safety-form-actions"><el-button @click="emit('update:modelValue', false)">返回</el-button><el-button v-if="available" type="primary" @click="submit">保存</el-button></div>
     <el-empty v-if="!available" description="项目、角色或事件已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.safety-form-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.safety-form-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.safety-form-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .safety-form-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .safety-form-page { padding: 12px; } .safety-form-page :deep(.form-grid-2) { grid-template-columns: 1fr; } .safety-form-page :deep(.form-grid-2 .span-2) { grid-column: auto; } }
+@media (max-width: 767px) { .safety-form-page :deep(.form-grid-2) { grid-template-columns: 1fr; } .safety-form-page :deep(.form-grid-2 .span-2) { grid-column: auto; } }
 </style>

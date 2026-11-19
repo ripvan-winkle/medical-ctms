@@ -212,8 +212,8 @@ async function submit() {
   border-radius: 6px; background: #f0f6ff; color: #0066f2; font-size: 12px; line-height: 1.7;
 }
 .crd-intro .el-icon { margin-top: 3px; flex: 0 0 auto; }
-.crd-tip { margin-top: 5px; font-size: 11.5px; color: #898c95; line-height: 1.6; }
+.crd-tip { margin-top: 5px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .crd-upload { width: 100%; }
-.crd-upload .el-upload__tip { color: #898c95; line-height: 1.6; }
+.crd-upload .el-upload__tip { color: var(--ctms-text-2); line-height: 1.6; }
 @media (max-width: 767px) { .create-record-page > .el-form { padding: 12px; } }
 </style>

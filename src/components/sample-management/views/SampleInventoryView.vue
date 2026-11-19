@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed, reactive, ref, toRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -207,7 +209,8 @@ function exportLedger() {
 </script>
 
 <template>
-  <div v-show="!drawerVisible && !manualOpen && !importOpen && !opVisible" class="si-view">
+  <PageFrame v-show="!drawerVisible && !manualOpen && !importOpen && !opVisible" class="si-view">
+    <PageHeader title="样本库存" />
     <div class="si-card">
       <el-alert v-if="!validScope" title="当前项目不存在、编号不唯一或无权查看样本。" type="warning" :closable="false" show-icon />
       <template v-else>
@@ -283,9 +286,9 @@ function exportLedger() {
       </template>
     </div>
 
-  </div>
-    <section v-if="opVisible" class="sample-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button><h1>流转操作<template v-if="opAllowed"> · {{ opDef.label }} · {{ opSample.id }}</template></h1></header>
+  </PageFrame>
+    <PageFrame kind="workspace" v-if="opVisible" class="sample-detail-page">
+      <PageHeader :title="opAllowed ? `流转操作 · ${opDef.label} · ${opSample.id}` : '流转操作'"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader>
       <el-empty v-if="!opSample" description="样本不存在、编号不唯一、操作不可用或当前角色无权操作" />
       <el-alert v-if="opSample && !opAllowed" title="项目、角色或样本已变化，草稿已保留" type="warning" :closable="false" />
       <div v-show="opAllowed" v-if="opSample && opDef" class="sample-detail-card">
@@ -321,10 +324,10 @@ function exportLedger() {
         <el-button @click="closeDetail">取消</el-button>
         <el-button type="primary" :disabled="!opAllowed" @click="submitOp">确认{{ opAllowed ? opDef.label : '' }}</el-button>
       </div>
-    </section>
+    </PageFrame>
 
-    <section v-if="drawerVisible" class="sample-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button><h1>样本详情<template v-if="active"> · {{ active.id }}</template></h1></header>
+    <PageFrame kind="workspace" v-if="drawerVisible" class="sample-detail-page">
+      <PageHeader :title="active ? `样本详情 · ${active.id}` : '样本详情'"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader>
       <div v-if="active" class="sample-detail-card">
         <div class="si-detail-head">
           <div>
@@ -367,52 +370,53 @@ function exportLedger() {
         </el-alert>
       </div>
       <el-empty v-else description="样本不存在、所属项目不匹配或当前页面不可访问" />
-    </section>
+    </PageFrame>
 
     <SampleManualEntryDialog v-if="manualOpen && manualEditorMounted" :key="route.path" ref="manualEditor" :available="canEditInventory" :project-no="projectNo" :sites="siteOptions" :subject-options="subjectOptions" :existing-ids="existingIds" @close="closeDetail" @submit="onManualSubmit" />
-    <section v-else-if="manualOpen" class="sample-detail-page"><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button><el-empty description="当前项目无法确认或当前角色无权录入样本" /></section>
+    <PageFrame kind="workspace" v-else-if="manualOpen" class="sample-detail-page">
+    <PageHeader title="手工录入样本"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader><el-empty description="当前项目无法确认或当前角色无权录入样本" /></PageFrame>
     <SampleImportDialog v-if="importOpen && importEditorMounted" :key="route.path" ref="importEditor" :model-value="true" :available="canEditInventory" :sites="siteOptions" :subject-options="subjectOptions" :existing-ids="existingIds" @update:model-value="closeDetail" @submit="onImportSubmit" />
-    <section v-else-if="importOpen" class="sample-detail-page"><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button><el-empty description="当前项目无法确认或当前角色无权导入样本" /></section>
+    <PageFrame kind="workspace" v-else-if="importOpen" class="sample-detail-page">
+    <PageHeader title="导入样本"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader><el-empty description="当前项目无法确认或当前角色无权导入样本" /></PageFrame>
 </template>
 
 <style scoped>
-.sample-detail-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.sample-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.sample-detail-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .sample-detail-card { padding: 20px; background: #fff; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); }
 .sample-operation-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 0; }
 .sample-operation-actions :deep(.el-button + .el-button) { margin-left: 0; }
-@media (max-width: 767px) { .sample-detail-page, .sample-detail-card { padding: 12px; } .si-detail-head { flex-wrap: wrap; } }
+@media (max-width: 767px) { .sample-detail-card { padding: 12px; } .si-detail-head { flex-wrap: wrap; } }
 
-.si-view { height: 100%; min-height: 0; overflow: hidden; padding: 12px; }
+.si-view { height: 100%; min-height: 0; overflow: hidden; }
 .si-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
 .si-card > .el-alert, .si-toolbar { flex-shrink: 0; }
 .si-toolbar { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; flex-wrap: wrap; }
 .si-spacer { flex: 1; }
-.si-count { font-size: 11.5px; color: #898c95; }
+.si-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .si-table-region { flex: 1 1 0; min-height: 0; display: flex; }
 .si-table-region > .si-table { height: 100%; }
 .si-action-object { display: none; }
 .si-table :deep(.el-table__row) { cursor: pointer; }
-@media (max-width: 767px) { .si-action-object { display: block; font-size: 11px; color: var(--ctms-text-2); overflow-wrap: anywhere; } }
+@media (max-width: 767px) { .si-action-object { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); overflow-wrap: anywhere; } }
 
 .si-detail-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
-.si-detail-head strong { font-size: 15px; color: #24242d; }
-.si-detail-head span { display: block; font-size: 12px; color: #898c95; margin-top: 4px; }
-.si-kv { display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; font-size: 12.5px; margin: 14px 0; }
-.si-kv .k { color: #898c95; }
+.si-detail-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.si-detail-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 4px; }
+.si-kv { display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin: 14px 0; }
+.si-kv .k { color: var(--ctms-text-2); }
 .si-kv .v { color: #24242d; }
-.si-block-title { font-size: 12.5px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
+.si-block-title { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); font-weight: 600; color: #24242d; margin: 16px 0 10px; }
 .si-timeline { position: relative; padding-left: 18px; }
 .si-timeline:before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: #e6e6e7; }
 .si-tl-item { position: relative; padding-bottom: 14px; }
 .si-tl-dot { position: absolute; left: -17px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #0066f2; }
-.si-tl-body b { font-size: 12.5px; color: #24242d; }
-.si-tl-time { display: block; font-size: 11px; color: #898c95; margin-top: 2px; }
-.si-tl-place { display: block; font-size: 11px; color: #898c95; }
-.si-tl-note { display: block; font-size: 11.5px; color: #50505b; margin-top: 3px; background: #f7f7f8; padding: 4px 8px; border-radius: 0 4px 4px 0; border-left: 2px solid #cacdd3; }
+.si-tl-body b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.si-tl-time { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 2px; }
+.si-tl-place { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.si-tl-note { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; margin-top: 3px; background: #f7f7f8; padding: 4px 8px; border-radius: 0 4px 4px 0; border-left: 2px solid #cacdd3; }
 .si-note { margin-top: 16px; }
 .si-note span { font-size: 12px; line-height: 1.6; }
-.si-op-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 12px; border-bottom: 1px solid #e6e6e7; margin-bottom: 14px; font-size: 12.5px; color: #24242d; }
-.si-op-flow { color: #898c95; }
+.si-op-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 12px; border-bottom: 1px solid #e6e6e7; margin-bottom: 14px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.si-op-flow { color: var(--ctms-text-2); }
 .si-op-flow b { color: #0066f2; }
 </style>

@@ -6,7 +6,7 @@ const emit = defineEmits(['update:modelValue'])
 </script>
 
 <template>
-  <component :is="page ? 'section' : drawerComponent" :model-value="page ? undefined : modelValue" :title="page ? undefined : '安全事件详情'" :size="page ? undefined : '680px'" :class="{ 'subject-detail-page': page }" @close="emit('update:modelValue', false)">
+  <component :is="page ? 'section' : drawerComponent" :model-value="page ? undefined : modelValue" :title="page ? undefined : '安全事件详情'" :size="page ? undefined : '680px'" :class="{ 'oversight-detail-body': page }" @close="emit('update:modelValue', false)">
     <template v-if="record">
       <div class="detail-grid safety-detail-grid">
         <div><span>事件编号</span><b>{{record.eventNo}}</b></div><div><span>事件类型</span><b>{{record.eventType}}</b></div>
@@ -38,3 +38,13 @@ const emit = defineEmits(['update:modelValue'])
     </template>
   </component>
 </template>
+
+<style scoped>
+.oversight-detail-body { min-width: 0; }
+@media (max-width: 767px) {
+  .oversight-detail-body .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .oversight-detail-body .detail-grid > div { min-width: 0; grid-template-columns: 88px minmax(0, 1fr); border-right: 0; }
+  .oversight-detail-body .detail-grid > div.span-2 { grid-column: auto; }
+  .oversight-detail-body .detail-grid b { min-width: 0; overflow-wrap: anywhere; }
+}
+</style>

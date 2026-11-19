@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -81,7 +83,7 @@ function syncToTmf() {
 </script>
 
 <template>
-  <section v-show="!versionVisible && !detailVisible" id="documents" class="pm-content pm-block">
+  <PageFrame v-show="!versionVisible && !detailVisible" id="documents" class="pm-block">
     <PmSectionHeader title="立项资料管理" description="按项目类型维护资料清单，支持自定义目录、单文件与批量上传；立项批准后自动归档至文档库对应目录（TMF / 研究者文件夹），不再重复录入。">
       <template #actions>
         <el-button v-if="canViewChecklist" :icon="Setting" @click="emit('open-checklist')">资料清单模板</el-button>
@@ -95,6 +97,7 @@ function syncToTmf() {
         <span>当前项目</span>
         <el-select
           :model-value="projectNo"
+          class="document-current-project"
           filterable
           placeholder="请选择项目"
           style="width:320px; max-width:100%"
@@ -109,7 +112,7 @@ function syncToTmf() {
         </el-select>
       </div>
       <div><span>项目类型</span><strong>{{ current ? (current.subType || current.type) : '—' }}</strong></div>
-      <div><span>必需资料完整度</span><el-progress :percentage="completion" :stroke-width="8" style="width:190px" /></div>
+      <div><span>必需资料完整度</span><el-progress :percentage="completion" :stroke-width="8" style="width:190px"><span class="ctms-progress-value">{{ completion }}%</span></el-progress></div>
       <div><span>目录</span><strong>{{ dirCount }} 个 / 文件 {{ rows.length }} 项 · 必备 {{ requiredCount }} 项</strong></div>
       <div><span>文档库已关联</span><strong>{{ tmfLinkedCount }} / {{ tmfMappedCount }} 项{{ approved ? '' : '（立项阶段，暂不归档）' }}</strong></div>
     </div>
@@ -139,9 +142,11 @@ function syncToTmf() {
       </TableScrollRegion>
     </div>
 
-  </section>
-  <section v-if="detailVisible" class="document-version-page">
-    <header><el-button link type="primary" @click="closeVersions">← 返回立项资料</el-button><h1>资料详情 · {{ detailRow?.name || '立项资料' }}</h1></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="detailVisible" class="document-version-page">
+    <PageHeader :title="`资料详情 · ${detailRow?.name || '立项资料'}`">
+      <template #actions><el-button link type="primary" @click="closeVersions">返回立项资料</el-button></template>
+    </PageHeader>
     <template v-if="detailRow">
       <el-alert title="文件信息为模拟元数据，当前不提供真实文件预览或上传。" type="info" :closable="false" show-icon />
       <el-descriptions :column="1" border class="document-detail-fields">
@@ -157,9 +162,11 @@ function syncToTmf() {
       <div class="document-detail-actions"><el-button @click="openVersions(detailRow)">版本历史</el-button><el-button v-if="canEdit" type="primary" @click="emit('upload')">登记文件</el-button></div>
     </template>
     <el-empty v-else description="项目或资料不存在、编号不唯一或当前角色无权访问" />
-  </section>
-  <section v-if="versionVisible" class="document-version-page">
-    <header><el-button link type="primary" @click="closeVersions">← 返回立项资料</el-button><h1>版本历史 · {{ versionRow?.name || '立项资料' }}</h1></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="versionVisible" class="document-version-page">
+    <PageHeader :title="`版本历史 · ${versionRow?.name || '立项资料'}`">
+      <template #actions><el-button link type="primary" @click="closeVersions">返回立项资料</el-button></template>
+    </PageHeader>
     <VersionHistoryDialog v-if="versionRow"
       :key="`${projectNo}:${versionRow.key}`"
       page :model-value="true"
@@ -170,13 +177,12 @@ function syncToTmf() {
       @changed="onVersionChanged"
     />
     <el-empty v-else description="项目或资料不存在、编号不唯一或当前角色无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.document-version-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.document-version-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.document-current-project :deep(.el-select__selected-item) { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.document-version-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .document-detail-fields { margin-top: 16px; }
 .document-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-@media (max-width: 767px) { .document-version-page { padding: 12px; } }
 </style>

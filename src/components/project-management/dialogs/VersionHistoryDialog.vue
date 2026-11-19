@@ -215,12 +215,12 @@ function rollback(v) {
 </template>
 
 <style scoped>
-.vh-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 12.5px; color: #50505b; flex-wrap: wrap; }
+.vh-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; flex-wrap: wrap; }
 .vh-head .el-icon { color: #0066f2; }
 .vh-head b { color: #24242d; }
 .vh-cur { background: #f0faf3; color: #2f7d52; padding: 3px 9px; border-radius: 5px; }
-.vh-tip { font-size: 11.5px; color: #9aa1a8; }
-.vh-compare-bar { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12.5px; color: var(--el-text-color-regular); }
-.vh-upload { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f1f2; font-size: 12px; color: #898c95; }
+.vh-tip { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #9aa1a8; }
+.vh-compare-bar { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--el-text-color-regular); }
+.vh-upload { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f1f2; font-size: 12px; color: var(--ctms-text-2); }
 .vh-upload b { color: #24242d; }
 </style>

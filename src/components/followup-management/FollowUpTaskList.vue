@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -87,11 +90,14 @@ async function completeTask(row) {
   if (!valid() || !complete(row)) return ElMessage.warning('项目、角色或任务已变化，请重新确认')
   ElMessage.success('已模拟完成随访任务')
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, statusFilter })
 </script>
 
 <template>
   <div class="followup-task-root">
-  <div v-show="!addVisible" class="management-table-wrap followup-view">
+  <PageFrame v-show="!addVisible" class="management-table-wrap followup-view">
+    <PageHeader title="随访任务" />
     <el-alert v-if="!validScope || !allowed" title="当前项目无法唯一确认或无权访问随访任务。" type="warning" :closable="false" show-icon />
     <template v-else>
     <div class="fu-kpis">
@@ -106,17 +112,18 @@ async function completeTask(row) {
         <strong>{{ type }}随访</strong>
         <span>共 {{ source.length }} 条 · 参考日 2026-09-03</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
         <el-input
-          v-model="keyword"
+          v-model="tableFilterDraft.keyword"
           clearable
           placeholder="任务编号 / 筛选号 / 姓名 / 类别 / 执行人"
           class="management-search"
           :prefix-icon="Search"
         />
-        <el-select v-model="statusFilter" clearable placeholder="状态" class="management-select">
+        <el-select v-model="tableFilterDraft.statusFilter" clearable placeholder="状态" class="management-select">
           <el-option v-for="s in FOLLOW_UP_STATUS" :key="s" :label="s" :value="s" />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button v-if="canEdit" type="primary" :icon="Plus" @click="openAdd">{{ isUnplanned ? '新增计划外随访' : '新增计划内随访' }}</el-button>
         <!-- 列配置按钮由全局 TableColumnConfigurator 注入，避免在工具条下多出一行 -->
         <span data-ctms-tools-slot></span>
@@ -152,7 +159,7 @@ async function completeTask(row) {
           <span class="fu-action-context">{{ scope.row.taskNo }} · {{ scope.row.screenNo }}</span>
           <el-button type="primary" text
             v-if="canEdit && scope.row.status !== '已完成' && scope.row.status !== '已失访' && scope.row.status !== '已取消'"
-             
+
             :aria-label="`完成随访 ${scope.row.taskNo} ${scope.row.screenNo}`"
             @click="completeTask(scope.row)"
           >完成</el-button>
@@ -163,7 +170,7 @@ async function completeTask(row) {
     </TableScrollRegion>
     </template>
 
-  </div>
+  </PageFrame>
     <FollowUpTaskPage
       v-if="addVisible && addContext"
       ref="addForm"
@@ -185,12 +192,12 @@ async function completeTask(row) {
 .fu-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .fu-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 14px; }
 .fu-kpi.warn b { color: var(--ctms-warning); }
-.fu-kpi span { font-size: 11.5px; color: #898c95; }
+.fu-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .fu-kpi b { display: block; margin-top: 4px; font-size: 20px; color: #1f2d3d; }
-.fu-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.fu-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .fu-window { font-size: 12px; color: #50505b; white-space: nowrap; }
 .fu-owner { font-size: 12px; color: #3c4450; white-space: nowrap; }
-.fu-owner em { font-style: normal; color: #898c95; font-size: 11px; }
+.fu-owner em { font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .fu-overdue { margin-left: 4px; }
 .fu-done { color: #b4b7be; }
 .fu-action-context { display: none; }
@@ -198,7 +205,7 @@ async function completeTask(row) {
   .followup-view :deep(.followup-date-col.el-table-fixed-column--right) { position: static !important; }
 }
 @media (max-width: 767px) {
-  .fu-action-context { display: block; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+  .fu-action-context { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); white-space: normal; overflow-wrap: anywhere; }
   .followup-view :deep(.el-table__cell.el-table-fixed-column--left),
   .followup-view :deep(.el-table__cell.el-table-fixed-column--right) { position: static !important; }
   .fu-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }

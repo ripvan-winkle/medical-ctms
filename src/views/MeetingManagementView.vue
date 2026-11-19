@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
+import { useFilterDraft } from '../composables/useFilterDraft.js'
 import { meetingMenuItems as menuItems } from '../data/sidebarMenus.js'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -47,6 +50,7 @@ const menuGroups = computed(() => [{ label: '会议管理', items: visibleMenus.
 const keyword = ref('')
 const typeFilter = ref('')
 const statusFilter = ref('')
+const { draft: filterDraft, apply: applyFilters, sync: syncFilters } = useFilterDraft({ keyword, typeFilter, statusFilter })
 const createVisible = computed(() => route.query.detail === 'meeting-create')
 const createForm = ref(null)
 const createContext = shallowRef(null)
@@ -134,6 +138,7 @@ function resetFilters() {
   keyword.value = ''
   typeFilter.value = ''
   statusFilter.value = ''
+  syncFilters()
 }
 
 /** 导出当前筛选结果为 CSV */
@@ -160,25 +165,15 @@ function exportCsvFile() {
         @change="changeMenu"
       />
       <div class="project-secondary-content">
-        <div v-show="!detailVisible && !createVisible" class="meeting-page">
+        <PageFrame v-show="!detailVisible && !createVisible" class="meeting-page">
           <!-- 页头 -->
-          <div class="page-header">
-            <div class="header-left">
-              <div class="breadcrumb">
-                <span>项目中心</span>
-                <span class="sep">/</span>
-                <span>{{ currentProject?.shortName || currentProject?.projectName || '项目' }}</span>
-                <span class="sep">/</span>
-                <span class="current">会议管理</span>
-              </div>
-              <h2 class="page-title">会议管理</h2>
-              <p class="page-subtitle">所有会议的统一台账：会议类型、审批流、会议记录与纪要（启动会已迁移至此）</p>
-            </div>
-            <div class="header-actions">
-              <el-button @click="exportCsvFile"><el-icon><Download /></el-icon>导出</el-button>
-              <el-button v-if="canEditMeetings" type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新建会议</el-button>
-            </div>
-          </div>
+          <PageHeader title="会议管理">
+            <template #description>{{ currentProject?.shortName || currentProject?.projectName || '项目' }} · 会议台账、审批与纪要</template>
+            <template #actions>
+              <el-button :icon="Download" @click="exportCsvFile">导出</el-button>
+              <el-button v-if="canEditMeetings" type="primary" :icon="Plus" @click="openCreate">新建会议</el-button>
+            </template>
+          </PageHeader>
 
           <el-alert v-if="!projectScopeValid" title="当前项目不存在或项目编号尚未唯一确定，无法查看或创建会议。" type="warning" :closable="false" show-icon />
           <!-- KPI -->
@@ -199,14 +194,15 @@ function exportCsvFile() {
           <div class="table-section">
             <div class="section-header">
               <span class="section-title">会议台账</span>
-              <div class="filter-bar">
-                <el-input v-model="keyword" clearable placeholder="搜索会议名称 / 编号" :prefix-icon="Search" style="width:200px" />
-                <el-select v-model="typeFilter" clearable placeholder="会议类型" style="width:130px">
+              <div class="filter-bar ctms-filter-strip">
+                <el-input v-model="filterDraft.keyword" clearable placeholder="搜索会议名称 / 编号" :prefix-icon="Search" style="width:200px" />
+                <el-select v-model="filterDraft.typeFilter" clearable placeholder="会议类型" style="width:130px">
                   <el-option v-for="t in MEETING_TYPES" :key="t" :label="t" :value="t" />
                 </el-select>
-                <el-select v-model="statusFilter" clearable placeholder="状态" style="width:120px">
+                <el-select v-model="filterDraft.statusFilter" clearable placeholder="状态" style="width:120px">
                   <el-option v-for="s in MEETING_STATUS" :key="s" :label="s" :value="s" />
                 </el-select>
+                <el-button type="primary" @click="applyFilters">确定</el-button>
                 <el-button @click="resetFilters">重置</el-button>
               </div>
             </div>
@@ -254,12 +250,14 @@ function exportCsvFile() {
             启动会已从「启动管理 · 启动准备与启动会」迁移至本模块统一管理；
             启动准备页的「启动会」门槛会读取本台账的会议状态。会议记录支持批量上传，审批通过后方可召开与归档。
           </div>
-        </div>
-        <section v-if="detailVisible" class="meeting-detail-page">
-          <header><el-button link type="primary" @click="closeDetail">← 返回会议台账</el-button><h1>会议详情</h1></header>
+        </PageFrame>
+        <PageFrame v-if="detailVisible" kind="workspace" class="meeting-detail-page">
+          <PageHeader title="会议详情">
+            <template #actions><el-button link type="primary" @click="closeDetail">返回会议台账</el-button></template>
+          </PageHeader>
           <MeetingDetailDrawer v-if="active" :key="active.id" :meeting="active" :available="canUseMeetings" :editable="canEditMeetings" @close="closeDetail" />
           <el-empty v-else description="会议不存在、所属项目不匹配或当前页面不可访问" />
-        </section>
+        </PageFrame>
         <CreateRecordPage v-if="createVisible" :key="projectId" ref="createForm" :model-value="true" :available="createAllowed" title="新建会议" intro="会议创建后为「草稿」；在详情中发起审批，审批通过后可标记已召开、上传会议记录并归档。" :fields="createFields" :defaults="createDefaults" confirm-text="创建会议" @update:model-value="closeCreate" @save="saveMeeting" />
       </div>
     </div>
@@ -268,35 +266,7 @@ function exportCsvFile() {
 </template>
 
 <style scoped>
-.meeting-detail-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.meeting-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .meeting-detail-page { padding: 12px; } }
-
-.meeting-page {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px;
-  min-height: 100%;
-}
-
-/* 页头 */
-.page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px 24px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-}
-.header-left { display: flex; flex-direction: column; gap: 6px; }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0; color: var(--ctms-text-1); }
-.page-subtitle { font-size: 13px; color: #898C95; margin: 0; }
-.header-actions { display: flex; gap: 10px; align-items: center; }
+.meeting-detail-page { height: 100%; min-height: 0; overflow: auto; }
 
 /* KPI */
 .stats-grid {
@@ -311,7 +281,7 @@ function exportCsvFile() {
   display: flex;
   align-items: center;
   gap: 14px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--ctms-border);
 }
 .stat-icon {
   width: 44px; height: 44px; border-radius: 10px;
@@ -320,18 +290,18 @@ function exportCsvFile() {
 }
 .stat-icon.blue { background: #e2edfe; color: #0066f2; }
 .stat-icon.amber { background: #fbf4e2; color: #d69e00; }
-.stat-icon.green { background: #e6f1e4; color: #2a8018; }
+.stat-icon.green { background: #e6f1e4; color: var(--el-color-success); }
 .stat-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.stat-label { font-size: 12px; color: #898C95; }
-.stat-value { font-size: 22px; font-weight: 700; color: #24242d; }
-.stat-note { font-size: 11px; color: #b4b7be; }
+.stat-label { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
+.stat-value { font-size: var(--ctms-fs-page-title); line-height: 32px; font-weight: 600; color: var(--ctms-text-1); }
+.stat-note { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
 
 /* 台账 */
 .table-section {
   background: #fff;
   border-radius: 8px;
   padding: 16px 20px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--ctms-border);
 }
 .section-header {
   display: flex; align-items: center; justify-content: space-between;
@@ -340,7 +310,7 @@ function exportCsvFile() {
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
 .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .rec-none { color: #b4b7be; }
-.empty-tip { padding: 18px; text-align: center; color: #b4b7be; font-size: 12.5px; }
+.empty-tip { padding: 18px; text-align: center; color: #b4b7be; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 
 .meeting-note {
   padding: 10px 12px;
@@ -351,11 +321,6 @@ function exportCsvFile() {
   line-height: 1.7;
 }
 @media (max-width: 767px) {
-  .meeting-page { min-width: 0; padding: 12px; }
-  .page-header { flex-direction: column; gap: 14px; padding: 16px; }
-  .header-left { min-width: 0; }
-  .breadcrumb, .header-actions { flex-wrap: wrap; }
-  .header-actions :deep(.el-button + .el-button) { margin-left: 0; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .stat-card { min-width: 0; padding: 12px; gap: 8px; }
   .stat-icon { width: 36px; height: 36px; }

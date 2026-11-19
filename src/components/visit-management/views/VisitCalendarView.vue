@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref } from 'vue'
 import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
 import { useVisitManagement } from '../../../composables/useVisitManagement.js'
@@ -135,10 +137,10 @@ const weekDays = computed(() => calendarWeekdays(cells.value))
 </script>
 
 <template>
-  <div class="management-table-wrap visit-calendar-view">
+  <PageFrame class="management-table-wrap visit-calendar-view">
+    <PageHeader title="试验参与者访视日历" />
     <div class="project-table-toolbar visit-toolbar">
       <div class="project-table-toolbar-left">
-        <strong>试验参与者访视日历</strong>
         <span>{{ rangeText }} · {{ viewMode === 'month' ? '本月' : '本时段' }} {{ periodVisits.length }} 次访视</span>
       </div>
       <div class="project-table-toolbar-right wrap-actions">
@@ -267,7 +269,7 @@ const weekDays = computed(() => calendarWeekdays(cells.value))
 
 
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -285,14 +287,14 @@ const weekDays = computed(() => calendarWeekdays(cells.value))
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 12px; border-radius: 16px; cursor: pointer;
   background: #f7f7f8; border: 1px solid #e6e6e7;
-  font-size: 12.5px; color: #50505b; transition: all .15s;
+  font-size: var(--ctms-fs-aux); color: #50505b; transition: all .15s;
 }
 .vc-stage-chip:hover { border-color: #b8cdf5; }
 .vc-stage-chip.on { color: #1d64b8; font-weight: 600; border-color: #0066f2; background: #fff; }
 .vc-stage-chip i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
-.vc-stage-chip em { font-style: normal; font-size: 11.5px; color: #898c95; }
+.vc-stage-chip em { font-style: normal; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
 .vc-stage-chip.on em { color: #1d64b8; }
-.vc-stages-hint { margin-left: auto; font-size: 12px; color: #898c95; }
+.vc-stages-hint { margin-left: auto; font-size: 12px; color: var(--ctms-text-2); }
 
 /* ---------- 阶段泳道 ---------- */
 .vc-lanes { display: flex; flex-direction: column; gap: 1px; background: #e6e6e7; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
@@ -307,14 +309,14 @@ const weekDays = computed(() => calendarWeekdays(cells.value))
   background: #fff; padding: 8px 10px; border-left: 3px solid #0066f2;
   display: flex; flex-direction: column; gap: 2px; justify-content: center;
 }
-.vc-lane-label b { font-size: 12.5px; color: #24242d; }
-.vc-lane-label span { font-size: 11px; color: #898c95; }
+.vc-lane-label b { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #24242d; }
+.vc-lane-label span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vc-lane-cell {
   background: #fff; min-height: 78px; padding: 5px 6px;
   display: flex; flex-direction: column; gap: 3px;
 }
 .vc-lane-cell.today { background: #f0f7ff; }
-.vc-lane-date { font-size: 11px; color: #898c95; font-weight: 600; }
+.vc-lane-date { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); font-weight: 600; }
 
 /* ---------- 周 / 月视图 ---------- */
 .vc-grid {
@@ -339,13 +341,13 @@ const weekDays = computed(() => calendarWeekdays(cells.value))
   position: relative;
   display: flex; flex-direction: column; gap: 0;
   width: 100%; text-align: left;
-  padding: 3px 6px; border-radius: 3px; font-size: 11px; line-height: 1.35;
+  padding: 3px 6px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
   background: #f0f6ff; border: none; border-left: 3px solid #0066f2;
   cursor: pointer; transition: box-shadow .15s, transform .1s;
 }
 .vc-item:hover { box-shadow: 0 0 0 2px #b3d8ff; }
 .vc-item:active { transform: scale(0.98); }
-.vc-legend-hint { margin-left: auto; font-size: 11.5px; color: #898c95; }
+.vc-legend-hint { margin-left: auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vc-detail-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .vc-detail-head b { font-size: 14px; color: #24242d; }
 .vc-detail-desc :deep(.el-descriptions__label) { width: 92px; }
@@ -357,7 +359,7 @@ const weekDays = computed(() => calendarWeekdays(cells.value))
   position: absolute; right: 4px; top: 4px;
   width: 6px; height: 6px; border-radius: 50%;
 }
-.vc-more { align-self: flex-start; padding: 3px 4px; border: 0; background: transparent; font-size: 11px; color: var(--ctms-primary, #0066f2); cursor: pointer; }
+.vc-more { align-self: flex-start; padding: 3px 4px; border: 0; background: transparent; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-primary, #0066f2); cursor: pointer; }
 .vc-more:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
 .vc-legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7785; flex-wrap: wrap; }
 .vc-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-left: 10px; }

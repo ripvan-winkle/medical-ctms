@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, toRaw } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -81,7 +83,7 @@ function downloadSummary(row) {
 </script>
 
 <template>
-  <section v-show="!archiveVisible && !packageVisible" id="certificate" class="pm-content pm-block">
+  <PageFrame v-show="!archiveVisible && !packageVisible" id="certificate" class="pm-block">
     <PmSectionHeader title="立项批件管理" description="查看模拟批件摘要、资料包和归档记录；摘要不是正式批件。" />
     <div class="panel no-top-margin">
       <TableScrollRegion label="立项批件列表">
@@ -105,21 +107,23 @@ function downloadSummary(row) {
       </TableScrollRegion>
     </div>
 
-  </section>
-  <section v-if="packageVisible" class="certificate-archive-page">
-    <header><el-button link type="primary" @click="closeArchive">← 返回批件列表</el-button><h1>立项批件 · 资料包<template v-if="packageRow"> · {{ packageRow.approvalNo }}</template></h1></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="packageVisible" class="certificate-archive-page">
+    <PageHeader :title="packageRow ? `立项批件 · 资料包 · ${packageRow.approvalNo}` : '立项批件 · 资料包'">
+      <template #actions><el-button link type="primary" @click="closeArchive">返回批件列表</el-button></template>
+    </PageHeader>
     <CertificatePackageDialog v-if="packageRow" :certificate="packageRow" :documents="packageDocs" />
     <el-empty v-else description="批件或项目不存在、编号不唯一或当前角色无权访问" />
-  </section>
-  <section v-if="archiveVisible" class="certificate-archive-page">
-    <header><el-button link type="primary" @click="closeArchive">← 返回批件列表</el-button><h1>立项批件 · 归档记录</h1></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="archiveVisible" class="certificate-archive-page">
+    <PageHeader title="立项批件 · 归档记录">
+      <template #actions><el-button link type="primary" @click="closeArchive">返回批件列表</el-button></template>
+    </PageHeader>
     <CertificateArchiveDialog v-if="archiveRow" :certificate="archiveRow" :documents="archiveDocuments" @open-package="goPackage" />
     <el-empty v-else description="批件或项目不存在、编号不唯一或当前角色无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.certificate-archive-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.certificate-archive-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .certificate-archive-page { padding: 12px; } }
+.certificate-archive-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 </style>

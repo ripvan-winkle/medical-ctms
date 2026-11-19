@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch, nextTick, onMounted, onBeforeUnmount, onActivated, onDeactivated } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -229,11 +231,14 @@ function title() { return previewMode.value ? '预览报表' : '设计报表' }
 </script>
 
 <template>
-  <section class="rd-page">
-    <header class="rd-page-head">
-      <div><el-button link type="primary" @click="close">← 返回统计报表</el-button><h1>{{ title() }}</h1></div>
-      <div class="rd-foot"><el-button @click="close">取消</el-button><el-button type="primary" @click="save">保存并应用</el-button></div>
-    </header>
+  <PageFrame kind="workspace" class="rd-page">
+    <PageHeader :title="title()">
+      <template #actions>
+        <el-button link type="primary" @click="close">返回统计报表</el-button>
+        <el-button @click="close">取消</el-button>
+        <el-button type="primary" @click="save">保存并应用</el-button>
+      </template>
+    </PageHeader>
     <div class="rd-root">
       <!-- 左：图表类型 + 数据源 -->
       <aside class="rd-left">
@@ -391,20 +396,17 @@ function title() { return previewMode.value ? '预览报表' : '设计报表' }
       </aside>
     </div>
 
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.rd-page { padding: 20px; min-width: 0; background: var(--ctms-page-bg); }
-.rd-page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.rd-page-head h1 { margin: 8px 0 0; font-size: 24px; color: var(--ctms-text-1); }
+.rd-page { min-width: 0; }
 .rd-root { display: flex; gap: 14px; min-height: 460px; height: calc(100vh - 200px); }
 @media (max-width: 1100px) {
   .rd-root { height: auto; min-height: 0; flex-direction: column; }
   .rd-left, .rd-right { width: 100% !important; max-height: 320px; }
   .rd-canvas { min-height: 400px; }
 }
-@media (max-width: 600px) { .rd-page { padding: 12px; } .rd-page-head { align-items: flex-start; flex-wrap: wrap; } }
 .rd-left, .rd-right {
   width: 268px; flex: none; border: 1px solid #e6e6e7; border-radius: 6px;
   padding: 12px; overflow: auto; background: #f7f7f8;
@@ -415,7 +417,7 @@ function title() { return previewMode.value ? '预览报表' : '设计报表' }
 
 /* 图表类型 */
 .rd-group { margin-bottom: 8px; }
-.rd-group-name { font-size: 11px; color: #898c95; margin: 2px 0 5px; }
+.rd-group-name { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin: 2px 0 5px; }
 .rd-types { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .rd-type {
   display: flex; align-items: center; gap: 6px;
@@ -436,13 +438,13 @@ function title() { return previewMode.value ? '预览报表' : '设计报表' }
 .rd-src { border: 1px solid #e6e6e7; border-radius: 6px; padding: 8px 10px; background: #fff; }
 .rd-src.on { border-color: #5B8FF9; box-shadow: 0 0 0 1px #5B8FF9 inset; }
 .rd-src-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.rd-src-name { font-size: 12.5px; font-weight: 600; color: #24242d; }
-.rd-src-desc { font-size: 11.5px; color: #898c95; margin: 2px 0 5px; }
+.rd-src-name { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); font-weight: 600; color: #24242d; }
+.rd-src-desc { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin: 2px 0 5px; }
 .rd-src-kinds { display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* 画布 */
 .rd-canvas-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.rd-hint { font-size: 12px; color: #898c95; }
+.rd-hint { font-size: 12px; color: var(--ctms-text-2); }
 .rd-ops { display: flex; gap: 8px; }
 .rd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .rd-blk {
@@ -457,20 +459,20 @@ function title() { return previewMode.value ? '预览报表' : '设计报表' }
 .rd-blk-head b { font-size: 13px; color: #24242d; }
 .rd-select-block { padding: 0; border: 0; background: transparent; color: #24242d; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
 .rd-drag { color: #b4b7bd; cursor: grab; }
-.rd-blk-type { font-size: 11px; color: #898c95; }
+.rd-blk-type { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .rd-blk-ops { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .rd-blk-ops [aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
-.rd-empty { padding: 60px 20px; text-align: center; color: #898c95; font-size: 12.5px; line-height: 1.9; }
+.rd-empty { padding: 60px 20px; text-align: center; color: var(--ctms-text-2); font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .rd-empty-title { font-size: 14px; font-weight: 600; color: #50505b; margin-bottom: 4px; }
 .rd-empty-side { padding: 30px 0; }
 
 /* 属性 */
 .rd-field { margin-bottom: 14px; }
 .rd-field label { display: block; font-size: 12px; color: #50505b; margin-bottom: 5px; }
-.rd-warn { font-size: 11.5px; color: #e86452; margin-top: 5px; }
+.rd-warn { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #e86452; margin-top: 5px; }
 .rd-right-preview { background: #fff; }
 .rd-meta { display: flex; flex-direction: column; gap: 6px; }
-.rd-meta div { display: flex; justify-content: space-between; font-size: 12.5px; color: #50505b; }
+.rd-meta div { display: flex; justify-content: space-between; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
 .rd-meta b { color: #24242d; }
 .rd-notes { margin: 0; padding-left: 16px; font-size: 12px; color: #50505b; line-height: 1.9; }
 .rd-foot { display: flex; gap: 8px; }

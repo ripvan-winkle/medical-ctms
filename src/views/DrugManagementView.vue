@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { drugMenuItems as menuItems } from '../data/sidebarMenus.js'
 import { computed, ref, watch } from 'vue'
 import { useInitialView } from '../composables/useInitialView.js'
@@ -99,9 +101,13 @@ function changeMenu(key) {
         <el-empty v-if="!menuAccessible" description="当前角色无权访问此页面" />
         <div v-if="openedMenu === activeMenu && hasOpenedProject" v-show="menuAccessible" :inert="!menuAccessible || undefined" class="ctms-view-content">
         <div v-show="validProject && !detailOpen && !strategyVisible" :inert="!validProject || undefined" class="ctms-view-content">
-        <div v-if="activeMenu === 'overview'" class="strategy-launch"><el-button @click="openStrategy">查看合成策略来源</el-button><span>合成样例 · 只读</span></div>
+        <PageFrame v-show="activeMenu === 'overview'" class="drug-overview-frame">
+          <PageHeader title="药品总览">
+            <template #actions><el-button @click="openStrategy">查看合成策略来源</el-button><span class="strategy-note">合成样例 · 只读</span></template>
+          </PageHeader>
+          <KeepAlive :max="1"><DrugDisplayTable v-if="activeMenu === 'overview'" :key="String(route.params.projectId)" class="drug-overview-panel" @view-detail="showDetail" /></KeepAlive>
+        </PageFrame>
         <KeepAlive :max="1"><DrugInventoryView v-if="activeMenu === 'inventory'" :key="String(route.params.projectId)" :project-valid="validProject" :retained-project-no="retainedProjectNo" @view-detail="showDetail" /></KeepAlive>
-        <KeepAlive :max="1"><DrugDisplayTable v-if="activeMenu === 'overview'" :key="String(route.params.projectId)" class="drug-overview-panel" @view-detail="showDetail" /></KeepAlive>
 
         <DrugPackagingSpecView v-if="activeMenu === 'packaging'" />
         <DrugBlindingView v-else-if="activeMenu === 'blinding'" />
@@ -130,11 +136,13 @@ function changeMenu(key) {
         </div>
         </div>
         <StrategySourcesDemo v-if="validProject && strategyVisible && activeMenu === 'overview'" :project-no="projectNo" />
-        <section v-if="validProject && detailOpen" class="subject-detail-container">
-          <el-button link type="primary" @click="closeDetail">← 返回</el-button>
+        <PageFrame v-if="validProject && detailOpen" kind="workspace" class="drug-overview-frame">
+          <PageHeader title="药品全流程记录">
+            <template #actions><el-button link type="primary" @click="closeDetail">← 返回</el-button></template>
+          </PageHeader>
           <DrugDetailDrawer v-if="detailDrug" page :drug="detailDrug" />
           <el-empty v-else description="药品批次不存在、编号不唯一或当前页面不可访问" />
-        </section>
+        </PageFrame>
         </div>
         <el-empty v-if="menuAccessible && !validProject" :description="hasOpenedProject && editingDrug ? '项目上下文已变化，草稿已保留；请恢复原项目后继续' : '当前项目不存在、项目编号已变更或无法唯一确认，无法查看药品数据'" />
       </div>
@@ -144,7 +152,8 @@ function changeMenu(key) {
 </template>
 
 <style scoped>
-.drug-overview-panel { min-height: 100%; }
+.drug-overview-frame { height: 100%; overflow: auto; }
+.drug-overview-panel { flex: 1 0 270px; min-height: 0; }
 .drug-dict-hint { display: flex; align-items: center; justify-content: center; min-height: 400px; }
-.strategy-launch{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}.strategy-launch span{font-size:12px;color:var(--ctms-text-2)}
+.strategy-note { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
 </style>

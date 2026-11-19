@@ -1,0 +1,14 @@
+{
+  "preview": "http://127.0.0.1:5312/",
+  "assets": {"js":"app-BN6ygLgD.js","jsSha256":"6807a94bc37a40e4795a4857dc805050dbd80581791aa3bf878f3fc77bbfc39a","css":"app-DETWPmmw.css","cssSha256":"64534266b174c54f6a5c757f983668eb3b9b03f47e3f6771e11fdd463454f67f"},
+  "scope": "Lead 用 Ego Lite 正常登录系统管理员，分别测首开、取消回程和再开。所有操作使用合成配置，未保存阈值。",
+  "entries": [
+    {"id":"workspace-recruitment.overlay.91196b2e286f","role":"系统管理员","hash":"#/workspace/1/recruitment?view=criteria","widths":[1440,390],"actions":["匹配阈值 40 ~ 80","取消","匹配阈值 40 ~ 80","取消"],"first":[40,80],"reopened":[40,80],"rootMatches":true,"returned":true},
+    {"id":"hospital-recruitment.overlay.91196b2e286f","role":"系统管理员","hash":"#/recruitment?view=criteria","widths":[1440,390],"actions":["匹配阈值 40 ~ 80","取消","匹配阈值 40 ~ 80","取消"],"first":[40,80],"reopened":[40,80],"rootMatches":true,"returned":true}
+  ],
+  "guards": [
+    {"scope":"001 · 390 px","condition":"下界临时改为 41，尝试导航到 003 后选择继续填写","observed":"出现未保存提示，路由留在 001 的纳排标准，保留下界 41 与上界 80。"},
+    {"scope":"001 · 390 px","condition":"阈值打开时用实际条件组选择器的事件做受控上下文变更，从晚期实体瘤基础预筛组切到肺癌候选患者实时组","observed":"对话框及保存入口停止显示，出现项目、角色或条件组已变化提示。切回原组恢复对话框，显示 40／80，再取消。"}
+  ],
+  "screenshot": "ui-screenshots/ep-s4-threshold-owner-390.png"
+}

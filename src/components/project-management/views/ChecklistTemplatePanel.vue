@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
  * 资料清单模板（独立菜单页）
@@ -141,20 +143,16 @@ async function doCopy() {
 </script>
 
 <template>
-  <div class="startup-page">
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb"><span>项目管理</span><span class="sep">/</span><span class="current">资料清单模板</span></span>
-        <h2>资料清单模板</h2>
-        <p class="page-desc">按项目类型维护目录与文件清单 · 保存后对新建的该类型项目生效</p>
-      </div>
-      <div v-if="canEdit" class="page-actions">
+  <PageFrame>
+    <PageHeader title="资料清单模板">
+      <template #description>按项目类型维护目录与文件清单，保存后对新建的该类型项目生效。</template>
+      <template v-if="canEdit" #actions>
         <el-button :icon="Refresh" :disabled="!dirty || !editable" @click="reset">还原</el-button>
         <el-button type="primary" :icon="Check" :disabled="!dirty || !editable" @click="save">保存</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
-    <div class="ct-bar">
+    <div class="ct-bar ctms-surface">
       <span class="ct-label">项目类型</span>
       <el-select :model-value="type" style="width:210px" @change="changeType">
         <el-option v-for="t in projectTypeOptions" :key="t.value" :label="t.label" :value="t.value" />
@@ -237,25 +235,17 @@ async function doCopy() {
         <el-button type="primary" :disabled="!editable || !copySourceValid" @click="doCopy">复制</el-button>
       </template>
     </el-dialog>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.startup-page { display: flex; flex-direction: column; gap: 14px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
-.ct-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; border-radius: 8px; padding: 14px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.ct-label { font-size: 12.5px; color: #898C95; }
-.ct-stat { font-size: 12px; color: #50505b; background: #f1f1f2; padding: 4px 10px; border-radius: 5px; }
-.ct-tip { font-size: 12px; color: #898c95; padding: 0 4px; }
-.file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.ct-bar { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-4); }
+.ct-label { color: var(--ctms-text-2); }
+.ct-stat { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); background: var(--ctms-fill); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); }
+.ct-tip { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
+.file-section { min-width: 0; padding: var(--space-4); }
 .ct-copy { display: flex; flex-direction: column; gap: 12px; }
-.ct-copy > div { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #50505b; }
+.ct-copy > div { display: flex; align-items: center; gap: 10px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; }
 .ct-copy > div > span:first-child { width: 80px; }
 .ct-copy-select { width: 220px; max-width: 100%; min-width: 0; }
 @media (max-width: 767px) { .ct-copy > div:not(.ct-copy-tip) { align-items: stretch; flex-direction: column; } .ct-copy-select { width: 100%; } }

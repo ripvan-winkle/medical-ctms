@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch, onMounted, onBeforeUnmount, onActivated, onDeactivated } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -397,8 +399,10 @@ function onDesignerSave() {
 
 <template>
     <!-- 新建流程 -->
-    <section v-if="createVisible" class="workflow-create-page">
-      <header><el-button link type="primary" :disabled="creatingProcess" @click="closeCreate">← 返回流程配置</el-button><h1>新建流程</h1></header>
+    <PageFrame v-if="createVisible" kind="workspace" class="workflow-create-page">
+      <PageHeader title="新建流程">
+        <template #actions><el-button link type="primary" :disabled="creatingProcess" @click="closeCreate">返回流程配置</el-button></template>
+      </PageHeader>
       <template v-if="createAvailable">
       <div class="wf-dlg-intro">
         <el-icon><QuestionFilled /></el-icon>
@@ -450,9 +454,9 @@ function onDesignerSave() {
       </div>
       </template>
       <el-empty v-else description="当前角色无权维护流程；已有草稿会保留，恢复原角色后可继续。" />
-    </section>
+    </PageFrame>
 
-  <section v-show="!createVisible" id="workflow" class="pm-content pm-block wf-section">
+  <PageFrame v-show="!createVisible" id="workflow" class="pm-block wf-section">
     <div class="wf-head">
       <div>
         <h3>流程配置 <el-tag size="small" effect="plain" type="success">Flowable 7.0.x+</el-tag></h3>
@@ -495,22 +499,24 @@ function onDesignerSave() {
             <el-option label="已挂起" value="suspended" />
           </el-select>
         </div>
-        <button
+        <el-button
           v-for="d in filteredDefs"
           :key="d.id"
+          text
           class="wf-def-item"
           :class="{ active: d.id === activeId, suspended: d.suspended }"
+          :aria-pressed="d.id === activeId"
           @click="selectDefinition(d.id)"
         >
-          <div class="wf-def-main">
+          <span class="wf-def-main">
             <b>{{ d.name }}</b>
             <span class="wf-def-key">{{ d.key }} · v{{ d.version }}</span>
-          </div>
-          <div class="wf-def-tags">
+          </span>
+          <span class="wf-def-tags">
             <el-tag v-if="d.latest" size="small" effect="plain" type="success">最新</el-tag>
             <el-tag v-if="d.suspended" size="small" effect="plain" type="info">已挂起</el-tag>
-          </div>
-        </button>
+          </span>
+        </el-button>
       </div>
 
       <!-- 右侧详情 -->
@@ -649,7 +655,7 @@ function onDesignerSave() {
           <el-input :model-value="activeDef ? `${activeDef.key} v${activeDef.version}` : ''" disabled />
         </el-form-item>
         <el-form-item label="发布说明">
-          <span style="font-size:12.5px;color:#50505b">{{ activeDef?.publishComment || '—' }}</span>
+          <span style="font-size:var(--ctms-fs-body);line-height:var(--ctms-lh-body);color:var(--ctms-text-2)">{{ activeDef?.publishComment || '—' }}</span>
         </el-form-item>
         <el-form-item label="审批结论">
           <el-radio-group v-model="approveForm.decision">
@@ -674,7 +680,7 @@ function onDesignerSave() {
           <el-select v-model="approveSettingsForm.approvers" multiple filterable allow-create default-first-option placeholder="选择或输入审批人" style="width:100%">
             <el-option v-for="u in approverOptions" :key="u" :label="u" :value="u" />
           </el-select>
-          <div style="font-size:12px;color:#898c95;margin-top:6px;line-height:1.6">
+          <div style="font-size:12px;color:var(--ctms-text-2);margin-top:6px;line-height:1.6">
             流程配置发布需经这些审批人通过后才生效；配置多位时会签。清空则无法提交发布。
           </div>
         </el-form-item>
@@ -684,27 +690,26 @@ function onDesignerSave() {
         <el-button type="primary" @click="saveApproveSettings">保存</el-button>
       </template>
     </el-dialog>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.workflow-create-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.workflow-create-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.workflow-create-page { height: 100%; min-height: 0; overflow: auto; }
 .workflow-create-page > .el-form { max-width: 960px; }
 .workflow-create-actions { display: flex; gap: 8px; }
-@media (max-width: 767px) { .workflow-create-page { padding: 12px; } .workflow-create-page .wf-form-row { display: block; } }
+@media (max-width: 767px) { .workflow-create-page .wf-form-row { display: block; } }
 .wf-sop { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
 .wf-sop-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
 .wf-sop-head strong { font-size: 13px; color: #24242d; }
-.wf-sop-head span { font-size: 11.5px; color: #898c95; }
+.wf-sop-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .wf-sop-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 11px; background: #f7f7f8; border-radius: 6px; }
-.wf-sop-row-main b { display: block; font-size: 12.5px; color: #24242d; }
-.wf-sop-row-main span { display: block; margin-top: 3px; font-size: 11.5px; color: #898c95; line-height: 1.6; }
+.wf-sop-row-main b { display: block; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.wf-sop-row-main span { display: block; margin-top: 3px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .wf-sop-row-main em { font-style: normal; color: #d69e00; font-weight: 600; }
 .wf-section { display: flex; flex-direction: column; gap: 14px; }
 .wf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .wf-head h3 { margin: 0 0 4px; font-size: 16px; color: #24242d; display: flex; align-items: center; gap: 8px; }
-.wf-head p { margin: 0; font-size: 12.5px; color: #898c95; }
+.wf-head p { margin: 0; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--ctms-text-2); }
 .wf-head-actions { display: flex; gap: 8px; }
 
 .wf-layout { display: grid; grid-template-columns: 300px 1fr; gap: 14px; align-items: start; }
@@ -712,24 +717,24 @@ function onDesignerSave() {
 .wf-defs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #e6e6e7; }
 .wf-defs-head strong { font-size: 13px; color: #24242d; }
 .wf-def-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
-  padding: 10px 12px; border: 0; border-bottom: 1px solid #f1f1f2; background: #fff;
-  text-align: left; cursor: pointer;
+  width: 100%; min-height: var(--ctms-control-h); height: auto; padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: normal;
 }
-.wf-def-item:hover { background: #f7f7f8; }
-.wf-def-item.active { background: #f0f6ff; box-shadow: inset 3px 0 0 #0066f2; }
-.wf-def-item.suspended .wf-def-main b { color: #898c95; }
+.wf-def-item + .wf-def-item { margin-left: 0; }
+.wf-def-item :deep(> span) { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.wf-def-item.active { background: var(--ctms-primary-light); box-shadow: inset 3px 0 0 var(--ctms-primary); }
+.wf-def-item.suspended .wf-def-main b { color: var(--ctms-text-2); }
 .wf-def-main { min-width: 0; }
-.wf-def-main b { display: block; font-size: 12.5px; color: #24242d; line-height: 1.4; }
-.wf-def-key { display: block; font-size: 10.5px; color: #898c95; margin-top: 3px; font-family: Menlo, Consolas, monospace; }
+.wf-def-main b { display: block; font-size: var(--ctms-fs-body); color: #24242d; line-height: var(--ctms-lh-body); }
+.wf-def-key { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 3px; font-family: Menlo, Consolas, monospace; }
 .wf-def-tags { display: flex; flex-direction: column; gap: 3px; flex: 0 0 auto; }
 
 .wf-detail { background: #fff; border: 1px solid #e6e6e7; border-radius: 8px; padding: 14px 16px; min-width: 0; }
 .wf-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
 .wf-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px 16px; flex: 1; min-width: 0; }
-.wf-meta-grid span { display: block; font-size: 11px; color: #898c95; }
-.wf-meta-grid b { display: block; font-size: 12.5px; color: #24242d; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; }
-.wf-mono { font-family: Menlo, Consolas, monospace; font-size: 11.5px !important; color: #5b3fd0 !important; }
+.wf-meta-grid span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.wf-meta-grid b { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #24242d; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; }
+.wf-mono { font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux) !important; line-height: var(--ctms-lh-aux); color: #5b3fd0 !important; }
 .wf-meta-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 
 .wf-tabs { margin-top: 6px; }
@@ -739,7 +744,7 @@ function onDesignerSave() {
   border-radius: 6px; background: #f0f6ff; color: #0066f2; font-size: 12px; line-height: 1.7;
 }
 .wf-tip .el-icon { margin-top: 3px; flex: 0 0 auto; }
-.wf-tip code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+.wf-tip code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 .wf-form-row { display: flex; gap: 12px; }
 .wf-form-row .el-form-item { flex: 1; min-width: 0; }
@@ -747,7 +752,7 @@ function onDesignerSave() {
 /* 节点配置：业务化表述 */
 .wf-node-bar {
   display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 10px; font-size: 12px; color: #898c95;
+  margin-bottom: 10px; font-size: 12px; color: var(--ctms-text-2);
 }
 .wf-dlg-intro {
   display: flex; gap: 8px; padding: 10px 12px; margin-bottom: 14px;
@@ -756,13 +761,14 @@ function onDesignerSave() {
 .wf-dlg-intro .el-icon { margin-top: 3px; flex: 0 0 auto; }
 .wf-tech {
   margin-left: 6px; padding: 1px 6px; border-radius: 3px;
-  background: #f1f1f2; color: #9aa2aa; font-size: 10.5px; font-weight: 400;
+  background: #f1f1f2; color: #9aa2aa; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400;
   font-family: Menlo, Consolas, monospace; text-transform: none;
 }
-.wf-field-hint { margin-top: 5px; font-size: 11.5px; color: #898c95; line-height: 1.65; }
+.wf-field-hint { margin-top: 5px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .wf-field-hint code {
   background: #f4f6fa; padding: 1px 5px; border-radius: 3px;
-  font-size: 11px; color: #5b3fd0; font-family: Menlo, Consolas, monospace;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux); color: #5b3fd0; font-family: Menlo, Consolas, monospace;
 }
 .wf-expr {
   padding: 7px 10px; border-radius: 5px;
@@ -777,10 +783,10 @@ function onDesignerSave() {
 
 .wf-bpmn-note { display: flex; gap: 8px; padding: 10px 12px; margin-bottom: 12px; border-radius: 6px; background: #e6f1e4; color: #0d7a54; font-size: 12px; line-height: 1.7; }
 .wf-bpmn-note .el-icon { margin-top: 3px; flex: 0 0 auto; }
-.wf-bpmn-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+.wf-bpmn-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .wf-xml {
   margin: 0; padding: 14px; border-radius: 6px; background: #1f2430; color: #c8d0dc;
-  font-family: Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.75;
+  font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
   max-height: calc(100vh - 260px); overflow: auto; white-space: pre;
 }
 .wf-xml:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }

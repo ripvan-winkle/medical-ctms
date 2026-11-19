@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useVisitManagement } from '../../../composables/useVisitManagement.js'
@@ -110,8 +112,8 @@ function save() {
 }
 </script>
 <template>
-  <section class="drug-issue-page">
-    <header><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回列表</el-button><h1>药品发放</h1></header>
+  <PageFrame kind="workspace" class="drug-issue-page">
+    <PageHeader title="药品发放"><template #actions><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回列表</el-button></template></PageHeader>
     <el-alert v-if="!contextAllowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="contextAllowed">
     <div class="drug-pick">
@@ -198,21 +200,20 @@ function save() {
       <el-button @click="$emit('update:modelValue', false)">取消</el-button>
       <el-button type="primary" :disabled="!contextAllowed" @click="save">确认发放</el-button>
     </footer>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.drug-issue-page { min-width: 0; height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.drug-issue-page h1 { margin: 8px 0 20px; font-size: 24px; }
+.drug-issue-page { min-width: 0; height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .drug-issue-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .drug-issue-page { padding: 12px; } .issue-form :deep(.el-form-item) { display: block; } .issue-form :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .issue-form :deep(.el-form-item__content) { margin-left: 0 !important; } }
+@media (max-width: 767px) { .issue-form :deep(.el-form-item) { display: block; } .issue-form :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .issue-form :deep(.el-form-item__content) { margin-left: 0 !important; } }
 .issue-code-tip { margin: 4px 0 10px; }
 .issue-project { margin: 8px 0; color: var(--ctms-text-2); font-size: 12px; line-height: 1.5; }
 .issue-form { margin-top: 4px; }
 .code-auto { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .code-auto-tags { flex: 1; min-width: 200px; display: flex; flex-wrap: wrap; gap: 4px; }
 .code-tag { margin: 0; }
-.code-hint { font-size: 11.5px; color: #898c95; margin-top: 4px; }
+.code-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 4px; }
 .code-hint b { color: #0066f2; }
 .df-dash { color: var(--ctms-text-4); font-size: 12px; }
 </style>

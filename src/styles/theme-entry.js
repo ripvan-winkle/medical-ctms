@@ -1,0 +1,6 @@
+import 'element-plus/dist/index.css'
+import './ui-contract/tokens.css'
+import './global.css'
+import './ctms-theme.css'
+import './shell.css'
+import './ui-contract/components.css'

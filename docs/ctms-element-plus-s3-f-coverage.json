@@ -1,0 +1,248 @@
+{
+  "baselineCount": 9,
+  "currentCount": 10,
+  "rows": [
+    {
+      "baselineId": "activate.route.default",
+      "currentId": "activate.route.default",
+      "route": "/activate",
+      "roleScope": [
+        "登录前"
+      ],
+      "title": "账号激活链接",
+      "kind": "route",
+      "entry": "账号激活链接",
+      "state": "账号激活链接",
+      "source": "src/views/ActivateView.vue",
+      "classification": "路由或菜单入口",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "保留 S0 原范围证据，S3-F 待独立复验"
+    },
+    {
+      "baselineId": "shell.local.4832335a524d",
+      "currentId": "shell.local.4832335a524d",
+      "route": "",
+      "roleScope": [],
+      "title": "currentProject.phase",
+      "kind": "local",
+      "entry": "登录 → 左侧导航或顶部工具 → MainLayout.vue → currentProject.phase（源码入口候选）",
+      "state": "inProjectWorkspace → currentProject → currentProject.phase",
+      "source": "src/components/MainLayout.vue",
+      "classification": "源码候选，角色和运行时条件待复现",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.local.6725d8a41697",
+      "currentId": "shell.local.6725d8a41697",
+      "route": "",
+      "roleScope": [],
+      "title": "Component",
+      "kind": "local",
+      "entry": "登录 → 左侧导航或顶部工具 → MainLayout.vue → Component（源码入口候选）",
+      "state": "Component",
+      "source": "src/components/MainLayout.vue",
+      "classification": "源码候选，角色和运行时条件待复现",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.overlay.table-columns",
+      "currentId": "shell.overlay.table-columns",
+      "route": "",
+      "roleScope": [],
+      "title": "共享列配置",
+      "kind": "overlay",
+      "entry": "有表格工具条的业务列表 → 列配置 → 显隐、固定、排序或恢复默认",
+      "state": "共享列配置",
+      "source": "src/components/common/TableColumnConfigurator.vue",
+      "classification": "源码候选，角色和运行时条件待复现",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.overlay.6f1e19027cea",
+      "currentId": "shell.overlay.6f1e19027cea",
+      "route": "",
+      "roleScope": [],
+      "title": "el-dropdown",
+      "kind": "overlay",
+      "entry": "登录 → 左侧导航或顶部工具 → TopTools.vue → el-dropdown（源码入口候选）",
+      "state": "el-dropdown",
+      "source": "src/components/layout/TopTools.vue",
+      "classification": "源码候选，角色和运行时条件待复现",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.overlay.99d2afc825a8",
+      "currentId": "shell.overlay.99d2afc825a8",
+      "route": "",
+      "roleScope": [],
+      "title": "提醒信息",
+      "kind": "overlay",
+      "entry": "登录 → 左侧导航或顶部工具 → NotificationDrawer.vue → 提醒信息（源码入口候选）",
+      "state": "提醒信息",
+      "source": "src/components/layout/NotificationDrawer.vue",
+      "classification": "源码候选，角色和运行时条件待复现",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.auxiliary.root",
+      "currentId": "shell.auxiliary.root",
+      "route": "",
+      "roleScope": [],
+      "title": "应用宿主与 RouterView",
+      "kind": "auxiliary",
+      "entry": "登录 → 左侧导航或顶部工具",
+      "state": "应用宿主与 RouterView",
+      "source": "src/App.vue",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.exception.denied",
+      "currentId": "shell.exception.denied",
+      "route": "",
+      "roleScope": [],
+      "title": "路由拒绝后导航提示",
+      "kind": "exception",
+      "entry": "切无权角色 → 请求受限项目模块或全院模块 → 查看 denied 提示",
+      "state": "路由拒绝后导航提示",
+      "source": "src/router/permissionGuard.js",
+      "classification": "按条件复现的空态、错误或失权状态",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    },
+    {
+      "baselineId": "shell.exception.unknown",
+      "currentId": "shell.exception.unknown",
+      "route": "",
+      "roleScope": [],
+      "title": "未知 Hash 路由",
+      "kind": "exception",
+      "entry": "输入任意不存在的 Hash 路径；当前路由表无 catch-all",
+      "state": "未知 Hash 路由",
+      "source": "src/router/index.js",
+      "classification": "按条件复现的空态、错误或失权状态",
+      "development": "保持入口标识及匹配条件，已纳入源码核对和构建",
+      "browser": "待 S3-F 独立操作或据运行条件定性"
+    }
+  ],
+  "additionalRows": [
+    {
+      "currentId": "shell.exception.4ab362bceb83",
+      "route": "",
+      "source": "src/components/layout/NotificationDrawer.vue",
+      "state": "!rows.length",
+      "development": "既有通知无结果分支由 Element Plus 空态承接",
+      "browser": "待 S3-F 独立复验"
+    }
+  ],
+  "unmappedSources": [
+    {
+      "file": "src/components/common/BusinessApprovalDrawer.vue",
+      "importedBy": [],
+      "disposition": "审核业务实际由 EngineApprovalPanel 承接"
+    },
+    {
+      "file": "src/components/common/CreateRecordDialog.vue",
+      "importedBy": [],
+      "disposition": "新建记录使用主内容区的 CreateRecordPage"
+    },
+    {
+      "file": "src/components/common/SignatureBlock.vue",
+      "importedBy": [],
+      "disposition": "签署入口使用 SignatureDialog。独立签名展示块无生产入口"
+    },
+    {
+      "file": "src/components/finance-management/dialogs/FinanceContractApprovalDialog.vue",
+      "importedBy": [],
+      "disposition": "实际合同审批使用 FinanceContractApprovalView 和 FinanceApprovalBoard"
+    },
+    {
+      "file": "src/components/finance-management/dialogs/FinanceExpenseApprovalDialog.vue",
+      "importedBy": [],
+      "disposition": "实际支出审批使用 FinanceExpenseApprovalView 和 FinanceApprovalBoard"
+    },
+    {
+      "file": "src/components/finance-management/dialogs/FinanceSubjectDialog.vue",
+      "importedBy": [],
+      "disposition": "科目配置使用 FinanceSubjectView"
+    },
+    {
+      "file": "src/components/layout/TopModuleNav.vue",
+      "importedBy": [],
+      "disposition": "两层导航由 MainLayout 与各模块实际二级菜单承接"
+    },
+    {
+      "file": "src/components/project-management/dialogs/DetailDrawer.vue",
+      "importedBy": [],
+      "disposition": "当前项目详情使用 ProjectDetailPanel"
+    },
+    {
+      "file": "src/components/project-management/dialogs/WorkflowDialog.vue",
+      "importedBy": [],
+      "disposition": "流程配置使用 WorkflowSection 和 WorkflowDesigner"
+    },
+    {
+      "file": "src/components/quality-management/dialogs/QualityStatsDialog.vue",
+      "importedBy": [],
+      "disposition": "质控统计使用 QualityStatsView"
+    },
+    {
+      "file": "src/components/recruitment-management/RecruitmentDisplayTable.vue",
+      "importedBy": [],
+      "disposition": "招募入口使用 RecruitmentOverviewView 和各功能页"
+    },
+    {
+      "file": "src/components/recruitment-management/RecruitmentSearchForm.vue",
+      "importedBy": [
+        "src/components/recruitment-management/dialogs/RecruitmentCriteriaGroupDialog.vue"
+      ],
+      "disposition": "实际筛选使用 RecruitmentScreeningView 及公共 SearchPanel"
+    },
+    {
+      "file": "src/components/recruitment-management/dialogs/RecruitmentCriteriaGroupDialog.vue",
+      "importedBy": [
+        "src/components/recruitment-management/RecruitmentDisplayTable.vue"
+      ],
+      "disposition": "纳排维护使用 RecruitmentCriteriaMaintainView 的现有入口"
+    },
+    {
+      "file": "src/components/recruitment-management/dialogs/RecruitmentReviewDialog.vue",
+      "importedBy": [
+        "src/components/recruitment-management/RecruitmentDisplayTable.vue"
+      ],
+      "disposition": "实际复核使用 RecruitmentReviewQueueView 及候选证据页面"
+    },
+    {
+      "file": "src/components/recruitment-management/dialogs/RecruitmentSubmitPiDialog.vue",
+      "importedBy": [
+        "src/components/recruitment-management/RecruitmentDisplayTable.vue"
+      ],
+      "disposition": "PI 交接使用 RecruitmentHandoffView"
+    },
+    {
+      "file": "src/components/safety-management/dialogs/SafetyStatsDialog.vue",
+      "importedBy": [],
+      "disposition": "安全统计使用 SafetyOverviewView 和事件子页"
+    },
+    {
+      "file": "src/components/visit-management/dialogs/VisitActivityDialog.vue",
+      "importedBy": [],
+      "disposition": "活动维护使用 VisitActivityView"
+    },
+    {
+      "file": "src/components/visit-management/dialogs/VisitCalendarDialog.vue",
+      "importedBy": [],
+      "disposition": "日历入口使用 VisitCalendarView"
+    },
+    {
+      "file": "src/components/visit-management/dialogs/VisitGroupDialog.vue",
+      "importedBy": [],
+      "disposition": "访视组维护使用 VisitConfigView 既有入口"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { demoTodayPlus } from '../../../data/remoteMonitoring.js'
@@ -28,8 +30,8 @@ function save() {
 </script>
 
 <template>
-  <section class="finding-page">
-    <header><el-button link type="primary" @click="visible = false">← 返回监查工作台</el-button><h1>新增 Finding</h1></header>
+  <PageFrame kind="workspace" class="finding-page">
+    <PageHeader title="新增 Finding"><template #actions><el-button link type="primary" @click="visible = false">← 返回监查工作台</el-button></template></PageHeader>
     <el-alert v-if="!available" title="访视、项目、角色或监查范围已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="available">
     <el-form label-width="96px" class="management-form">
@@ -46,12 +48,10 @@ function save() {
     </el-form>
     <footer class="finding-actions"><el-button @click="visible = false">取消</el-button><el-button type="primary" @click="save">保存 Finding</el-button></footer>
     </div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.finding-page { padding: 8px 0 20px; }
-.finding-page h1 { margin: 8px 0 20px; font-size: 24px; }
 .finding-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 @media (max-width: 767px) { .finding-page :deep(.form-grid-2) { grid-template-columns: 1fr; } .finding-page :deep(.span-2) { grid-column: auto; } .finding-page :deep(.el-form-item) { display: block; } .finding-page :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .finding-page :deep(.el-form-item__content) { margin-left: 0 !important; } }
 </style>

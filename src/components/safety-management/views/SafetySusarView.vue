@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed, onDeactivated, reactive, ref, toRef } from 'vue'
@@ -77,7 +79,8 @@ function exportList() {
 </script>
 
 <template>
-  <div class="management-table-wrap">
+  <PageFrame class="management-table-wrap safety-event-list">
+    <PageHeader title="SUSAR" />
     <div class="saf-susar-note">
       <b>SUSAR</b>（可疑且非预期严重不良反应）由申办者持续评估，并按适用要求和时限向相关方报告。页面时效和状态为模拟提醒，不代表已实际递交。<b>DSUR</b> 为年度安全性更新报告演示。
     </div>
@@ -150,14 +153,14 @@ function exportList() {
     </PaginationScrollRegion>
 
     <SusarReportDialog v-model="reportVisible" :record="report.valid.value ? selected : null" @export="report.exportCurrent" />
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .saf-susar-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .saf-susar-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 10px; }
 .se-spacer { flex: 1; }

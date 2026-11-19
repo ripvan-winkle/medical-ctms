@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed, reactive, ref, toRef } from 'vue'
@@ -66,7 +68,8 @@ function exportSae() {
 </script>
 
 <template>
-  <div class="management-table-wrap">
+  <PageFrame class="management-table-wrap safety-event-list">
+    <PageHeader title="严重不良事件（SAE）" />
     <div class="saf-sae-note">
       <span>所属项目：{{ workspaceProjectNo || '待核对' }}。</span>
       <b>SAE 报告要求</b>：除方案或研究者手册规定不需立即报告的情形外，主要研究者获知后立即向申办者和伦理审查委员会书面报告，并及时提供详尽书面随访报告。申办者负责持续安全性评估及按适用要求报告 SUSAR。页面的 24 小时仅为模拟提醒阈值；流程状态和统计均为会话演示，内部审批不是对外报告前置条件。依据：<a href="https://ypjg.ln.gov.cn/ypjg/ztzl/ypyfcxxxfw/zcfgzq/flfg/2026071921180223928/index.shtml" target="_blank" rel="noopener noreferrer">2026 年修订药物 GCP 第二十六条、第四十四条</a>。
@@ -134,18 +137,18 @@ function exportSae() {
       <el-pagination v-model:current-page="currentPage" v-model:page-size="pageSize" :page-sizes="[10, 20, 50]" :total="rows.length" layout="total, sizes, prev, pager, next" small background />
     </PaginationScrollRegion>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .saf-sae-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #f4e4e8; border: 1px solid #e8ccd4; color: #9b3a3a;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .saf-sae-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 10px; }
 .se-actions { display: flex; align-items: center; gap: 9px; padding: 10px 2px 0; flex-wrap: wrap; }
-.se-count { font-size: 11.5px; color: #898c95; }
+.se-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .se-spacer { flex: 1; }
 
 @media (max-width: 1280px) { .saf-sae-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

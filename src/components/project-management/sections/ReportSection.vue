@@ -1,4 +1,5 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -90,7 +91,7 @@ async function runStat() {
 </script>
 
 <template>
-  <section v-show="!designerVisible" id="report" class="pm-content pm-block">
+  <PageFrame v-show="!designerVisible" id="report" class="pm-block">
     <PmSectionHeader title="立项统计导出" description="实时查看和导出待受理/审批项目统计表，支持按科室、状态和时间筛选。">
       <template #actions>
         <el-button :icon="DataAnalysis" @click="openDesigner">设计报表</el-button>
@@ -146,7 +147,7 @@ async function runStat() {
       </TableScrollRegion>
     </div>
 
-  </section>
+  </PageFrame>
   <section v-if="designerVisible" class="report-designer-page">
     <ReportDesignerDialog v-if="designerContext" v-show="designerAvailable" :inert="!designerAvailable || undefined" :model-value="true" :blocks="reportBlocks" :stat-rows="rows" :can-save="canSaveDesigner" @update:model-value="closeDesigner" @save="onDesignerSave" />
     <div v-if="!designerAvailable"><el-button link type="primary" @click="closeDesigner">← 返回统计报表</el-button><el-empty description="角色或权限已变化，恢复原角色后可继续编辑" /></div>
@@ -154,10 +155,11 @@ async function runStat() {
 </template>
 
 <style scoped>
+.report-cards small { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .report-design { margin-top: 16px; }
 .report-design-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
 .report-design-head span { font-size: 14px; font-weight: 600; color: #24242d; }
-.report-design-head small { font-size: 12px; color: #898c95; }
+.report-design-head small { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .report-design-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .report-design-blk {
   border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 12px; background: #fff;

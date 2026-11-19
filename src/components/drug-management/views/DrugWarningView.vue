@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -179,7 +181,8 @@ function onDispose(payload, done) {
 </script>
 
 <template>
-  <div v-show="!isolateOpen && !disposeOpen" class="drug-warn-view">
+  <PageFrame v-show="!isolateOpen && !disposeOpen" class="drug-warn-view">
+    <PageHeader title="药品预警与隔离" />
     <div class="dw-kpis">
       <div class="dw-kpi warn"><span>预警总数</span><b>{{ kpis.total }}<em>条</em></b></div>
       <div class="dw-kpi danger"><span>高风险</span><b>{{ kpis.high }}<em>条</em></b></div>
@@ -237,31 +240,37 @@ function onDispose(payload, done) {
       </div>
     </div>
 
-  </div>
+  </PageFrame>
   <DrugIsolateDialog v-if="isolateOpen && disposeContext" :key="route.fullPath" :model-value="true" :available="disposeAllowed" :drug="disposeContext.batch" :project-no="editorProjectNo" @update:model-value="closeIsolate" @save="handleIsolateSave" />
-  <section v-else-if="isolateOpen" class="drug-operation-page"><el-button link type="primary" @click="closeIsolate">← 返回预警</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="isolateOpen" class="drug-operation-page">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIsolate">← 返回预警</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
   <DrugIsolateDisposeDialog v-if="disposeOpen && disposeContext" :key="route.fullPath" :model-value="true" :available="disposeAllowed" :drug="disposeContext.batch" :project-no="editorProjectNo" @update:model-value="closeIsolate" @save="onDispose" />
-  <section v-else-if="disposeOpen" class="drug-operation-page"><el-button link type="primary" @click="closeIsolate">← 返回预警</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="disposeOpen" class="drug-operation-page">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIsolate">← 返回预警</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
 </template>
 
 <style scoped>
-.drug-warn-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.drug-warn-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .dw-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .dw-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
 .dw-kpi.warn b { color: var(--ctms-warning); }
 .dw-kpi.danger b { color: var(--ctms-danger); }
-.dw-kpi span { font-size: 11.5px; color: #898c95; }
+.dw-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .dw-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.dw-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.dw-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .dw-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .dw-toolbar { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; flex-wrap: wrap; }
 .dw-toolbar strong { font-size: 13px; color: #24242d; }
 .dw-ic { color: #d69e00; font-size: 16px; }
-.dw-desc { font-size: 11.5px; color: #898c95; }
+.dw-desc { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .dw-spacer { flex: 1; }
-.dw-note { display: flex; gap: 8px; padding: 10px 13px; background: #f7f7f8; font-size: 11.5px; color: #50505b; line-height: 1.6; }
-.dw-note .el-icon { color: #2a8018; margin-top: 2px; flex: 0 0 auto; }
+.dw-note { display: flex; gap: 8px; padding: 10px 13px; background: #f7f7f8; font-size: var(--ctms-fs-aux); color: #50505b; line-height: var(--ctms-lh-aux); }
+.dw-note .el-icon { color: var(--el-color-success); margin-top: 2px; flex: 0 0 auto; }
 .dw-dash { color: var(--ctms-text-4); }
 
 @media (max-width: 1280px) { .dw-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

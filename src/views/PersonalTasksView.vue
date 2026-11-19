@@ -22,21 +22,22 @@ watch(() => route.query, query => {
 const projects = computed(() => projectRows.filter(p => [1, 2, 3].includes(Number(p.id))))
 const projectOf = id => projects.value.find(p => String(p.id) === String(id))
 const filtered = computed(() => {
-  const q = keyword.value.trim().toLowerCase()
-  return personalTasks.filter(task => (!q || task.title.toLowerCase().includes(q)) && (!project.value || String(task.projectId) === project.value) && (!status.value || task.status === status.value))
+  const q = queryString(route.query.q).trim().toLowerCase()
+  return personalTasks.filter(task => (!q || task.title.toLowerCase().includes(q)) && (!queryString(route.query.project) || String(task.projectId) === queryString(route.query.project)) && (!queryString(route.query.status) || task.status === queryString(route.query.status)))
 })
 const taskId = computed(() => queryString(route.query.task))
 const selected = computed(() => personalTasks.find(task => task.id === taskId.value))
-const filterQuery = () => ({ ...(keyword.value.trim() ? { q: keyword.value.trim() } : {}), ...(project.value ? { project: project.value } : {}), ...(status.value ? { status: status.value } : {}) })
-watch([keyword, project, status], () => {
-  if (route.path !== '/my' || route.query.task) return
-  const query = filterQuery()
-  if (queryString(route.query.q) === (query.q || '') && queryString(route.query.project) === (query.project || '') && queryString(route.query.status) === (query.status || '')) return
-  router.replace({ path: '/my', query })
-}, { flush: 'post' })
+const draftQuery = () => ({ ...(keyword.value.trim() ? { q: keyword.value.trim() } : {}), ...(project.value ? { project: project.value } : {}), ...(status.value ? { status: status.value } : {}) })
+const filterQuery = () => {
+  const { task, ...query } = route.query
+  return query
+}
+function applyFilters() {
+  return router.push({ path: '/my', query: draftQuery() })
+}
 function openTask(task) { router.push({ path: '/my', query: { ...filterQuery(), task: task.id } }) }
 function closeTask() { router.replace({ path: '/my', query: filterQuery() }) }
-function reset() { keyword.value = ''; project.value = ''; status.value = '' }
+function reset() { keyword.value = ''; project.value = ''; status.value = ''; applyFilters() }
 function complete(task) { if (task.status === '待处理') { task.status = '已完成'; ElMessage.success('已标记完成，仅在当前会话有效') } }
 const businessRoute = computed(() => selected.value?.qualityTask ? { path: `/workspace/${selected.value.projectId}/quality`, query: { view: 'tasks', detail: 'quality', record: selected.value.qualityTask } } : null)
 const canOpenBusiness = computed(() => !!businessRoute.value && !roleChangeDestination(router.resolve(businessRoute.value), role.value))
@@ -44,31 +45,30 @@ function openBusiness() { if (canOpenBusiness.value) router.push(businessRoute.v
 </script>
 
 <template>
-  <div class="personal-tasks-scroll">
+  <div class="personal-tasks-scroll ctms-framed-route">
     <PageFrame>
       <template v-if="!taskId">
         <PageHeader title="我的任务"><template #description><DemoScopeBadge label="会话模拟" />演示数据 · 跨项目个人待办，完成状态仅在本次会话保留。</template></PageHeader>
-        <div class="personal-filter ctms-surface" aria-label="任务筛选">
+        <div class="ctms-surface personal-list"><div class="personal-filter ctms-filter-strip" aria-label="任务筛选">
           <el-input v-model="keyword" clearable placeholder="搜索任务标题" aria-label="搜索任务标题" />
           <el-select v-model="project" aria-label="所属项目" placeholder="全部项目"><el-option label="全部项目" value="" /><el-option v-for="p in projects" :key="p.id" :label="`${p.projectNo} · ${p.shortName || p.name}`" :value="String(p.id)" /></el-select>
           <el-select v-model="status" aria-label="任务状态" placeholder="全部状态"><el-option label="全部状态" value="" /><el-option label="待处理" value="待处理" /><el-option label="已完成" value="已完成" /></el-select>
-          <el-button @click="reset">重置</el-button>
+          <el-button type="primary" @click="applyFilters">确定</el-button>
+        <el-button @click="reset">重置</el-button>
         </div>
-        <div class="ctms-surface personal-list">
-          <div class="personal-list-head"><strong>我的任务</strong><span>共 {{ filtered.length }} 条</span></div>
           <TableScrollRegion class="personal-table" label="个人任务表">
             <el-table data-ctms-table-id="personal-tasks-v1" :data="filtered" row-key="id" empty-text="没有符合条件的任务" class="project-display-table" >
               <el-table-column prop="title" label="任务" min-width="230" />
               <el-table-column label="所属项目" min-width="220"><template #default="{ row }">{{ projectOf(row.projectId)?.shortName || '项目不可用' }}<small class="personal-project-no">{{ projectOf(row.projectId)?.projectNo }}</small></template></el-table-column>
               <el-table-column prop="type" label="类型" width="120" /><el-table-column prop="dueDate" label="截止日期" width="130" />
-              <el-table-column label="状态" width="110"><template #default="{ row }"><el-tag :type="row.status === '已完成' ? 'success' : 'warning'" effect="plain">{{ row.status }}</el-tag></template></el-table-column>
-              <el-table-column label="操作" width="175" fixed="right"><template #default="{ row }"><el-button link type="primary" :aria-label="`${row.status === '已完成' ? '查看详情' : '去处理'} ${row.title}`" @click="openTask(row)">{{ row.status === '已完成' ? '查看详情' : '去处理' }}</el-button><el-button v-if="row.status === '待处理'" link type="primary" :aria-label="`标记完成 ${row.title}`" @click="complete(row)">标记完成</el-button></template></el-table-column>
+              <el-table-column label="状态" width="110"><template #default="{ row }"><el-tag :type="row.status === '已完成' ? 'success' : 'primary'" effect="plain">{{ row.status }}</el-tag></template></el-table-column>
+              <el-table-column label="操作" width="175" fixed="right"><template #default="{ row }"><el-button type="primary" text :aria-label="`${row.status === '已完成' ? '查看详情' : '去处理'} ${row.title}`" @click="openTask(row)">{{ row.status === '已完成' ? '查看详情' : '去处理' }}</el-button><el-button type="primary" text v-if="row.status === '待处理'" :aria-label="`标记完成 ${row.title}`" @click="complete(row)">标记完成</el-button></template></el-table-column>
             </el-table>
           </TableScrollRegion>
           <div class="personal-cards">
             <el-empty v-if="!filtered.length" description="没有符合条件的任务" />
             <article v-for="task in filtered" :key="task.id" class="personal-card">
-              <div class="personal-card-heading"><strong>{{ task.title }}</strong><el-tag :type="task.status === '已完成' ? 'success' : 'warning'" effect="plain">{{ task.status }}</el-tag></div>
+              <div class="personal-card-heading"><strong>{{ task.title }}</strong><el-tag :type="task.status === '已完成' ? 'success' : 'primary'" effect="plain">{{ task.status }}</el-tag></div>
               <p>{{ projectOf(task.projectId)?.projectNo }} · {{ projectOf(task.projectId)?.shortName || '项目不可用' }}</p><p>{{ task.type }} · 截止 {{ task.dueDate }}</p>
               <div><el-button link type="primary" :aria-label="`${task.status === '已完成' ? '查看详情' : '去处理'} ${task.title}`" @click="openTask(task)">{{ task.status === '已完成' ? '查看详情' : '去处理' }}</el-button><el-button v-if="task.status === '待处理'" link type="primary" :aria-label="`标记完成 ${task.title}`" @click="complete(task)">标记完成</el-button></div>
             </article>
@@ -94,14 +94,14 @@ function openBusiness() { if (canOpenBusiness.value) router.push(businessRoute.v
 .personal-filter :deep(.el-input), .personal-filter :deep(.el-select) { width: 220px; max-width: 100%; }
 .personal-list { min-width: 0; overflow: hidden; }
 .personal-list-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
-.personal-list-head span, .personal-project-no, .personal-note { color: var(--ctms-text-2); font-size: 12px; }
+.personal-list-head span, .personal-project-no, .personal-note { color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .personal-project-no { display: block; }
 .personal-cards { display: none; }
-.personal-detail { padding: 24px; }
-.personal-detail h2 { margin: 0 0 20px; font-size: 18px; overflow-wrap: anywhere; }
-.personal-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 24px; }
+.personal-detail { padding: var(--space-4); }
+.personal-detail h2 { margin: 0 0 var(--space-4); font-size: var(--ctms-fs-section-title); line-height: 24px; overflow-wrap: anywhere; }
+.personal-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: 0 0 var(--space-5); }
 .personal-detail dl div { min-width: 0; }
-.personal-detail dt { color: var(--ctms-text-2); font-size: 12px; }
+.personal-detail dt { color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .personal-detail dd { margin: 6px 0 0; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
   .personal-filter :deep(.el-input), .personal-filter :deep(.el-select) { width: 100%; }
@@ -110,8 +110,7 @@ function openBusiness() { if (canOpenBusiness.value) router.push(businessRoute.v
   .personal-card { padding: 14px 16px; border-top: 1px solid var(--ctms-border); }
   .personal-card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .personal-card-heading strong { min-width: 0; overflow-wrap: anywhere; }
-  .personal-card p { color: var(--ctms-text-2); font-size: 12px; margin: 8px 0; overflow-wrap: anywhere; }
-  .personal-detail { padding: 16px; }
+  .personal-card p { color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); margin: 8px 0; overflow-wrap: anywhere; }
   .personal-detail dl { grid-template-columns: 1fr; }
 }
 </style>

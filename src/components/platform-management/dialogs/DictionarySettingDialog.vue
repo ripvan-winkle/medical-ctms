@@ -1,4 +1,5 @@
 <script setup>
+import PlatformEditorFrame from '../PlatformEditorFrame.vue'
 import { computed, reactive, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -15,4 +16,4 @@ function save() {
   emit('save', { record: { ...form } })
 }
 </script>
-<template><section class="platform-role-editor"><header class="platform-role-editor-head"><el-button link type="primary" @click="visible=false">← 返回字典管理</el-button><h1>{{ mode==='create'?'新建字典项':'字典项设置' }}</h1></header><el-alert v-if="!allowed" title="角色或记录已变化，草稿已保留" type="warning" :closable="false"/><el-form v-show="allowed" label-width="100px" class="platform-setting-form"><el-form-item label="字典编码" required><el-input v-model="form.code"/></el-form-item><el-form-item label="字典名称" required><el-input v-model="form.name"/></el-form-item><el-form-item label="字典值" required><el-input v-model="form.value"/></el-form-item><el-form-item label="排序"><el-input-number v-model="form.order" :min="1"/></el-form-item><el-form-item label="启用"><el-switch v-model="form.enabled"/></el-form-item></el-form><footer class="platform-role-editor-actions"><el-button @click="visible=false">取消</el-button><el-button type="primary" :disabled="!allowed" @click="save">保存</el-button></footer></section></template>
+<template><PlatformEditorFrame :title="mode === 'create' ? '新建字典项' : '字典项设置'" back-label="返回字典管理" @back="visible = false"><el-alert v-if="!allowed" title="角色或记录已变化，草稿已保留" type="warning" :closable="false"/><el-form v-show="allowed" label-position="top" @submit.prevent class="platform-setting-form"><el-form-item label="字典编码" required><el-input v-model="form.code"/></el-form-item><el-form-item label="字典名称" required><el-input v-model="form.name"/></el-form-item><el-form-item label="字典值" required><el-input v-model="form.value"/></el-form-item><el-form-item label="排序"><el-input-number v-model="form.order" :min="1"/></el-form-item><el-form-item label="启用"><el-switch v-model="form.enabled"/></el-form-item></el-form><footer class="platform-role-editor-actions"><el-button @click="visible=false">取消</el-button><el-button type="primary" :disabled="!allowed" @click="save">保存</el-button></footer></PlatformEditorFrame></template>

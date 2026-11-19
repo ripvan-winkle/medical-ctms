@@ -1,0 +1,14 @@
+{
+  "asset": "app-kH_j_kzQ.js",
+  "role": "系统管理员",
+  "viewport": 390,
+  "condition": "用不存在的 UI-UNLISTED-0 合成编号直接进入既有详情或编辑。只测数据拒绝状态，根文档保持 390 px。",
+  "entries": [
+    {"id":"hospital-project.exception.5a2588c38b0f","hash":"#/project?view=documents&detail=project-document&record=UI-UNLISTED-0&fileTarget=CTMS-2026-001","message":"项目或资料不存在、编号不唯一或当前角色无权访问","back":"返回立项资料"},
+    {"id":"hospital-project.exception.687a54135f37","hash":"#/project?view=documents&detail=project-document-versions&record=UI-UNLISTED-0&fileTarget=CTMS-2026-001","message":"项目或资料不存在、编号不唯一或当前角色无权访问","back":"返回立项资料"},
+    {"id":"hospital-project.exception.de183605159f","hash":"#/project?view=certificate&detail=certificate-package&record=UI-UNLISTED-0","message":"批件或项目不存在、编号不唯一或当前角色无权访问","back":"返回批件列表"},
+    {"id":"hospital-project.exception.e94c1d296df7","hash":"#/project?view=certificate&detail=certificate-archive&record=UI-UNLISTED-0","message":"批件或项目不存在、编号不唯一或当前角色无权访问","back":"返回批件列表"},
+    {"id":"hospital-drug-dictionary.exception.47435dbdf598","hash":"#/platform/drug-dictionary?detail=dictionary-detail&record=UI-UNLISTED-0","message":"药品不存在、已被移除或无权访问","back":"← 返回药品字典"},
+    {"id":"hospital-drug-dictionary.exception.e9c912dd7ee1","hash":"#/platform/drug-dictionary?detail=dictionary-edit&record=UI-UNLISTED-0","message":"药品不存在、已被移除或无权访问","back":"← 返回药品字典"}
+  ]
+}

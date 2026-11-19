@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { computed, h, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -217,34 +220,37 @@ function exportPending(scope) {
   )
   ElMessage.success(`已导出 ${list.length} 条待访视记录（CSV）`)
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters, sync: syncTableFilters } = useFilterDraft({ keyword, alertFilter, groupFilter, responsibleFilter, ownerFilter, statusFilter })
 </script>
 
 <template>
   <div class="visit-schedule-root">
-  <div v-show="!unplannedVisible" class="management-table-wrap">
+  <PageFrame v-show="!unplannedVisible" class="management-table-wrap">
+    <PageHeader title="访视计划" />
     <div class="project-table-toolbar visit-toolbar">
       <div class="project-table-toolbar-left">
-        <strong>访视计划</strong>
         <span>共 {{ rows.length }} 条 · 版本 {{ currentVersion || '—' }}</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-input v-model="keyword" clearable placeholder="筛选号 / 试验参与者 / 访视 / CRC" class="management-search" :prefix-icon="Search" />
-        <el-select v-model="alertFilter" clearable placeholder="时间窗" class="management-select">
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="筛选号 / 试验参与者 / 访视 / CRC" class="management-search" :prefix-icon="Search" />
+        <el-select v-model="tableFilterDraft.alertFilter" clearable placeholder="时间窗" class="management-select">
           <el-option v-for="i in ['正常', '即将超窗', '已超窗']" :key="i" :label="i" :value="i" />
         </el-select>
-        <el-select v-model="groupFilter" clearable placeholder="访视组" class="management-select">
+        <el-select v-model="tableFilterDraft.groupFilter" clearable placeholder="访视组" class="management-select">
           <el-option v-for="g in groups" :key="g" :label="g" :value="g" />
         </el-select>
-        <el-select v-model="responsibleFilter" clearable placeholder="责任人" class="management-select">
+        <el-select v-model="tableFilterDraft.responsibleFilter" clearable placeholder="责任人" class="management-select">
           <el-option v-for="o in responsibles" :key="o" :label="`${o}（${responsibleRoleOf(o)}）`" :value="o" />
         </el-select>
-        <el-select v-model="ownerFilter" clearable placeholder="执行人" class="management-select">
+        <el-select v-model="tableFilterDraft.ownerFilter" clearable placeholder="执行人" class="management-select">
           <el-option v-for="o in owners" :key="o" :label="`${o}（${ownerRoleOf(o)}）`" :value="o" />
         </el-select>
-        <el-select v-model="statusFilter" clearable placeholder="状态" class="management-select">
+        <el-select v-model="tableFilterDraft.statusFilter" clearable placeholder="状态" class="management-select">
           <el-option v-for="s in statuses" :key="s" :label="s" :value="s" />
         </el-select>
-        <el-button @click="resetFilters">重置</el-button>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
+        <el-button @click="resetFilters(); syncTableFilters()">重置</el-button>
         <el-button :icon="Download" @click="exportPending('filtered')">导出筛选待访</el-button>
         <el-button v-if="canEditSchedule" type="primary" :icon="Plus" @click="openUnplanned">计划外访视</el-button>
       </div>
@@ -342,7 +348,7 @@ function exportPending(scope) {
       />
     </PaginationScrollRegion>
 
-  </div>
+  </PageFrame>
     <UnplannedVisitPage v-if="unplannedVisible && unplannedContext" ref="unplannedEditor" :available="unplannedAllowed" :project="currentProject" :subjects="subjectOptions" @close="closeUnplanned" @save="handleUnplanned" />
     <el-empty v-else-if="unplannedVisible" description="当前项目不存在或无权新建计划外访视" />
 
@@ -385,9 +391,9 @@ function exportPending(scope) {
   background: #e2edfe; border: 1px solid #b3d8ff; border-radius: 4px;
 }
 .visit-toolbar { height: auto; flex: 0 0 auto; }
-.visit-batch-info { font-size: 12.5px; color: #3a6fa8; }
+.visit-batch-info { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #3a6fa8; }
 .visit-batch-info b { font-size: 14px; color: #1d64b8; }
-.visit-batch-info em { font-style: normal; color: #898c95; }
+.visit-batch-info em { font-style: normal; color: var(--ctms-text-2); }
 .visit-selection :deep(.el-checkbox__label) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .visit-batch-preview { max-height: 180px; overflow: auto; margin: 10px 0; padding: 0; list-style: none; border: 1px solid var(--ctms-border, #e6edf5); border-radius: 6px; }
 .visit-batch-preview li { padding: 8px 10px; line-height: 1.5; overflow-wrap: anywhere; }
@@ -396,14 +402,14 @@ function exportPending(scope) {
 .visit-batch-actions { margin-left: auto; display: flex; gap: 8px; }
 .visit-window { font-size: 12px; color: #50505b; white-space: nowrap; }
 .visit-owner { font-size: 12px; color: #3c4450; white-space: nowrap; }
-.visit-owner em { font-style: normal; color: #898c95; font-size: 11px; }
+.visit-owner em { font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .visit-days { font-size: 12px; color: #50505b; }
 .visit-days.warn { color: #d69e00; font-weight: 600; }
 .visit-days.danger { color: #a01838; font-weight: 600; }
 .visit-dlg-note {
   padding: 10px 12px; margin-bottom: 14px; border-radius: 4px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 @media (max-width: 767px) {
   .visit-toolbar { align-items: stretch; flex-direction: column; gap: 8px; }

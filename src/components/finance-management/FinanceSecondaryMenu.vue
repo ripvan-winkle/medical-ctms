@@ -47,7 +47,7 @@ const iconMap = {
 <style scoped>
 .finance-menu-badge {
   font-style: normal; margin-left: 6px; padding: 0 5px;
-  border-radius: 3px; font-size: 10.5px;
+  border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
   background: #f0f6ff; color: #185FA5;
 }
 </style>

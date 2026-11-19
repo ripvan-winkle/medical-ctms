@@ -126,7 +126,7 @@ function submit() {
       <div class="sig-head-meaning"><span>签署含义</span><b class="sig-meaning">{{ meaning }}</b></div>
     </div>
 
-    <el-form label-width="96px" class="sig-form">
+    <el-form label-position="top" class="sig-form">
       <el-form-item label="二次认证">
         <el-radio-group v-model="authMethod">
           <el-radio-button v-for="m in AUTH_METHODS" :key="m.value" :value="m.value">{{ m.label }}</el-radio-button>
@@ -144,7 +144,7 @@ function submit() {
       <template v-else>
         <el-form-item label="CA 扫码">
           <div class="sig-ca">
-            <div class="sig-qr">
+            <div class="sig-qr" aria-hidden="true">
               <i v-for="(on, i) in qrCells" :key="i" :class="{ on }" />
             </div>
             <div class="sig-ca-side">
@@ -169,9 +169,8 @@ function submit() {
       </el-form-item>
     </el-form>
 
-    <div class="sig-note">
-      <b>原型演示：</b>签署记录仅保存在当前页面会话中，刷新后清除；不具备真实身份认证、电子签名或防篡改能力。内容摘要仅供演示。
-    </div>
+    <el-alert type="info" :closable="false" show-icon
+      title="原型演示：签署记录仅保存在当前页面会话中，刷新后清除；不具备真实身份认证、电子签名或防篡改能力。内容摘要仅供演示。" />
 
     <template #footer>
       <el-button @click="visible = false">取消</el-button>
@@ -185,15 +184,16 @@ function submit() {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px;
   padding: 12px 14px; border-radius: 6px; background: #f7f8fa; margin-bottom: 16px;
 }
-.sig-head span { display: block; font-size: 11.5px; color: #898c95; }
-.sig-head b { display: block; margin-top: 3px; font-size: 13px; color: #24242d; }
+.sig-head span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.sig-head b { display: block; overflow-wrap: anywhere; margin-top: 3px; font-size: 13px; color: #24242d; }
 .sig-head-meaning { grid-column: span 2; }
 .sig-meaning { color: #c45656 !important; }
 
 .sig-form :deep(.el-form-item) { margin-bottom: 14px; }
-.sig-hint { margin-top: 4px; font-size: 11.5px; color: #898c95; line-height: 1.6; }
+.sig-hint { margin-top: 4px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 
-.sig-ca { display: flex; gap: 16px; align-items: center; }
+.sig-ca { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.sig-ca-side { flex: 1 1 130px; min-width: 0; }
 .sig-qr {
   flex: none; width: 132px; height: 132px; padding: 6px;
   display: grid; grid-template-columns: repeat(21, 1fr); grid-template-rows: repeat(21, 1fr);
@@ -201,13 +201,9 @@ function submit() {
 }
 .sig-qr i { display: block; background: #fff; }
 .sig-qr i.on { background: #24242d; }
-.sig-ca-side { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #898c95; }
+.sig-ca-side { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ctms-text-2); }
 .sig-ca-side b { font-size: 13px; color: #24242d; }
 .sig-ca-ok { font-size: 26px; color: #2e7d32; }
 .sig-ca-phone { font-size: 26px; color: #0065f2; }
 
-.sig-note {
-  padding: 10px 12px; border-radius: 6px; background: #fdf4f4;
-  font-size: 12px; line-height: 1.7; color: #a34d4d;
-}
 </style>

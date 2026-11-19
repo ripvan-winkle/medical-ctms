@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -89,8 +91,8 @@ function sopName(id) { const t = props.sopTemplates.find(x => x.id === id); retu
 </script>
 
 <template>
-  <section class="quality-plan-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控计划</el-button><h1>质控计划配置</h1></header>
+  <PageFrame kind="workspace" class="quality-plan-page">
+    <PageHeader title="质控计划配置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控计划</el-button></template></PageHeader>
     <template v-if="current">
     <el-alert title="质控计划用于定义类型、阶段、频次、触发规则和 SOP 模板；计划触发后生成独立质控任务。Mock 中也可随时手动生成任务。" type="info" :closable="false" show-icon class="dialog-info-alert" />
     <div class="quality-plan-editor">
@@ -129,13 +131,12 @@ function sopName(id) { const t = props.sopTemplates.find(x => x.id === id); retu
     </TableScrollRegion>
     </template>
     <el-empty v-else :description="openedProject ? '项目、角色或计划数据已变化，草稿已保留；恢复原上下文后可继续。' : '当前项目或角色无权维护质控计划。'" />
-</section>
+</PageFrame>
 </template>
 
 <style scoped>
-.quality-plan-page { min-height: 0; height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.quality-plan-page h1 { margin: 8px 0 18px; color: var(--ctms-text-1); font-size: 24px; }
+.quality-plan-page { min-height: 0; height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .qc-plan-action-id { display: none; }
 @media (max-width: 1199px) { .quality-plan-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .quality-plan-page { padding: 12px; } .quality-plan-editor { grid-template-columns: minmax(0, 1fr); } .qc-plan-action-id { display: block; font-size: 11px; color: var(--ctms-text-2); } }
+@media (max-width: 767px) { .quality-plan-editor { grid-template-columns: minmax(0, 1fr); } .qc-plan-action-id { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); } }
 </style>

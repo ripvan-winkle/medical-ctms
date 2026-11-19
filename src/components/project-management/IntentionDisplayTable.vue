@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, onMounted, onBeforeUnmount, reactive, ref, watch } from 'vue'
@@ -477,10 +480,13 @@ async function submitEvaluate() {
 }
 
 const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value === evalForm.conclusion) || INTENTION_CONCLUSIONS[0])
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, status, sourceFilter })
 </script>
 
 <template>
-  <div v-show="!detailVisible" class="project-table-wrap intention-table-wrap">
+  <PageFrame v-show="!detailVisible" class="project-table-wrap intention-table-wrap">
+    <PageHeader title="材料评审" />
     <!-- 概览指标 -->
     <div class="intention-kpis">
       <div class="intention-kpi"><span>评审总数</span><b>{{ stats.total }}<em>项</em></b></div>
@@ -497,20 +503,21 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
         <span>共 {{ filteredRows.length }} 条</span>
       </div>
 
-      <div class="project-table-toolbar-right">
+      <div class="project-table-toolbar-right ctms-filter-strip">
         <el-input
-          v-model="keyword"
+          v-model="tableFilterDraft.keyword"
           clearable
           placeholder="评审单号 / 项目名称 / 申办方 / PI"
           class="project-search-input"
           :prefix-icon="Search"
         />
-        <el-select v-model="status" clearable placeholder="评估状态" class="project-filter-select">
+        <el-select v-model="tableFilterDraft.status" clearable placeholder="评估状态" class="project-filter-select">
           <el-option v-for="item in statusOptions" :key="item" :label="item" :value="item" />
         </el-select>
-        <el-select v-model="sourceFilter" clearable placeholder="材料来源" class="project-filter-select">
+        <el-select v-model="tableFilterDraft.sourceFilter" clearable placeholder="材料来源" class="project-filter-select">
           <el-option v-for="item in INTENTION_SOURCES" :key="item" :label="item" :value="item" />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button v-if="canEdit" type="primary" :icon="Plus" @click="emit('create')">新建材料评审</el-button>
       </div>
     </div>
@@ -596,9 +603,11 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
       />
     </PaginationScrollRegion>
 
-  </div>
-  <section v-if="detailVisible && !evalVisible && !materialVisible && !materialVersionVisible" class="intention-detail-page">
-    <header class="intention-page-heading"><div><el-button link type="primary" @click="closeDetail">← 返回材料评审列表</el-button><h1>材料评审详情<template v-if="activeRow"> · {{ activeRow.id }}</template></h1></div><el-button v-if="activeRow && canEdit" type="primary" @click="openEvaluate(activeRow)">进入评审</el-button></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="detailVisible && !evalVisible && !materialVisible && !materialVersionVisible" class="intention-detail-page">
+    <PageHeader :title="activeRow ? `材料评审详情 · ${activeRow.id}` : '材料评审详情'">
+      <template #actions><el-button link type="primary" @click="closeDetail">返回材料评审列表</el-button><el-button v-if="activeRow && canEdit" type="primary" @click="openEvaluate(activeRow)">进入评审</el-button></template>
+    </PageHeader>
     <div v-if="activeRow" class="intention-detail-card">
         <div class="it-head">
           <div>
@@ -698,10 +707,12 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
         </el-alert>
     </div>
     <el-empty v-else description="评审记录不存在或当前页面不可访问" />
-  </section>
+  </PageFrame>
 
-  <section v-if="evalVisible" class="intention-detail-page">
-    <header class="intention-page-heading"><div><el-button link type="primary" @click="closeEvaluate">← 返回评审详情</el-button><h1>材料评估<template v-if="evalRow"> · {{ evalRow.id }}</template></h1></div><div v-if="evalEditable"><el-button :disabled="submitting" @click="closeEvaluate">取消</el-button><el-button type="primary" :loading="submitting" :disabled="!currentNode" @click="submitEvaluate">提交评估</el-button></div></header>
+  <PageFrame kind="workspace" v-if="evalVisible" class="intention-detail-page">
+    <PageHeader :title="evalRow ? `材料评估 · ${evalRow.id}` : '材料评估'">
+      <template #actions><el-button link type="primary" @click="closeEvaluate">返回评审详情</el-button><el-button v-if="evalEditable" :disabled="submitting" @click="closeEvaluate">取消</el-button><el-button v-if="evalEditable" type="primary" :loading="submitting" :disabled="!currentNode" @click="submitEvaluate">提交评估</el-button></template>
+    </PageHeader>
     <div v-if="evalRow && evalEditable" class="intention-detail-card">
         <div class="it-eval-target">{{ evalRow.projectName }}<span>{{ evalRow.sponsor }} · {{ evalRow.department }} · PI {{ evalRow.pi }}</span></div>
 
@@ -796,11 +807,13 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
         </el-alert>
     </div>
     <el-empty v-else description="评审不存在或当前角色无权维护；已有草稿会保留，恢复原角色后可继续。" />
-  </section>
+  </PageFrame>
 
     <!-- 材料版本历史：同一材料多次上传留痕 -->
-    <section v-if="materialVersionVisible" class="intention-detail-page">
-    <header><el-button link type="primary" @click="closeMaterialVersions">← 返回评审材料</el-button><h1>材料版本历史 · {{ materialVersionRow?.name || '材料' }}</h1></header>
+    <PageFrame kind="workspace" v-if="materialVersionVisible" class="intention-detail-page">
+      <PageHeader :title="`材料版本历史 · ${materialVersionRow?.name || '材料'}`">
+        <template #actions><el-button link type="primary" @click="closeMaterialVersions">返回评审材料</el-button></template>
+      </PageHeader>
     <VersionHistoryDialog v-if="materialVersionRow"
       :key="`${String(route.query.record)}:${String(route.query.fileTarget)}`"
       page :model-value="true"
@@ -810,7 +823,7 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
       :allow-upload="canEdit" :allow-rollback="canEdit"
     />
     <el-empty v-else description="评审或材料不存在、编号不唯一或当前角色无权访问" />
-    </section>
+    </PageFrame>
 
     <!-- 材料在线查看（复用全站统一的文档预览弹窗） -->
     <DocumentPreviewDialog
@@ -826,8 +839,10 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
     />
 
     <!-- 上传评审材料：按项目类型列出应传文档 -->
-    <section v-if="materialVisible" class="intention-detail-page">
-      <header class="intention-page-heading"><div><el-button link type="primary" @click="closeMaterial">← 返回评审详情</el-button><h1>上传评审材料</h1></div></header>
+    <PageFrame kind="workspace" v-if="materialVisible" class="intention-detail-page">
+      <PageHeader title="上传评审材料">
+        <template #actions><el-button link type="primary" @click="closeMaterial">返回评审详情</el-button></template>
+      </PageHeader>
       <template v-if="materialRow && canEdit">
       <div v-if="materialRow" class="it-up-head">
         <span class="it-up-proj">{{ materialRow.projectName }}</span>
@@ -876,16 +891,14 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
       <div class="intention-material-actions"><el-button type="primary" @click="closeMaterial">完成</el-button></div>
       </template>
       <el-empty v-else description="评审记录不存在、编号不唯一或当前页面不可访问" />
-    </section>
+    </PageFrame>
 </template>
 
 <style scoped>
 .intention-material-actions { display: flex; justify-content: flex-end; padding-top: 16px; }
-.intention-detail-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.intention-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-.intention-page-heading h1 { margin: 8px 0 0; font-size: 24px; color: var(--ctms-text-1); }
+.intention-detail-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .intention-detail-card { padding: 20px; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); background: #fff; }
-@media (max-width: 767px) { .intention-detail-page, .intention-detail-card { padding: 12px; } .it-kv { grid-template-columns: 84px minmax(0, 1fr) !important; } .it-block-title, .it-opinion-head { flex-wrap: wrap; } }
+@media (max-width: 767px) { .intention-detail-card { padding: var(--space-3); } .it-kv { grid-template-columns: 84px minmax(0, 1fr) !important; } .it-block-title, .it-opinion-head { flex-wrap: wrap; } }
 
 .intention-kpis {
   flex: 0 0 auto;
@@ -900,39 +913,39 @@ const conclusionMeta = computed(() => INTENTION_CONCLUSIONS.find(c => c.value ==
 .intention-kpi.warn b { color: var(--ctms-warning); }
 .intention-kpi.ok b { color: var(--ctms-success); }
 .intention-kpi.danger b { color: var(--ctms-danger); }
-.intention-kpi span { font-size: 11.5px; color: #898c95; }
+.intention-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .intention-kpi b { display: block; margin-top: 5px; font-size: 20px; color: #24242d; }
-.intention-kpi b em { font-style: normal; font-size: 11px; color: #898c95; margin-left: 2px; font-weight: 400; }
+.intention-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 2px; font-weight: 400; }
 
 .it-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
 .it-head strong { font-size: 14px; color: #24242d; display: block; }
-.it-head span { display: block; font-size: 12px; color: #898c95; margin-top: 4px; }
+.it-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 4px; }
 .it-block-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
-.it-block-title em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 400; color: #898c95; }
-.it-kv { display: grid; grid-template-columns: 84px 1fr 84px 1fr; gap: 9px 12px; font-size: 12.5px; }
-.it-kv .k { color: #898c95; }
+.it-block-title em { margin-left: auto; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400; color: var(--ctms-text-2); }
+.it-kv { display: grid; grid-template-columns: 84px 1fr 84px 1fr; gap: 9px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.it-kv .k { color: var(--ctms-text-2); }
 .it-kv .v { color: #24242d; }
 .it-opinion { margin-top: 16px; padding: 11px 13px; border-radius: 6px; background: #f7f7f8; border: 1px solid #e8edf5; }
-.it-opinion-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #24242d; }
-.it-opinion-head span { margin-left: auto; font-size: 11px; color: #898c95; }
-.it-opinion p { margin: 8px 0 0; font-size: 12.5px; color: #50505b; line-height: 1.7; }
+.it-opinion-head { display: flex; align-items: center; gap: 6px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.it-opinion-head span { margin-left: auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.it-opinion p { margin: 8px 0 0; font-size: var(--ctms-fs-body); color: #50505b; line-height: var(--ctms-lh-body); }
 .it-note { margin-top: 16px; }
 .it-note span { font-size: 12px; line-height: 1.7; }
 
-.it-eval-target { padding: 10px 12px; margin-bottom: 14px; border-radius: 6px; background: #f7f7f8; font-size: 12.5px; color: #24242d; }
-.it-eval-target span { display: block; font-size: 11.5px; color: #898c95; margin-top: 4px; }
-.it-eval-desc { font-size: 11.5px; color: #898c95; line-height: 1.6; margin-top: 4px; }
+.it-eval-target { padding: 10px 12px; margin-bottom: 14px; border-radius: 6px; background: #f7f7f8; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.it-eval-target span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 4px; }
+.it-eval-desc { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); margin-top: 4px; }
 .it-eval-node {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 10px 12px; margin-bottom: 14px; border-radius: 6px;
-  background: #f0f6ff; color: #0066f2; font-size: 12.5px;
+  background: #f0f6ff; color: #0066f2; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .it-eval-node.done { background: #f7f7f8; color: #50505b; }
-.it-eval-node code { background: #fff; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-family: Menlo, Consolas, monospace; }
-.it-tech { font-size: 11px; color: #898c95; border-bottom: 1px dashed #c8cdd6; cursor: help; }
+.it-eval-node code { background: #fff; padding: 1px 6px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-family: Menlo, Consolas, monospace; }
+.it-tech { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); border-bottom: 1px dashed #c8cdd6; cursor: help; }
 .it-material-table { margin-top: 6px; }
 .it-block-action { margin-left: auto; }
-.ver-count { display: inline-block; min-width: 15px; padding: 0 4px; margin-left: 2px; border-radius: 8px; background: #f0f6ff; color: #0066f2; font-size: 10.5px; line-height: 15px; text-align: center; }
+.ver-count { display: inline-block; min-width: 15px; padding: 0 4px; margin-left: 2px; border-radius: 8px; background: #f0f6ff; color: #0066f2; font-size: var(--ctms-fs-aux); line-height: 15px; text-align: center; }
 
 @media (max-width: 1280px) { .intention-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .intention-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -19,23 +19,24 @@ const recordKey = row => `${row.source}:${row.id}`
 watch(() => route.query, q => {
   keyword.value = text(q.q); project.value = text(q.project); moduleFilter.value = text(q.module); from.value = text(q.from); to.value = text(q.to)
 }, { immediate: true })
-const filterQuery = () => ({ ...(tab.value === 'system' ? { view: 'system' } : {}), ...(keyword.value.trim() ? { q: keyword.value.trim() } : {}), ...(project.value ? { project: project.value } : {}), ...(moduleFilter.value ? { module: moduleFilter.value } : {}), ...(from.value ? { from: from.value } : {}), ...(to.value ? { to: to.value } : {}) })
-watch([keyword, project, moduleFilter, from, to], () => {
-  if (route.path !== '/audit' || detailOpen.value) return
-  const q = filterQuery()
-  if (['q', 'project', 'module', 'from', 'to'].every(k => text(route.query[k]) === (q[k] || ''))) return
-  router.replace({ path: '/audit', query: q })
-}, { flush: 'post' })
+const draftQuery = () => ({ ...(tab.value === 'system' ? { view: 'system' } : {}), ...(keyword.value.trim() ? { q: keyword.value.trim() } : {}), ...(project.value ? { project: project.value } : {}), ...(moduleFilter.value ? { module: moduleFilter.value } : {}), ...(from.value ? { from: from.value } : {}), ...(to.value ? { to: to.value } : {}) })
+const filterQuery = () => {
+  const { record, ...query } = route.query
+  return query
+}
+function applyFilters() {
+  return router.push({ path: '/audit', query: draftQuery() })
+}
 const sourceLabel = row => row.source === 'quality' ? '质控管理' : row.source === 'visit' ? '访视管理' : '系统平台 → 日志管理'
 const projectOf = row => projectRows.find(p => p.projectNo === row.projectNo)
 const projectLabel = row => row.projectNo ? `${row.projectNo} · ${projectOf(row)?.shortName || projectOf(row)?.name || '项目未找到'}` : '未关联项目'
 const matches = computed(() => {
-  const q = keyword.value.trim().toLowerCase()
+  const q = text(route.query.q).trim().toLowerCase()
   return unifiedAuditSnapshots.filter(row => {
     if ((row.source === 'system') !== (tab.value === 'system')) return false
-    if (tab.value === 'business' && ((project.value && row.projectNo !== project.value) || (moduleFilter.value && row.source !== moduleFilter.value))) return false
+    if (tab.value === 'business' && ((text(route.query.project) && row.projectNo !== text(route.query.project)) || (text(route.query.module) && row.source !== text(route.query.module)))) return false
     const day = String(row.time || '').slice(0, 10)
-    if ((from.value && day < from.value) || (to.value && day > to.value)) return false
+    if ((text(route.query.from) && day < text(route.query.from)) || (text(route.query.to) && day > text(route.query.to))) return false
     return !q || [row.id, row.operator, row.user, row.target, row.path].some(v => String(v || '').toLowerCase().includes(q))
   }).slice().sort((a, b) => b.time.localeCompare(a.time))
 })
@@ -46,7 +47,7 @@ const selected = computed(() => {
 function switchTab(value) { router.push({ path: '/audit', query: { ...filterQuery(), ...(value === 'system' ? { view: 'system' } : { view: undefined }) } }) }
 function openDetail(row) { router.push({ path: '/audit', query: { ...filterQuery(), record: recordKey(row) } }) }
 function closeDetail() { router.replace({ path: '/audit', query: filterQuery() }) }
-function reset() { keyword.value = ''; project.value = ''; moduleFilter.value = ''; from.value = ''; to.value = '' }
+function reset() { keyword.value = ''; project.value = ''; moduleFilter.value = ''; from.value = ''; to.value = ''; applyFilters() }
 const sourceRoute = computed(() => {
   if (!selected.value || selected.value.source === 'system') return null
   const projectRowsForNo = projectRows.filter(p => p.projectNo === selected.value.projectNo)
@@ -59,21 +60,23 @@ const present = value => value === null || value === undefined || value === '' ?
 </script>
 
 <template>
-  <div class="unified-audit-scroll"><PageFrame>
+  <div class="unified-audit-scroll ctms-framed-route"><PageFrame>
     <PageHeader :title="detailOpen ? '留痕详情' : '审计留痕'">
-      <template #description><DemoScopeBadge label="固定快照 · 只读" />仅展示前端模拟快照，不提供真实日志采集、访问控制、归档留存或防篡改保证；业务操作不会更新此页。</template>
       <template v-if="detailOpen" #actions><el-button @click="closeDetail">返回列表</el-button></template>
     </PageHeader>
     <template v-if="!detailOpen">
-      <div class="audit-tabs" role="tablist" aria-label="留痕类型"><button role="tab" :aria-selected="tab === 'business'" :class="{ active: tab === 'business' }" @click="switchTab('business')">业务留痕</button><button role="tab" :aria-selected="tab === 'system'" :class="{ active: tab === 'system' }" @click="switchTab('system')">系统操作日志</button></div>
-      <div class="audit-filters ctms-surface" aria-label="留痕筛选">
+      <div>
+        <el-segmented :model-value="tab" :options="[{ label: '业务留痕', value: 'business' }, { label: '系统操作日志', value: 'system' }]" aria-label="留痕类型" @change="switchTab" />
+      </div>
+      <div class="ctms-surface audit-list"><div class="audit-filters ctms-filter-strip" aria-label="留痕筛选">
         <el-input v-model="keyword" clearable placeholder="记录编号 / 操作人 / 对象" aria-label="记录编号、操作人或对象" />
         <el-select v-if="tab === 'business'" v-model="project" aria-label="所属项目" placeholder="全部项目"><el-option label="全部项目" value="" /><el-option v-for="p in projectRows.filter(p => ['CTMS-2026-001','CTMS-2026-003'].includes(p.projectNo))" :key="p.id" :label="`${p.projectNo} · ${p.shortName || p.name}`" :value="p.projectNo" /></el-select>
         <el-select v-if="tab === 'business'" v-model="moduleFilter" aria-label="来源模块" placeholder="全部来源"><el-option label="全部来源" value="" /><el-option label="质控管理" value="quality" /><el-option label="访视管理" value="visit" /></el-select>
         <el-date-picker v-model="from" type="date" value-format="YYYY-MM-DD" placeholder="开始日期" aria-label="开始日期" /><el-date-picker v-model="to" type="date" value-format="YYYY-MM-DD" placeholder="结束日期" aria-label="结束日期" />
+        <el-button type="primary" @click="applyFilters">确定</el-button>
         <el-button @click="reset">重置</el-button>
       </div>
-      <div class="ctms-surface audit-list"><div class="audit-list-head"><strong>{{ tab === 'business' ? '业务留痕' : '系统操作日志' }}</strong><span>共 {{ matches.length }} 条</span></div>
+      <div class="audit-list-head"><DemoScopeBadge label="固定快照 · 只读" /><strong>{{ tab === 'business' ? '业务留痕' : '系统操作日志' }}</strong><span>共 {{ matches.length }} 条</span></div>
         <TableScrollRegion class="audit-table" label="统一审计查询表"><el-table data-ctms-table-id="unified-audit-v1" :data="matches" :row-key="recordKey" empty-text="没有符合条件的记录" class="project-display-table">
           <el-table-column prop="time" label="时间" min-width="160" />
           <el-table-column v-if="tab === 'business'" label="所属项目" min-width="220"><template #default="{ row }">{{ projectLabel(row) }}</template></el-table-column>
@@ -83,7 +86,7 @@ const present = value => value === null || value === undefined || value === '' ?
           <el-table-column v-if="tab === 'business'" prop="target" label="对象" min-width="220" />
           <el-table-column v-if="tab === 'system'" label="结果" width="90"><template #default="{ row }"><el-tag :type="row.status === '成功' ? 'success' : 'danger'" effect="plain">{{ row.status }}</el-tag></template></el-table-column>
           <el-table-column v-if="tab === 'system'" label="耗时" width="100"><template #default="{ row }">{{ row.elapsed }} ms</template></el-table-column>
-          <el-table-column label="操作" width="90" fixed="right"><template #default="{ row }"><el-button link type="primary" :aria-label="`查看详情 ${row.id}`" @click="openDetail(row)">详情</el-button></template></el-table-column>
+          <el-table-column label="操作" width="90" fixed="right"><template #default="{ row }"><el-button type="primary" text :aria-label="`查看详情 ${row.id}`" @click="openDetail(row)">详情</el-button></template></el-table-column>
         </el-table></TableScrollRegion>
         <div class="audit-cards"><el-empty v-if="!matches.length" description="没有符合条件的记录" /><article v-for="row in matches" :key="recordKey(row)" class="audit-card"><strong>{{ row.id }} · {{ row.action }}</strong><p>{{ row.time }} · {{ row.operator || row.user }}</p><p>{{ tab === 'business' ? projectLabel(row) : `${row.module} · ${row.status} · ${row.elapsed} ms` }}</p><p v-if="tab === 'business'">{{ sourceLabel(row) }} · {{ row.target }}</p><el-button link type="primary" :aria-label="`查看详情 ${row.id}`" @click="openDetail(row)">详情</el-button></article></div>
       </div>
@@ -101,12 +104,9 @@ const present = value => value === null || value === undefined || value === '' ?
 
 <style scoped>
 .unified-audit-scroll { height: 100%; min-height: 0; overflow: auto; }
-.audit-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--ctms-border); }
-.audit-tabs button { border: 0; border-bottom: 2px solid transparent; padding: 10px 2px; background: transparent; color: var(--ctms-text-2); cursor: pointer; }
-.audit-tabs button.active { color: var(--ctms-primary); border-color: var(--ctms-primary); font-weight: 600; }
 .audit-filters { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; align-items: center; }
 .audit-filters :deep(.el-input), .audit-filters :deep(.el-select), .audit-filters :deep(.el-date-editor) { width: 190px; max-width: 100%; }
 .audit-list { min-width: 0; overflow: hidden; }.audit-list-head { display: flex; gap: 10px; padding: 14px 16px; }.audit-list-head span,.audit-note { color: var(--ctms-text-2); font-size: 12px; }
-.audit-cards { display: none; }.audit-detail { padding: 24px; }.audit-detail h2 { margin: 0 0 20px; font-size: 18px; }.audit-detail dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 0 0 24px; }.audit-detail dt { color: var(--ctms-text-2); font-size: 12px; }.audit-detail dd { margin: 6px 0 0; overflow-wrap: anywhere; }
+.audit-cards { display: none; }.audit-detail { padding: var(--space-4); }.audit-detail h2 { margin: 0 0 var(--space-4); font-size: var(--ctms-fs-section-title); line-height: 24px; }.audit-detail dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 0 0 24px; }.audit-detail dt { color: var(--ctms-text-2); font-size: 12px; }.audit-detail dd { margin: 6px 0 0; overflow-wrap: anywhere; }
 @media (max-width: 767px) { .audit-filters :deep(.el-input), .audit-filters :deep(.el-select), .audit-filters :deep(.el-date-editor) { width: 100%; }.audit-table { display: none; }.audit-cards { display: block; }.audit-card { padding: 14px 16px; border-top: 1px solid var(--ctms-border); }.audit-card strong,.audit-card p { overflow-wrap: anywhere; }.audit-card p { color: var(--ctms-text-2); font-size: 12px; margin: 8px 0; }.audit-detail { padding: 16px; }.audit-detail dl { grid-template-columns: 1fr; } }
 </style>

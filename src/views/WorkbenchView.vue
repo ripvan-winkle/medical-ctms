@@ -12,7 +12,6 @@ import { useSafetyManagement } from '../composables/useSafetyManagement.js'
 import { useVisitManagement, REFERENCE_DATE } from '../composables/useVisitManagement.js'
 import { METRIC_LIB, SHORTCUTS, TODO_TARGET, workbenchFor, resolveTodoCount, parseTodoTarget, countVisitsDueOn } from '../data/workbench.js'
 import { projectRows } from '../data/projectManagement.js'
-import { projectWorkspaceModules } from '../data/modules.js'
 import { qualityAuditStore } from '../data/qualityAudit.js'
 import { subjectAuditStore } from '../data/subjectAudit.js'
 import { safetyAuditStore } from '../data/safetyAudit.js'
@@ -122,22 +121,6 @@ const projectInfo = computed(() => ({
 
 const todoTotal = computed(() => todos.value.reduce((s, t) => s + (Number(t.count) || 0), 0))
 
-/**
- * 越权访问提示
- * 路由守卫（router/permissionGuard.js）拦截后会重定向到工作台并带 ?denied=<segment>。
- */
-const deniedName = computed(() => {
-  const seg = String(route.query.denied || '')
-  if (!seg) return ''
-  const m = projectWorkspaceModules.find(x => x.segment === seg)
-  return m ? m.label : seg
-})
-function clearDenied() {
-  const q = { ...route.query }
-  delete q.denied
-  router.replace({ path: route.path, query: q })
-}
-
 /** 供待办数量解析的真实数据 */
 const todoData = computed(() => {
   const v = projectVisits?.value || []
@@ -193,13 +176,6 @@ function go(target) {
 
 <template>
   <PageFrame kind="overview" class="workbench-page wb-wrap">
-      <!-- 越权访问提示：由路由守卫重定向过来时展示 -->
-      <div v-if="deniedName" class="wb-denied">
-        <el-icon><Warning /></el-icon>
-        <span>当前角色「{{ role || '未选择' }}」无权访问 <b>{{ deniedName }}</b>，已返回工作台。</span>
-        <el-button link type="primary" size="small" @click="clearDenied">知道了</el-button>
-      </div>
-
       <section v-if="!validProject" class="wb-unavailable">
         <el-empty description="项目不存在或项目编号不唯一，无法打开项目工作台。">
           <el-button type="primary" @click="router.push('/project?view=project')">返回项目列表</el-button>
@@ -253,15 +229,15 @@ function go(target) {
             <span>共 {{ todoTotal }} 项 · {{ todos.length }} 类 · 部分数量为演示值<span v-if="cfg.todos.some(t => ['今日待访视', '今日待执行的访视'].includes(t.label))"> · 访视演示参考日 {{ REFERENCE_DATE }}</span> · 可访问项可进入对应模块</span>
           </div>
           <div v-if="todos.length" class="wb-todos">
-            <button v-for="t in todos" :key="t.label" class="wb-todo" :class="t.tone" :disabled="!canNavigateWorkbenchTarget(role, t.to)" :title="canNavigateWorkbenchTarget(role, t.to) ? '' : '当前角色无权访问目标页面'" @click="go(t.to)">
+            <el-button v-for="t in todos" :key="t.label" class="wb-todo" :class="t.tone" :disabled="!canNavigateWorkbenchTarget(role, t.to)" :title="canNavigateWorkbenchTarget(role, t.to) ? '' : '当前角色无权访问目标页面'" @click="go(t.to)"><span class="wb-action-row">
               <span class="wb-todo-dot"></span>
-              <div class="wb-todo-body">
+              <span class="wb-todo-body">
                 <b>{{ t.label }}</b>
                 <em v-if="t.hint">{{ t.hint }}</em>
-              </div>
+              </span>
               <span class="wb-todo-count">{{ t.count }}</span>
               <span v-if="!canNavigateWorkbenchTarget(role, t.to)" class="wb-no-access">无访问权限</span><el-icon v-else class="wb-todo-arrow"><ArrowRight /></el-icon>
-            </button>
+            </span></el-button>
           </div>
           <el-empty v-else description="当前角色暂无待办" :image-size="60" />
         </div>
@@ -273,11 +249,11 @@ function go(target) {
             <span>跨模块 · 共 {{ risks.length }} 项</span>
           </div>
           <div v-if="risks.length" class="wb-risks">
-            <button v-for="(r, i) in risks" :key="i" class="wb-risk" :class="r.level" :disabled="!canNavigateWorkbenchTarget(role, r.to)" :title="canNavigateWorkbenchTarget(role, r.to) ? '' : '当前角色无权访问目标模块'" @click="go(r.to)">
+            <el-button v-for="(r, i) in risks" :key="i" class="wb-risk" :class="r.level" :disabled="!canNavigateWorkbenchTarget(role, r.to)" :title="canNavigateWorkbenchTarget(role, r.to) ? '' : '当前角色无权访问目标模块'" @click="go(r.to)" :type="r.level === 'danger' ? 'danger' : 'warning'" plain><span class="wb-action-row">
               <el-icon><Warning /></el-icon>
               <span>{{ r.text }}</span>
               <span v-if="!canNavigateWorkbenchTarget(role, r.to)" class="wb-no-access">无访问权限</span><el-icon v-else class="wb-risk-arrow"><ArrowRight /></el-icon>
-            </button>
+            </span></el-button>
           </div>
           <div v-else class="wb-clear">
             <el-icon><Clock /></el-icon>
@@ -293,10 +269,10 @@ function go(target) {
           <span>{{ role }} 常用模块</span>
         </div>
         <div class="wb-shortcuts">
-          <button v-for="s in shortcuts" :key="s.segment" class="wb-shortcut" :disabled="!canNavigateWorkbenchTarget(role, s.segment)" :title="canNavigateWorkbenchTarget(role, s.segment) ? '' : '当前角色无权访问目标模块'" @click="go(s.segment)">
+          <el-button v-for="s in shortcuts" :key="s.segment" class="wb-shortcut" :disabled="!canNavigateWorkbenchTarget(role, s.segment)" :title="canNavigateWorkbenchTarget(role, s.segment) ? '' : '当前角色无权访问目标模块'" @click="go(s.segment)"><span class="wb-action-row">
             <el-icon><Bell /></el-icon>
             <span>{{ s.label }}</span><span v-if="!canNavigateWorkbenchTarget(role, s.segment)" class="wb-no-access">无访问权限</span>
-          </button>
+          </span></el-button>
         </div>
       </div>
 
@@ -311,14 +287,8 @@ function go(target) {
 .wb-wrap > * { flex-shrink: 0; }
 
 /* 越权访问提示条 */
-.wb-denied {
-  display: flex; align-items: center; gap: 8px;
-  margin: 0 0 14px; padding: 10px 14px;
-  border: 1px solid #f0c36d; border-radius: 6px;
-  background: #fdf6e3; color: #8a6d1f; font-size: 13px;
-}
-.wb-denied b { color: #8a5b00; }
-.wb-denied .el-button { margin-left: auto; }
+
+
 
 .wb-hero-meta { display: flex; flex-wrap: wrap; column-gap: var(--space-2); }
 .wb-hero-meta .sep { color: var(--color-text-subtle); }
@@ -332,9 +302,9 @@ function go(target) {
 
 .wb-metrics { display: grid; grid-template-columns: repeat(var(--wb-metric-columns), minmax(0, 1fr)); gap: 12px; padding: 14px; }
 .wb-metric { background: var(--color-bg-subtle); border: 1px solid var(--border-default); border-radius: 6px; padding: 12px 14px; }
-.wb-metric span { font-size: 11.5px; color: var(--color-text-muted); }
+.wb-metric span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--color-text-muted); }
 .wb-metric b { display: block; margin-top: 6px; font-size: 24px; color: var(--color-slate-900); }
-.wb-metric b em { font-style: normal; font-size: 11.5px; color: var(--color-text-muted); margin-left: 3px; font-weight: 400; }
+.wb-metric b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--color-text-muted); margin-left: 3px; font-weight: 400; }
 .wb-metric.ok { border-color: #cfe4ca; background: var(--color-success-soft); }
 .wb-metric.warn { border-color: #f0e3bd; background: var(--color-warning-soft); }
 .wb-metric.danger { border-color: #e8ccd4; background: var(--color-danger-soft); }
@@ -345,19 +315,16 @@ function go(target) {
 .wb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
 .wb-todos, .wb-risks { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
-.wb-todo {
-  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  padding: 10px 12px; border: 1px solid var(--border-default); border-radius: 6px;
-  background: var(--color-bg-subtle); cursor: pointer; transition: all .15s;
-}
-.wb-todo:hover { background: var(--color-sky-50); border-color: var(--color-primary-border); }
+.wb-todo, .wb-risk { width: 100%; height: auto; min-height: var(--ctms-control-h); padding: var(--space-2); white-space: normal; text-align: left; }
+.wb-todo :deep(> span), .wb-risk :deep(> span) { width: 100%; }
+.wb-action-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; flex-wrap: wrap; }
 .wb-todo-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9c2cc; flex: none; }
 .wb-todo.warn .wb-todo-dot { background: #d69e00; }
 .wb-todo.danger .wb-todo-dot { background: var(--color-danger); }
 .wb-todo.info .wb-todo-dot { background: #0066f2; }
 .wb-todo-body { flex: 1; min-width: 0; }
 .wb-todo-body b { display: block; font-size: 13px; color: #24242d; }
-.wb-todo-body em { display: block; margin-top: 2px; font-style: normal; font-size: 11.5px; color: var(--color-text-muted); line-height: 1.5; }
+.wb-todo-body em { display: block; margin-top: 2px; font-style: normal; font-size: var(--ctms-fs-aux); color: var(--color-text-muted); line-height: var(--ctms-lh-aux); }
 .wb-todo-count {
   flex: none; min-width: 26px; height: 22px; padding: 0 7px;
   border-radius: 11px; background: #eef1f5; color: #50505b;
@@ -368,17 +335,9 @@ function go(target) {
 .wb-todo.danger .wb-todo-count { background: var(--color-danger-soft); color: var(--color-danger); }
 .wb-todo.info .wb-todo-count { background: #e2edfe; color: #2f7ed8; }
 .wb-todo-arrow { color: #c4ccd6; flex: none; }
-.wb-no-access { flex: none !important; color: var(--ctms-text-2); font-size: 11px; }
-.wb-todo:disabled, .wb-risk:disabled, .wb-shortcut:disabled { cursor: not-allowed; opacity: .65; }
+.wb-no-access { flex: none !important; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.wb-todo + .wb-todo, .wb-risk + .wb-risk, .wb-shortcut + .wb-shortcut { margin-left: 0; }
 
-.wb-risk {
-  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
-  padding: 10px 12px; border-radius: 6px; border: 1px solid transparent;
-  font-size: 12.5px; line-height: 1.6; cursor: pointer;
-}
-.wb-risk.danger { background: var(--color-danger-soft); border-color: #e8ccd4; color: var(--color-danger); }
-.wb-risk.warning { background: var(--color-warning-soft); border-color: #f0e3bd; color: var(--color-warning); }
-.wb-risk span { flex: 1; }
 .wb-risk-arrow { opacity: .5; }
 .wb-clear {
   display: flex; align-items: center; gap: 8px; justify-content: center;
@@ -386,13 +345,7 @@ function go(target) {
 }
 
 .wb-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; }
-.wb-shortcut {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 9px 15px; border-radius: 6px; cursor: pointer;
-  border: 1px solid var(--border-default); background: var(--color-bg); color: var(--color-slate-700);
-  font-size: 13px; transition: all .15s;
-}
-.wb-shortcut:hover { background: var(--color-primary-soft); border-color: var(--color-primary-border); }
+.wb-shortcut { max-width: 100%; }
 
 .wb-foot { font-size: 12px; color: var(--color-text-muted); padding: 0 4px; }
 @media (max-width: 900px) {
@@ -402,6 +355,6 @@ function go(target) {
 @media (max-width: 767px) {
   .wb-cols { grid-template-columns: minmax(0, 1fr); }
   .wb-section-head { flex-wrap: wrap; }
-  .wb-denied { flex-wrap: wrap; }
+
 }
 </style>

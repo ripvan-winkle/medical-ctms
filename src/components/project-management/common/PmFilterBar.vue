@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { Search, Refresh } from '@element-plus/icons-vue'
+import { Refresh } from '@element-plus/icons-vue'
 
 const props = defineProps({
   keyword: { type: String, default: '' },
@@ -38,24 +38,22 @@ function reset() {
 </script>
 
 <template>
-  <div class="filter-bar">
+  <div class="filter-bar ctms-filter-strip">
     <el-input
       v-model="draftKeyword"
       :placeholder="keywordPlaceholder"
       clearable
       @keyup.enter="search"
-      @clear="search"
     />
     <el-select
       v-if="statusOptions.length"
       v-model="draftStatus"
       :placeholder="statusPlaceholder"
       clearable
-      @change="search"
     >
       <el-option v-for="item in statusOptions" :key="item" :label="item" :value="item" />
     </el-select>
-    <el-button type="primary" :icon="Search" @click="search">查询</el-button>
+    <el-button type="primary" @click="search">确定</el-button>
     <el-button :icon="Refresh" @click="reset">重置</el-button>
   </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
 import InterviewEvidencePanel from '../common/InterviewEvidencePanel.vue'
 import { useRouter } from 'vue-router'
 const router = useRouter()
@@ -24,12 +25,13 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
 <template>
   <ReturnedEvidenceDemo v-if="returnedAllowed && route.query.detail !== 'interview-case'" :allowed="returnedAllowed" :application-allowed="true" origin="application" />
   <InterviewEvidencePanel v-if="route.query.detail === 'interview-case'" />
-  <section v-show="route.query.detail !== 'interview-case' && (!(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo'))) || !returnedAllowed)" id="application" class="pm-content pm-block">
+  <PageFrame v-show="route.query.detail !== 'interview-case' && (!(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo'))) || !returnedAllowed)" id="application" class="pm-block">
     <PmSectionHeader title="立项申请" description="支持外网线上递交；登记注册类药物临床试验立项信息并进入机构受理。">
       <template #actions><el-button v-if="canEdit" type="primary" :icon="Plus" @click="emit('create')">新建立项申请</el-button></template>
     </PmSectionHeader>
     <div class="panel" style="padding:12px"><span>合成演示 · CTMS-2026-001</span> <el-button link type="primary" @click="router.push({ query: { ...route.query, detail: 'interview-case', record: 'DEMO-APP-001' } })">查看 DEMO-APP-001 立项与启动证据</el-button></div>
-    <PmFilterBar
+    <div class="panel no-top-margin ctms-filter-table">
+      <PmFilterBar
       :keyword="keyword"
       :status="status"
       keyword-placeholder="申请编号 / 项目名称 / 申办方"
@@ -39,7 +41,6 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
       @update:status="emit('update:status', $event)"
       @reset="emit('reset')"
     />
-    <div class="panel no-top-margin">
       <TableScrollRegion label="立项申请列表">
       <el-table data-ctms-table-id="a28b55a8-1" :data="rows" border size="small">
         <!-- 列宽合计需 ≤ 表格可用宽（1600 视口下约 1330px），
@@ -53,7 +54,7 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
         <el-table-column prop="department" label="专业科室" width="90" />
         <el-table-column prop="pi" label="PI" width="74" />
         <el-table-column prop="source" label="来源" width="98" />
-        <el-table-column label="完整度" width="112" fixed="right"><template #default="scope"><el-progress :percentage="scope.row.completeness" :stroke-width="7" /></template></el-table-column>
+        <el-table-column label="完整度" width="112" fixed="right"><template #default="scope"><el-progress :percentage="scope.row.completeness" :stroke-width="7"><span class="ctms-progress-value">{{ scope.row.completeness }}%</span></el-progress></template></el-table-column>
         <el-table-column prop="status" label="状态" width="90" fixed="right"><template #default="scope"><PmStatusTag :value="scope.row.status" /></template></el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="scope">
@@ -71,5 +72,5 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
       </el-table>
       </TableScrollRegion>
     </div>
-  </section>
+  </PageFrame>
 </template>

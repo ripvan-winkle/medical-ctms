@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
 /**
  * 财务审批看板（合同审批 / 支出审批共用）
  *
@@ -96,8 +98,9 @@ function submit(result) {
 </script>
 
 <template>
-  <div class="management-table-wrap fin-approval">
-    <div v-show="!detailOpen" class="fin-approval-list">
+  <PageFrame v-show="!detailOpen" class="management-table-wrap fin-approval">
+    <PageHeader :title="title" />
+    <div class="fin-approval-list">
     <div class="fin-kpis">
       <div class="fin-kpi">
         <span class="fin-kpi-icon blue"><el-icon><Tickets /></el-icon></span>
@@ -160,9 +163,11 @@ function submit(result) {
     </TableScrollRegion>
     </div>
 
-    <section v-if="detailOpen" class="fin-approval-page" :aria-label="`${title}详情`">
-      <el-button link type="primary" @click="closeDetail">← 返回{{ title }}</el-button>
-      <h1>{{ title }}详情</h1>
+  </PageFrame>
+  <PageFrame v-if="detailOpen" kind="workspace" class="fin-approval-page" :aria-label="`${title}详情`">
+      <PageHeader :title="`${title}详情`">
+        <template #actions><el-button link type="primary" @click="closeDetail">← 返回{{ title }}</el-button></template>
+      </PageHeader>
       <template v-if="approvalCurrent">
         <el-alert class="fin-simulation-note" title="审批为前端模拟，结果仅保存在当前会话，刷新后重置。" type="info" :closable="false" show-icon />
         <div class="fin-detail-head">
@@ -193,21 +198,19 @@ function submit(result) {
         <el-button v-if="approvalCurrent && editable" type="danger" plain @click="submit('驳回')">驳回</el-button>
         <el-button v-if="approvalCurrent && editable" type="primary" @click="submit('通过')">通过</el-button>
       </div>
-    </section>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .fin-simulation-note { margin-bottom: 12px; }
 .fin-action-object { display: none; }
 @media (max-width: 767px) {
-  .fin-action-object { display: block; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+  .fin-action-object { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; }
 }
 .fin-approval-list { display: flex; flex-direction: column; min-height: 0; height: 100%; }
 .fin-approval-list .list-table-scroll { flex: 0 1 auto; overflow: auto; }
 .fin-approval-list .list-table-scroll > :deep(.el-table) { height: auto !important; }
-.fin-approval-page { overflow: auto; padding: 20px 24px; background: #fff; min-height: 0; }
-.fin-approval-page h1 { font-size: var(--ctms-fs-page-title); margin: 14px 0 20px; }
+.fin-approval-page { height: 100%; overflow: auto; }
 .fin-approval-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .fin-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
 .fin-kpi {
@@ -215,16 +218,16 @@ function submit(result) {
   padding: 12px 14px; border: 1px solid var(--ctms-border-light); border-radius: 8px; background: #fff;
 }
 .fin-kpi > div { min-width: 0; }
-.fin-kpi > div > span { display: block; font-size: 11.5px; color: var(--ctms-text-3); }
+.fin-kpi > div > span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .fin-kpi b { display: block; margin-top: 3px; font-size: 20px; font-weight: 600; color: var(--ctms-text-1); overflow-wrap: anywhere; }
-.fin-kpi b em { font-style: normal; font-size: 11.5px; font-weight: 400; color: var(--ctms-text-3); margin-left: 3px; }
+.fin-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400; color: var(--ctms-text-3); margin-left: 3px; }
 .fin-kpi-icon {
   width: 36px; height: 36px; flex: none; border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
 }
 .fin-kpi-icon.blue { background: #e8f0fe; color: #1a5fb4; }
 .fin-kpi-icon.amber { background: #fdf3e2; color: #b7791f; }
-.fin-kpi-icon.green { background: #e8f5ec; color: #2a8018; }
+.fin-kpi-icon.green { background: #e8f5ec; color: var(--el-color-success); }
 
 .fin-money { color: #1a5fb4; font-weight: 600; }
 
@@ -252,13 +255,12 @@ function submit(result) {
 .fin-detail-grid > div { padding: 9px 12px; border-bottom: 1px solid #f1f1f2; border-right: 1px solid #f1f1f2; min-width: 0; }
 .fin-detail-grid > div:nth-child(2n) { border-right: 0; }
 .fin-detail-grid > div.span-2 { grid-column: span 2; border-right: 0; }
-.fin-detail-grid span { display: block; font-size: 11px; color: var(--ctms-text-3); }
+.fin-detail-grid span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .fin-detail-grid b { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--ctms-text-1); word-break: break-all; }
 
 .fin-opinion :deep(.el-form-item) { margin-bottom: 0; }
 @media (max-width: 767px) {
   .fin-kpis { grid-template-columns: 1fr; }
-  .fin-approval-page { padding: 16px; }
   .fin-detail-head { flex-wrap: wrap; }
   .fin-detail-grid { grid-template-columns: 1fr; }
   .fin-detail-grid > div.span-2 { grid-column: auto; }

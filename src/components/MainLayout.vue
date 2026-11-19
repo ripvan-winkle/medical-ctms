@@ -1,8 +1,8 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Menu, ArrowLeft, ArrowDown, HomeFilled, FolderOpened, Calendar, Search, User, Tickets, Clock, FirstAidKit, Collection, Coin, CircleCheck, Monitor, WarningFilled, Document, Finished, Setting, DataAnalysis, Box } from '@element-plus/icons-vue'
+import { Menu, ArrowLeft, ArrowDown, House, List, Files, Reading, OfficeBuilding, UserFilled, HomeFilled, FolderOpened, Calendar, Search, User, Tickets, Clock, FirstAidKit, Collection, Coin, CircleCheck, Monitor, WarningFilled, Document, Finished, Setting, DataAnalysis, Box } from '@element-plus/icons-vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getFilteredModules, getFilteredPlatformNav } from '../data/modules.js'
+import { getFilteredModules, getFilteredPlatformNav, platformNavItems, projectWorkspaceModules } from '../data/modules.js'
 import { projectRows, PROJECT_TEAMS } from '../data/projectManagement.js'
 import { financeExpenseRows } from '../data/financeManagement.js'
 import { useRoleManagement } from '../composables/useRoleManagement.js'
@@ -11,7 +11,6 @@ import { sidebarMenuDefinitions } from '../data/sidebarMenus.js'
 import { keepItem } from '../composables/useMenuAccess.js'
 import ECollectBrand from './layout/ECollectBrand.vue'
 import AppTopBar from './layout/AppTopBar.vue'
-import ProjectInfoBar from './layout/ProjectInfoBar.vue'
 import TableColumnConfigurator from './common/TableColumnConfigurator.vue'
 
 const sidebarOpen = ref(typeof window === 'undefined' || window.innerWidth >= 992)
@@ -24,7 +23,7 @@ const collapsedPopover = ref(null)
 const sidebar = ref(null)
 const viewportBand = width => width <= 768 ? 'mobile' : width < 992 ? 'compact' : 'wide'
 let lastViewportBand = typeof window === 'undefined' ? 'wide' : viewportBand(window.innerWidth)
-const moduleIcons = { 'system-home': HomeFilled, 'access-scope-demo': User, 'org-overview': DataAnalysis, my: HomeFilled, audit: Tickets, 'institution-templates': Collection, 'archive-completeness': FolderOpened, project: FolderOpened, platform: Setting, 'drug-batch': Box, 'finance-overview': DataAnalysis,
+const moduleIcons = { 'system-home': House, 'access-scope-demo': UserFilled, 'org-overview': OfficeBuilding, my: List, audit: Tickets, 'institution-templates': Reading, 'archive-completeness': Files, project: FolderOpened, platform: Setting, 'drug-batch': Box, 'finance-overview': DataAnalysis,
   workbench: HomeFilled, startup: Document, meeting: Calendar, recruitment: Search, subject: User, visit: Tickets,
   followup: Clock, drug: FirstAidKit, sample: Collection, finance: Coin, quality: CircleCheck, remote: Monitor,
   safety: WarningFilled, document: FolderOpened, closing: Finished }
@@ -87,6 +86,18 @@ onBeforeUnmount(() => {
 
 const route = useRoute()
 const router = useRouter()
+const deniedModuleName = computed(() => {
+  const denied = route.query.denied
+  if (typeof denied !== 'string' || !denied) return ''
+  const projectScope = route.path.startsWith('/workspace/')
+  if (projectScope) return projectWorkspaceModules.find(item => item.segment === denied)?.label || ''
+  if (route.path === '/project') return platformNavItems.find(item => item.key === denied)?.label || ''
+  return ''
+})
+function dismissDenial() {
+  const { denied, ...query } = route.query
+  return router.replace({ path: route.path, query, hash: route.hash })
+}
 
 // 当前登录账号：由登录页写入 localStorage，platformManagement 在模块加载时读取
 // ⚠️ 不要再本地硬编码一份 —— 曾因此导致「换了账号但界面仍是 user01」
@@ -324,7 +335,6 @@ function backToWorkspace() {
           </div>
           <div v-else class="ctms-context-name">项目不存在或当前会话中不可用</div>
         </div>
-        <div v-else class="ctms-context"><strong>全院空间</strong></div>
         <nav class="ctms-primary-nav">
           <template v-for="(item, index) in navigationItems" :key="item.key">
             <div class="ctms-nav-row" :style="{ order: index * 2 }">
@@ -351,6 +361,10 @@ function backToWorkspace() {
       </aside>
       <div class="ctms-workspace" :inert="isMobile && mobileOpen">
         <AppTopBar :project-id="projectIdRef" :account="CURRENT_ACCOUNT" :mobile="isMobile" :sidebar-expanded="mobileOpen" @toggle-sidebar="toggleSidebar" />
+        <div v-if="deniedModuleName" :key="`${route.path}:${deniedModuleName}`" class="ctms-navigation-denied">
+          <el-alert :title="`当前角色无权访问${deniedModuleName}，已返回可用页面。`"
+            type="warning" show-icon close-text="知道了" @close="dismissDenial" />
+        </div>
         <main class="main-area">
           <RouterView v-slot="{ Component }">
             <KeepAlive include="ProjectManagementView"><component :is="Component" :key="route.path" /></KeepAlive>

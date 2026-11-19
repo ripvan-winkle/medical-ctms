@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { MagicStick, InfoFilled, Warning } from '@element-plus/icons-vue'
@@ -19,7 +21,8 @@ function saveWeights() {
 </script>
 
 <template>
-  <div class="engine-view">
+  <PageFrame class="engine-view">
+    <PageHeader title="预筛引擎" />
     <el-alert title="静态合成演示：未连接真实病历或模型，指标和日志均非实测。" type="info" :closable="false" show-icon />
     <!-- 流水线 -->
     <div class="engine-card">
@@ -89,16 +92,16 @@ function saveWeights() {
         </div>
       </div>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.engine-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.engine-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .engine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .engine-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .engine-card-head { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; }
 .engine-card-head strong { font-size: 13px; color: #24242d; }
-.engine-card-head span { font-size: 11px; color: #898c95; }
+.engine-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .engine-icon { color: #7c5cf0; font-size: 17px; }
 .engine-model { margin-left: auto; }
 .engine-live { margin-left: auto; }
@@ -109,25 +112,25 @@ function saveWeights() {
 .engine-step:last-child { margin-right: 0; }
 .engine-step.on { border-color: #d9cffb; background: linear-gradient(180deg, #faf8ff, #fff); }
 .engine-step-index { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 6px; background: #f0ecfe; color: #7c5cf0; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.engine-step-body b { font-size: 12.5px; color: #24242d; display: block; }
-.engine-step-body span { font-size: 10.5px; color: #898c95; line-height: 1.5; display: block; margin-top: 3px; }
+.engine-step-body b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; display: block; }
+.engine-step-body span { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); display: block; margin-top: 3px; }
 
 .engine-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .engine-kpi { padding: 11px 13px; border: 1px solid #e6e6e7; border-radius: 6px; }
-.engine-kpi span { font-size: 11px; color: #898c95; }
+.engine-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .engine-kpi b { display: block; margin-top: 6px; font-size: 19px; color: #24242d; }
-.engine-kpi b em { font-style: normal; font-size: 11px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.engine-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .engine-weights { display: flex; flex-direction: column; gap: 8px; }
 .engine-weight-row { display: flex; align-items: center; gap: 12px; }
 .engine-weight-label { width: 78px; font-size: 12px; color: #50505b; flex: 0 0 78px; }
 .engine-weight-slider { flex: 1; }
-.engine-weight-row b { width: 30px; text-align: right; font-size: 12.5px; color: #24242d; }
-.engine-note { display: flex; gap: 8px; padding: 10px 12px; border-radius: 6px; font-size: 11.5px; line-height: 1.65; margin-top: 4px; }
+.engine-weight-row b { width: 30px; text-align: right; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.engine-note { display: flex; gap: 8px; padding: 10px 12px; border-radius: 6px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); margin-top: 4px; }
 .engine-note .el-icon { margin-top: 3px; }
 .engine-note.blue { background: #f0f6ff; color: #0066f2; }
 .engine-note.warn { background: #fbf4e2; color: #8a6a00; }
 .engine-save { align-self: flex-start; margin-top: 4px; }
 
-.engine-log { padding: 12px 14px; border-radius: 6px; background: #1f2430; color: #c8d0dc; font-family: Menlo, Consolas, monospace; font-size: 11.5px; line-height: 2; }
+.engine-log { padding: 12px 14px; border-radius: 6px; background: #1f2430; color: #c8d0dc; font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

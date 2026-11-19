@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { downloadCsv } from '../../utils/csvExport.js'
@@ -99,27 +102,22 @@ function exportContracts() {
   ElMessage.success(`已导出 ${filtered.value.length} 条合同`)
 }
 
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
   <div class="contract-root">
     <InterviewEvidencePanel v-if="allowed && projectNo === 'CTMS-2026-001'" inline :project-no="projectNo" />
-  <div v-show="!detailOpen && !createVisible" class="startup-page">
+  <PageFrame v-show="!detailOpen && !createVisible" class="startup-page">
     <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '旧会话合同台账仅显示当前项目；未归属历史记录不显示。上方合成主线单独引用财务会话主合同。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb">
-          <span>启动管理</span><span class="sep">/</span>
-          <span class="current">合同与预算</span>
-        </span>
-        <h2>合同与预算</h2>
-        <p class="page-desc">管理临床试验相关合同、经费预算及签署审批；合同须经法务与财务审核并双方签署后生效</p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="合同与预算">
+      <template #description>管理临床试验相关合同、经费预算及签署审批；合同须经法务与财务审核并双方签署后生效</template>
+      <template #actions>
         <el-button @click="exportContracts"><el-icon><Download /></el-icon>导出</el-button>
         <el-button v-if="writeAllowed" type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新建合同</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <div class="stats-row">
       <div class="stat-card"><div class="stat-label">合同总数</div><div class="stat-value">{{ projectContracts.length }}</div></div>
@@ -129,9 +127,10 @@ function exportContracts() {
     </div>
 
     <div class="file-section">
-      <div class="section-header">
+      <div class="section-header ctms-filter-strip">
         <span class="section-title">合同列表</span>
-        <el-input v-model="keyword" clearable placeholder="搜索合同" :prefix-icon="Search" style="width:200px" />
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索合同" :prefix-icon="Search" style="width:200px" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
       <TableScrollRegion label="合同与预算">
       <el-table data-ctms-table-id="623a670d-1" :data="filtered" border stripe size="small" class="project-display-table">
@@ -156,9 +155,9 @@ function exportContracts() {
       </TableScrollRegion>
     </div>
 
-  </div>
-    <section v-if="detailOpen" class="contract-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回合同列表</el-button><h1>合同审批流程</h1></header>
+  </PageFrame>
+    <PageFrame kind="workspace" v-if="detailOpen" class="contract-detail-page">
+      <PageHeader title="合同审批流程"><template #actions><el-button link type="primary" @click="closeDetail">← 返回合同列表</el-button></template></PageHeader>
       <template v-if="active">
         <div class="cb-head">
           <el-icon class="cb-ic"><Link /></el-icon>
@@ -192,7 +191,7 @@ function exportContracts() {
         </div>
       </template>
       <el-empty v-if="!active" description="合同不存在、所属项目不匹配或当前角色无权访问" />
-    </section>
+    </PageFrame>
 
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="新建合同" intro="合同创建后进入待生效，需法务与财务审核；此处为会话模拟，不会同步财务台账。" :fields="createFields" confirm-text="创建合同" @update:model-value="closeCreate" @save="saveContract" />
   </div>
@@ -200,22 +199,14 @@ function exportContracts() {
 
 <style scoped>
 .contract-root { height: 100%; min-height: 0; }
-.contract-detail-page { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.contract-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .contract-detail-page { padding: 12px; } .page-header, .page-actions { flex-wrap: wrap; gap: 10px; } .stats-row { flex-wrap: wrap; } }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: transparent; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.contract-detail-page { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
+@media (max-width: 767px) { .stats-row { flex-wrap: wrap; } }
+.startup-page { display: flex; flex-direction: column; background: transparent; min-height: 100%; }
 .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .stat-card { background: #fff; border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.stat-label { font-size: 12px; color: #898C95; margin-bottom: 6px; }
+.stat-label { font-size: 12px; color: var(--ctms-text-2); margin-bottom: 6px; }
 .stat-value { font-size: 22px; font-weight: 700; color: #24242d; }
-.stat-value.success { color: #2a8018; }
+.stat-value.success { color: var(--el-color-success); }
 .stat-value.warning { color: #d69e00; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
@@ -224,10 +215,10 @@ function exportContracts() {
 .cb-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
 .cb-ic { font-size: 26px; color: #0066f2; }
 .cb-head strong { font-size: 14px; color: #24242d; display: block; }
-.cb-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.cb-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .cb-head .el-tag { margin-left: auto; }
-.cb-kv { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: 12.5px; margin: 14px 0; }
-.cb-kv .k { color: #898C95; }
+.cb-kv { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin: 14px 0; }
+.cb-kv .k { color: var(--ctms-text-2); }
 .cb-kv .v { color: #24242d; }
 .cb-block-title { font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
 .cb-note { margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: #f0f6ff; color: #0066f2; font-size: 12px; line-height: 1.7; }

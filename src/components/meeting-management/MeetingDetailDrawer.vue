@@ -282,8 +282,8 @@ function onProcessed(e) {
   padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; margin-bottom: 14px;
 }
 .md-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.md-title strong { font-size: 15px; color: #24242d; }
-.md-no { font-size: 12px; color: #898C95; }
+.md-title strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.md-no { font-size: 12px; color: var(--ctms-text-2); }
 .md-tags { display: flex; gap: 6px; flex-shrink: 0; }
 .md-desc { margin-bottom: 6px; }
 
@@ -294,21 +294,21 @@ function onProcessed(e) {
   display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;
 }
 .md-section-title { font-size: 14px; font-weight: 600; color: #24242d; }
-.md-hint { font-size: 12px; color: #898C95; }
+.md-hint { font-size: 12px; color: var(--ctms-text-2); }
 
 .md-upload { width: 100%; }
-.md-upload .el-upload__tip { color: #898c95; line-height: 1.6; }
+.md-upload .el-upload__tip { color: var(--ctms-text-2); line-height: 1.6; }
 
 .md-records { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .md-record {
   display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-  border-radius: 6px; background: #f7f7f8; font-size: 12.5px;
+  border-radius: 6px; background: #f7f7f8; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .md-record .el-icon { color: #0066f2; flex-shrink: 0; }
 .md-record-name { color: #24242d; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.md-record-meta { color: #898C95; margin-left: auto; white-space: nowrap; }
+.md-record-meta { color: var(--ctms-text-2); margin-left: auto; white-space: nowrap; }
 .md-empty {
-  margin-top: 10px; padding: 14px; text-align: center; color: #b4b7be; font-size: 12.5px;
+  margin-top: 10px; padding: 14px; text-align: center; color: #b4b7be; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
   border: 1px dashed #e6e6e7; border-radius: 6px;
 }
 .md-minutes-actions { margin-top: 8px; display: flex; justify-content: flex-end; }

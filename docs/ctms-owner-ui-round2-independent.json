@@ -1,0 +1,7966 @@
+[
+ {
+  "width": 1440,
+  "key": "#/system-home",
+  "expected": "#/system-home",
+  "actual": "#/system-home",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/my",
+  "expected": "#/my",
+  "actual": "#/my",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/audit",
+  "expected": "#/audit",
+  "actual": "#/audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 35,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/institution-templates",
+  "expected": "#/institution-templates",
+  "actual": "#/institution-templates",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 12,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/archive-completeness",
+  "expected": "#/archive-completeness",
+  "actual": "#/archive-completeness",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 35,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/org-overview",
+  "expected": "#/org-overview",
+  "actual": "#/org-overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 31,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/access-scope-demo",
+  "expected": "#/access-scope-demo",
+  "actual": "#/access-scope-demo",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project",
+  "expected": "#/project",
+  "actual": "#/project",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "metric-value",
+    "el-card__body",
+    27,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研 5 / 已关闭 0",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=overview",
+  "expected": "#/project?view=overview",
+  "actual": "#/project?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "metric-value",
+    "el-card__body",
+    27,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研 5 / 已关闭 0",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=intention",
+  "expected": "#/project?view=intention",
+  "actual": "#/project?view=intention",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 103,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=application",
+  "expected": "#/project?view=application",
+  "actual": "#/project?view=application",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 60,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=documents",
+  "expected": "#/project?view=documents",
+  "actual": "#/project?view=documents",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 128,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=approval",
+  "expected": "#/project?view=approval",
+  "actual": "#/project?view=approval",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "3 项待处理 · 共 4 条",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 35,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=returned",
+  "expected": "#/project?view=returned",
+  "actual": "#/project?view=returned",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 8,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=project",
+  "expected": "#/project?view=project",
+  "actual": "#/project?view=project",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "实施阶段（在研）",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 90,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=checklist",
+  "expected": "#/project?view=checklist",
+  "actual": "#/project?view=checklist",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 128,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=certificate",
+  "expected": "#/project?view=certificate",
+  "actual": "#/project?view=certificate",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=workflow",
+  "expected": "#/project?view=workflow",
+  "actual": "#/project?view=workflow",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=formDesign",
+  "expected": "#/project?view=formDesign",
+  "actual": "#/project?view=formDesign",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/project?view=report",
+  "expected": "#/project?view=report",
+  "actual": "#/project?view=report",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 45,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform",
+  "expected": "#/platform",
+  "actual": "#/platform",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 147,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform?view=role",
+  "expected": "#/platform?view=role",
+  "actual": "#/platform?view=role",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 147,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform?view=user",
+  "expected": "#/platform?view=user",
+  "actual": "#/platform?view=user",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 80,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform?view=company",
+  "expected": "#/platform?view=company",
+  "actual": "#/platform?view=company",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 32,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform?view=dictionary",
+  "expected": "#/platform?view=dictionary",
+  "actual": "#/platform?view=dictionary",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform?view=message",
+  "expected": "#/platform?view=message",
+  "actual": "#/platform?view=message",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform?view=log",
+  "expected": "#/platform?view=log",
+  "actual": "#/platform?view=log",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 231,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/platform/drug-dictionary",
+  "expected": "#/platform/drug-dictionary",
+  "actual": "#/platform/drug-dictionary",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 71,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment",
+  "expected": "#/recruitment",
+  "actual": "#/recruitment",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=screening",
+  "expected": "#/recruitment?view=screening",
+  "actual": "#/recruitment?view=screening",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=review",
+  "expected": "#/recruitment?view=review",
+  "actual": "#/recruitment?view=review",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "0 项待处理",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 11,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=mine",
+  "expected": "#/recruitment?view=mine",
+  "actual": "#/recruitment?view=mine",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "mr-kpi",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [],
+  "cells": 12,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=protocol",
+  "expected": "#/recruitment?view=protocol",
+  "actual": "#/recruitment?view=protocol",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=criteria",
+  "expected": "#/recruitment?view=criteria",
+  "actual": "#/recruitment?view=criteria",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 102,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=engine",
+  "expected": "#/recruitment?view=engine",
+  "actual": "#/recruitment?view=engine",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "engine-kpi",
+    19,
+    "6"
+   ]
+  ],
+  "targets": [
+   [
+    "累计筛查病历",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=overview",
+  "expected": "#/recruitment?view=overview",
+  "actual": "#/recruitment?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "累计筛查",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 49,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=audit",
+  "expected": "#/recruitment?view=audit",
+  "actual": "#/recruitment?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [],
+  "cells": 90,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch",
+  "expected": "#/drug-batch",
+  "actual": "#/drug-batch",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "0 个批次"
+   ],
+   [
+    "EM",
+    "",
+    "",
+    18,
+    "瓶/支"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card danger",
+    18,
+    "6 个批次"
+   ]
+  ],
+  "targets": [],
+  "cells": 117,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch?view=dispatch",
+  "expected": "#/drug-batch?view=dispatch",
+  "actual": "#/drug-batch?view=dispatch",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "0 个批次"
+   ],
+   [
+    "EM",
+    "",
+    "",
+    18,
+    "瓶/支"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card danger",
+    18,
+    "6 个批次"
+   ]
+  ],
+  "targets": [],
+  "cells": 117,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch?view=warning",
+  "expected": "#/drug-batch?view=warning",
+  "actual": "#/drug-batch?view=warning",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 48,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch?view=receive",
+  "expected": "#/drug-batch?view=receive",
+  "actual": "#/drug-batch?view=receive",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "11"
+   ]
+  ],
+  "targets": [],
+  "cells": 150,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch?view=recover",
+  "expected": "#/drug-batch?view=recover",
+  "actual": "#/drug-batch?view=recover",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [],
+  "cells": 55,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch?view=return",
+  "expected": "#/drug-batch?view=return",
+  "actual": "#/drug-batch?view=return",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/drug-batch?view=isolate",
+  "expected": "#/drug-batch?view=isolate",
+  "actual": "#/drug-batch?view=isolate",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "3"
+   ]
+  ],
+  "targets": [],
+  "cells": 52,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/finance-overview",
+  "expected": "#/finance-overview",
+  "actual": "#/finance-overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "¥7,790,000"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥5,820,000"
+   ],
+   [
+    "B",
+    "expense-money-cell",
+    "finance-overview-card",
+    18,
+    "¥620,300"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥5,199,700"
+   ]
+  ],
+  "targets": [
+   [
+    "共 4 个在研项目",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/workbench",
+  "expected": "#/workspace/1/workbench",
+  "actual": "#/workspace/1/workbench",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup",
+  "expected": "#/workspace/1/startup",
+  "actual": "#/workspace/1/startup",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 176,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=project-archive",
+  "expected": "#/workspace/1/startup?view=project-archive",
+  "actual": "#/workspace/1/startup?view=project-archive",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 176,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=protocol-design",
+  "expected": "#/workspace/1/startup?view=protocol-design",
+  "actual": "#/workspace/1/startup?view=protocol-design",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的会话方案文档；历史未归属演示文档不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 26,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=study-team",
+  "expected": "#/workspace/1/startup?view=study-team",
+  "actual": "#/workspace/1/startup?view=study-team",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的团队成员，历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 11,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=institution-review",
+  "expected": "#/workspace/1/startup?view=institution-review",
+  "actual": "#/workspace/1/startup?view=institution-review",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审查记录；历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 39,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=ethics-review",
+  "expected": "#/workspace/1/startup?view=ethics-review",
+  "actual": "#/workspace/1/startup?view=ethics-review",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审查记录；历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 39,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=hgrac-approval",
+  "expected": "#/workspace/1/startup?view=hgrac-approval",
+  "actual": "#/workspace/1/startup?view=hgrac-approval",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "hg-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "hg-kpi warn",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审查记录；历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 41,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=contract-budget",
+  "expected": "#/workspace/1/startup?view=contract-budget",
+  "actual": "#/workspace/1/startup?view=contract-budget",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "stat-value",
+    "stat-card",
+    22,
+    "¥ 0"
+   ],
+   [
+    "DIV",
+    "stat-value success",
+    "stat-card",
+    22,
+    "0"
+   ],
+   [
+    "DIV",
+    "stat-value warning",
+    "stat-card",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "旧会话合同台账仅显示当前项目；未归属历史记录不显示。上方合成主线单独引用财务会话主合同。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 9,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=startup-prep",
+  "expected": "#/workspace/1/startup?view=startup-prep",
+  "actual": "#/workspace/1/startup?view=startup-prep",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "stat-icon blue",
+    "stat-card",
+    18,
+    "会"
+   ],
+   [
+    "DIV",
+    "stat-value",
+    "stat-body",
+    22,
+    "4 / 8"
+   ],
+   [
+    "DIV",
+    "stat-icon green",
+    "stat-card",
+    18,
+    "核"
+   ]
+  ],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=audit",
+  "expected": "#/workspace/1/startup?view=audit",
+  "actual": "#/workspace/1/startup?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 110,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/startup?view=personnel-change",
+  "expected": "#/workspace/1/startup?view=personnel-change",
+  "actual": "#/workspace/1/startup?view=personnel-change",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的申请，历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 10,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/meeting",
+  "expected": "#/workspace/1/meeting",
+  "actual": "#/workspace/1/meeting",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/meeting?view=list",
+  "expected": "#/workspace/1/meeting?view=list",
+  "actual": "#/workspace/1/meeting?view=list",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject",
+  "expected": "#/workspace/1/subject",
+  "actual": "#/workspace/1/subject",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "87"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi ok",
+    18,
+    "10"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 46,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject?view=overview",
+  "expected": "#/workspace/1/subject?view=overview",
+  "actual": "#/workspace/1/subject?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "87"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi ok",
+    18,
+    "10"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 46,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject?view=subjects",
+  "expected": "#/workspace/1/subject?view=subjects",
+  "actual": "#/workspace/1/subject?view=subjects",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 204,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject?view=enrollment",
+  "expected": "#/workspace/1/subject?view=enrollment",
+  "actual": "#/workspace/1/subject?view=enrollment",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 34,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject?view=exit",
+  "expected": "#/workspace/1/subject?view=exit",
+  "actual": "#/workspace/1/subject?view=exit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "13"
+   ]
+  ],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject?view=funnel",
+  "expected": "#/workspace/1/subject?view=funnel",
+  "actual": "#/workspace/1/subject?view=funnel",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "87"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi ok",
+    18,
+    "13"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "13"
+   ]
+  ],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/subject?view=audit",
+  "expected": "#/workspace/1/subject?view=audit",
+  "actual": "#/workspace/1/subject?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit",
+  "expected": "#/workspace/1/visit",
+  "actual": "#/workspace/1/visit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "visit-kpi",
+    19,
+    "50"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi ok",
+    19,
+    "7"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi danger",
+    19,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi warn",
+    19,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "6"
+   ]
+  ],
+  "targets": [],
+  "cells": 93,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=overview",
+  "expected": "#/workspace/1/visit?view=overview",
+  "actual": "#/workspace/1/visit?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "visit-kpi",
+    19,
+    "50"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi ok",
+    19,
+    "7"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi danger",
+    19,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi warn",
+    19,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "6"
+   ]
+  ],
+  "targets": [],
+  "cells": 93,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=schedule",
+  "expected": "#/workspace/1/visit?view=schedule",
+  "actual": "#/workspace/1/visit?view=schedule",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 285,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=calendar",
+  "expected": "#/workspace/1/visit?view=calendar",
+  "actual": "#/workspace/1/visit?view=calendar",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=timeline",
+  "expected": "#/workspace/1/visit?view=timeline",
+  "actual": "#/workspace/1/visit?view=timeline",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=compliance",
+  "expected": "#/workspace/1/visit?view=compliance",
+  "actual": "#/workspace/1/visit?view=compliance",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "vc-sum-card",
+    22,
+    "39"
+   ],
+   [
+    "B",
+    "",
+    "vc-sum-card danger",
+    22,
+    "11"
+   ]
+  ],
+  "targets": [],
+  "cells": 150,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=windowRule",
+  "expected": "#/workspace/1/visit?view=windowRule",
+  "actual": "#/workspace/1/visit?view=windowRule",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 90,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=activity",
+  "expected": "#/workspace/1/visit?view=activity",
+  "actual": "#/workspace/1/visit?view=activity",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=config",
+  "expected": "#/workspace/1/visit?view=config",
+  "actual": "#/workspace/1/visit?view=config",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=phase1",
+  "expected": "#/workspace/1/visit?view=phase1",
+  "actual": "#/workspace/1/visit?view=phase1",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/visit?view=audit",
+  "expected": "#/workspace/1/visit?view=audit",
+  "actual": "#/workspace/1/visit?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "va-kpi",
+    22,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "va-kpi warn",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 121,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/followup",
+  "expected": "#/workspace/1/followup",
+  "actual": "#/workspace/1/followup",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 63,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/followup?view=planned",
+  "expected": "#/workspace/1/followup?view=planned",
+  "actual": "#/workspace/1/followup?view=planned",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 63,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/followup?view=unplanned",
+  "expected": "#/workspace/1/followup?view=unplanned",
+  "actual": "#/workspace/1/followup?view=unplanned",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 50,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/followup?view=plan",
+  "expected": "#/workspace/1/followup?view=plan",
+  "actual": "#/workspace/1/followup?view=plan",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "计划定义随访节点；当前原型的任务需手工登记。当前项目：评价CT-101治疗晚期实体瘤的I期临床试",
+    12,
+    "22px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 24,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug",
+  "expected": "#/workspace/1/drug",
+  "actual": "#/workspace/1/drug",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=overview",
+  "expected": "#/workspace/1/drug?view=overview",
+  "actual": "#/workspace/1/drug?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=trialdrugs",
+  "expected": "#/workspace/1/drug?view=trialdrugs",
+  "actual": "#/workspace/1/drug?view=trialdrugs",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [
+   [
+    "定义「本次临床试验用到药品字典里的哪些药」——记录其在研究中的角色/用途、是否设盲、使用哪些规格",
+    14,
+    "22px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 24,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=receive",
+  "expected": "#/workspace/1/drug?view=receive",
+  "actual": "#/workspace/1/drug?view=receive",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "6"
+   ]
+  ],
+  "targets": [],
+  "cells": 95,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=inventory",
+  "expected": "#/workspace/1/drug?view=inventory",
+  "actual": "#/workspace/1/drug?view=inventory",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "di-kpi",
+    21,
+    "64"
+   ],
+   [
+    "B",
+    "",
+    "di-kpi ok",
+    21,
+    "266"
+   ],
+   [
+    "B",
+    "",
+    "di-kpi danger",
+    21,
+    "8"
+   ],
+   [
+    "B",
+    "",
+    "di-kpi warn",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "库存批次",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=dispense",
+  "expected": "#/workspace/1/drug?view=dispense",
+  "actual": "#/workspace/1/drug?view=dispense",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "5"
+   ]
+  ],
+  "targets": [],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=recover",
+  "expected": "#/workspace/1/drug?view=recover",
+  "actual": "#/workspace/1/drug?view=recover",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "3"
+   ]
+  ],
+  "targets": [],
+  "cells": 44,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=return",
+  "expected": "#/workspace/1/drug?view=return",
+  "actual": "#/workspace/1/drug?view=return",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=warning",
+  "expected": "#/workspace/1/drug?view=warning",
+  "actual": "#/workspace/1/drug?view=warning",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "dw-kpi warn",
+    22,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "dw-kpi danger",
+    22,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "dw-kpi",
+    22,
+    "5"
+   ]
+  ],
+  "targets": [
+   [
+    "由库存批次实时派生：超期 / 近效期（按各批次预警天数）/ 低于库存下限 / 隔离待处置",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=isolate",
+  "expected": "#/workspace/1/drug?view=isolate",
+  "actual": "#/workspace/1/drug?view=isolate",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 26,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=report",
+  "expected": "#/workspace/1/drug?view=report",
+  "actual": "#/workspace/1/drug?view=report",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "dr-kpi",
+    22,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "dr-kpi ok",
+    22,
+    "7"
+   ],
+   [
+    "B",
+    "",
+    "dr-kpi warn",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 99,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=audit",
+  "expected": "#/workspace/1/drug?view=audit",
+  "actual": "#/workspace/1/drug?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "4"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 143,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=dictionary",
+  "expected": "#/workspace/1/drug?view=overview",
+  "actual": "#/workspace/1/drug?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=packaging",
+  "expected": "#/workspace/1/drug?view=packaging",
+  "actual": "#/workspace/1/drug?view=packaging",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 18,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/drug?view=blinding",
+  "expected": "#/workspace/1/drug?view=blinding",
+  "actual": "#/workspace/1/drug?view=blinding",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 49,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample",
+  "expected": "#/workspace/1/sample",
+  "actual": "#/workspace/1/sample",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "so-kpi",
+    23,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "统计仅包含可通过参与者编号唯一归属当前项目的会话样本；无法归属的历史记录未计入。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=overview",
+  "expected": "#/workspace/1/sample?view=overview",
+  "actual": "#/workspace/1/sample?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "so-kpi",
+    23,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "统计仅包含可通过参与者编号唯一归属当前项目的会话样本；无法归属的历史记录未计入。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=inventory",
+  "expected": "#/workspace/1/sample?view=inventory",
+  "actual": "#/workspace/1/sample?view=inventory",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前为前端会话模拟，会话变更刷新后重置；仅展示可通过试验参与者编号唯一归属当前项目的样本，无法归",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 143,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=chain",
+  "expected": "#/workspace/1/sample?view=chain",
+  "actual": "#/workspace/1/sample?view=chain",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅展示可通过试验参与者编号唯一归属当前项目的样本流转记录。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 144,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=disposal",
+  "expected": "#/workspace/1/sample?view=disposal",
+  "actual": "#/workspace/1/sample?view=disposal",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示可唯一归属当前项目的记录；处置数据为前端模拟，刷新后重置。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 26,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=compliance",
+  "expected": "#/workspace/1/sample?view=compliance",
+  "actual": "#/workspace/1/sample?view=compliance",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "scomp-kpi",
+    23,
+    "11"
+   ],
+   [
+    "B",
+    "",
+    "scomp-kpi ok",
+    23,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "scomp-kpi warn",
+    23,
+    "11"
+   ]
+  ],
+  "targets": [
+   [
+    "年度报告属于保藏单位；当前项目没有可归属的报告记录。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 81,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=export",
+  "expected": "#/workspace/1/sample?view=export",
+  "actual": "#/workspace/1/sample?view=export",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目暂无记录",
+    14,
+    "60px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "当前项目暂无记录",
+    14,
+    "60px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 18,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/sample?view=audit",
+  "expected": "#/workspace/1/sample?view=audit",
+  "actual": "#/workspace/1/sample?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi danger",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示本会话中明确归属当前项目的样本操作；无法归属的历史演示记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "本页展示当前项目的样本操作模拟记录，包括采集、流转、处置和导出等操作。记录日期固定为演示日 20",
+    14,
+    "22px",
+    "rgb(138, 106, 0)"
+   ]
+  ],
+  "cells": 11,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance",
+  "expected": "#/workspace/1/finance",
+  "actual": "#/workspace/1/finance",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "2 份"
+   ],
+   [
+    "B",
+    "pending-warn",
+    "finance-overview-card",
+    18,
+    "1 份"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥2,820,000"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ]
+  ],
+  "targets": [],
+  "cells": 44,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=contract",
+  "expected": "#/workspace/1/finance?view=contract",
+  "actual": "#/workspace/1/finance?view=contract",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "2 份"
+   ],
+   [
+    "B",
+    "pending-warn",
+    "finance-overview-card",
+    18,
+    "1 份"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥2,820,000"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ]
+  ],
+  "targets": [],
+  "cells": 44,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=contract-approval",
+  "expected": "#/workspace/1/finance?view=contract-approval",
+  "actual": "#/workspace/1/finance?view=contract-approval",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 16,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=fund",
+  "expected": "#/workspace/1/finance?view=fund",
+  "actual": "#/workspace/1/finance?view=fund",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card finance-progress-card",
+    18,
+    "81%"
+   ]
+  ],
+  "targets": [],
+  "cells": 143,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=subject",
+  "expected": "#/workspace/1/finance?view=subject",
+  "actual": "#/workspace/1/finance?view=subject",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=expense-approval",
+  "expected": "#/workspace/1/finance?view=expense-approval",
+  "actual": "#/workspace/1/finance?view=expense-approval",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=statistics",
+  "expected": "#/workspace/1/finance?view=statistics",
+  "actual": "#/workspace/1/finance?view=statistics",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "¥3,480,000"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥2,820,000"
+   ],
+   [
+    "B",
+    "expense-money-cell",
+    "finance-overview-card",
+    18,
+    "¥482,100"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card finance-progress-card",
+    18,
+    "81%"
+   ]
+  ],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/finance?view=audit",
+  "expected": "#/workspace/1/finance?view=audit",
+  "actual": "#/workspace/1/finance?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality",
+  "expected": "#/workspace/1/quality",
+  "actual": "#/workspace/1/quality",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi warn",
+    18,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi ok",
+    18,
+    "4"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=overview",
+  "expected": "#/workspace/1/quality?view=overview",
+  "actual": "#/workspace/1/quality?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi warn",
+    18,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi ok",
+    18,
+    "4"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=tasks",
+  "expected": "#/workspace/1/quality?view=tasks",
+  "actual": "#/workspace/1/quality?view=tasks",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ]
+  ],
+  "cells": 154,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=plans",
+  "expected": "#/workspace/1/quality?view=plans",
+  "actual": "#/workspace/1/quality?view=plans",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 77,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=monitoring",
+  "expected": "#/workspace/1/quality?view=monitoring",
+  "actual": "#/workspace/1/quality?view=monitoring",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi-card",
+    19,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    14,
+    "14px",
+    "rgb(128, 179, 249)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(128, 179, 249)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(128, 179, 249)"
+   ]
+  ],
+  "cells": 48,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=auditRecord",
+  "expected": "#/workspace/1/quality?view=auditRecord",
+  "actual": "#/workspace/1/quality?view=auditRecord",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi-card",
+    19,
+    "1/3"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    14,
+    "14px",
+    "rgb(128, 179, 249)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(128, 179, 249)"
+   ]
+  ],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=issues",
+  "expected": "#/workspace/1/quality?view=issues",
+  "actual": "#/workspace/1/quality?view=issues",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-issue-kpi",
+    21,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "qc-issue-kpi danger",
+    21,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "qc-issue-kpi warn",
+    21,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ]
+  ],
+  "cells": 131,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=tracking",
+  "expected": "#/workspace/1/quality?view=tracking",
+  "actual": "#/workspace/1/quality?view=tracking",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 66,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=stats",
+  "expected": "#/workspace/1/quality?view=stats",
+  "actual": "#/workspace/1/quality?view=stats",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi ok",
+    18,
+    "4"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi danger",
+    18,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 124,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=problemConfig",
+  "expected": "#/workspace/1/quality?view=problemConfig",
+  "actual": "#/workspace/1/quality?view=problemConfig",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=sop",
+  "expected": "#/workspace/1/quality?view=sop",
+  "actual": "#/workspace/1/quality?view=sop",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=auditChecklist",
+  "expected": "#/workspace/1/quality?view=auditChecklist",
+  "actual": "#/workspace/1/quality?view=auditChecklist",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/quality?view=audit",
+  "expected": "#/workspace/1/quality?view=audit",
+  "actual": "#/workspace/1/quality?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi ok",
+    21,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 121,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote",
+  "expected": "#/workspace/1/remote",
+  "actual": "#/workspace/1/remote",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "",
+    25,
+    "5"
+   ]
+  ],
+  "targets": [],
+  "cells": 25,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=overview",
+  "expected": "#/workspace/1/remote?view=overview",
+  "actual": "#/workspace/1/remote?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "",
+    25,
+    "5"
+   ]
+  ],
+  "targets": [],
+  "cells": 25,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=applications",
+  "expected": "#/workspace/1/remote?view=applications",
+  "actual": "#/workspace/1/remote?view=applications",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 99,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=visits",
+  "expected": "#/workspace/1/remote?view=visits",
+  "actual": "#/workspace/1/remote?view=visits",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "",
+    25,
+    "0"
+   ]
+  ],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=medical",
+  "expected": "#/workspace/1/remote?view=medical",
+  "actual": "#/workspace/1/remote?view=medical",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 121,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=investigator",
+  "expected": "#/workspace/1/remote?view=investigator",
+  "actual": "#/workspace/1/remote?view=investigator",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 5,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=subject",
+  "expected": "#/workspace/1/remote?view=subject",
+  "actual": "#/workspace/1/remote?view=subject",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 14,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/remote?view=logs",
+  "expected": "#/workspace/1/remote?view=logs",
+  "actual": "#/workspace/1/remote?view=logs",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety",
+  "expected": "#/workspace/1/safety",
+  "actual": "#/workspace/1/safety",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi warn",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "严重程度分布",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 89,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety?view=overview",
+  "expected": "#/workspace/1/safety?view=overview",
+  "actual": "#/workspace/1/safety?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi warn",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "严重程度分布",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 89,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety?view=events",
+  "expected": "#/workspace/1/safety?view=events",
+  "actual": "#/workspace/1/safety?view=events",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 78,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety?view=sae",
+  "expected": "#/workspace/1/safety?view=sae",
+  "actual": "#/workspace/1/safety?view=sae",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi warn",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "40"
+   ]
+  ],
+  "targets": [],
+  "cells": 55,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety?view=susar",
+  "expected": "#/workspace/1/safety?view=susar",
+  "actual": "#/workspace/1/safety?view=susar",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "40"
+   ]
+  ],
+  "targets": [],
+  "cells": 22,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety?view=audit",
+  "expected": "#/workspace/1/safety?view=audit",
+  "actual": "#/workspace/1/safety?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi ok",
+    21,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 154,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/safety?view=reportTemplate",
+  "expected": "#/workspace/1/safety?view=reportTemplate",
+  "actual": "#/workspace/1/safety?view=reportTemplate",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/document",
+  "expected": "#/workspace/1/document",
+  "actual": "#/workspace/1/document",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 77,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/document?view=files",
+  "expected": "#/workspace/1/document?view=files",
+  "actual": "#/workspace/1/document?view=files",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 77,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/document?view=permission",
+  "expected": "#/workspace/1/document?view=permission",
+  "actual": "#/workspace/1/document?view=permission",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 167,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/document?view=audit",
+  "expected": "#/workspace/1/document?view=audit",
+  "actual": "#/workspace/1/document?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/closing",
+  "expected": "#/workspace/1/closing",
+  "actual": "#/workspace/1/closing",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "当前节点：入组与在研",
+    12,
+    "18px",
+    "rgb(116, 125, 134)"
+   ],
+   [
+    "入组与在研",
+    12,
+    "17.4px",
+    "rgb(51, 59, 67)"
+   ]
+  ],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/closing?view=stage",
+  "expected": "#/workspace/1/closing?view=stage",
+  "actual": "#/workspace/1/closing?view=stage",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "当前节点：入组与在研",
+    12,
+    "18px",
+    "rgb(116, 125, 134)"
+   ],
+   [
+    "入组与在研",
+    12,
+    "17.4px",
+    "rgb(51, 59, 67)"
+   ]
+  ],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/closing?view=audit",
+  "expected": "#/workspace/1/closing?view=audit",
+  "actual": "#/workspace/1/closing?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi danger",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "所有质疑已关闭、数据清理完成，执行数据库锁定；锁库后任何修改须走解锁流程",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 110,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment",
+  "expected": "#/workspace/1/recruitment",
+  "actual": "#/workspace/1/recruitment",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=screening",
+  "expected": "#/workspace/1/recruitment?view=screening",
+  "actual": "#/workspace/1/recruitment?view=screening",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=review",
+  "expected": "#/workspace/1/recruitment?view=review",
+  "actual": "#/workspace/1/recruitment?view=review",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ],
+   [
+    "1 项待处理",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 22,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=mine",
+  "expected": "#/workspace/1/recruitment?view=mine",
+  "actual": "#/workspace/1/recruitment?view=mine",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "mr-kpi",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 60,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=protocol",
+  "expected": "#/workspace/1/recruitment?view=protocol",
+  "actual": "#/workspace/1/recruitment?view=protocol",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=criteria",
+  "expected": "#/workspace/1/recruitment?view=criteria",
+  "actual": "#/workspace/1/recruitment?view=criteria",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 96,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=engine",
+  "expected": "#/workspace/1/recruitment?view=engine",
+  "actual": "#/workspace/1/recruitment?view=engine",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "engine-kpi",
+    19,
+    "6"
+   ]
+  ],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ],
+   [
+    "累计筛查病历",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=overview",
+  "expected": "#/workspace/1/recruitment?view=overview",
+  "actual": "#/workspace/1/recruitment?view=overview",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/workspace/1/recruitment?view=audit",
+  "expected": "#/workspace/1/recruitment?view=audit",
+  "actual": "#/workspace/1/recruitment?view=audit",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 10,
+  "wrong": 0
+ },
+ {
+  "width": 1440,
+  "key": "#/recruitment?view=prescreen-replay",
+  "expected": "#/recruitment?view=screening",
+  "actual": "#/recruitment?view=screening",
+  "content": true,
+  "root": 1440,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/system-home",
+  "expected": "#/system-home",
+  "actual": "#/system-home",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/my",
+  "expected": "#/my",
+  "actual": "#/my",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/audit",
+  "expected": "#/audit",
+  "actual": "#/audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/institution-templates",
+  "expected": "#/institution-templates",
+  "actual": "#/institution-templates",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/archive-completeness",
+  "expected": "#/archive-completeness",
+  "actual": "#/archive-completeness",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 35,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/org-overview",
+  "expected": "#/org-overview",
+  "actual": "#/org-overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 31,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/access-scope-demo",
+  "expected": "#/access-scope-demo",
+  "actual": "#/access-scope-demo",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project",
+  "expected": "#/project",
+  "actual": "#/project",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "metric-value",
+    "el-card__body",
+    27,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研 5 / 已关闭 0",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=overview",
+  "expected": "#/project?view=overview",
+  "actual": "#/project?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "metric-value",
+    "el-card__body",
+    27,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研 5 / 已关闭 0",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=intention",
+  "expected": "#/project?view=intention",
+  "actual": "#/project?view=intention",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 103,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=application",
+  "expected": "#/project?view=application",
+  "actual": "#/project?view=application",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 60,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=documents",
+  "expected": "#/project?view=documents",
+  "actual": "#/project?view=documents",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 128,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=approval",
+  "expected": "#/project?view=approval",
+  "actual": "#/project?view=approval",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "3 项待处理 · 共 4 条",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 35,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=returned",
+  "expected": "#/project?view=returned",
+  "actual": "#/project?view=returned",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 8,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=project",
+  "expected": "#/project?view=project",
+  "actual": "#/project?view=project",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "实施阶段（在研）",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 90,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=checklist",
+  "expected": "#/project?view=checklist",
+  "actual": "#/project?view=checklist",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 128,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=certificate",
+  "expected": "#/project?view=certificate",
+  "actual": "#/project?view=certificate",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=workflow",
+  "expected": "#/project?view=workflow",
+  "actual": "#/project?view=workflow",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=formDesign",
+  "expected": "#/project?view=formDesign",
+  "actual": "#/project?view=formDesign",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/project?view=report",
+  "expected": "#/project?view=report",
+  "actual": "#/project?view=report",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 45,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform",
+  "expected": "#/platform",
+  "actual": "#/platform",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 147,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform?view=role",
+  "expected": "#/platform?view=role",
+  "actual": "#/platform?view=role",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 147,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform?view=user",
+  "expected": "#/platform?view=user",
+  "actual": "#/platform?view=user",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 80,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform?view=company",
+  "expected": "#/platform?view=company",
+  "actual": "#/platform?view=company",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 32,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform?view=dictionary",
+  "expected": "#/platform?view=dictionary",
+  "actual": "#/platform?view=dictionary",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform?view=message",
+  "expected": "#/platform?view=message",
+  "actual": "#/platform?view=message",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform?view=log",
+  "expected": "#/platform?view=log",
+  "actual": "#/platform?view=log",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 231,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/platform/drug-dictionary",
+  "expected": "#/platform/drug-dictionary",
+  "actual": "#/platform/drug-dictionary",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 71,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment",
+  "expected": "#/recruitment",
+  "actual": "#/recruitment",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=screening",
+  "expected": "#/recruitment?view=screening",
+  "actual": "#/recruitment?view=screening",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=review",
+  "expected": "#/recruitment?view=review",
+  "actual": "#/recruitment?view=review",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "0 项待处理",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 11,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=mine",
+  "expected": "#/recruitment?view=mine",
+  "actual": "#/recruitment?view=mine",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "mr-kpi",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [],
+  "cells": 12,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=protocol",
+  "expected": "#/recruitment?view=protocol",
+  "actual": "#/recruitment?view=protocol",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=criteria",
+  "expected": "#/recruitment?view=criteria",
+  "actual": "#/recruitment?view=criteria",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 102,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=engine",
+  "expected": "#/recruitment?view=engine",
+  "actual": "#/recruitment?view=engine",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "engine-kpi",
+    19,
+    "6"
+   ]
+  ],
+  "targets": [
+   [
+    "累计筛查病历",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=overview",
+  "expected": "#/recruitment?view=overview",
+  "actual": "#/recruitment?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "累计筛查",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 49,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=audit",
+  "expected": "#/recruitment?view=audit",
+  "actual": "#/recruitment?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [],
+  "cells": 90,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch",
+  "expected": "#/drug-batch",
+  "actual": "#/drug-batch",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "0 个批次"
+   ],
+   [
+    "EM",
+    "",
+    "",
+    18,
+    "瓶/支"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card danger",
+    18,
+    "6 个批次"
+   ]
+  ],
+  "targets": [],
+  "cells": 117,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch?view=dispatch",
+  "expected": "#/drug-batch?view=dispatch",
+  "actual": "#/drug-batch?view=dispatch",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "0 个批次"
+   ],
+   [
+    "EM",
+    "",
+    "",
+    18,
+    "瓶/支"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card danger",
+    18,
+    "6 个批次"
+   ]
+  ],
+  "targets": [],
+  "cells": 117,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch?view=warning",
+  "expected": "#/drug-batch?view=warning",
+  "actual": "#/drug-batch?view=warning",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 48,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch?view=receive",
+  "expected": "#/drug-batch?view=receive",
+  "actual": "#/drug-batch?view=receive",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "11"
+   ]
+  ],
+  "targets": [],
+  "cells": 150,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch?view=recover",
+  "expected": "#/drug-batch?view=recover",
+  "actual": "#/drug-batch?view=recover",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [],
+  "cells": 55,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch?view=return",
+  "expected": "#/drug-batch?view=return",
+  "actual": "#/drug-batch?view=return",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/drug-batch?view=isolate",
+  "expected": "#/drug-batch?view=isolate",
+  "actual": "#/drug-batch?view=isolate",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "3"
+   ]
+  ],
+  "targets": [],
+  "cells": 52,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/finance-overview",
+  "expected": "#/finance-overview",
+  "actual": "#/finance-overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "¥7,790,000"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥5,820,000"
+   ],
+   [
+    "B",
+    "expense-money-cell",
+    "finance-overview-card",
+    18,
+    "¥620,300"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥5,199,700"
+   ]
+  ],
+  "targets": [
+   [
+    "共 4 个在研项目",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/workbench",
+  "expected": "#/workspace/1/workbench",
+  "actual": "#/workspace/1/workbench",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup",
+  "expected": "#/workspace/1/startup",
+  "actual": "#/workspace/1/startup",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 176,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=project-archive",
+  "expected": "#/workspace/1/startup?view=project-archive",
+  "actual": "#/workspace/1/startup?view=project-archive",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 176,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=protocol-design",
+  "expected": "#/workspace/1/startup?view=protocol-design",
+  "actual": "#/workspace/1/startup?view=protocol-design",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的会话方案文档；历史未归属演示文档不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 26,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=study-team",
+  "expected": "#/workspace/1/startup?view=study-team",
+  "actual": "#/workspace/1/startup?view=study-team",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的团队成员，历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 11,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=institution-review",
+  "expected": "#/workspace/1/startup?view=institution-review",
+  "actual": "#/workspace/1/startup?view=institution-review",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审查记录；历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 39,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=ethics-review",
+  "expected": "#/workspace/1/startup?view=ethics-review",
+  "actual": "#/workspace/1/startup?view=ethics-review",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审查记录；历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 39,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=hgrac-approval",
+  "expected": "#/workspace/1/startup?view=hgrac-approval",
+  "actual": "#/workspace/1/startup?view=hgrac-approval",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "hg-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "hg-kpi warn",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审查记录；历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 41,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=contract-budget",
+  "expected": "#/workspace/1/startup?view=contract-budget",
+  "actual": "#/workspace/1/startup?view=contract-budget",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "stat-value",
+    "stat-card",
+    22,
+    "¥ 0"
+   ],
+   [
+    "DIV",
+    "stat-value success",
+    "stat-card",
+    22,
+    "0"
+   ],
+   [
+    "DIV",
+    "stat-value warning",
+    "stat-card",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "旧会话合同台账仅显示当前项目；未归属历史记录不显示。上方合成主线单独引用财务会话主合同。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 9,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=startup-prep",
+  "expected": "#/workspace/1/startup?view=startup-prep",
+  "actual": "#/workspace/1/startup?view=startup-prep",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "DIV",
+    "stat-icon blue",
+    "stat-card",
+    18,
+    "会"
+   ],
+   [
+    "DIV",
+    "stat-value",
+    "stat-body",
+    22,
+    "4 / 8"
+   ],
+   [
+    "DIV",
+    "stat-icon green",
+    "stat-card",
+    18,
+    "核"
+   ]
+  ],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=audit",
+  "expected": "#/workspace/1/startup?view=audit",
+  "actual": "#/workspace/1/startup?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 110,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/startup?view=personnel-change",
+  "expected": "#/workspace/1/startup?view=personnel-change",
+  "actual": "#/workspace/1/startup?view=personnel-change",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的申请，历史未归属记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 10,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/meeting",
+  "expected": "#/workspace/1/meeting",
+  "actual": "#/workspace/1/meeting",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/meeting?view=list",
+  "expected": "#/workspace/1/meeting?view=list",
+  "actual": "#/workspace/1/meeting?view=list",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject",
+  "expected": "#/workspace/1/subject",
+  "actual": "#/workspace/1/subject",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "87"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi ok",
+    18,
+    "10"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 46,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject?view=overview",
+  "expected": "#/workspace/1/subject?view=overview",
+  "actual": "#/workspace/1/subject?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "87"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi ok",
+    18,
+    "10"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "在研",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 46,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject?view=subjects",
+  "expected": "#/workspace/1/subject?view=subjects",
+  "actual": "#/workspace/1/subject?view=subjects",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 204,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject?view=enrollment",
+  "expected": "#/workspace/1/subject?view=enrollment",
+  "actual": "#/workspace/1/subject?view=enrollment",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 34,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject?view=exit",
+  "expected": "#/workspace/1/subject?view=exit",
+  "actual": "#/workspace/1/subject?view=exit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "13"
+   ]
+  ],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject?view=funnel",
+  "expected": "#/workspace/1/subject?view=funnel",
+  "actual": "#/workspace/1/subject?view=funnel",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "subj-kpi",
+    18,
+    "87"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi ok",
+    18,
+    "13"
+   ],
+   [
+    "B",
+    "",
+    "subj-kpi danger",
+    18,
+    "13"
+   ]
+  ],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/subject?view=audit",
+  "expected": "#/workspace/1/subject?view=audit",
+  "actual": "#/workspace/1/subject?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit",
+  "expected": "#/workspace/1/visit",
+  "actual": "#/workspace/1/visit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "visit-kpi",
+    19,
+    "50"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi ok",
+    19,
+    "7"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi danger",
+    19,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi warn",
+    19,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "6"
+   ]
+  ],
+  "targets": [],
+  "cells": 93,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=overview",
+  "expected": "#/workspace/1/visit?view=overview",
+  "actual": "#/workspace/1/visit?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "visit-kpi",
+    19,
+    "50"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi ok",
+    19,
+    "7"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi danger",
+    19,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "visit-kpi warn",
+    19,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "6"
+   ]
+  ],
+  "targets": [],
+  "cells": 93,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=schedule",
+  "expected": "#/workspace/1/visit?view=schedule",
+  "actual": "#/workspace/1/visit?view=schedule",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 285,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=calendar",
+  "expected": "#/workspace/1/visit?view=calendar",
+  "actual": "#/workspace/1/visit?view=calendar",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=timeline",
+  "expected": "#/workspace/1/visit?view=timeline",
+  "actual": "#/workspace/1/visit?view=timeline",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=compliance",
+  "expected": "#/workspace/1/visit?view=compliance",
+  "actual": "#/workspace/1/visit?view=compliance",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "vc-sum-card",
+    22,
+    "39"
+   ],
+   [
+    "B",
+    "",
+    "vc-sum-card danger",
+    22,
+    "11"
+   ]
+  ],
+  "targets": [],
+  "cells": 150,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=windowRule",
+  "expected": "#/workspace/1/visit?view=windowRule",
+  "actual": "#/workspace/1/visit?view=windowRule",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 90,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=activity",
+  "expected": "#/workspace/1/visit?view=activity",
+  "actual": "#/workspace/1/visit?view=activity",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=config",
+  "expected": "#/workspace/1/visit?view=config",
+  "actual": "#/workspace/1/visit?view=config",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=phase1",
+  "expected": "#/workspace/1/visit?view=phase1",
+  "actual": "#/workspace/1/visit?view=phase1",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/visit?view=audit",
+  "expected": "#/workspace/1/visit?view=audit",
+  "actual": "#/workspace/1/visit?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "va-kpi",
+    22,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "va-kpi warn",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 121,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/followup",
+  "expected": "#/workspace/1/followup",
+  "actual": "#/workspace/1/followup",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 63,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/followup?view=planned",
+  "expected": "#/workspace/1/followup?view=planned",
+  "actual": "#/workspace/1/followup?view=planned",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 63,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/followup?view=unplanned",
+  "expected": "#/workspace/1/followup?view=unplanned",
+  "actual": "#/workspace/1/followup?view=unplanned",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 50,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/followup?view=plan",
+  "expected": "#/workspace/1/followup?view=plan",
+  "actual": "#/workspace/1/followup?view=plan",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "计划定义随访节点；当前原型的任务需手工登记。当前项目：评价CT-101治疗晚期实体瘤的I期临床试",
+    12,
+    "22px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 24,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug",
+  "expected": "#/workspace/1/drug",
+  "actual": "#/workspace/1/drug",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=overview",
+  "expected": "#/workspace/1/drug?view=overview",
+  "actual": "#/workspace/1/drug?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=trialdrugs",
+  "expected": "#/workspace/1/drug?view=trialdrugs",
+  "actual": "#/workspace/1/drug?view=trialdrugs",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "4"
+   ]
+  ],
+  "targets": [
+   [
+    "定义「本次临床试验用到药品字典里的哪些药」——记录其在研究中的角色/用途、是否设盲、使用哪些规格",
+    14,
+    "22px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 24,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=receive",
+  "expected": "#/workspace/1/drug?view=receive",
+  "actual": "#/workspace/1/drug?view=receive",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "6"
+   ]
+  ],
+  "targets": [],
+  "cells": 95,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=inventory",
+  "expected": "#/workspace/1/drug?view=inventory",
+  "actual": "#/workspace/1/drug?view=inventory",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "di-kpi",
+    21,
+    "64"
+   ],
+   [
+    "B",
+    "",
+    "di-kpi ok",
+    21,
+    "266"
+   ],
+   [
+    "B",
+    "",
+    "di-kpi danger",
+    21,
+    "8"
+   ],
+   [
+    "B",
+    "",
+    "di-kpi warn",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "库存批次",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=dispense",
+  "expected": "#/workspace/1/drug?view=dispense",
+  "actual": "#/workspace/1/drug?view=dispense",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "5"
+   ]
+  ],
+  "targets": [],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=recover",
+  "expected": "#/workspace/1/drug?view=recover",
+  "actual": "#/workspace/1/drug?view=recover",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "3"
+   ]
+  ],
+  "targets": [],
+  "cells": 44,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=return",
+  "expected": "#/workspace/1/drug?view=return",
+  "actual": "#/workspace/1/drug?view=return",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=warning",
+  "expected": "#/workspace/1/drug?view=warning",
+  "actual": "#/workspace/1/drug?view=warning",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "dw-kpi warn",
+    22,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "dw-kpi danger",
+    22,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "dw-kpi",
+    22,
+    "5"
+   ]
+  ],
+  "targets": [
+   [
+    "由库存批次实时派生：超期 / 近效期（按各批次预警天数）/ 低于库存下限 / 隔离待处置",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=isolate",
+  "expected": "#/workspace/1/drug?view=isolate",
+  "actual": "#/workspace/1/drug?view=isolate",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "df-kpi",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 26,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=report",
+  "expected": "#/workspace/1/drug?view=report",
+  "actual": "#/workspace/1/drug?view=report",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "dr-kpi",
+    22,
+    "6"
+   ],
+   [
+    "B",
+    "",
+    "dr-kpi ok",
+    22,
+    "7"
+   ],
+   [
+    "B",
+    "",
+    "dr-kpi warn",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 99,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=audit",
+  "expected": "#/workspace/1/drug?view=audit",
+  "actual": "#/workspace/1/drug?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "4"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 143,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=dictionary",
+  "expected": "#/workspace/1/drug?view=overview",
+  "actual": "#/workspace/1/drug?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 98,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=packaging",
+  "expected": "#/workspace/1/drug?view=packaging",
+  "actual": "#/workspace/1/drug?view=packaging",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [],
+  "cells": 18,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/drug?view=blinding",
+  "expected": "#/workspace/1/drug?view=blinding",
+  "actual": "#/workspace/1/drug?view=blinding",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "st-kpi",
+    22,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "st-kpi warn",
+    22,
+    "2"
+   ]
+  ],
+  "targets": [],
+  "cells": 49,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample",
+  "expected": "#/workspace/1/sample",
+  "actual": "#/workspace/1/sample",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "so-kpi",
+    23,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "统计仅包含可通过参与者编号唯一归属当前项目的会话样本；无法归属的历史记录未计入。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=overview",
+  "expected": "#/workspace/1/sample?view=overview",
+  "actual": "#/workspace/1/sample?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "so-kpi",
+    23,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "统计仅包含可通过参与者编号唯一归属当前项目的会话样本；无法归属的历史记录未计入。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=inventory",
+  "expected": "#/workspace/1/sample?view=inventory",
+  "actual": "#/workspace/1/sample?view=inventory",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前为前端会话模拟，会话变更刷新后重置；仅展示可通过试验参与者编号唯一归属当前项目的样本，无法归",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 143,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=chain",
+  "expected": "#/workspace/1/sample?view=chain",
+  "actual": "#/workspace/1/sample?view=chain",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅展示可通过试验参与者编号唯一归属当前项目的样本流转记录。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 144,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=disposal",
+  "expected": "#/workspace/1/sample?view=disposal",
+  "actual": "#/workspace/1/sample?view=disposal",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "仅显示可唯一归属当前项目的记录；处置数据为前端模拟，刷新后重置。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 26,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=compliance",
+  "expected": "#/workspace/1/sample?view=compliance",
+  "actual": "#/workspace/1/sample?view=compliance",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "scomp-kpi",
+    23,
+    "11"
+   ],
+   [
+    "B",
+    "",
+    "scomp-kpi ok",
+    23,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "scomp-kpi warn",
+    23,
+    "11"
+   ]
+  ],
+  "targets": [
+   [
+    "年度报告属于保藏单位；当前项目没有可归属的报告记录。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 81,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=export",
+  "expected": "#/workspace/1/sample?view=export",
+  "actual": "#/workspace/1/sample?view=export",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目暂无记录",
+    14,
+    "60px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "当前项目暂无记录",
+    14,
+    "60px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 18,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/sample?view=audit",
+  "expected": "#/workspace/1/sample?view=audit",
+  "actual": "#/workspace/1/sample?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    22,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi danger",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示本会话中明确归属当前项目的样本操作；无法归属的历史演示记录不显示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "本页展示当前项目的样本操作模拟记录，包括采集、流转、处置和导出等操作。记录日期固定为演示日 20",
+    14,
+    "22px",
+    "rgb(138, 106, 0)"
+   ]
+  ],
+  "cells": 11,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance",
+  "expected": "#/workspace/1/finance",
+  "actual": "#/workspace/1/finance",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "2 份"
+   ],
+   [
+    "B",
+    "pending-warn",
+    "finance-overview-card",
+    18,
+    "1 份"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥2,820,000"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ]
+  ],
+  "targets": [],
+  "cells": 44,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=contract",
+  "expected": "#/workspace/1/finance?view=contract",
+  "actual": "#/workspace/1/finance?view=contract",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "2 份"
+   ],
+   [
+    "B",
+    "pending-warn",
+    "finance-overview-card",
+    18,
+    "1 份"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥2,820,000"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ]
+  ],
+  "targets": [],
+  "cells": 44,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=contract-approval",
+  "expected": "#/workspace/1/finance?view=contract-approval",
+  "actual": "#/workspace/1/finance?view=contract-approval",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 16,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=fund",
+  "expected": "#/workspace/1/finance?view=fund",
+  "actual": "#/workspace/1/finance?view=fund",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card finance-progress-card",
+    18,
+    "81%"
+   ]
+  ],
+  "targets": [],
+  "cells": 143,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=subject",
+  "expected": "#/workspace/1/finance?view=subject",
+  "actual": "#/workspace/1/finance?view=subject",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=expense-approval",
+  "expected": "#/workspace/1/finance?view=expense-approval",
+  "actual": "#/workspace/1/finance?view=expense-approval",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=statistics",
+  "expected": "#/workspace/1/finance?view=statistics",
+  "actual": "#/workspace/1/finance?view=statistics",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "finance-overview-card",
+    18,
+    "¥3,480,000"
+   ],
+   [
+    "B",
+    "income-money-cell",
+    "finance-overview-card",
+    18,
+    "¥2,820,000"
+   ],
+   [
+    "B",
+    "expense-money-cell",
+    "finance-overview-card",
+    18,
+    "¥482,100"
+   ],
+   [
+    "B",
+    "balance-positive",
+    "finance-overview-card",
+    18,
+    "¥2,337,900"
+   ],
+   [
+    "B",
+    "",
+    "finance-overview-card finance-progress-card",
+    18,
+    "81%"
+   ]
+  ],
+  "targets": [],
+  "cells": 42,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/finance?view=audit",
+  "expected": "#/workspace/1/finance?view=audit",
+  "actual": "#/workspace/1/finance?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality",
+  "expected": "#/workspace/1/quality",
+  "actual": "#/workspace/1/quality",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi warn",
+    18,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi ok",
+    18,
+    "4"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=overview",
+  "expected": "#/workspace/1/quality?view=overview",
+  "actual": "#/workspace/1/quality?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi warn",
+    18,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi ok",
+    18,
+    "4"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric danger",
+    25,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "prominent-warning-metric warning",
+    25,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 68,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=tasks",
+  "expected": "#/workspace/1/quality?view=tasks",
+  "actual": "#/workspace/1/quality?view=tasks",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ]
+  ],
+  "cells": 154,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=plans",
+  "expected": "#/workspace/1/quality?view=plans",
+  "actual": "#/workspace/1/quality?view=plans",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 77,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=monitoring",
+  "expected": "#/workspace/1/quality?view=monitoring",
+  "actual": "#/workspace/1/quality?view=monitoring",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi-card",
+    19,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    14,
+    "14px",
+    "rgb(128, 179, 249)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(128, 179, 249)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(128, 179, 249)"
+   ]
+  ],
+  "cells": 48,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=auditRecord",
+  "expected": "#/workspace/1/quality?view=auditRecord",
+  "actual": "#/workspace/1/quality?view=auditRecord",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi-card",
+    19,
+    "1/3"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    14,
+    "14px",
+    "rgb(128, 179, 249)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(128, 179, 249)"
+   ]
+  ],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=issues",
+  "expected": "#/workspace/1/quality?view=issues",
+  "actual": "#/workspace/1/quality?view=issues",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-issue-kpi",
+    21,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "qc-issue-kpi danger",
+    21,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "qc-issue-kpi warn",
+    21,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ]
+  ],
+  "cells": 131,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=tracking",
+  "expected": "#/workspace/1/quality?view=tracking",
+  "actual": "#/workspace/1/quality?view=tracking",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 66,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=stats",
+  "expected": "#/workspace/1/quality?view=stats",
+  "actual": "#/workspace/1/quality?view=stats",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "qc-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi ok",
+    18,
+    "4"
+   ],
+   [
+    "B",
+    "",
+    "qc-kpi danger",
+    18,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ],
+   [
+    "已关闭",
+    12,
+    "18px",
+    "rgb(5, 150, 105)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ],
+   [
+    "已关闭",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 124,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=problemConfig",
+  "expected": "#/workspace/1/quality?view=problemConfig",
+  "actual": "#/workspace/1/quality?view=problemConfig",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 36,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=sop",
+  "expected": "#/workspace/1/quality?view=sop",
+  "actual": "#/workspace/1/quality?view=sop",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=auditChecklist",
+  "expected": "#/workspace/1/quality?view=auditChecklist",
+  "actual": "#/workspace/1/quality?view=auditChecklist",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/quality?view=audit",
+  "expected": "#/workspace/1/quality?view=audit",
+  "actual": "#/workspace/1/quality?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi ok",
+    21,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 121,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote",
+  "expected": "#/workspace/1/remote",
+  "actual": "#/workspace/1/remote",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "",
+    25,
+    "5"
+   ]
+  ],
+  "targets": [],
+  "cells": 25,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=overview",
+  "expected": "#/workspace/1/remote?view=overview",
+  "actual": "#/workspace/1/remote?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "",
+    25,
+    "5"
+   ]
+  ],
+  "targets": [],
+  "cells": 25,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=applications",
+  "expected": "#/workspace/1/remote?view=applications",
+  "actual": "#/workspace/1/remote?view=applications",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 99,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=visits",
+  "expected": "#/workspace/1/remote?view=visits",
+  "actual": "#/workspace/1/remote?view=visits",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "",
+    25,
+    "0"
+   ]
+  ],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=medical",
+  "expected": "#/workspace/1/remote?view=medical",
+  "actual": "#/workspace/1/remote?view=medical",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 121,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=investigator",
+  "expected": "#/workspace/1/remote?view=investigator",
+  "actual": "#/workspace/1/remote?view=investigator",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 5,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=subject",
+  "expected": "#/workspace/1/remote?view=subject",
+  "actual": "#/workspace/1/remote?view=subject",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 14,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/remote?view=logs",
+  "expected": "#/workspace/1/remote?view=logs",
+  "actual": "#/workspace/1/remote?view=logs",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 70,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety",
+  "expected": "#/workspace/1/safety",
+  "actual": "#/workspace/1/safety",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi warn",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "严重程度分布",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 89,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety?view=overview",
+  "expected": "#/workspace/1/safety?view=overview",
+  "actual": "#/workspace/1/safety?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "40"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi warn",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "严重程度分布",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 89,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety?view=events",
+  "expected": "#/workspace/1/safety?view=events",
+  "actual": "#/workspace/1/safety?view=events",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 78,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety?view=sae",
+  "expected": "#/workspace/1/safety?view=sae",
+  "actual": "#/workspace/1/safety?view=sae",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi warn",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "40"
+   ]
+  ],
+  "targets": [],
+  "cells": 55,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety?view=susar",
+  "expected": "#/workspace/1/safety?view=susar",
+  "actual": "#/workspace/1/safety?view=susar",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "saf-kpi danger",
+    18,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi",
+    18,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "saf-kpi ok",
+    18,
+    "40"
+   ]
+  ],
+  "targets": [],
+  "cells": 22,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety?view=audit",
+  "expected": "#/workspace/1/safety?view=audit",
+  "actual": "#/workspace/1/safety?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "0"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi ok",
+    21,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "2"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 154,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/safety?view=reportTemplate",
+  "expected": "#/workspace/1/safety?view=reportTemplate",
+  "actual": "#/workspace/1/safety?view=reportTemplate",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/document",
+  "expected": "#/workspace/1/document",
+  "actual": "#/workspace/1/document",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 77,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/document?view=files",
+  "expected": "#/workspace/1/document?view=files",
+  "actual": "#/workspace/1/document?view=files",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 77,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/document?view=permission",
+  "expected": "#/workspace/1/document?view=permission",
+  "actual": "#/workspace/1/document?view=permission",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 167,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/document?view=audit",
+  "expected": "#/workspace/1/document?view=audit",
+  "actual": "#/workspace/1/document?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "2"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 132,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/closing",
+  "expected": "#/workspace/1/closing",
+  "actual": "#/workspace/1/closing",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "当前节点：入组与在研",
+    12,
+    "18px",
+    "rgb(116, 125, 134)"
+   ],
+   [
+    "入组与在研",
+    12,
+    "17.4px",
+    "rgb(51, 59, 67)"
+   ]
+  ],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/closing?view=stage",
+  "expected": "#/workspace/1/closing?view=stage",
+  "actual": "#/workspace/1/closing?view=stage",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "当前节点：入组与在研",
+    12,
+    "18px",
+    "rgb(116, 125, 134)"
+   ],
+   [
+    "入组与在研",
+    12,
+    "17.4px",
+    "rgb(51, 59, 67)"
+   ]
+  ],
+  "cells": 40,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/closing?view=audit",
+  "expected": "#/workspace/1/closing?view=audit",
+  "actual": "#/workspace/1/closing?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    21,
+    "1"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi warn",
+    21,
+    "3"
+   ],
+   [
+    "B",
+    "",
+    "audit-kpi danger",
+    21,
+    "3"
+   ]
+  ],
+  "targets": [
+   [
+    "仅显示明确归属当前项目的审计记录，无法确认归属的记录不在此展示。",
+    14,
+    "24px",
+    "rgb(100, 116, 139)"
+   ],
+   [
+    "所有质疑已关闭、数据清理完成，执行数据库锁定；锁库后任何修改须走解锁流程",
+    13,
+    "20px",
+    "rgb(15, 23, 42)"
+   ]
+  ],
+  "cells": 110,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment",
+  "expected": "#/workspace/1/recruitment",
+  "actual": "#/workspace/1/recruitment",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=screening",
+  "expected": "#/workspace/1/recruitment?view=screening",
+  "actual": "#/workspace/1/recruitment?view=screening",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=review",
+  "expected": "#/workspace/1/recruitment?view=review",
+  "actual": "#/workspace/1/recruitment?view=review",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ],
+   [
+    "1 项待处理",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 22,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=mine",
+  "expected": "#/workspace/1/recruitment?view=mine",
+  "actual": "#/workspace/1/recruitment?view=mine",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "mr-kpi",
+    22,
+    "1"
+   ]
+  ],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 60,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=protocol",
+  "expected": "#/workspace/1/recruitment?view=protocol",
+  "actual": "#/workspace/1/recruitment?view=protocol",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 54,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=criteria",
+  "expected": "#/workspace/1/recruitment?view=criteria",
+  "actual": "#/workspace/1/recruitment?view=criteria",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 96,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=engine",
+  "expected": "#/workspace/1/recruitment?view=engine",
+  "actual": "#/workspace/1/recruitment?view=engine",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "engine-kpi",
+    19,
+    "6"
+   ]
+  ],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ],
+   [
+    "累计筛查病历",
+    12,
+    "18px",
+    "rgb(100, 116, 139)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=overview",
+  "expected": "#/workspace/1/recruitment?view=overview",
+  "actual": "#/workspace/1/recruitment?view=overview",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 0,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/workspace/1/recruitment?view=audit",
+  "expected": "#/workspace/1/recruitment?view=audit",
+  "actual": "#/workspace/1/recruitment?view=audit",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [
+   [
+    "B",
+    "",
+    "audit-kpi",
+    22,
+    "0"
+   ]
+  ],
+  "targets": [
+   [
+    "当前项目",
+    12,
+    "18px",
+    "rgb(80, 80, 91)"
+   ]
+  ],
+  "cells": 10,
+  "wrong": 0
+ },
+ {
+  "width": 390,
+  "key": "#/recruitment?view=prescreen-replay",
+  "expected": "#/recruitment?view=screening",
+  "actual": "#/recruitment?view=screening",
+  "content": true,
+  "root": 390,
+  "small": 0,
+  "old": 0,
+  "extra": [],
+  "targets": [],
+  "cells": 54,
+  "wrong": 0
+ }
+]

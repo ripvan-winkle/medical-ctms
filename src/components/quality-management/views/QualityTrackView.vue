@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { computed, onMounted, reactive, ref, toRef } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -145,7 +147,8 @@ function exportTrack() {
 </script>
 
 <template>
-  <div class="management-table-wrap">
+  <PageFrame class="management-table-wrap">
+    <PageHeader title="质控跟踪" />
     <div class="qc-track-kpis">
       <div class="qc-track-kpi"><span>待跟踪问题</span><b>{{ stats.open }}<em>个</em></b></div>
       <div class="qc-track-kpi warn"><span>待审批</span><b>{{ stats.approving }}<em>个</em></b></div>
@@ -280,33 +283,33 @@ function exportTrack() {
     <QualityReplyDialog v-model="replyVisible" :record="selected" :available="validIssue('reply')" @save="handleReplySave" />
     <QualityTrackDialog v-model="trackVisible" :record="selected" :available="validIssue('track')" @save="handleTrackSave" />
     <QualityApproveDialog v-model="approveVisible" :record="selected" :available="approveContextValid()" @save="handleApproveSave" />
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .qc-flow { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 16px 4px; margin-bottom: 10px; }
 .qc-flow-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .qc-flow-head b { font-size: 13px; color: #24242d; }
-.qc-flow-head span { font-size: 11.5px; color: #898c95; }
+.qc-flow-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-approve span { display: block; font-size: 12px; color: #24242d; }
-.qc-approve em { font-style: normal; font-size: 11px; color: #898c95; }
+.qc-approve em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-approve-none { color: #b4b7be; }
 .qc-track-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 10px; }
 .qc-track-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 12px; }
-.qc-track-kpi span { font-size: 11.5px; color: #898c95; }
+.qc-track-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-track-kpi b { display: block; margin-top: 5px; font-size: 20px; color: #24242d; }
-.qc-track-kpi b em { font-style: normal; font-size: 11px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.qc-track-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .qc-track-kpi.warn b { color: #d69e00; }
 .qc-track-kpi.danger b { color: #a01838; }
-.qc-track-kpi.ok b { color: #2a8018; }
+.qc-track-kpi.ok b { color: var(--el-color-success); }
 .qc-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .qc-action-object { display: none; }
 @media (max-width: 767px) {
-  .qc-action-object { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+  .qc-action-object { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; }
 }
 @media (max-width: 1440px) {
   .qc-flow :deep(.el-steps--simple) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; padding: 10px 12px; }

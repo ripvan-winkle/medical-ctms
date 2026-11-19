@@ -144,7 +144,9 @@ function openDetail(row) {
 }
 function closeDetail() {
   const { detail, record, tab, mode, ...query } = route.query
-  router.replace({ query })
+  const target = { path: route.path, query }
+  if (window.history.state?.back === router.resolve(target).fullPath) router.back()
+  else router.replace(target)
 }
 
 function addProject(project) {
@@ -190,36 +192,24 @@ function statusType(value) {
       </div>
     </div>
 
-    <div class="project-table-toolbar">
-      <div class="project-table-toolbar-right">
+    <div class="project-list-controls ctms-surface">
+      <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
+        <el-input v-model="draft.keyword" clearable placeholder="关键词：" aria-label="关键词" class="project-search-input" :prefix-icon="Search" />
+        <el-select v-if="searchOpen" v-model="draft.phase" clearable placeholder="项目阶段" aria-label="项目阶段" class="project-filter-select">
+          <el-option v-for="item in phaseOptions" :key="item" :label="item" :value="item" />
+        </el-select>
+        <el-select v-if="searchOpen" v-model="draft.status" clearable placeholder="项目状态" aria-label="项目状态" class="project-filter-select">
+          <el-option v-for="item in statusOptions" :key="item" :label="item" :value="item" />
+        </el-select>
+      </SearchPanel>
+      <div class="project-list-toolbar">
         <el-button v-if="canCreateApplication" type="primary" :icon="Plus" @click="$emit('create-application')">立项申请</el-button>
-        <!-- 视图切换：表格 / 卡片（对齐规范的图标开关） -->
-        <div class="view-switch">
-          <button type="button" title="表格视图" :class="{ on: viewMode === 'table' }" @click="switchView('table')">
-            <el-icon><List /></el-icon>
-          </button>
-          <button type="button" title="卡片视图" :class="{ on: viewMode === 'card' }" @click="switchView('card')">
-            <el-icon><Grid /></el-icon>
-          </button>
-        </div>
+        <el-button-group aria-label="项目列表视图">
+          <el-button size="small" :icon="List" :type="viewMode === 'table' ? 'primary' : 'default'" title="表格视图" aria-label="表格视图" :aria-pressed="viewMode === 'table'" @click="switchView('table')" />
+          <el-button size="small" :icon="Grid" :type="viewMode === 'card' ? 'primary' : 'default'" title="卡片视图" aria-label="卡片视图" :aria-pressed="viewMode === 'card'" @click="switchView('card')" />
+        </el-button-group>
       </div>
     </div>
-
-    <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
-      <el-input
-        v-model="draft.keyword"
-        clearable
-        placeholder="关键词："
-        class="project-search-input"
-        :prefix-icon="Search"
-      />
-      <el-select v-if="searchOpen" v-model="draft.phase" clearable placeholder="项目阶段" class="project-filter-select">
-        <el-option v-for="item in phaseOptions" :key="item" :label="item" :value="item" />
-      </el-select>
-      <el-select v-if="searchOpen" v-model="draft.status" clearable placeholder="项目状态" class="project-filter-select">
-        <el-option v-for="item in statusOptions" :key="item" :label="item" :value="item" />
-      </el-select>
-    </SearchPanel>
 
     <TableScrollRegion v-if="viewMode === 'table'" class="list-table-scroll" label="项目列表">
       <el-table data-ctms-table-id="eac8a7cf-1"
@@ -344,25 +334,24 @@ function statusType(value) {
 
 <style scoped>
 .project-detail-container { height: 100%; min-height: 0; overflow: auto; }
+.project-list-controls { flex: 0 0 auto; }
+.project-list-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
 
 .project-kpis {
   flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  padding: 10px 12px;
-  border-bottom: 1px solid #dfe3e8;
-  background: #f7f7f8;
+  gap: var(--space-2);
 }
-.project-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 9px 12px; }
+.project-kpi { min-width: 0; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); padding: var(--space-2); }
 .project-kpi.ok b { color: var(--ctms-success); }
 .project-kpi.danger b { color: var(--ctms-danger); }
-.project-kpi span { font-size: 11.5px; color: #898c95; }
-.project-kpi b { display: block; margin-top: 5px; font-size: 20px; color: #24242d; }
-.project-kpi b em { font-style: normal; font-size: 11px; color: #898c95; margin-left: 2px; font-weight: 400; }
+.project-kpi span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.project-kpi b { display: block; font-size: 20px; line-height: 28px; color: var(--ctms-text-1); }
+.project-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); margin-left: var(--space-1); font-weight: 400; }
 
 .project-late { display: inline-flex; align-items: center; gap: 4px; color: #a01838; font-size: 12px; font-weight: 600; }
-.project-ontrack { color: #2a8018; font-size: 12px; }
+.project-ontrack { color: var(--el-color-success); font-size: 12px; }
 
 .pd-note span { font-size: 12px; line-height: 1.7; }
 
@@ -376,7 +365,7 @@ function statusType(value) {
 }
 .project-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 12px;
 }
 .pcard {
@@ -416,30 +405,5 @@ function statusType(value) {
 }
 .pcard__ops { display: flex; gap: 12px; margin-top: 8px; }
 
-/* 视图切换开关 */
-.view-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  flex: 0 0 auto;
-}
-.view-switch button {
-  width: 26px; height: 26px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--ctms-border-light);
-  border-radius: var(--ctms-radius);
-  background: #fff; color: var(--ctms-text-3);
-  cursor: pointer; transition: color .15s, border-color .15s, background .15s;
-}
-.view-switch button + button { margin-left: -1px; }
-.view-switch button:hover { color: var(--ctms-primary); }
-.view-switch button.on {
-  color: var(--ctms-primary);
-  border-color: var(--ctms-primary-light);
-  background: var(--ctms-primary-lighter);
-  z-index: 1;
-}
-
 @media (max-width: 1280px) { .project-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .project-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

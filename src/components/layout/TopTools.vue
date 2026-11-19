@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRouter } from 'vue-router'
-import { Bell, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
+import { Message,  ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { useRoleManagement } from '../../composables/useRoleManagement.js'
 import { userRows } from '../../data/platformManagement.js'
 import { notificationUnread } from '../../data/notifications.js'
@@ -52,18 +52,18 @@ async function onCommand(command) {
 <template>
   <div class="top-tools">
     <el-badge :value="notificationUnread" :hidden="notificationUnread === 0" class="tool-badge">
-      <button type="button" class="tool-bell" aria-label="提醒信息" @click="notifVisible = true"><el-icon><Bell /></el-icon></button>
+      <el-button text class="tool-bell" aria-label="提醒信息" :icon="Message" @click="notifVisible = true" />
     </el-badge>
     <el-dropdown trigger="click" max-height="calc(100vh - 96px)" @command="onCommand">
-      <button type="button" class="el-dropdown-link ctms-account-trigger"
+      <el-button text class="el-dropdown-link ctms-account-trigger"
         :aria-label="`${user?.name || account} · ${role || '未选择角色'} · 账户与角色菜单`">
         <span class="user-badge" aria-hidden="true">{{ userInitial }}</span>
         <span class="role-name">{{ role }}</span>
         <el-icon class="role-arrow" aria-hidden="true"><ArrowDown /></el-icon>
-      </button>
+      </el-button>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item v-for="r in availableRoles" :key="r" :command="r">
+          <el-dropdown-item v-for="r in availableRoles" :key="r" :command="r" :aria-current="r === role ? 'true' : undefined">
             {{ r }}
           </el-dropdown-item>
           <el-dropdown-item command="logout" divided>
@@ -78,15 +78,8 @@ async function onCommand(command) {
 </template>
 
 <style scoped>
-.ctms-account-trigger {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
+.ctms-account-trigger.el-button.is-text { height: auto; padding: 0; }
+.ctms-account-trigger :deep(> span) { display: flex; align-items: center; gap: var(--space-2); }
 .ctms-account-trigger .user-badge {
   width: 26px;
   height: 26px;

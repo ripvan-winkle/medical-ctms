@@ -1,0 +1,5652 @@
+{
+  "preview": "http://127.0.0.1:5312/",
+  "assets": {
+    "js": "app-BN6ygLgD.js",
+    "jsSha256": "6807a94bc37a40e4795a4857dc805050dbd80581791aa3bf878f3fc77bbfc39a",
+    "css": "app-DETWPmmw.css",
+    "cssSha256": "64534266b174c54f6a5c757f983668eb3b9b03f47e3f6771e11fdd463454f67f"
+  },
+  "role": "系统管理员",
+  "activation": "在当前已渲染且可用的按钮上触发其自身 click 事件",
+  "scope": "从对应合成业务列表实际进入，核对浮层标题、内容、视口和关闭回程。文件夹删除、访视改期与批量登记只进入后取消，未写入；操作日志旧弹层另有运行证据与挂载条件。 流程发布审批从合成流程的新待审批版本进入，在模拟引擎内存提交一次，未提交最终审批，重载后版本总数恢复。 普通和 I 期的访视组、访视节点、活动项删除分别打开确认后取消。ok 仅表示目标交互可达及回程通过。5312 中的消息框桌面尺寸缺陷另见 widthRepair。 样本 002 提前终止入组提示打开后取消，004 锁库只登记界面日期进入复核提示，取消后锁库实际日期未落定。两种来源分别验证。 全院材料测试使用会话内两份合成附件元数据，版本历史、预览、移除与回滚确认均验证，未离开本机；重载确认清除。 立项签名与普通退回链在隔离的内存模拟引擎中分别进入，未签名、未重提，重载后清除。",
+  "entries": [
+    {
+      "id": "hospital-project.overlay.f0d54243f280",
+      "ok": true,
+      "source": "#/project?view=workflow",
+      "actions": [
+        "发布新版本"
+      ],
+      "detail": {
+        "title": "提交发布审批",
+        "shown": [
+          "提交发布审批",
+          "发布版本",
+          "审批人",
+          "质控管理员-周某、业务管理员-赵某",
+          "修改",
+          "发布说明",
+          "取消",
+          "提交审批"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "修改",
+          "取消",
+          "提交审批"
+        ],
+        "inputs": 2
+      },
+      "back": "#/project?view=workflow",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-subject.overlay.6d1994ce7722",
+      "ok": true,
+      "source": "#/workspace/1/subject?view=subjects",
+      "actions": [
+        "状态变更 S001-018"
+      ],
+      "detail": {
+        "title": "试验参与者状态变更",
+        "shown": [
+          "试验参与者状态变更",
+          "筛选号",
+          "S001-018",
+          "姓名",
+          "张**",
+          "当前状态",
+          "给药中",
+          "当前访视",
+          "C2D1",
+          "变更为",
+          "请选择目标状态",
+          "变更原因",
+          "0 / 300",
+          "取消"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认变更"
+        ],
+        "inputs": 2
+      },
+      "back": "#/workspace/1/subject?view=subjects",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-subject.overlay.b0188bb719ff",
+      "ok": true,
+      "source": "#/workspace/1/subject?view=subjects",
+      "actions": [
+        "数据导入"
+      ],
+      "detail": {
+        "title": "试验参与者数据导入",
+        "shown": [
+          "试验参与者数据导入",
+          "模拟导入 · CTMS-2026-001",
+          "",
+          "不会上传或读取所选文件；确认后将在当前项目生成 2 条模拟参与者记录，会话刷新后重置。",
+          "",
+          "拖拽文件到此处，或点击选择文件",
+          "支持 .xlsx / .xls / .csv",
+          "取消",
+          "模拟导入 2 条"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "模拟导入 2 条"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/subject?view=subjects",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.8f3770542c8a",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=activity",
+      "actions": [
+        "编辑"
+      ],
+      "detail": {
+        "title": "编辑活动项",
+        "shown": [
+          "编辑活动项",
+          "访视组",
+          "筛选/基线",
+          "访视名称",
+          "筛选访视",
+          "活动名称",
+          "代码",
+          "是否必做",
+          "选做",
+          "必做",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/visit?view=activity",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 4
+      },
+      "back": "#/workspace/1/visit?view=activity",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.df8e32caffd4",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "向 筛选/基线 的 筛选访视 拷贝活动项"
+      ],
+      "detail": {
+        "title": "拷贝活动项",
+        "shown": [
+          "拷贝活动项",
+          "目标访视",
+          "来源访视",
+          "选择要复制活动项的访视",
+          "把来源访视的全部活动项复制到目标访视，已存在的不会去重（按需再删）",
+          "取消",
+          "拷贝"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "拷贝"
+        ],
+        "inputs": 2
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.2ae925171ec9",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "新增访视组"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "shown": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 3
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.34d410ae3885",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "新增访视组"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "shown": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 3
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.789238fa6e34",
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "新建文件夹"
+      ],
+      "detail": {
+        "title": "新建文件夹",
+        "shown": [
+          "新建文件夹",
+          "当前位置",
+          "文件夹名称",
+          "0 / 60",
+          "备注",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 3
+      },
+      "back": "#/workspace/1/document?view=files",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.4c0be6fde155",
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "移动文件夹 01 试验方案与研究资料"
+      ],
+      "detail": {
+        "title": "移动文件夹",
+        "shown": [
+          "移动文件夹",
+          "将文件夹「01 试验方案与研究资料」移动到：",
+          "CT-101 晚期实体瘤 I 期",
+          "不可选",
+          "01 试验方案与研究资料",
+          "不可选",
+          "02 伦理与监管",
+          "伦理批件",
+          "伦理递交资料",
+          "修正案",
+          "持续/年度审查",
+          "03 研究者与中心文件",
+          "04 试验参与者相关",
+          "05 药品与物资"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定移动"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.f8311d6243ae",
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料"
+      ],
+      "detail": {
+        "title": "重命名文件夹",
+        "shown": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/document?view=files",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-safety.overlay.ec30ab914bd4",
+      "ok": true,
+      "source": "#/workspace/1/safety?view=susar",
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告"
+      ],
+      "detail": {
+        "title": "个例安全性报告",
+        "shown": [
+          "个例安全性报告",
+          "报告模板：CIOMS-I 格式 SUSAR 报告 · V2.1 · 共 43 个字段",
+          "SAE / SUSAR 个例安全性报告",
+          "医药**附属医院",
+          "依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制",
+          "已填 42 / 43 项 · 法规必填 25 项",
+          "A",
+          "报告信息",
+          "报告类型、编号、报告对象",
+          "事件编号*",
+          "SUSAR-260830-02",
+          "报告类型*",
+          "首次报告",
+          "报告编号"
+        ],
+        "hash": "#/workspace/1/safety?view=susar",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "打印",
+          "导出报告"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/safety?view=susar",
+      "width": 390,
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.f0d54243f280",
+      "ok": true,
+      "source": "#/project?view=workflow",
+      "actions": [
+        "发布新版本"
+      ],
+      "detail": {
+        "title": "提交发布审批",
+        "shown": [
+          "提交发布审批",
+          "发布版本",
+          "审批人",
+          "质控管理员-周某、业务管理员-赵某",
+          "修改",
+          "发布说明",
+          "取消",
+          "提交审批"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 560,
+        "left": 440,
+        "right": 1000,
+        "buttons": [
+          "关闭此对话框",
+          "修改",
+          "取消",
+          "提交审批"
+        ],
+        "inputs": 2
+      },
+      "back": "#/project?view=workflow",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-subject.overlay.6d1994ce7722",
+      "ok": true,
+      "source": "#/workspace/1/subject?view=subjects",
+      "actions": [
+        "状态变更 S001-018"
+      ],
+      "detail": {
+        "title": "试验参与者状态变更",
+        "shown": [
+          "试验参与者状态变更",
+          "筛选号",
+          "S001-018",
+          "姓名",
+          "张**",
+          "当前状态",
+          "给药中",
+          "当前访视",
+          "C2D1",
+          "变更为",
+          "请选择目标状态",
+          "变更原因",
+          "0 / 300",
+          "取消"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 560,
+        "left": 440,
+        "right": 1000,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认变更"
+        ],
+        "inputs": 2
+      },
+      "back": "#/workspace/1/subject?view=subjects",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-subject.overlay.b0188bb719ff",
+      "ok": true,
+      "source": "#/workspace/1/subject?view=subjects",
+      "actions": [
+        "数据导入"
+      ],
+      "detail": {
+        "title": "试验参与者数据导入",
+        "shown": [
+          "试验参与者数据导入",
+          "模拟导入 · CTMS-2026-001",
+          "",
+          "不会上传或读取所选文件；确认后将在当前项目生成 2 条模拟参与者记录，会话刷新后重置。",
+          "",
+          "拖拽文件到此处，或点击选择文件",
+          "支持 .xlsx / .xls / .csv",
+          "取消",
+          "模拟导入 2 条"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 580,
+        "left": 430,
+        "right": 1010,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "模拟导入 2 条"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/subject?view=subjects",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.8f3770542c8a",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=activity",
+      "actions": [
+        "编辑"
+      ],
+      "detail": {
+        "title": "编辑活动项",
+        "shown": [
+          "编辑活动项",
+          "访视组",
+          "筛选/基线",
+          "访视名称",
+          "筛选访视",
+          "活动名称",
+          "代码",
+          "是否必做",
+          "选做",
+          "必做",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/visit?view=activity",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 520,
+        "left": 460,
+        "right": 980,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 4
+      },
+      "back": "#/workspace/1/visit?view=activity",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.df8e32caffd4",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "向 筛选/基线 的 筛选访视 拷贝活动项"
+      ],
+      "detail": {
+        "title": "拷贝活动项",
+        "shown": [
+          "拷贝活动项",
+          "目标访视",
+          "来源访视",
+          "选择要复制活动项的访视",
+          "把来源访视的全部活动项复制到目标访视，已存在的不会去重（按需再删）",
+          "取消",
+          "拷贝"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 520,
+        "left": 460,
+        "right": 980,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "拷贝"
+        ],
+        "inputs": 2
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.2ae925171ec9",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "新增访视组"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "shown": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 520,
+        "left": 460,
+        "right": 980,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 3
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.34d410ae3885",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "新增访视组"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "shown": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 540,
+        "left": 450,
+        "right": 990,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 3
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.789238fa6e34",
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "新建文件夹"
+      ],
+      "detail": {
+        "title": "新建文件夹",
+        "shown": [
+          "新建文件夹",
+          "当前位置",
+          "文件夹名称",
+          "0 / 60",
+          "备注",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 500,
+        "left": 470,
+        "right": 970,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 3
+      },
+      "back": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.4c0be6fde155",
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "移动文件夹 01 试验方案与研究资料"
+      ],
+      "detail": {
+        "title": "移动文件夹",
+        "shown": [
+          "移动文件夹",
+          "将文件夹「01 试验方案与研究资料」移动到：",
+          "CT-101 晚期实体瘤 I 期",
+          "不可选",
+          "01 试验方案与研究资料",
+          "不可选",
+          "02 伦理与监管",
+          "伦理批件",
+          "伦理递交资料",
+          "修正案",
+          "持续/年度审查",
+          "03 研究者与中心文件",
+          "04 试验参与者相关",
+          "05 药品与物资"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 560,
+        "left": 440,
+        "right": 1000,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定移动"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.f8311d6243ae",
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料"
+      ],
+      "detail": {
+        "title": "重命名文件夹",
+        "shown": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-safety.overlay.ec30ab914bd4",
+      "ok": true,
+      "source": "#/workspace/1/safety?view=susar",
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告"
+      ],
+      "detail": {
+        "title": "个例安全性报告",
+        "shown": [
+          "个例安全性报告",
+          "报告模板：CIOMS-I 格式 SUSAR 报告 · V2.1 · 共 43 个字段",
+          "SAE / SUSAR 个例安全性报告",
+          "医药**附属医院",
+          "依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制",
+          "已填 42 / 43 项 · 法规必填 25 项",
+          "A",
+          "报告信息",
+          "报告类型、编号、报告对象",
+          "事件编号*",
+          "SUSAR-260830-02",
+          "报告类型*",
+          "首次报告",
+          "报告编号"
+        ],
+        "hash": "#/workspace/1/safety?view=susar",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 920,
+        "left": 260,
+        "right": 1180,
+        "buttons": [
+          "关闭此对话框",
+          "打印",
+          "导出报告"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/safety?view=susar",
+      "width": 1440,
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.aaa621c0fad1",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=schedule",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量改期",
+        "取消",
+        "继续填写",
+        "取消",
+        "离开"
+      ],
+      "detail": {
+        "title": "批量改期尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "批量改期尚未保存，离开后内容将丢失。",
+          "",
+          "继续填写",
+          "离开"
+        ],
+        "hash": "#/workspace/1/visit?view=schedule",
+        "width": 390,
+        "root": 390,
+        "buttons": [
+          "关闭此对话框",
+          "继续填写",
+          "离开"
+        ],
+        "inputs": 0,
+        "viewportOverlay": {
+          "width": 390,
+          "left": 0,
+          "right": 390
+        }
+      },
+      "back": "#/workspace/1/visit?view=schedule",
+      "width": 390,
+      "role": "系统管理员",
+      "draftRestored": "UI 合成验收临时改期理由"
+    },
+    {
+      "id": "workspace-visit.overlay.0dd2df36f1d1",
+      "source": "#/workspace/1/visit?view=schedule",
+      "width": 390,
+      "role": "系统管理员",
+      "ok": true,
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量改期",
+        "取消"
+      ],
+      "detail": {
+        "title": "批量改期",
+        "shown": [
+          "批量改期",
+          "将为勾选的 1 条访视设置新的计划日期， 并按当前版本（V2.0）的时间窗规则自动重算允许时间窗。",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "新计划日期",
+          "改期原因",
+          "取消",
+          "确认改期"
+        ],
+        "hash": "#/workspace/1/visit?view=schedule",
+        "width": 390,
+        "root": 390,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认改期"
+        ],
+        "inputs": 2,
+        "viewportOverlay": {
+          "width": 390,
+          "left": 0,
+          "right": 390
+        }
+      },
+      "back": "#/workspace/1/visit?view=schedule"
+    },
+    {
+      "id": "workspace-visit.overlay.5d2fb59bc965",
+      "source": "#/workspace/1/visit?view=schedule",
+      "width": 390,
+      "role": "系统管理员",
+      "ok": true,
+      "actions": [
+        "保留刚勾选的试验参与者访视",
+        "批量登记完成"
+      ],
+      "detail": {
+        "title": "将把以下",
+        "shown": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "hash": "#/workspace/1/visit?view=schedule",
+        "width": 390,
+        "root": 390,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认登记"
+        ],
+        "inputs": 0,
+        "viewportOverlay": {
+          "width": 390,
+          "left": 0,
+          "right": 390
+        }
+      },
+      "back": "#/workspace/1/visit?view=schedule"
+    },
+    {
+      "id": "workspace-document.overlay.17dc76ebab8b",
+      "source": "#/workspace/1/document?view=files",
+      "width": 390,
+      "role": "系统管理员",
+      "ok": true,
+      "actions": [
+        "删除文件夹 01 试验方案与研究资料",
+        "删除文件夹 02 伦理与监管",
+        "删除文件夹 03 研究者与中心文件",
+        "删除文件夹 04 试验参与者相关",
+        "删除文件夹 05 药品与物资",
+        "删除文件夹 06 监查、稽查与质控",
+        "删除文件夹 07 安全事件",
+        "删除文件夹 08 关中心与结题归档"
+      ],
+      "detail": {
+        "title": "删除目录",
+        "shown": [
+          "删除目录",
+          "",
+          "确认删除目录“08 关中心与结题归档”？其下 0 个子目录、2 个文件将一并删除，且不可恢复。",
+          "",
+          "取消",
+          "确认删除"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认删除"
+        ],
+        "inputs": 0,
+        "viewportOverlay": {
+          "width": 390,
+          "left": 0,
+          "right": 390
+        }
+      },
+      "back": "#/workspace/1/document?view=files",
+      "warning": [
+        "「01 试验方案与研究资料」内含 2 个已归档文件，已归档资料受控不可删除，请先移出或取消归档后再删除目录"
+      ]
+    },
+    {
+      "id": "workspace-visit.overlay.aaa621c0fad1",
+      "ok": true,
+      "source": "#/workspace/1/visit?view=schedule",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量改期",
+        "取消",
+        "继续填写",
+        "取消",
+        "离开"
+      ],
+      "detail": {
+        "title": "批量改期尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "批量改期尚未保存，离开后内容将丢失。",
+          "",
+          "继续填写",
+          "离开"
+        ],
+        "hash": "#/workspace/1/visit?view=schedule",
+        "width": 1440,
+        "root": 1440,
+        "buttons": [
+          "关闭此对话框",
+          "继续填写",
+          "离开"
+        ],
+        "inputs": 0,
+        "viewportOverlay": {
+          "width": 1440,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "back": "#/workspace/1/visit?view=schedule",
+      "width": 1440,
+      "role": "系统管理员",
+      "draftRestored": "UI 合成验收临时改期理由"
+    },
+    {
+      "id": "workspace-visit.overlay.0dd2df36f1d1",
+      "source": "#/workspace/1/visit?view=schedule",
+      "width": 1440,
+      "role": "系统管理员",
+      "ok": true,
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量改期",
+        "取消"
+      ],
+      "detail": {
+        "title": "批量改期",
+        "shown": [
+          "批量改期",
+          "将为勾选的 1 条访视设置新的计划日期， 并按当前版本（V2.0）的时间窗规则自动重算允许时间窗。",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "新计划日期",
+          "改期原因",
+          "取消",
+          "确认改期"
+        ],
+        "hash": "#/workspace/1/visit?view=schedule",
+        "width": 1440,
+        "root": 1440,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认改期"
+        ],
+        "inputs": 2,
+        "viewportOverlay": {
+          "width": 1440,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "back": "#/workspace/1/visit?view=schedule"
+    },
+    {
+      "id": "workspace-visit.overlay.5d2fb59bc965",
+      "source": "#/workspace/1/visit?view=schedule",
+      "width": 1440,
+      "role": "系统管理员",
+      "ok": true,
+      "actions": [
+        "保留刚勾选的试验参与者访视",
+        "批量登记完成"
+      ],
+      "detail": {
+        "title": "将把以下",
+        "shown": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "hash": "#/workspace/1/visit?view=schedule",
+        "width": 1440,
+        "root": 1440,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认登记"
+        ],
+        "inputs": 0,
+        "viewportOverlay": {
+          "width": 1440,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "back": "#/workspace/1/visit?view=schedule"
+    },
+    {
+      "id": "workspace-document.overlay.17dc76ebab8b",
+      "source": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "role": "系统管理员",
+      "ok": true,
+      "actions": [
+        "删除文件夹 01 试验方案与研究资料",
+        "删除文件夹 02 伦理与监管",
+        "删除文件夹 03 研究者与中心文件",
+        "删除文件夹 04 试验参与者相关",
+        "删除文件夹 05 药品与物资",
+        "删除文件夹 06 监查、稽查与质控",
+        "删除文件夹 07 安全事件",
+        "删除文件夹 08 关中心与结题归档"
+      ],
+      "detail": {
+        "title": "删除目录",
+        "shown": [
+          "删除目录",
+          "",
+          "确认删除目录“08 关中心与结题归档”？其下 0 个子目录、2 个文件将一并删除，且不可恢复。",
+          "",
+          "取消",
+          "确认删除"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认删除"
+        ],
+        "inputs": 0,
+        "viewportOverlay": {
+          "width": 1440,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "back": "#/workspace/1/document?view=files",
+      "warning": [
+        "「01 试验方案与研究资料」内含 2 个已归档文件，已归档资料受控不可删除，请先移出或取消归档后再删除目录"
+      ]
+    },
+    {
+      "id": "hospital-project.overlay.9cc2f6d02fb3",
+      "ok": true,
+      "role": "系统管理员",
+      "source": "#/project?view=workflow",
+      "width": 390,
+      "actions": [
+        "【演示】并行分支流程\nCTMS_DemoParallel · v1\n最新",
+        "发布新版本",
+        "提交审批",
+        "审批",
+        "取消"
+      ],
+      "detail": {
+        "title": "流程发布审批",
+        "shown": [
+          "流程发布审批",
+          "版本",
+          "发布说明",
+          "—",
+          "审批结论",
+          "通过",
+          "退回",
+          "审批意见",
+          "取消",
+          "提交审批"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 390,
+        "root": 390,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "提交审批"
+        ],
+        "inputs": 4,
+        "viewportOverlay": {
+          "width": 390,
+          "left": 0,
+          "right": 390
+        }
+      },
+      "back": "#/project?view=workflow",
+      "resetCount": 1,
+      "pendingCount": 2,
+      "fixture": "内存 Mock 引擎提交演示流程一版，未审批。重载恢复原定义数。"
+    },
+    {
+      "id": "hospital-project.overlay.9cc2f6d02fb3",
+      "ok": true,
+      "role": "系统管理员",
+      "source": "#/project?view=workflow",
+      "width": 1440,
+      "actions": [
+        "【演示】并行分支流程\nCTMS_DemoParallel · v1\n最新",
+        "发布新版本",
+        "提交审批",
+        "审批",
+        "取消"
+      ],
+      "detail": {
+        "title": "流程发布审批",
+        "shown": [
+          "流程发布审批",
+          "版本",
+          "发布说明",
+          "—",
+          "审批结论",
+          "通过",
+          "退回",
+          "审批意见",
+          "取消",
+          "提交审批"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 1440,
+        "root": 1440,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "提交审批"
+        ],
+        "inputs": 4,
+        "viewportOverlay": {
+          "width": 1440,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "back": "#/project?view=workflow",
+      "resetCount": 1,
+      "pendingCount": 2,
+      "fixture": "内存 Mock 引擎提交演示流程一版，未审批。重载恢复原定义数。"
+    },
+    {
+      "id": "workspace-safety.print.c350855449e7",
+      "ok": true,
+      "width": 1440,
+      "role": "系统管理员",
+      "source": "#/workspace/1/safety?view=susar",
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告",
+        "打印",
+        "关闭浏览器打印页",
+        "关闭报告"
+      ],
+      "detail": {
+        "popup": "p2",
+        "reportTitle": "SAE / SUSAR 个例安全性报告",
+        "reportSelection": "SUSAR-260830-02",
+        "reportTemplate": "CIOMS-I 格式 SUSAR 报告 V2.1",
+        "browserStatus": "Error: Page is already being printed",
+        "validation": "实际打印按钮打开了含匹配报告及模板版本的浏览器页，Chromium 正在处理打印。系统预览的纸面排版仍未直接观察，没有确认打印输出。"
+      },
+      "back": "#/workspace/1/safety?view=susar"
+    },
+    {
+      "id": "workspace-visit.overlay.932d82cbc4d5",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "删除访视组 筛选/基线",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视组",
+        "shown": [
+          "删除访视组",
+          "",
+          "删除访视组「筛选/基线」将同时删除其下的 2 条访视与 4 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "visibleDeleteActions": {
+        "before": 28,
+        "after": 28
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.c37686dcd58b",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "删除 筛选/基线 的访视 筛选访视",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视节点",
+        "shown": [
+          "删除访视节点",
+          "",
+          "删除访视「筛选访视」将同时删除其下 2 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "visibleDeleteActions": {
+        "before": 28,
+        "after": 28
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.c3f1ee3c0fea",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "删除 筛选/基线 的 筛选访视 活动项 知情同意",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除活动项",
+        "shown": [
+          "删除活动项",
+          "",
+          "确认删除活动项「知情同意」？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "visibleDeleteActions": {
+        "before": 28,
+        "after": 28
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.6685ab039564",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "删除访视组 首次给药（D1）",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视组",
+        "shown": [
+          "删除访视组",
+          "",
+          "删除访视组「首次给药（D1）」将同时删除其下的 8 条访视与 8 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "visibleDeleteActions": {
+        "before": 25,
+        "after": 25
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.a1def9e815fe",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "删除 首次给药（D1） 的访视 给药前 0h",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视节点",
+        "shown": [
+          "删除访视节点",
+          "",
+          "删除访视「给药前 0h」将同时删除其下 2 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "visibleDeleteActions": {
+        "before": 25,
+        "after": 25
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.0e68569d76fb",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "删除 首次给药（D1） 的 给药前 0h 活动项 PK 采血",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除活动项",
+        "shown": [
+          "删除活动项",
+          "",
+          "确认删除活动项「PK 采血」？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "visibleDeleteActions": {
+        "before": 25,
+        "after": 25
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.932d82cbc4d5",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "删除访视组 筛选/基线",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视组",
+        "shown": [
+          "删除访视组",
+          "",
+          "删除访视组「筛选/基线」将同时删除其下的 2 条访视与 4 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "visibleDeleteActions": {
+        "before": 28,
+        "after": 28
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.c37686dcd58b",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "删除 筛选/基线 的访视 筛选访视",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视节点",
+        "shown": [
+          "删除访视节点",
+          "",
+          "删除访视「筛选访视」将同时删除其下 2 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "visibleDeleteActions": {
+        "before": 28,
+        "after": 28
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.c3f1ee3c0fea",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "删除 筛选/基线 的 筛选访视 活动项 知情同意",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除活动项",
+        "shown": [
+          "删除活动项",
+          "",
+          "确认删除活动项「知情同意」？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=config",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "visibleDeleteActions": {
+        "before": 28,
+        "after": 28
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.6685ab039564",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "删除访视组 首次给药（D1）",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视组",
+        "shown": [
+          "删除访视组",
+          "",
+          "删除访视组「首次给药（D1）」将同时删除其下的 8 条访视与 8 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "visibleDeleteActions": {
+        "before": 25,
+        "after": 25
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.a1def9e815fe",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "删除 首次给药（D1） 的访视 给药前 0h",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除访视节点",
+        "shown": [
+          "删除访视节点",
+          "",
+          "删除访视「给药前 0h」将同时删除其下 2 个活动项，确认删除？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "visibleDeleteActions": {
+        "before": 25,
+        "after": 25
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-visit.overlay.0e68569d76fb",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=phase1",
+      "actions": [
+        "删除 首次给药（D1） 的 给药前 0h 活动项 PK 采血",
+        "取消"
+      ],
+      "ok": true,
+      "detail": {
+        "title": "删除活动项",
+        "shown": [
+          "删除活动项",
+          "",
+          "确认删除活动项「PK 采血」？",
+          "",
+          "取消",
+          "删除"
+        ],
+        "hash": "#/workspace/1/visit?view=phase1",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=phase1",
+      "visibleDeleteActions": {
+        "before": 25,
+        "after": 25
+      },
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.fe20b1179347",
+      "width": 390,
+      "ok": true,
+      "source": "#/project?view=formDesign",
+      "actions": [
+        "删除当前",
+        "取消"
+      ],
+      "detail": {
+        "title": "删除表单",
+        "shown": [
+          "删除表单",
+          "",
+          "确认删除表单「立项申请单」？未保存的修改也会丢失；流程节点若仍绑定 form://project-application，审批时将取不到表单。",
+          "",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/project?view=formDesign",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=formDesign",
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.849ca7f1f578",
+      "width": 390,
+      "ok": true,
+      "source": "#/project?view=formDesign",
+      "actions": [
+        "恢复默认",
+        "取消"
+      ],
+      "detail": {
+        "title": "恢复默认",
+        "shown": [
+          "恢复默认",
+          "",
+          "恢复默认会丢弃所有自定义表单和未保存的修改，是否继续？",
+          "",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/project?view=formDesign",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=formDesign",
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.022822dcf0a4",
+      "width": 390,
+      "ok": true,
+      "source": "#/project?view=checklist",
+      "actions": [
+        "新增目录",
+        "取消"
+      ],
+      "detail": {
+        "title": "新增目录",
+        "shown": [
+          "新增目录",
+          "输入新目录名称（一级目录）",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/project?view=checklist",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=checklist",
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.e1e88881464a",
+      "width": 390,
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "文件 临床试验方案_KX301_V3.2.pdf 的更多操作",
+        "解除归档\n撤销受控状态（仅系统管理员 / 业务管理员）",
+        "取消"
+      ],
+      "detail": {
+        "title": "解除归档",
+        "shown": [
+          "解除归档",
+          "",
+          "确认解除「临床试验方案_KX301_V3.2.pdf」的归档（受控）状态？解除后该文档可被修改与删除，操作会写入文档审计留痕。",
+          "",
+          "取消",
+          "确认解除"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认解除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.06e5eee7542f",
+      "width": 390,
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "打开文件夹 08 关中心与结题归档",
+        "文件 关中心检查清单_KX301_模板_V1.0.docx 的更多操作",
+        "归档\n置为受控归档状态（定稿）：不可删除，仍可上传新版本",
+        "取消"
+      ],
+      "detail": {
+        "title": "文档归档",
+        "shown": [
+          "文档归档",
+          "",
+          "确认将“关中心检查清单_KX301_模板_V1.0.docx”归档？归档后仍可通过版本记录追溯。",
+          "",
+          "取消",
+          "确认归档"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认归档"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.fe20b1179347",
+      "width": 1440,
+      "ok": true,
+      "source": "#/project?view=formDesign",
+      "actions": [
+        "删除当前",
+        "取消"
+      ],
+      "detail": {
+        "title": "删除表单",
+        "shown": [
+          "删除表单",
+          "",
+          "确认删除表单「立项申请单」？未保存的修改也会丢失；流程节点若仍绑定 form://project-application，审批时将取不到表单。",
+          "",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/project?view=formDesign",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=formDesign",
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.849ca7f1f578",
+      "width": 1440,
+      "ok": true,
+      "source": "#/project?view=formDesign",
+      "actions": [
+        "恢复默认",
+        "取消"
+      ],
+      "detail": {
+        "title": "恢复默认",
+        "shown": [
+          "恢复默认",
+          "",
+          "恢复默认会丢弃所有自定义表单和未保存的修改，是否继续？",
+          "",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/project?view=formDesign",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=formDesign",
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.overlay.022822dcf0a4",
+      "width": 1440,
+      "ok": true,
+      "source": "#/project?view=checklist",
+      "actions": [
+        "新增目录",
+        "取消"
+      ],
+      "detail": {
+        "title": "新增目录",
+        "shown": [
+          "新增目录",
+          "输入新目录名称（一级目录）",
+          "取消",
+          "确定"
+        ],
+        "hash": "#/project?view=checklist",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确定"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=checklist",
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.e1e88881464a",
+      "width": 1440,
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "文件 临床试验方案_KX301_V3.2.pdf 的更多操作",
+        "解除归档\n撤销受控状态（仅系统管理员 / 业务管理员）",
+        "取消"
+      ],
+      "detail": {
+        "title": "解除归档",
+        "shown": [
+          "解除归档",
+          "",
+          "确认解除「临床试验方案_KX301_V3.2.pdf」的归档（受控）状态？解除后该文档可被修改与删除，操作会写入文档审计留痕。",
+          "",
+          "取消",
+          "确认解除"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认解除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "role": "系统管理员"
+    },
+    {
+      "id": "workspace-document.overlay.06e5eee7542f",
+      "width": 1440,
+      "ok": true,
+      "source": "#/workspace/1/document?view=files",
+      "actions": [
+        "打开文件夹 08 关中心与结题归档",
+        "文件 关中心检查清单_KX301_模板_V1.0.docx 的更多操作",
+        "归档\n置为受控归档状态（定稿）：不可删除，仍可上传新版本",
+        "取消"
+      ],
+      "detail": {
+        "title": "文档归档",
+        "shown": [
+          "文档归档",
+          "",
+          "确认将“关中心检查清单_KX301_模板_V1.0.docx”归档？归档后仍可通过版本记录追溯。",
+          "",
+          "取消",
+          "确认归档"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认归档"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "role": "系统管理员"
+    },
+    {
+      "id": "hospital-project.local.b2e1dd514bfc",
+      "source": "#/project?view=application",
+      "width": 390,
+      "role": "系统管理员",
+      "actions": [
+        "查看 DEMO-APP-001 立项与启动证据",
+        "← 返回立项申请"
+      ],
+      "detail": {
+        "hash": "#/project?view=application&detail=interview-case&record=DEMO-APP-001",
+        "root": 390,
+        "head": [
+          "← 返回立项申请",
+          "立项与启动证据 · CTMS-2026-001",
+          "",
+          "合成演示 · 只读；院内立项不代表监管许可或备案。",
+          "",
+          "申请 DEMO-APP-001 · 已批准 · 方案 V2.0",
+          "",
+          "院内立项：DEMO-INST-001 · 已批准 · 2026-05-25",
+          "",
+          "伦理批件：DEMO-EC-001 · 方案 V2.0 · 有效期至 2027-06-12",
+          "",
+          "财务主合同：HT-KX301-2026-01 · 已生效"
+        ]
+      },
+      "back": "#/project?view=application",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.b8b32e7bbf56",
+      "source": "#/project?view=formDesign",
+      "width": 390,
+      "role": "系统管理员",
+      "actions": [
+        "形式审查单\nform://formal-review\n3 个字段 · v1",
+        "继续编辑",
+        "形式审查单\nform://formal-review\n3 个字段 · v1",
+        "放弃修改"
+      ],
+      "detail": {
+        "title": "表单设计尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "表单设计尚未保存，离开后修改将丢失。",
+          "",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "hash": "#/project?view=formDesign",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=formDesign",
+      "ok": true,
+      "value": "UI 合成验收临时表单名"
+    },
+    {
+      "id": "hospital-project.local.b2e1dd514bfc",
+      "source": "#/project?view=application",
+      "width": 1440,
+      "role": "系统管理员",
+      "actions": [
+        "查看 DEMO-APP-001 立项与启动证据",
+        "← 返回立项申请"
+      ],
+      "detail": {
+        "hash": "#/project?view=application&detail=interview-case&record=DEMO-APP-001",
+        "root": 1440,
+        "head": [
+          "← 返回立项申请",
+          "立项与启动证据 · CTMS-2026-001",
+          "",
+          "合成演示 · 只读；院内立项不代表监管许可或备案。",
+          "",
+          "申请 DEMO-APP-001 · 已批准 · 方案 V2.0",
+          "",
+          "院内立项：DEMO-INST-001 · 已批准 · 2026-05-25",
+          "",
+          "伦理批件：DEMO-EC-001 · 方案 V2.0 · 有效期至 2027-06-12",
+          "",
+          "财务主合同：HT-KX301-2026-01 · 已生效"
+        ]
+      },
+      "back": "#/project?view=application",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.b8b32e7bbf56",
+      "source": "#/project?view=formDesign",
+      "width": 1440,
+      "role": "系统管理员",
+      "actions": [
+        "形式审查单\nform://formal-review\n3 个字段 · v1",
+        "继续编辑",
+        "形式审查单\nform://formal-review\n3 个字段 · v1",
+        "放弃修改"
+      ],
+      "detail": {
+        "title": "表单设计尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "表单设计尚未保存，离开后修改将丢失。",
+          "",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "hash": "#/project?view=formDesign",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=formDesign",
+      "ok": true,
+      "value": "UI 合成验收临时表单名"
+    },
+    {
+      "id": "workspace-document.overlay.473dfe51ac53",
+      "width": 390,
+      "source": "#/workspace/1/document?view=files",
+      "role": "系统管理员",
+      "actions": [
+        "打开文件夹 08 关中心与结题归档",
+        "文件 关中心检查清单_KX301_模板_V1.0.docx 的更多操作",
+        "删除\n已归档文件受控，需先解除归档",
+        "取消"
+      ],
+      "detail": {
+        "title": "删除文件",
+        "shown": [
+          "删除文件",
+          "",
+          "确认删除文件“关中心检查清单_KX301_模板_V1.0.docx”？删除动作会写入文档审计留痕。",
+          "",
+          "取消",
+          "确认删除"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.local.2ee221f9266c",
+      "width": 390,
+      "source": "#/project?view=application",
+      "role": "系统管理员",
+      "actions": [
+        "查看立项退回证据",
+        "← 返回立项申请"
+      ],
+      "detail": {
+        "hash": "#/project?view=application&detail=returned-evidence-demo&record=DEMO-INS-H01&demoFrom=application",
+        "root": 390,
+        "shown": [
+          "← 返回立项申请",
+          "立项退回证据",
+          "",
+          "合成样例 · 只读，不计入业务统计。",
+          "",
+          "立项退回演示项目",
+          "申请",
+          "DEMO-APP-H01 · 已退回",
+          "项目",
+          "DEMO-PROJECT-H01",
+          "流程实例",
+          "DEMO-INS-H01 · 待修改",
+          "当前节点",
+          "申请人修改"
+        ]
+      },
+      "back": "#/project?view=application",
+      "ok": true
+    },
+    {
+      "id": "workspace-document.overlay.473dfe51ac53",
+      "width": 1440,
+      "source": "#/workspace/1/document?view=files",
+      "role": "系统管理员",
+      "actions": [
+        "打开文件夹 08 关中心与结题归档",
+        "文件 关中心检查清单_KX301_模板_V1.0.docx 的更多操作",
+        "删除\n已归档文件受控，需先解除归档",
+        "取消"
+      ],
+      "detail": {
+        "title": "删除文件",
+        "shown": [
+          "删除文件",
+          "",
+          "确认删除文件“关中心检查清单_KX301_模板_V1.0.docx”？删除动作会写入文档审计留痕。",
+          "",
+          "取消",
+          "确认删除"
+        ],
+        "hash": "#/workspace/1/document?view=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认删除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.local.2ee221f9266c",
+      "width": 1440,
+      "source": "#/project?view=application",
+      "role": "系统管理员",
+      "actions": [
+        "查看立项退回证据",
+        "← 返回立项申请"
+      ],
+      "detail": {
+        "hash": "#/project?view=application&detail=returned-evidence-demo&record=DEMO-INS-H01&demoFrom=application",
+        "root": 1440,
+        "shown": [
+          "← 返回立项申请",
+          "立项退回证据",
+          "",
+          "合成样例 · 只读，不计入业务统计。",
+          "",
+          "立项退回演示项目",
+          "申请",
+          "DEMO-APP-H01 · 已退回",
+          "项目",
+          "DEMO-PROJECT-H01",
+          "流程实例",
+          "DEMO-INS-H01 · 待修改",
+          "当前节点",
+          "申请人修改"
+        ]
+      },
+      "back": "#/project?view=application",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.8d4df61394c1",
+      "role": "系统管理员",
+      "source": "#/project?view=workflow",
+      "width": 390,
+      "actions": [
+        "用户任务\n由人审批 / 处理",
+        "【演示】并行分支流程\nCTMS_DemoParallel · v1\n最新",
+        "继续编辑",
+        "【演示】并行分支流程\nCTMS_DemoParallel · v1\n最新",
+        "放弃修改"
+      ],
+      "detail": {
+        "title": "流程节点配置尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "流程节点配置尚未保存，离开后修改将丢失。",
+          "",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=workflow",
+      "before": "流程编排 · 共 8 个节点",
+      "after": "流程编排 · 共 9 个节点",
+      "resumed": "流程编排 · 共 9 个节点",
+      "ok": true
+    },
+    {
+      "id": "workspace-document.overlay.a47fe7c3d2d2",
+      "role": "系统管理员",
+      "source": "#/workspace/1/document?view=files",
+      "width": 390,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "回滚到版本 V3.1（2026-07-16）",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认回滚到",
+        "shown": [
+          "版本回滚",
+          "",
+          "确认回滚到 V3.1（2026-07-16）？ 回滚前版本仍保留在历史中，可随时再回滚回来。",
+          "",
+          "取消",
+          "确认回滚"
+        ],
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认回滚"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+      "ok": true
+    },
+    {
+      "id": "workspace-document.overlay.ea30d4021706",
+      "role": "系统管理员",
+      "source": "#/workspace/1/document?view=files",
+      "width": 390,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "选择版本 V3.2（2026-08-28）进行对比",
+        "选择版本 V3.1（2026-07-16）进行对比",
+        "对比所选",
+        "关闭此对话框"
+      ],
+      "detail": {
+        "title": "版本对比",
+        "shown": [
+          "版本对比 · 临床试验方案_KX301_V3.2.pdf",
+          "旧",
+          "V3.1（2026-07-16）",
+          "共 4 项 · 3 项有变化",
+          "V3.2（2026-08-28）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V3.1"
+        ],
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "导出对比",
+          "关闭"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.8d4df61394c1",
+      "role": "系统管理员",
+      "source": "#/project?view=workflow",
+      "width": 1440,
+      "actions": [
+        "用户任务\n由人审批 / 处理",
+        "【演示】并行分支流程\nCTMS_DemoParallel · v1\n最新",
+        "继续编辑",
+        "【演示】并行分支流程\nCTMS_DemoParallel · v1\n最新",
+        "放弃修改"
+      ],
+      "detail": {
+        "title": "流程节点配置尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "流程节点配置尚未保存，离开后修改将丢失。",
+          "",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=workflow",
+      "before": "流程编排 · 共 8 个节点",
+      "after": "流程编排 · 共 9 个节点",
+      "resumed": "流程编排 · 共 9 个节点",
+      "ok": true
+    },
+    {
+      "id": "workspace-document.overlay.a47fe7c3d2d2",
+      "role": "系统管理员",
+      "source": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "回滚到版本 V3.1（2026-07-16）",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认回滚到",
+        "shown": [
+          "版本回滚",
+          "",
+          "确认回滚到 V3.1（2026-07-16）？ 回滚前版本仍保留在历史中，可随时再回滚回来。",
+          "",
+          "取消",
+          "确认回滚"
+        ],
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认回滚"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+      "ok": true
+    },
+    {
+      "id": "workspace-document.overlay.ea30d4021706",
+      "role": "系统管理员",
+      "source": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "选择版本 V3.2（2026-08-28）进行对比",
+        "选择版本 V3.1（2026-07-16）进行对比",
+        "对比所选",
+        "关闭此对话框"
+      ],
+      "detail": {
+        "title": "版本对比",
+        "shown": [
+          "版本对比 · 临床试验方案_KX301_V3.2.pdf",
+          "旧",
+          "V3.1（2026-07-16）",
+          "共 4 项 · 3 项有变化",
+          "V3.2（2026-08-28）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V3.1"
+        ],
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 980,
+        "left": 230,
+        "right": 1210,
+        "buttons": [
+          "关闭此对话框",
+          "导出对比",
+          "关闭"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+      "ok": true
+    },
+    {
+      "id": "workspace-visit.overlay.6ca78e6043e9",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "发布",
+        "源版本",
+        "V1.0 · 历史版本",
+        "继续编辑",
+        "← 返回访视配置",
+        "离开"
+      ],
+      "role": "系统管理员",
+      "ok": true,
+      "detail": {
+        "title": "切换源版本将替换当前草稿配置",
+        "shown": [
+          "确认切换",
+          "",
+          "切换源版本将替换当前草稿配置，是否继续？",
+          "",
+          "继续编辑",
+          "切换"
+        ],
+        "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "切换"
+        ],
+        "inputs": 0
+      },
+      "leave": {
+        "title": "尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "填写的内容尚未保存，离开后将丢失。",
+          "",
+          "继续填写",
+          "离开"
+        ],
+        "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续填写",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "retainedDraft": "V2.9",
+      "options": [
+        {
+          "text": "V2.0 · 当前版本",
+          "selected": "true"
+        },
+        {
+          "text": "V1.0 · 历史版本",
+          "selected": "false"
+        }
+      ]
+    },
+    {
+      "id": "workspace-visit.overlay.6ca78e6043e9",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=config",
+      "actions": [
+        "发布",
+        "源版本",
+        "V1.0 · 历史版本",
+        "继续编辑",
+        "← 返回访视配置",
+        "离开"
+      ],
+      "role": "系统管理员",
+      "ok": true,
+      "detail": {
+        "title": "切换源版本将替换当前草稿配置",
+        "shown": [
+          "确认切换",
+          "",
+          "切换源版本将替换当前草稿配置，是否继续？",
+          "",
+          "继续编辑",
+          "切换"
+        ],
+        "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "切换"
+        ],
+        "inputs": 0
+      },
+      "leave": {
+        "title": "尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "填写的内容尚未保存，离开后将丢失。",
+          "",
+          "继续填写",
+          "离开"
+        ],
+        "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续填写",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=config",
+      "retainedDraft": "V2.9",
+      "options": [
+        {
+          "text": "V2.0 · 当前版本",
+          "selected": "true"
+        },
+        {
+          "text": "V1.0 · 历史版本",
+          "selected": "false"
+        }
+      ]
+    },
+    {
+      "id": "hospital-project.overlay.a0920e458d46",
+      "width": 390,
+      "source": "#/project?view=checklist",
+      "role": "系统管理员",
+      "actions": [
+        "从其他类型复制",
+        "复制",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认复制",
+        "shown": [
+          "确认复制",
+          "",
+          "复制将覆盖当前类型已保存的清单及未保存的修改。",
+          "",
+          "取消",
+          "复制"
+        ],
+        "hash": "#/project?view=checklist",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "复制"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=checklist",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.75aeb3b5cce5",
+      "width": 390,
+      "source": "#/project?view=checklist",
+      "role": "系统管理员",
+      "actions": [
+        "新增条目",
+        "还原",
+        "继续编辑",
+        "还原",
+        "放弃修改"
+      ],
+      "detail": {
+        "title": "还原将放弃未保存",
+        "shown": [
+          "未保存的修改",
+          "",
+          "还原将放弃未保存的清单修改。",
+          "",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "hash": "#/project?view=checklist",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=checklist",
+      "dirty": true,
+      "savedAfter": false,
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.00aea81d0f44",
+      "width": 390,
+      "source": "#/workspace/1/closing?view=stage",
+      "role": "系统管理员",
+      "actions": [
+        "结题关中心",
+        "处理结题检查项 试验参与者结题",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认检查项",
+        "shown": [
+          "确认检查项",
+          "",
+          "确认在本会话中将「试验参与者结题」标记为完成？此操作不会更改相关业务数据。",
+          "",
+          "取消",
+          "确认标记"
+        ],
+        "hash": "#/workspace/1/closing?view=stage&stageTab=closing",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认标记"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/closing?view=stage&stageTab=closing",
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.7b825f877549",
+      "width": 390,
+      "source": "#/workspace/1/closing?view=stage",
+      "role": "系统管理员",
+      "actions": [
+        "归档管理",
+        "模拟归档文件 方案修正案递交函_V3.2_20260822.pdf（V1.0）",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认模拟归档",
+        "shown": [
+          "确认模拟归档",
+          "",
+          "确认将「方案修正案递交函_V3.2_20260822.pdf」（V1.0）标记为模拟归档？标记仅在本会话有效，不会冻结文件版本。",
+          "",
+          "取消",
+          "确认标记"
+        ],
+        "hash": "#/workspace/1/closing?view=stage&stageTab=archive",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认标记"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/closing?view=stage&stageTab=archive",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.a0920e458d46",
+      "width": 1440,
+      "source": "#/project?view=checklist",
+      "role": "系统管理员",
+      "actions": [
+        "从其他类型复制",
+        "复制",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认复制",
+        "shown": [
+          "确认复制",
+          "",
+          "复制将覆盖当前类型已保存的清单及未保存的修改。",
+          "",
+          "取消",
+          "复制"
+        ],
+        "hash": "#/project?view=checklist",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "复制"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=checklist",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.75aeb3b5cce5",
+      "width": 1440,
+      "source": "#/project?view=checklist",
+      "role": "系统管理员",
+      "actions": [
+        "新增条目",
+        "还原",
+        "继续编辑",
+        "还原",
+        "放弃修改"
+      ],
+      "detail": {
+        "title": "还原将放弃未保存",
+        "shown": [
+          "未保存的修改",
+          "",
+          "还原将放弃未保存的清单修改。",
+          "",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "hash": "#/project?view=checklist",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "放弃修改"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=checklist",
+      "dirty": true,
+      "savedAfter": false,
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.00aea81d0f44",
+      "width": 1440,
+      "source": "#/workspace/1/closing?view=stage",
+      "role": "系统管理员",
+      "actions": [
+        "结题关中心",
+        "处理结题检查项 试验参与者结题",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认检查项",
+        "shown": [
+          "确认检查项",
+          "",
+          "确认在本会话中将「试验参与者结题」标记为完成？此操作不会更改相关业务数据。",
+          "",
+          "取消",
+          "确认标记"
+        ],
+        "hash": "#/workspace/1/closing?view=stage&stageTab=closing",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认标记"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/closing?view=stage&stageTab=closing",
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.7b825f877549",
+      "width": 1440,
+      "source": "#/workspace/1/closing?view=stage",
+      "role": "系统管理员",
+      "actions": [
+        "归档管理",
+        "模拟归档文件 方案修正案递交函_V3.2_20260822.pdf（V1.0）",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认模拟归档",
+        "shown": [
+          "确认模拟归档",
+          "",
+          "确认将「方案修正案递交函_V3.2_20260822.pdf」（V1.0）标记为模拟归档？标记仅在本会话有效，不会冻结文件版本。",
+          "",
+          "取消",
+          "确认标记"
+        ],
+        "hash": "#/workspace/1/closing?view=stage&stageTab=archive",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认标记"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/closing?view=stage&stageTab=archive",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.overlay.ac4ba76c726a",
+      "width": 390,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "重命名",
+        "取消"
+      ],
+      "detail": {
+        "title": "重命名目录",
+        "shown": [
+          "重命名目录",
+          "修改目录名称",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.overlay.71970f9aa7b8",
+      "width": 390,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "作废",
+        "取消"
+      ],
+      "detail": {
+        "title": "作废文件",
+        "shown": [
+          "作废文件",
+          "确认作废「ICF_V3.0_签署页.pdf」？作废后记录与版本全部保留，不会从文件册中删除。",
+          "取消",
+          "确认作废"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认作废"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.overlay.03346bc43ff6",
+      "width": 390,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "新建子目录",
+        "取消"
+      ],
+      "detail": {
+        "title": "新建子目录",
+        "shown": [
+          "新建子目录",
+          "在「01 知情同意」下新建子目录",
+          "取消",
+          "创建"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "创建"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.local.585179e65157",
+      "width": 390,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "上传文件",
+        "← 返回试验参与者文件"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files&mode=subject-file-new&fileTarget=SF-S001-018-1",
+        "root": 390,
+        "shown": [
+          "试验参与者详情",
+          "← 返回",
+          "← 返回试验参与者文件",
+          "上传试验参与者文件",
+          "上传到",
+          "文件名",
+          "文件类别",
+          "选择类别",
+          "版本号",
+          "版本日期",
+          "版本说明",
+          "上传即置为受控状态：源文件不可删除，只能「作废」（记录与版本全部保留）；每次操作写入文件历史。"
+        ]
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.overlay.ac4ba76c726a",
+      "width": 1440,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "重命名",
+        "取消"
+      ],
+      "detail": {
+        "title": "重命名目录",
+        "shown": [
+          "重命名目录",
+          "修改目录名称",
+          "取消",
+          "保存"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "保存"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.overlay.71970f9aa7b8",
+      "width": 1440,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "作废",
+        "取消"
+      ],
+      "detail": {
+        "title": "作废文件",
+        "shown": [
+          "作废文件",
+          "确认作废「ICF_V3.0_签署页.pdf」？作废后记录与版本全部保留，不会从文件册中删除。",
+          "取消",
+          "确认作废"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认作废"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.overlay.03346bc43ff6",
+      "width": 1440,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "新建子目录",
+        "取消"
+      ],
+      "detail": {
+        "title": "新建子目录",
+        "shown": [
+          "新建子目录",
+          "在「01 知情同意」下新建子目录",
+          "取消",
+          "创建"
+        ],
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "创建"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "workspace-subject.local.585179e65157",
+      "width": 1440,
+      "source": "#/workspace/1/subject?view=subjects",
+      "role": "系统管理员",
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "上传文件",
+        "← 返回试验参与者文件"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files&mode=subject-file-new&fileTarget=SF-S001-018-1",
+        "root": 1440,
+        "shown": [
+          "试验参与者详情",
+          "← 返回",
+          "← 返回试验参与者文件",
+          "上传试验参与者文件",
+          "上传到",
+          "文件名",
+          "文件类别",
+          "选择类别",
+          "版本号",
+          "版本日期",
+          "版本说明",
+          "上传即置为受控状态：源文件不可删除，只能「作废」（记录与版本全部保留）；每次操作写入文件历史。"
+        ]
+      },
+      "back": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.4aa773382f0a",
+      "width": 390,
+      "source": "#/project?view=workflow",
+      "role": "系统管理员",
+      "actions": [
+        "待办任务",
+        "认领",
+        "取消"
+      ],
+      "detail": {
+        "title": "认领任务",
+        "shown": [
+          "认领任务",
+          "请输入模拟认领人",
+          "取消",
+          "确认认领"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认认领"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=workflow",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.a12d6e3222cc",
+      "width": 390,
+      "source": "#/project?view=workflow",
+      "role": "系统管理员",
+      "actions": [
+        "待办任务",
+        "完成",
+        "取消"
+      ],
+      "detail": {
+        "title": "完成任务",
+        "shown": [
+          "完成任务",
+          "",
+          "确认将模拟任务「专业组审核」标记为完成？此操作不会推动真实流程。",
+          "",
+          "取消",
+          "确认完成"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认完成"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=workflow",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.f6b2d9e3e08c",
+      "width": 390,
+      "source": "#/project?view=approval",
+      "role": "系统管理员",
+      "actions": [
+        "9001",
+        "\t",
+        "CTMS-2026-002",
+        "ABX-102联合标准治疗随机对照研究",
+        "返回审批列表",
+        "继续审批",
+        "返回审批列表",
+        "离开"
+      ],
+      "detail": {
+        "title": "审批意见或表单尚未提交",
+        "shown": [
+          "确认离开",
+          "",
+          "审批意见或表单尚未提交，离开后修改将丢失。",
+          "",
+          "继续审批",
+          "离开"
+        ],
+        "hash": "#/project?view=approval&detail=approval-task&record=9001",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续审批",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=approval",
+      "retainedDraft": "UI 验收临时审批意见",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.4aa773382f0a",
+      "width": 1440,
+      "source": "#/project?view=workflow",
+      "role": "系统管理员",
+      "actions": [
+        "待办任务",
+        "认领",
+        "取消"
+      ],
+      "detail": {
+        "title": "认领任务",
+        "shown": [
+          "认领任务",
+          "请输入模拟认领人",
+          "取消",
+          "确认认领"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认认领"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=workflow",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.a12d6e3222cc",
+      "width": 1440,
+      "source": "#/project?view=workflow",
+      "role": "系统管理员",
+      "actions": [
+        "待办任务",
+        "完成",
+        "取消"
+      ],
+      "detail": {
+        "title": "完成任务",
+        "shown": [
+          "完成任务",
+          "",
+          "确认将模拟任务「专业组审核」标记为完成？此操作不会推动真实流程。",
+          "",
+          "取消",
+          "确认完成"
+        ],
+        "hash": "#/project?view=workflow",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认完成"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=workflow",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.f6b2d9e3e08c",
+      "width": 1440,
+      "source": "#/project?view=approval",
+      "role": "系统管理员",
+      "actions": [
+        "9001",
+        "\t",
+        "CTMS-2026-002",
+        "ABX-102联合标准治疗随机对照研究",
+        "返回审批列表",
+        "继续审批",
+        "返回审批列表",
+        "离开"
+      ],
+      "detail": {
+        "title": "审批意见或表单尚未提交",
+        "shown": [
+          "确认离开",
+          "",
+          "审批意见或表单尚未提交，离开后修改将丢失。",
+          "",
+          "继续审批",
+          "离开"
+        ],
+        "hash": "#/project?view=approval&detail=approval-task&record=9001",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续审批",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=approval",
+      "retainedDraft": "UI 验收临时审批意见",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.66abd442d04f",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=project",
+      "actions": [
+        "CTMS-2026-002 详情",
+        "宣告提前终止入组",
+        "取消"
+      ],
+      "detail": {
+        "title": "提前终止入组需填写理由",
+        "shown": [
+          "宣告提前终止入组",
+          "「末例入组」尚未达到判定阈值。提前终止入组需填写理由（将写入确认记录）：",
+          "取消",
+          "确认宣告"
+        ],
+        "hash": "#/project?view=project&detail=project&record=2",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认宣告"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=project&detail=project&record=2",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.391fe3ed1365",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=project",
+      "actions": [
+        "CTMS-2026-004 详情",
+        "数据库锁定 · 登记实际日期",
+        "登记"
+      ],
+      "detail": {
+        "title": "登记「数据库锁定」",
+        "shown": [
+          "登记「数据库锁定」",
+          "「数据库锁定」实际日期（YYYY-MM-DD）： 需同时确认：数据清理报告已出具 本节点为不可逆操作，需填写复核人（双签）。",
+          "取消",
+          "登记"
+        ],
+        "hash": "#/project?view=project&detail=project&record=4",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=project&detail=project&record=4",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.2a0da59e37ff",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=project",
+      "actions": [
+        "CTMS-2026-004 详情",
+        "数据库锁定 · 登记实际日期",
+        "登记",
+        "取消"
+      ],
+      "detail": {
+        "title": "复核「数据库锁定」",
+        "shown": [
+          "复核「数据库锁定」",
+          "请输入复核人（不可逆操作需双签）：",
+          "取消",
+          "确认登记"
+        ],
+        "hash": "#/project?view=project&detail=project&record=4",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=project&detail=project&record=4",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.66abd442d04f",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/workspace/2/closing?view=stage",
+      "actions": [
+        "宣告提前终止入组",
+        "取消"
+      ],
+      "detail": {
+        "title": "提前终止入组需填写理由",
+        "shown": [
+          "宣告提前终止入组",
+          "「末例入组」尚未达到判定阈值。提前终止入组需填写理由（将写入确认记录）：",
+          "取消",
+          "确认宣告"
+        ],
+        "hash": "#/workspace/2/closing?view=stage",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认宣告"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/2/closing?view=stage",
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.391fe3ed1365",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/workspace/4/closing?view=stage",
+      "actions": [
+        "数据库锁定 · 登记实际日期",
+        "登记"
+      ],
+      "detail": {
+        "title": "登记「数据库锁定」",
+        "shown": [
+          "登记「数据库锁定」",
+          "「数据库锁定」实际日期（YYYY-MM-DD）： 需同时确认：数据清理报告已出具 本节点为不可逆操作，需填写复核人（双签）。",
+          "取消",
+          "登记"
+        ],
+        "hash": "#/workspace/4/closing?view=stage",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/4/closing?view=stage",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.2a0da59e37ff",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/workspace/4/closing?view=stage",
+      "actions": [
+        "数据库锁定 · 登记实际日期",
+        "登记",
+        "取消"
+      ],
+      "detail": {
+        "title": "复核「数据库锁定」",
+        "shown": [
+          "复核「数据库锁定」",
+          "请输入复核人（不可逆操作需双签）：",
+          "取消",
+          "确认登记"
+        ],
+        "hash": "#/workspace/4/closing?view=stage",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/4/closing?view=stage",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.66abd442d04f",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=project",
+      "actions": [
+        "CTMS-2026-002 详情",
+        "宣告提前终止入组",
+        "取消"
+      ],
+      "detail": {
+        "title": "提前终止入组需填写理由",
+        "shown": [
+          "宣告提前终止入组",
+          "「末例入组」尚未达到判定阈值。提前终止入组需填写理由（将写入确认记录）：",
+          "取消",
+          "确认宣告"
+        ],
+        "hash": "#/project?view=project&detail=project&record=2",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认宣告"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=project&detail=project&record=2",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.391fe3ed1365",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=project",
+      "actions": [
+        "CTMS-2026-004 详情",
+        "数据库锁定 · 登记实际日期",
+        "登记"
+      ],
+      "detail": {
+        "title": "登记「数据库锁定」",
+        "shown": [
+          "登记「数据库锁定」",
+          "「数据库锁定」实际日期（YYYY-MM-DD）： 需同时确认：数据清理报告已出具 本节点为不可逆操作，需填写复核人（双签）。",
+          "取消",
+          "登记"
+        ],
+        "hash": "#/project?view=project&detail=project&record=4",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=project&detail=project&record=4",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.2a0da59e37ff",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=project",
+      "actions": [
+        "CTMS-2026-004 详情",
+        "数据库锁定 · 登记实际日期",
+        "登记",
+        "取消"
+      ],
+      "detail": {
+        "title": "复核「数据库锁定」",
+        "shown": [
+          "复核「数据库锁定」",
+          "请输入复核人（不可逆操作需双签）：",
+          "取消",
+          "确认登记"
+        ],
+        "hash": "#/project?view=project&detail=project&record=4",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/project?view=project&detail=project&record=4",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.66abd442d04f",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/workspace/2/closing?view=stage",
+      "actions": [
+        "宣告提前终止入组",
+        "取消"
+      ],
+      "detail": {
+        "title": "提前终止入组需填写理由",
+        "shown": [
+          "宣告提前终止入组",
+          "「末例入组」尚未达到判定阈值。提前终止入组需填写理由（将写入确认记录）：",
+          "取消",
+          "确认宣告"
+        ],
+        "hash": "#/workspace/2/closing?view=stage",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认宣告"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/2/closing?view=stage",
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.391fe3ed1365",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/workspace/4/closing?view=stage",
+      "actions": [
+        "数据库锁定 · 登记实际日期",
+        "登记"
+      ],
+      "detail": {
+        "title": "登记「数据库锁定」",
+        "shown": [
+          "登记「数据库锁定」",
+          "「数据库锁定」实际日期（YYYY-MM-DD）： 需同时确认：数据清理报告已出具 本节点为不可逆操作，需填写复核人（双签）。",
+          "取消",
+          "登记"
+        ],
+        "hash": "#/workspace/4/closing?view=stage",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/4/closing?view=stage",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "workspace-closing.overlay.2a0da59e37ff",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/workspace/4/closing?view=stage",
+      "actions": [
+        "数据库锁定 · 登记实际日期",
+        "登记",
+        "取消"
+      ],
+      "detail": {
+        "title": "复核「数据库锁定」",
+        "shown": [
+          "复核「数据库锁定」",
+          "请输入复核人（不可逆操作需双签）：",
+          "取消",
+          "确认登记"
+        ],
+        "hash": "#/workspace/4/closing?view=stage",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认登记"
+        ],
+        "inputs": 1
+      },
+      "back": "#/workspace/4/closing?view=stage",
+      "unchanged": true,
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.5f37fb0c2b21",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "在线查看",
+        "关闭"
+      ],
+      "detail": {
+        "title": "ctms-ui-review-synthetic-v2.txt",
+        "shown": [
+          "文档预览",
+          "ctms-ui-review-synthetic-v2.txt",
+          "以下为当前记录中的文档元信息",
+          "所在目录\t研究方案\t文件大小\t41 B",
+          "上传人\t曹某\t上传时间\t—",
+          "来源\t材料评审阶段上传 · 立项后自动带入项目立项资料",
+          "原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。",
+          "下载原文件",
+          "关闭"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "下载原文件",
+          "关闭"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.3817eb07361a",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "移除",
+        "取消"
+      ],
+      "detail": {
+        "title": "移除材料",
+        "shown": [
+          "移除材料",
+          "",
+          "确认移除「临床试验/临床研究方案」及其版本记录？",
+          "",
+          "取消",
+          "移除"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "移除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.c3ae21322589",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "版本\n2",
+        "回滚到此版本",
+        "取消"
+      ],
+      "detail": {
+        "title": "版本回滚",
+        "shown": [
+          "版本回滚",
+          "",
+          "确认回滚到 V1.0（2026-11-19 16:26）？ 回滚前版本仍保留在历史中，可随时再回滚回来。",
+          "",
+          "取消",
+          "确认回滚"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认回滚"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.ea30d4021706",
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "版本\n2",
+        "V2.0",
+        "V1.0",
+        "对比所选",
+        "关闭"
+      ],
+      "detail": {
+        "title": "版本对比",
+        "shown": [
+          "版本对比 · 研究方案 · 临床试验/临床研究方案",
+          "旧",
+          "V1.0（2026-11-19 16:26）",
+          "共 6 项 · 2 项有变化",
+          "V2.0（2026-11-19 16:26）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V1.0"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "导出对比",
+          "关闭"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.5f37fb0c2b21",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "在线查看",
+        "关闭"
+      ],
+      "detail": {
+        "title": "ctms-ui-review-synthetic-v2.txt",
+        "shown": [
+          "文档预览",
+          "ctms-ui-review-synthetic-v2.txt",
+          "以下为当前记录中的文档元信息",
+          "所在目录\t研究方案\t文件大小\t41 B",
+          "上传人\t曹某\t上传时间\t—",
+          "来源\t材料评审阶段上传 · 立项后自动带入项目立项资料",
+          "原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。",
+          "下载原文件",
+          "关闭"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 680,
+        "left": 380,
+        "right": 1060,
+        "buttons": [
+          "关闭此对话框",
+          "下载原文件",
+          "关闭"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.3817eb07361a",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "移除",
+        "取消"
+      ],
+      "detail": {
+        "title": "移除材料",
+        "shown": [
+          "移除材料",
+          "",
+          "确认移除「临床试验/临床研究方案」及其版本记录？",
+          "",
+          "取消",
+          "移除"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "移除"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.c3ae21322589",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "版本\n2",
+        "回滚到此版本",
+        "取消"
+      ],
+      "detail": {
+        "title": "版本回滚",
+        "shown": [
+          "版本回滚",
+          "",
+          "确认回滚到 V1.0（2026-11-19 16:26）？ 回滚前版本仍保留在历史中，可随时再回滚回来。",
+          "",
+          "取消",
+          "确认回滚"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认回滚"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.ea30d4021706",
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/project?view=intention",
+      "actions": [
+        "材料与详情",
+        "上传材料",
+        "登记本地 mock 附件元数据 V1.0",
+        "登记本地 mock 附件元数据 V2.0",
+        "完成",
+        "版本\n2",
+        "V2.0",
+        "V1.0",
+        "对比所选",
+        "关闭"
+      ],
+      "detail": {
+        "title": "版本对比",
+        "shown": [
+          "版本对比 · 研究方案 · 临床试验/临床研究方案",
+          "旧",
+          "V1.0（2026-11-19 16:26）",
+          "共 6 项 · 2 项有变化",
+          "V2.0（2026-11-19 16:26）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V1.0"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 980,
+        "left": 230,
+        "right": 1210,
+        "buttons": [
+          "关闭此对话框",
+          "导出对比",
+          "关闭"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.45267070c503",
+      "width": 390,
+      "source": "#/project?view=approval",
+      "role": "系统管理员",
+      "actions": [
+        "任务 9001（合成）",
+        "审批通过",
+        "取消"
+      ],
+      "detail": {
+        "title": "电子签名",
+        "shown": [
+          "电子签名",
+          "签署人",
+          "当前审批人",
+          "身份",
+          "审批人",
+          "签署含义",
+          "批准立项",
+          "二次认证",
+          "演示密码",
+          "模拟 CA 扫码",
+          "原型接受演示密码，不验证真实身份",
+          "认证密码",
+          "请输入演示密码，确认签署含义",
+          "签署理由"
+        ],
+        "hash": "#/project?view=approval",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 12,
+        "right": 378,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认签署"
+        ],
+        "inputs": 4
+      },
+      "back": "#/project?view=approval",
+      "ok": true,
+      "temporary": "模拟引擎通过后进入电子签名，取消无签名，重载重置。"
+    },
+    {
+      "id": "hospital-project.overlay.20af78ed4894",
+      "width": 390,
+      "source": "#/project?view=returned",
+      "role": "系统管理员",
+      "actions": [
+        "任务 9001（合成）",
+        "退回申请人",
+        "审批退回处理",
+        "查看 CTMS-2026-002 的退回意见",
+        "确认已修改并重提",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认重提",
+        "shown": [
+          "确认重提",
+          "",
+          "确认已完成修改并重新提交「ABX-102联合标准治疗随机对照研究」？",
+          "",
+          "取消",
+          "确认重提"
+        ],
+        "hash": "#/project?view=returned&detail=returned-instance&record=8125",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认重提"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=returned&detail=returned-instance&record=8125",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.local.4377597a648a",
+      "width": 390,
+      "source": "#/project?view=returned",
+      "role": "系统管理员",
+      "actions": [
+        "任务 9001（合成）",
+        "退回申请人",
+        "审批退回处理",
+        "查看 CTMS-2026-002 的退回意见",
+        "返回退回列表"
+      ],
+      "detail": {
+        "hash": "#/project?view=returned&detail=returned-instance&record=8125",
+        "shown": [
+          "合成样例 · 只读",
+          "查看立项退回证据",
+          "退回详情 · CTMS-2026-002",
+          "返回退回列表",
+          "ABX-102联合标准治疗随机对照研究",
+          "待修改",
+          "申请编号",
+          "CTMS-2026-002",
+          "流程流水号",
+          "8125",
+          "退回人 / 节点",
+          "专业组审核 / 当前用户",
+          "退回时间",
+          "2026-11-19 16:29:17",
+          "退回意见",
+          "",
+          "UI 验收合成退回意见，重载清除",
+          "",
+          "关联申请不存在、编号不唯一、状态不可修改，或当前角色无权进入申请页面。",
+          "",
+          "确认已修改并重提"
+        ],
+        "root": 390
+      },
+      "back": "#/project?view=returned",
+      "ok": true,
+      "temporary": "模拟引擎退回一条，未确认重提，重载重置。"
+    },
+    {
+      "id": "workspace-visit.overlay.b4250685f888",
+      "width": 390,
+      "source": "#/workspace/1/visit?view=timeline",
+      "role": "系统管理员",
+      "actions": [
+        "修改 S001-018 的 C1D8，计划日期 2026-08-28",
+        "取消",
+        "继续编辑",
+        "取消",
+        "离开"
+      ],
+      "detail": {
+        "title": "访视修改尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "访视修改尚未保存，离开后内容将丢失。",
+          "",
+          "继续编辑",
+          "离开"
+        ],
+        "hash": "#/workspace/1/visit?view=timeline&detail=visit-record&record=15&mode=edit",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=timeline",
+      "retainedDraft": "合成访视临时备注",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.45267070c503",
+      "width": 1440,
+      "source": "#/project?view=approval",
+      "role": "系统管理员",
+      "actions": [
+        "任务 9001（合成）",
+        "审批通过",
+        "取消"
+      ],
+      "detail": {
+        "title": "电子签名",
+        "shown": [
+          "电子签名",
+          "签署人",
+          "当前审批人",
+          "身份",
+          "审批人",
+          "签署含义",
+          "批准立项",
+          "二次认证",
+          "演示密码",
+          "模拟 CA 扫码",
+          "原型接受演示密码，不验证真实身份",
+          "认证密码",
+          "请输入演示密码，确认签署含义",
+          "签署理由"
+        ],
+        "hash": "#/project?view=approval",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 560,
+        "left": 440,
+        "right": 1000,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认签署"
+        ],
+        "inputs": 4
+      },
+      "back": "#/project?view=approval",
+      "ok": true,
+      "temporary": "模拟引擎通过后进入电子签名，取消无签名，重载重置。"
+    },
+    {
+      "id": "hospital-project.overlay.20af78ed4894",
+      "width": 1440,
+      "source": "#/project?view=returned",
+      "role": "系统管理员",
+      "actions": [
+        "任务 9001（合成）",
+        "退回申请人",
+        "审批退回处理",
+        "查看 CTMS-2026-002 的退回意见",
+        "确认已修改并重提",
+        "取消"
+      ],
+      "detail": {
+        "title": "确认重提",
+        "shown": [
+          "确认重提",
+          "",
+          "确认已完成修改并重新提交「ABX-102联合标准治疗随机对照研究」？",
+          "",
+          "取消",
+          "确认重提"
+        ],
+        "hash": "#/project?view=returned&detail=returned-instance&record=8125",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认重提"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=returned&detail=returned-instance&record=8125",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.local.4377597a648a",
+      "width": 1440,
+      "source": "#/project?view=returned",
+      "role": "系统管理员",
+      "actions": [
+        "任务 9001（合成）",
+        "退回申请人",
+        "审批退回处理",
+        "查看 CTMS-2026-002 的退回意见",
+        "返回退回列表"
+      ],
+      "detail": {
+        "hash": "#/project?view=returned&detail=returned-instance&record=8125",
+        "shown": [
+          "合成样例 · 只读",
+          "查看立项退回证据",
+          "退回详情 · CTMS-2026-002",
+          "返回退回列表",
+          "ABX-102联合标准治疗随机对照研究",
+          "待修改",
+          "申请编号",
+          "CTMS-2026-002",
+          "流程流水号",
+          "8125",
+          "退回人 / 节点",
+          "专业组审核 / 当前用户",
+          "退回时间",
+          "2026-11-19 16:29:24",
+          "退回意见",
+          "",
+          "UI 验收合成退回意见，重载清除",
+          "",
+          "关联申请不存在、编号不唯一、状态不可修改，或当前角色无权进入申请页面。",
+          "",
+          "确认已修改并重提"
+        ],
+        "root": 1440
+      },
+      "back": "#/project?view=returned",
+      "ok": true,
+      "temporary": "模拟引擎退回一条，未确认重提，重载重置。"
+    },
+    {
+      "id": "workspace-visit.overlay.b4250685f888",
+      "width": 1440,
+      "source": "#/workspace/1/visit?view=timeline",
+      "role": "系统管理员",
+      "actions": [
+        "修改 S001-018 的 C1D8，计划日期 2026-08-28",
+        "取消",
+        "继续编辑",
+        "取消",
+        "离开"
+      ],
+      "detail": {
+        "title": "访视修改尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "访视修改尚未保存，离开后内容将丢失。",
+          "",
+          "继续编辑",
+          "离开"
+        ],
+        "hash": "#/workspace/1/visit?view=timeline&detail=visit-record&record=15&mode=edit",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/workspace/1/visit?view=timeline",
+      "retainedDraft": "合成访视临时备注",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.ba61e52982c6",
+      "width": 390,
+      "source": "#/project?view=intention",
+      "role": "系统管理员",
+      "actions": [
+        "评审",
+        "返回评审详情",
+        "继续评估",
+        "返回评审详情",
+        "离开"
+      ],
+      "detail": {
+        "title": "评估意见尚未提交",
+        "shown": [
+          "确认离开",
+          "",
+          "评估意见尚未提交，离开后修改将丢失。",
+          "",
+          "继续评估",
+          "离开"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=evaluate",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续评估",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+      "kept": true,
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.2e5aa9d3c620",
+      "width": 390,
+      "source": "#/project?view=report",
+      "role": "系统管理员",
+      "actions": [
+        "设计报表",
+        "添加「柱状图」",
+        "返回统计报表",
+        "离开"
+      ],
+      "detail": {
+        "title": "报表布局尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "报表布局尚未保存，离开后修改将丢失。",
+          "",
+          "继续编辑",
+          "离开"
+        ],
+        "hash": "#/project?view=report&detail=report-designer&mode=edit",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=report",
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.ba61e52982c6",
+      "width": 1440,
+      "source": "#/project?view=intention",
+      "role": "系统管理员",
+      "actions": [
+        "评审",
+        "返回评审详情",
+        "继续评估",
+        "返回评审详情",
+        "离开"
+      ],
+      "detail": {
+        "title": "评估意见尚未提交",
+        "shown": [
+          "确认离开",
+          "",
+          "评估意见尚未提交，离开后修改将丢失。",
+          "",
+          "继续评估",
+          "离开"
+        ],
+        "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=evaluate",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续评估",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+      "kept": true,
+      "ok": true
+    },
+    {
+      "id": "hospital-project.overlay.2e5aa9d3c620",
+      "width": 1440,
+      "source": "#/project?view=report",
+      "role": "系统管理员",
+      "actions": [
+        "设计报表",
+        "添加「柱状图」",
+        "返回统计报表",
+        "离开"
+      ],
+      "detail": {
+        "title": "报表布局尚未保存",
+        "shown": [
+          "确认离开",
+          "",
+          "报表布局尚未保存，离开后修改将丢失。",
+          "",
+          "继续编辑",
+          "离开"
+        ],
+        "hash": "#/project?view=report&detail=report-designer&mode=edit",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 1408,
+        "left": 16,
+        "right": 1424,
+        "buttons": [
+          "关闭此对话框",
+          "继续编辑",
+          "离开"
+        ],
+        "inputs": 0
+      },
+      "back": "#/project?view=report",
+      "ok": true
+    }
+  ],
+  "contextUnreachable": {
+    "ids": [
+      "hospital-platform.overlay.e24e58368c71",
+      "hospital-platform.local.14500d32ff40"
+    ],
+    "role": "系统管理员",
+    "runtime": [
+      {
+        "id": "hospital-platform.overlay.e24e58368c71",
+        "source": "#/platform?view=log",
+        "width": 390,
+        "role": "系统管理员",
+        "equivalent": true,
+        "actions": [
+          "详情",
+          "返回日志列表"
+        ],
+        "detail": {
+          "hash": "#/platform?view=log&detail=platform-log&record=PL-001",
+          "root": 390,
+          "shown": [
+            "操作日志详情",
+            "返回日志列表",
+            "以下为模拟技术日志，不代表实际接口请求记录。",
+            "操作时间\t2026-09-03 10:36:18",
+            "操作人\t朱某（机构办主任）",
+            "模块 / 操作\t项目管理 · 立项审批通过",
+            "请求\tPOST /projects/application/approve",
+            "来源\t10.20.8.21 · Chrome 128 / Windows 11",
+            "结果\t",
+            "成功",
+            "耗时 236 ms",
+            "请求参数"
+          ],
+          "visibleModal": 0
+        },
+        "back": "#/platform?view=log"
+      },
+      {
+        "id": "hospital-platform.overlay.e24e58368c71",
+        "source": "#/platform?view=log",
+        "width": 1440,
+        "role": "系统管理员",
+        "equivalent": true,
+        "actions": [
+          "详情",
+          "返回日志列表"
+        ],
+        "detail": {
+          "hash": "#/platform?view=log&detail=platform-log&record=PL-001",
+          "root": 1440,
+          "shown": [
+            "操作日志详情",
+            "返回日志列表",
+            "以下为模拟技术日志，不代表实际接口请求记录。",
+            "操作时间\t2026-09-03 10:36:18",
+            "操作人\t朱某（机构办主任）",
+            "模块 / 操作\t项目管理 · 立项审批通过",
+            "请求\tPOST /projects/application/approve",
+            "来源\t10.20.8.21 · Chrome 128 / Windows 11",
+            "结果\t",
+            "成功",
+            "耗时 236 ms",
+            "请求参数"
+          ],
+          "visibleModal": 0
+        },
+        "back": "#/platform?view=log"
+      }
+    ],
+    "owningSource": "src/components/platform-management/PlatformSettings.vue",
+    "mount": "237–248 为互斥的专用日志页和通用设置列表。日志分支渲染专用 PlatformLogView，其详情按钮进入 PL-001 内页；旧弹层变量 dialogVisible 只由通用列表的 open/create 事件设为 true。同一路由上两种宽度均无已打开旧弹层。"
+  },
+  "widthRepair": {
+    "observedAt": "5312",
+    "width": 1440,
+    "modalSelector": ".el-message-box",
+    "observed": 1408,
+    "expectedElementPlusMax": 420,
+    "source": "src/styles/shell.css",
+    "rule": "max-width: calc(100vw - 24px)",
+    "status": "已在 5313 修复并独立复验，详见 ctms-s4-entry-lead-message-repair.json"
+  },
+  "fixtureLimits": [
+    {
+      "id": "hospital-project.local.4377597a648a",
+      "path": "/project?view=returned",
+      "width": 390,
+      "labels": [],
+      "state": {
+        "hash": "#/project?view=returned",
+        "head": [
+          "合成样例 · 只读",
+          "查看立项退回证据",
+          "审批退回处理",
+          "审批退回后流程回到申请人节点；查看意见并修改资料后，可重新提交并按流程继续处理。",
+          "刷新",
+          "处理状态",
+          "收起",
+          "确定"
+        ],
+        "visible": [
+          "查看立项退回证据",
+          "刷新",
+          "收起",
+          "确定",
+          "重置",
+          "列配置"
+        ]
+      },
+      "condition": "实际待处理或已重提列表无符合当前条件的 Flowable 返回实例。只读合成退回证据可单独打开；不能用它证明动态退回详情或重提确认。"
+    },
+    {
+      "id": "hospital-project.overlay.20af78ed4894",
+      "path": "/project?view=returned",
+      "width": 390,
+      "labels": [],
+      "state": {
+        "hash": "#/project?view=returned",
+        "head": [
+          "合成样例 · 只读",
+          "查看立项退回证据",
+          "审批退回处理",
+          "审批退回后流程回到申请人节点；查看意见并修改资料后，可重新提交并按流程继续处理。",
+          "刷新",
+          "处理状态",
+          "收起",
+          "确定"
+        ],
+        "visible": [
+          "查看立项退回证据",
+          "刷新",
+          "收起",
+          "确定",
+          "重置",
+          "列配置"
+        ]
+      },
+      "condition": "实际待处理或已重提列表无符合当前条件的 Flowable 返回实例。只读合成退回证据可单独打开；不能用它证明动态退回详情或重提确认。"
+    },
+    {
+      "id": "hospital-project.local.4377597a648a",
+      "path": "/project?view=returned",
+      "width": 1440,
+      "labels": [],
+      "state": {
+        "hash": "#/project?view=returned",
+        "head": [
+          "合成样例 · 只读",
+          "查看立项退回证据",
+          "审批退回处理",
+          "审批退回后流程回到申请人节点；查看意见并修改资料后，可重新提交并按流程继续处理。",
+          "刷新",
+          "处理状态",
+          "收起",
+          "确定"
+        ],
+        "visible": [
+          "查看立项退回证据",
+          "刷新",
+          "收起",
+          "确定",
+          "重置",
+          "列配置"
+        ]
+      },
+      "condition": "实际待处理或已重提列表无符合当前条件的 Flowable 返回实例。只读合成退回证据可单独打开；不能用它证明动态退回详情或重提确认。"
+    },
+    {
+      "id": "hospital-project.overlay.20af78ed4894",
+      "path": "/project?view=returned",
+      "width": 1440,
+      "labels": [],
+      "state": {
+        "hash": "#/project?view=returned",
+        "head": [
+          "合成样例 · 只读",
+          "查看立项退回证据",
+          "审批退回处理",
+          "审批退回后流程回到申请人节点；查看意见并修改资料后，可重新提交并按流程继续处理。",
+          "刷新",
+          "处理状态",
+          "收起",
+          "确定"
+        ],
+        "visible": [
+          "查看立项退回证据",
+          "刷新",
+          "收起",
+          "确定",
+          "重置",
+          "列配置"
+        ]
+      },
+      "condition": "实际待处理或已重提列表无符合当前条件的 Flowable 返回实例。只读合成退回证据可单独打开；不能用它证明动态退回详情或重提确认。"
+    }
+  ],
+  "temporaryMaterialReset": "各宽度完成后重载回原评审记录，材料显示尚未上传。",
+  "closingGateBoundary": {
+    "id": "workspace-closing.overlay.e52a7d15a874",
+    "scope": "5313 发布合成样本中五个项目的正常结题入口",
+    "browser": {
+      "fingerprint": {
+        "origin": "http://127.0.0.1:5313",
+        "js": "http://127.0.0.1:5313/assets/app-gu6G-RoQ.js",
+        "css": [
+          "http://127.0.0.1:5313/assets/FormRenderer-bAGyKflg.css",
+          "http://127.0.0.1:5313/assets/app-DETWPmmw.css"
+        ]
+      },
+      "data": [
+        {
+          "width": 390,
+          "project": 1,
+          "role": "系统管理员",
+          "actions": [
+            "结题关中心",
+            "提交结题申请"
+          ],
+          "evidence": {
+            "hash": "#/workspace/1/closing?view=stage&stageTab=closing",
+            "region": [
+              "药品清点证据 · CTMS-2026-001",
+              "",
+              "独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。",
+              "",
+              "DEMO-CLOSE-01 · 瓶 · 已核对",
+              "",
+              "接收 20（DEMO-RCV-01） · 发放 10（DEMO-DSP-01） · 参与者回收 4（DEMO-REC-01） · 参与者使用 6（DEMO-USE-01）",
+              "",
+              "退回申办方 14（DEMO-RET-01） · 处置 0（DEMO-DIS-01） · 库存 0（DEMO-STK-01） · 隔离 0（DEMO-ISO-01）",
+              "",
+              "清点：已清点（DEMO-COUNT-01） · 凭证齐全、账面平衡且库存与隔离已清零",
+              ""
+            ],
+            "root": 390
+          },
+          "outcome": {
+            "warning": "结题门槛未全部满足，待完成：试验参与者结题、药品清点、遗留问题、监查报告、经费结算、文件完整性",
+            "modal": false
+          },
+          "ok": true
+        },
+        {
+          "width": 1440,
+          "project": 1,
+          "role": "系统管理员",
+          "actions": [
+            "结题关中心",
+            "提交结题申请"
+          ],
+          "evidence": {
+            "hash": "#/workspace/1/closing?view=stage&stageTab=closing",
+            "region": [
+              "药品清点证据 · CTMS-2026-001",
+              "",
+              "独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。",
+              "",
+              "DEMO-CLOSE-01 · 瓶 · 已核对",
+              "",
+              "接收 20（DEMO-RCV-01） · 发放 10（DEMO-DSP-01） · 参与者回收 4（DEMO-REC-01） · 参与者使用 6（DEMO-USE-01）",
+              "",
+              "退回申办方 14（DEMO-RET-01） · 处置 0（DEMO-DIS-01） · 库存 0（DEMO-STK-01） · 隔离 0（DEMO-ISO-01）",
+              "",
+              "清点：已清点（DEMO-COUNT-01） · 凭证齐全、账面平衡且库存与隔离已清零",
+              ""
+            ],
+            "root": 1440
+          },
+          "outcome": {
+            "warning": "结题门槛未全部满足，待完成：试验参与者结题、药品清点、遗留问题、监查报告、经费结算、文件完整性",
+            "modal": false
+          },
+          "ok": true
+        },
+        {
+          "width": 1440,
+          "project": 2,
+          "role": "系统管理员",
+          "actions": [
+            "结题关中心",
+            "提交结题申请"
+          ],
+          "evidence": {
+            "hash": "#/workspace/2/closing?view=stage&stageTab=closing",
+            "region": [
+              "药品清点证据 · CTMS-2026-002",
+              "",
+              "独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。",
+              "",
+              "没有可核实批次，待核对。"
+            ],
+            "root": 1440
+          },
+          "outcome": {
+            "warning": "结题门槛未全部满足，待完成：试验参与者结题、药品清点、遗留问题、监查报告、经费结算、文件完整性",
+            "modal": false
+          },
+          "ok": true
+        },
+        {
+          "width": 1440,
+          "project": 3,
+          "role": "系统管理员",
+          "actions": [
+            "结题关中心",
+            "提交结题申请"
+          ],
+          "evidence": {
+            "hash": "#/workspace/3/closing?view=stage&stageTab=closing",
+            "region": [
+              "药品清点证据 · CTMS-2026-003",
+              "",
+              "独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。",
+              "",
+              "没有可核实批次，待核对。"
+            ],
+            "root": 1440
+          },
+          "outcome": {
+            "warning": "结题门槛未全部满足，待完成：试验参与者结题、药品清点、遗留问题、监查报告、经费结算、文件完整性",
+            "modal": false
+          },
+          "ok": true
+        },
+        {
+          "width": 1440,
+          "project": 4,
+          "role": "系统管理员",
+          "actions": [
+            "结题关中心",
+            "提交结题申请"
+          ],
+          "evidence": {
+            "hash": "#/workspace/4/closing?view=stage&stageTab=closing",
+            "region": [
+              "药品清点证据 · CTMS-2026-004",
+              "",
+              "独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。",
+              "",
+              "没有可核实批次，待核对。"
+            ],
+            "root": 1440
+          },
+          "outcome": {
+            "warning": "结题门槛未全部满足，待完成：试验参与者结题、药品清点、遗留问题、监查报告、经费结算、文件完整性",
+            "modal": false
+          },
+          "ok": true
+        },
+        {
+          "width": 1440,
+          "project": 5,
+          "role": "系统管理员",
+          "actions": [
+            "结题关中心",
+            "提交结题申请"
+          ],
+          "evidence": {
+            "hash": "#/workspace/5/closing?view=stage&stageTab=closing",
+            "region": [
+              "药品清点证据 · CTMS-2026-005",
+              "",
+              "独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。",
+              "",
+              "没有可核实批次，待核对。"
+            ],
+            "root": 1440
+          },
+          "outcome": {
+            "warning": "结题门槛未全部满足，待完成：试验参与者结题、药品清点、遗留问题、监查报告、经费结算、文件完整性",
+            "modal": false
+          },
+          "ok": true
+        }
+      ]
+    },
+    "assessment": [
+      {
+        "projectNo": "CTMS-2026-001",
+        "done": false,
+        "reason": "存在未核对或异常批次",
+        "batches": [
+          {
+            "batch": "DEMO-CLOSE-01",
+            "reason": "凭证齐全、账面平衡且库存与隔离已清零"
+          },
+          {
+            "batch": "DEMO-CLOSE-02",
+            "reason": "凭证缺失、未清点或差异未处理"
+          }
+        ]
+      },
+      {
+        "projectNo": "CTMS-2026-002",
+        "done": false,
+        "reason": "没有可核实的项目批次，待核对",
+        "batches": []
+      },
+      {
+        "projectNo": "CTMS-2026-003",
+        "done": false,
+        "reason": "没有可核实的项目批次，待核对",
+        "batches": []
+      },
+      {
+        "projectNo": "CTMS-2026-004",
+        "done": false,
+        "reason": "没有可核实的项目批次，待核对",
+        "batches": []
+      },
+      {
+        "projectNo": "CTMS-2026-005",
+        "done": false,
+        "reason": "没有可核实的项目批次，待核对",
+        "batches": []
+      }
+    ],
+    "source": "src/components/closing-study/ProjectClosingPanel.vue",
+    "condition": "canSubmitClosing 要求全部检查项 done；药品清点只采信当前项目批次证据，禁止会话人工跳过。故在现有样本无法进入记录模拟结题申请的正向确认，单独覆盖前置阻断。"
+  },
+  "finalAsset": {
+    "preview": "http://127.0.0.1:5313",
+    "js": "app-gu6G-RoQ.js",
+    "sharedCss": "FormRenderer-bAGyKflg.css"
+  },
+  "finalAssetEntries": [
+    {
+      "id": "hospital-recruitment.detail.recruitment-review",
+      "ok": true,
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/recruitment?view=review",
+      "hash": "#/recruitment?view=review&detail=recruitment-review&record=REC-20261119-002",
+      "actions": [
+        "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****001 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****002 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****002 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****003 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****003 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "返回筛选工作台，按演示阈值重新分流",
+        "查看候选 REC-20261119-002 的详情",
+        "返回审核队列"
+      ],
+      "detail": {
+        "hash": "#/recruitment?view=review&detail=recruitment-review&record=REC-20261119-002",
+        "root": 390,
+        "shown": [
+          "项目外招募",
+          "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过时才选择项目",
+          "不绑定项目",
+          "候选判定详情",
+          "返回审核队列",
+          "钱** P260****002",
+          "66 岁 女 · 门诊 · 结直肠癌（C18.70）",
+          "通用 · 实体瘤基础预筛",
+          "示例规则未发现冲突",
+          "仅供演示，研究团队仍需核对方案与来源",
+          "综合符合度",
+          "88%",
+          "逐条入排判定",
+          "命中 7 · 未命中 0 · 待确认 0",
+          "纳入",
+          "年龄 18~75 岁",
+          "证据来源：合成人口学：66"
+        ]
+      },
+      "back": "#/recruitment?view=review"
+    },
+    {
+      "id": "hospital-recruitment.overlay.7401176dd85e",
+      "ok": true,
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/recruitment?view=review",
+      "actions": [
+        "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****001 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****002 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****002 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****003 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****003 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "返回筛选工作台，按演示阈值重新分流",
+        "驳回候选 REC-20261119-002",
+        "取消"
+      ],
+      "detail": {
+        "title": "驳回候选",
+        "shown": [
+          "驳回候选",
+          "请输入候选 REC-20261119-002 的驳回原因。",
+          "取消",
+          "确认驳回"
+        ],
+        "hash": "#/recruitment?view=review",
+        "width": 390,
+        "root": 390,
+        "dialog": 358,
+        "left": 16,
+        "right": 374,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认驳回"
+        ],
+        "inputs": 1
+      },
+      "back": "#/recruitment?view=review"
+    },
+    {
+      "id": "hospital-recruitment.overlay.61007b54c75c",
+      "ok": true,
+      "role": "系统管理员",
+      "width": 390,
+      "source": "#/recruitment?view=review",
+      "actions": [
+        "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****001 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****002 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****002 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****003 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****003 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "返回筛选工作台，按演示阈值重新分流",
+        "通过候选 REC-20261119-002",
+        "取消"
+      ],
+      "detail": {
+        "title": "审核通过 · 选择立项项目",
+        "shown": [
+          "审核通过 · 选择立项项目",
+          "审核通过后，该患者将转入所选项目的试验参与者管理并生成筛选号",
+          "",
+          "候选是在跨项目的候选池里筛出的，最终归属项目由审核人在此确认；仅已立项的项目可选。",
+          "",
+          "候选编号",
+          "REC-20261119-002",
+          "患者姓名",
+          "钱**",
+          "年龄 / 性别",
+          "66 / 女",
+          "主要诊断",
+          "结直肠癌",
+          "匹配度"
+        ],
+        "hash": "#/recruitment?view=review",
+        "width": 390,
+        "root": 390,
+        "dialog": 366,
+        "left": 10,
+        "right": 376,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认通过并转入"
+        ],
+        "inputs": 2
+      },
+      "back": "#/recruitment?view=review"
+    },
+    {
+      "id": "hospital-recruitment.detail.recruitment-review",
+      "ok": true,
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/recruitment?view=review",
+      "hash": "#/recruitment?view=review&detail=recruitment-review&record=REC-20261119-002",
+      "actions": [
+        "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****001 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****002 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****002 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****003 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****003 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "返回筛选工作台，按演示阈值重新分流",
+        "查看候选 REC-20261119-002 的详情",
+        "返回审核队列"
+      ],
+      "detail": {
+        "hash": "#/recruitment?view=review&detail=recruitment-review&record=REC-20261119-002",
+        "root": 1440,
+        "shown": [
+          "项目外招募",
+          "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过时才选择项目",
+          "不绑定项目",
+          "候选判定详情",
+          "返回审核队列",
+          "钱** P260****002",
+          "66 岁 女 · 门诊 · 结直肠癌（C18.70）",
+          "通用 · 实体瘤基础预筛",
+          "示例规则未发现冲突",
+          "仅供演示，研究团队仍需核对方案与来源",
+          "综合符合度",
+          "88%",
+          "逐条入排判定",
+          "命中 7 · 未命中 0 · 待确认 0",
+          "纳入",
+          "年龄 18~75 岁",
+          "证据来源：合成人口学：66"
+        ]
+      },
+      "back": "#/recruitment?view=review"
+    },
+    {
+      "id": "hospital-recruitment.overlay.7401176dd85e",
+      "ok": true,
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/recruitment?view=review",
+      "actions": [
+        "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****001 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****002 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****002 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****003 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****003 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "返回筛选工作台，按演示阈值重新分流",
+        "驳回候选 REC-20261119-002",
+        "取消"
+      ],
+      "detail": {
+        "title": "驳回候选",
+        "shown": [
+          "驳回候选",
+          "请输入候选 REC-20261119-002 的驳回原因。",
+          "取消",
+          "确认驳回"
+        ],
+        "hash": "#/recruitment?view=review",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 420,
+        "left": 510,
+        "right": 930,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认驳回"
+        ],
+        "inputs": 1
+      },
+      "back": "#/recruitment?view=review"
+    },
+    {
+      "id": "hospital-recruitment.overlay.61007b54c75c",
+      "ok": true,
+      "role": "系统管理员",
+      "width": 1440,
+      "source": "#/recruitment?view=review",
+      "actions": [
+        "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****001 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****002 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****002 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "确认患者 P260****003 的标准 不得存在「免疫抑制剂」用药 未触发",
+        "确认患者 P260****003 的标准 5 年内罹患其他恶性肿瘤（除外本研究瘤种） 未触发",
+        "返回筛选工作台，按演示阈值重新分流",
+        "通过候选 REC-20261119-002",
+        "取消"
+      ],
+      "detail": {
+        "title": "审核通过 · 选择立项项目",
+        "shown": [
+          "审核通过 · 选择立项项目",
+          "审核通过后，该患者将转入所选项目的试验参与者管理并生成筛选号",
+          "",
+          "候选是在跨项目的候选池里筛出的，最终归属项目由审核人在此确认；仅已立项的项目可选。",
+          "",
+          "候选编号",
+          "REC-20261119-002",
+          "患者姓名",
+          "钱**",
+          "年龄 / 性别",
+          "66 / 女",
+          "主要诊断",
+          "结直肠癌",
+          "匹配度"
+        ],
+        "hash": "#/recruitment?view=review",
+        "width": 1440,
+        "root": 1440,
+        "dialog": 640,
+        "left": 400,
+        "right": 1040,
+        "buttons": [
+          "关闭此对话框",
+          "取消",
+          "确认通过并转入"
+        ],
+        "inputs": 2
+      },
+      "back": "#/recruitment?view=review"
+    }
+  ],
+  "globalQueueFixture": "用现有合成病例依次录入模拟证据来源，离开再返回筛选工作台触发阈值分流，确认全院候选未归项目。打开判定详情、驳回原因、审核归属弹窗，未驳回或确认归属，重载回到零条待审核。",
+  "sourceRuntime": {
+    "preview": "http://127.0.0.1:5314",
+    "mode": "当前工作树 Vite 源码预览，仅在浏览器内存构造合成版本历史",
+    "entries": [
+      {
+        "id": "workspace-startup.overlay.eda92a6e22b1",
+        "width": 390,
+        "role": "系统管理员",
+        "source": "#/workspace/1/startup?view=protocol-design",
+        "actions": [
+          "临时在本地 Vite 会话登记有 001 归属的合成方案 V1.1 及其 V1.0 历史快照",
+          "版本历史",
+          "回滚文档至 V1.0",
+          "取消",
+          "← 返回方案与研究设计"
+        ],
+        "detail": {
+          "title": "版本回滚",
+          "shown": [
+            "版本回滚",
+            "",
+            "确认回滚到 V1.0（2026-11-18 14:00）？ 回滚前会先把当前版本存入历史，可随时再回滚回来。",
+            "",
+            "取消",
+            "确认回滚"
+          ],
+          "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-document-versions&record=83005314",
+          "width": 390,
+          "root": 390,
+          "dialog": 358,
+          "left": 16,
+          "right": 374,
+          "buttons": [
+            "关闭此对话框",
+            "取消",
+            "确认回滚"
+          ],
+          "inputs": 0
+        },
+        "history": {
+          "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-document-versions&record=83005314",
+          "head": [
+            "SYN-QA-S4-方案.pdf",
+            "当前版本 V1.1 · 2026-11-19 14:00 · 合成验收",
+            "生效"
+          ],
+          "root": 390
+        },
+        "base": {
+          "contains": false,
+          "rows": 0
+        },
+        "seeded": {
+          "projectNo": "CTMS-2026-001",
+          "name": "SYN-QA-S4-方案.pdf",
+          "versions": [
+            "V1.1",
+            "V1.0"
+          ],
+          "legacyUnscoped": 6
+        },
+        "reset": {
+          "contains": false,
+          "rows": 0
+        },
+        "back": "#/workspace/1/startup?view=protocol-design",
+        "ok": true
+      },
+      {
+        "id": "workspace-startup.overlay.eda92a6e22b1",
+        "width": 1440,
+        "role": "系统管理员",
+        "source": "#/workspace/1/startup?view=protocol-design",
+        "actions": [
+          "临时在本地 Vite 会话登记有 001 归属的合成方案 V1.1 及其 V1.0 历史快照",
+          "版本历史",
+          "回滚文档至 V1.0",
+          "取消",
+          "← 返回方案与研究设计"
+        ],
+        "detail": {
+          "title": "版本回滚",
+          "shown": [
+            "版本回滚",
+            "",
+            "确认回滚到 V1.0（2026-11-18 14:00）？ 回滚前会先把当前版本存入历史，可随时再回滚回来。",
+            "",
+            "取消",
+            "确认回滚"
+          ],
+          "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-document-versions&record=83005314",
+          "width": 1440,
+          "root": 1440,
+          "dialog": 420,
+          "left": 510,
+          "right": 930,
+          "buttons": [
+            "关闭此对话框",
+            "取消",
+            "确认回滚"
+          ],
+          "inputs": 0
+        },
+        "history": {
+          "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-document-versions&record=83005314",
+          "head": [
+            "SYN-QA-S4-方案.pdf",
+            "当前版本 V1.1 · 2026-11-19 14:00 · 合成验收",
+            "生效"
+          ],
+          "root": 1440
+        },
+        "base": {
+          "contains": false,
+          "rows": 0
+        },
+        "seeded": {
+          "projectNo": "CTMS-2026-001",
+          "name": "SYN-QA-S4-方案.pdf",
+          "versions": [
+            "V1.1",
+            "V1.0"
+          ],
+          "legacyUnscoped": 6
+        },
+        "reset": {
+          "contains": false,
+          "rows": 0
+        },
+        "back": "#/workspace/1/startup?view=protocol-design",
+        "ok": true
+      }
+    ],
+    "sourceSha256": {
+      "src/components/recruitment-management/ProtocolDesignView.vue": "5d55f3cd3729a777edf2a7d67279fabdbcc0f0e58ad9af6c4905b87aebde0041",
+      "src/data/startupProtocolDocuments.js": "b1eaf6585ae74dea686fcd54cef3b1da8d5d97571fc7f1095d7e408da5d68a95",
+      "src/data/designVersions.js": "bd27cda110186a4837db1371d9a79b5b2496039ed8bb7383ed283b96d9d36ce7"
+    }
+  }
+}

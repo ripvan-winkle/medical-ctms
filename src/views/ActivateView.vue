@@ -9,12 +9,12 @@
  * 激活成功后写入登录态并提示前往登录页。
  */
 import { computed, reactive, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { CircleCheck, Hide, View } from '@element-plus/icons-vue'
+import { useRoute } from 'vue-router'
 import { getUserProjectRoles } from '../data/platformManagement.js'
 import AuthBrandPanel from '../components/auth/AuthBrandPanel.vue'
 
 const route = useRoute()
-const router = useRouter()
 const DEFAULT_PROJECT_ID = '1'
 
 /** 邮件链接里带的邮箱；直接打开本页时给一个示例值 */
@@ -59,226 +59,65 @@ function goLogin() {
 </script>
 
 <template>
-  <div class="login-wrapper">
-    <!-- ================= 左侧品牌区（与登录页共用） ================= -->
-    <AuthBrandPanel />
-
-    <!-- ================= 右侧激活表单 ================= -->
-    <main class="form-panel">
-      <!-- ---------- 设置初始密码 ---------- -->
-      <div v-show="!activated" class="panel-view">
-        <div class="form-container">
-          <div class="form-logo">
-            <span class="logo-text">CTMS</span>
-            <span class="logo-divider"></span>
-            <span class="logo-sub">Clinical Trial Management System</span>
-          </div>
-
-          <h2 class="act-title">账号激活</h2>
-          <p class="act-sub">设置初始密码，体验账号激活流程。</p>
-          <p class="auth-demo-note">演示环境：不会校验激活链接或保存密码，请勿输入真实凭据。</p>
-
-          <div class="form-field">
-            <label for="activation-email">邮箱</label>
-            <div class="input-wrap">
-              <input id="activation-email" :value="email" type="text" readonly class="readonly">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="activation-password">初始密码</label>
-            <div class="input-wrap">
-              <input
-                id="activation-password"
-                v-model="form.password"
-                :type="passwordVisible ? 'text' : 'password'"
-                placeholder="请输入初始密码"
-                autocomplete="new-password"
-              >
-              <button type="button" class="toggle-pwd" :class="{ on: passwordVisible }" :aria-label="passwordVisible ? '隐藏密码' : '显示密码'" :aria-pressed="passwordVisible" @click="togglePassword">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="activation-confirm">确认密码</label>
-            <div class="input-wrap">
-              <input
-                id="activation-confirm"
-                v-model="form.confirm"
-                @keydown.enter.prevent="activate"
-                :type="passwordVisible ? 'text' : 'password'"
-                placeholder="请再次输入初始密码"
-                autocomplete="new-password"
-              >
-            </div>
-            <p v-if="mismatch" class="act-mismatch">两次输入的密码不一致</p>
-          </div>
-
-          <ul class="act-rules">
-            <li v-for="r in rules" :key="r.label" :class="{ ok: r.ok }">
-              <span class="dot" aria-hidden="true"></span>{{ r.label }}（{{ r.ok ? '已满足' : '未满足' }}）
+  <div class="ctms-auth-layout activation-layout">
+    <AuthBrandPanel heading="激活临床试验管理账号" />
+    <main class="ctms-auth-main">
+      <div v-show="!activated" class="ctms-auth-card">
+        <h1 class="activation-title">账号激活</h1>
+        <p class="activation-note">演示环境：不会校验激活链接或保存密码，请勿输入真实凭据。</p>
+        <el-form label-position="top" @submit.prevent="activate">
+          <el-form-item label="邮箱" for="activation-email">
+            <el-input id="activation-email" :model-value="email" readonly />
+          </el-form-item>
+          <el-form-item label="初始密码" for="activation-password">
+            <el-input id="activation-password" v-model="form.password" :type="passwordVisible ? 'text' : 'password'"
+              placeholder="请输入初始密码" autocomplete="new-password" aria-describedby="activation-rules">
+              <template #suffix>
+                <el-button link :icon="passwordVisible ? View : Hide" :aria-label="passwordVisible ? '隐藏密码' : '显示密码'"
+                  :aria-pressed="passwordVisible" @click="togglePassword" />
+              </template>
+            </el-input>
+          </el-form-item>
+          <el-form-item label="确认密码" for="activation-confirm" :error="mismatch ? '两次输入的密码不一致' : ''">
+            <el-input id="activation-confirm" v-model="form.confirm" :type="passwordVisible ? 'text' : 'password'"
+              placeholder="请再次输入初始密码" autocomplete="new-password" />
+          </el-form-item>
+          <ul id="activation-rules" class="activation-rules">
+            <li v-for="rule in rules" :key="rule.label" :class="{ 'is-met': rule.ok }">
+              {{ rule.label }}（{{ rule.ok ? '已满足' : '未满足' }}）
             </li>
           </ul>
-
-          <p v-if="errorText" class="form-error" role="status">{{ errorText }}</p>
-
-          <button type="button" class="login-btn" @click="activate">模拟激活</button>
-
-          <div class="form-links">
-            <button type="button" class="text-button" @click="goLogin">已有账号？返回登录</button>
-            <span>需要帮助请联系机构管理员</span>
-          </div>
+          <el-alert v-if="errorText" class="activation-feedback" :title="errorText" type="error" :closable="false" />
+          <el-button class="activation-submit" native-type="submit" type="primary">模拟激活</el-button>
+        </el-form>
+        <div class="activation-links">
+          <el-button link @click="goLogin">已有账号？返回登录</el-button>
+          <span>需要帮助请联系机构管理员</span>
         </div>
       </div>
-
-      <!-- ---------- 激活成功 ---------- -->
-      <div v-show="activated" class="panel-view">
-        <div class="form-container act-done">
-          <div class="done-icon">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 6L9 17l-5-5"></path>
-            </svg>
-          </div>
-          <h2 class="act-title center">模拟激活完成</h2>
-          <p class="act-sub center">账号 <b>{{ email }}</b> 的模拟激活已完成；未创建真实账号或保存密码。</p>
-          <button type="button" class="login-btn" @click="goLogin">前往登录</button>
-        </div>
+      <div v-show="activated" class="ctms-auth-card activation-done">
+        <el-icon class="activation-success-icon"><CircleCheck /></el-icon>
+        <h1 class="activation-title">模拟激活完成</h1>
+        <p class="activation-note">账号 <strong>{{ email }}</strong> 的模拟激活已完成，未创建真实账号或保存密码。</p>
+        <el-button class="activation-submit" type="primary" @click="goLogin">前往登录</el-button>
       </div>
     </main>
   </div>
 </template>
 
 <style scoped>
-.auth-demo-note { margin: 12px 0 18px; color: #59677a; font-size: 12px; line-height: 1.6; }
-/* ==========================================================================
- * 账号激活页
- * 版式与登录页一致：左侧品牌区 + 右侧白底表单区
- * 令牌见 src/styles/global.css 的 :root（CTMS 设计规范 v1.0）
- * ========================================================================== */
-.login-wrapper { display: flex; width: 100%; height: 100%; min-height: 0; overflow: auto; background: #fff; }
-
-.form-panel { flex: 1; position: relative; background: #fff; overflow: visible; }
-.panel-view { width: 100%; height: 100%; display: flex; }
-.form-container { width: 100%; max-width: 520px; margin: auto; padding: 40px 80px; }
-
-.form-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 48px; }
-.form-logo .logo-text { font-size: 28px; font-weight: 700; color: var(--ctms-text-1); letter-spacing: .5px; }
-.form-logo .logo-divider { width: 1px; height: 28px; margin: 0 4px; background: var(--ctms-border); }
-.form-logo .logo-sub {
-  font-size: 14px; font-weight: 600; line-height: 1.3;
-  background: linear-gradient(135deg, #0066f2, #7b5fff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.act-title { font-size: 24px; font-weight: 600; color: var(--ctms-text-1); margin: 0 0 8px; }
-.act-title.center { text-align: center; }
-.act-sub { font-size: 13px; line-height: 1.8; color: var(--ctms-text-3); margin: 0 0 32px; }
-.act-sub.center { text-align: center; }
-.act-sub b { color: var(--ctms-text-2); font-weight: 500; overflow-wrap: anywhere; }
-
-.form-field { margin-bottom: 24px; }
-.form-field label { display: block; margin-bottom: 8px; color: var(--ctms-text-2); font-size: 13px; }
-.input-wrap { position: relative; display: flex; align-items: center; }
-.input-wrap input {
-  width: 100%;
-  min-height: var(--ctms-control-h);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  outline: none;
-  background: transparent;
-  color: var(--ctms-text-1);
-  font-size: 15px;
-  transition: border-color .2s;
-}
-.input-wrap:has(.toggle-pwd) input { padding-right: var(--space-7); }
-.input-wrap input::placeholder { color: var(--color-text-muted); }
-.input-wrap input:focus { border-color: var(--color-sky-500); box-shadow: var(--focus-ring); }
-.input-wrap input.readonly { color: var(--ctms-text-3); cursor: not-allowed; }
-.toggle-pwd {
-  position: absolute; right: var(--space-2);
-  display: flex; align-items: center;
-  padding: 4px;
-  color: var(--ctms-text-3);
-  border: 0; background: transparent;
-  cursor: pointer;
-}
-.toggle-pwd:hover, .toggle-pwd.on { color: var(--ctms-primary); }
-
-.act-mismatch { margin: 8px 0 0; font-size: 12px; color: var(--ctms-danger); }
-
-.act-rules { list-style: none; margin: 0 0 28px; padding: 12px 14px; background: #f7f7f8; border-radius: 4px; }
-.act-rules li {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 12px; line-height: 2; color: var(--ctms-text-3);
-}
-.act-rules li .dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: #cacdd3; flex-shrink: 0;
-}
-.act-rules li.ok { color: #3f8f14; }
-.act-rules li.ok .dot { background: var(--ctms-success); }
-
-.form-error {
-  margin: -12px 0 16px;
-  padding: 8px 12px;
-  border-radius: 3px;
-  background: #f4e4e8;
-  border: 1px solid #f7bcbc;
-  color: #c33b3d;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.login-btn {
-  width: 100%; height: 46px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 4px;
-  cursor: pointer;
-  transition: background-color .15s ease;
-  box-shadow: var(--shadow-primary);
-}
-.login-btn:hover { background: var(--color-primary-hover); }
-.login-btn:active { transform: translateY(0); }
-
-.form-links { display: flex; justify-content: space-between; margin-top: 20px; font-size: 13px; }
-.form-links { gap: 12px; flex-wrap: wrap; color: var(--ctms-text-3); }
-.text-button { padding: 0; border: 0; background: transparent; color: var(--ctms-text-3); font: inherit; cursor: pointer; }
-.text-button:hover { color: var(--ctms-primary); }
-.text-button:focus-visible { outline: 2px solid var(--ctms-primary); outline-offset: 3px; }
-
-/* ---------------- 激活成功 ---------------- */
-.act-done { text-align: center; }
-.done-icon {
-  width: 64px; height: 64px;
-  margin: 0 auto 24px;
-  border-radius: 50%;
-  background: #f0f9e8;
-  border: 1px solid #b7e08f;
-  color: var(--ctms-success);
-  display: flex; align-items: center; justify-content: center;
-}
-
-@media (max-width: 1100px) {
-  .form-container { padding: 40px; }
-}
-@media (max-width: 767px) {
-  .form-panel { min-width: 0; overflow: visible; }
-  .form-container { padding: 32px 24px; }
-  .form-logo { margin-bottom: 32px; }
+.activation-title { margin: 0 0 var(--space-2); font-size: var(--ctms-fs-page-title); line-height: 1.35; }
+.activation-note { margin: 0 0 var(--space-4); color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: 1.5; overflow-wrap: anywhere; }
+.activation-rules { display: grid; gap: var(--space-1); margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6); background: var(--ctms-fill-weak); border-radius: var(--radius-md); color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: 1.45; }
+.activation-rules .is-met { color: var(--el-color-success-dark-2); }
+.activation-feedback { margin-bottom: var(--space-3); }
+.activation-submit { width: 100%; }
+.activation-links { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
+.activation-done { text-align: center; }
+.activation-success-icon { color: var(--el-color-success-dark-2); font-size: 34px; margin-bottom: var(--space-3); }
+@media (min-width: 901px) and (min-height: 541px) {
+  .activation-layout { display: grid; grid-template-areas: "activation"; }
+  .activation-layout > * { grid-area: activation; }
+  .activation-layout .ctms-auth-main { position: relative; inset: auto; transform: none; place-self: center end; margin: var(--space-6) 56px; }
 }
 </style>

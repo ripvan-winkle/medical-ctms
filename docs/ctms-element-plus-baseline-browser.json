@@ -1,0 +1,322 @@
+{
+  "login.route.default": [
+    {
+      "file": "docs/ui-screenshots/ep-s0-login-1440.png",
+      "type": "dev-screenshot",
+      "note": "1440 × 900，登录初态"
+    },
+    {
+      "file": "docs/ui-screenshots/ep-s0-login-390.png",
+      "type": "dev-screenshot",
+      "note": "390 × 900，登录初态"
+    },
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "390 px 登录空密码校验与登录后进入全院项目概览"
+    },
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-project.view.project": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "筛选草稿输入时仍 5 行，确定后 1 行；详情回程保留结果；四宽均在表格内部横滚"
+    }
+  ],
+  "hospital-project.detail.project": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "打开 001 详情并回到原项目列表"
+    }
+  ],
+  "hospital-project.overlay.table-columns": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "CRO 隐藏后刷新持久，恢复默认并确认可重新显示"
+    }
+  ],
+  "hospital-recruitment.view.screening": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "从全院招募筛选工作台进入小样本预筛"
+    }
+  ],
+  "hospital-recruitment.detail.recruitment-prescreen": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "默认三态 5／8／7；年龄上限清空及重新确认后 6／6／8"
+    }
+  ],
+  "workspace-finance.detail.finance-contract": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "已生效财务主合同详情返回立项申请证据"
+    }
+  ],
+  "workspace-closing.view.stage": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "缺凭证的批次仍阻断结题申请"
+    }
+  ],
+  "workspace-recruitment.detail.recruitment-handoff": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-browser",
+      "note": "CRC 提交、PI 要求补证、R2 重算并再提交、PI 复核"
+    }
+  ],
+  "activate.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-system-home.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-my.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-audit.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-institution-templates.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-archive-completeness.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-org-overview.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-access-scope-demo.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-project.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-platform.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-drug-dictionary.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-recruitment.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-drug-batch.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "hospital-finance-overview.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-workbench.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-startup.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-meeting.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-subject.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-visit.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-followup.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-drug.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-sample.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-finance.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-quality.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-remote.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-safety.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-document.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-closing.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ],
+  "workspace-recruitment.route.default": [
+    {
+      "file": "docs/ctms-element-plus-acceptance.md",
+      "anchor": "s0-当前工作区对照",
+      "type": "independent-route-smoke",
+      "note": "独立抽查实际打开顶层路由；业务入口、角色与后续交互另验"
+    }
+  ]
+}

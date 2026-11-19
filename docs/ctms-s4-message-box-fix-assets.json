@@ -1,0 +1,42 @@
+{
+  "previous": 5312,
+  "candidate": 5313,
+  "rows": [
+    {
+      "type": "FormRenderer.js",
+      "file": "FormRenderer-BcAmA4eB.js",
+      "sha256": "5dbddf7c20aa34321a18583b79b54fb68a869dcf0a32f8e61cab48725e8ead38",
+      "difference": "only referenced asset hashes or unchanged"
+    },
+    {
+      "type": "FormRenderer.css",
+      "file": "FormRenderer-bAGyKflg.css",
+      "sha256": "9832eaaa8ffaef1d93a204d7f879da7909cea0eb48acafbcc654ab26eefbf34c",
+      "difference": "only message box width rule"
+    },
+    {
+      "type": "app.css",
+      "file": "app-DETWPmmw.css",
+      "sha256": "64534266b174c54f6a5c757f983668eb3b9b03f47e3f6771e11fdd463454f67f",
+      "difference": "only referenced asset hashes or unchanged"
+    },
+    {
+      "type": "app.js",
+      "file": "app-gu6G-RoQ.js",
+      "sha256": "4c602fca183f7910f6b0aa4cf321b7251f7c330f01f522aa2c8f3a62704412cb",
+      "difference": "only referenced asset hashes or unchanged"
+    },
+    {
+      "type": "styleguide.css",
+      "file": "styleguide-BrglzllW.css",
+      "sha256": "f44711c1d9fd33352efccbe29b06d87d2fec986afabf24a1f853e37de2b08fca",
+      "difference": "only referenced asset hashes or unchanged"
+    },
+    {
+      "type": "styleguide.js",
+      "file": "styleguide-pWRfCpp1.js",
+      "sha256": "0855302d96b01d7557c0ff2ad108e9e987fdfd67490f74cba4ceea2ac9074cef",
+      "difference": "only referenced asset hashes or unchanged"
+    }
+  ]
+}

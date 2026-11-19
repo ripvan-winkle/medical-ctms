@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { Document, Download, InfoFilled } from '@element-plus/icons-vue'
+import { Document, Download } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 
 /**
@@ -32,7 +32,7 @@ function download() {
 </script>
 
 <template>
-  <el-dialog v-model="visible" title="文档预览" width="680px" destroy-on-close top="8vh">
+  <el-dialog v-model="visible" title="文档预览" width="680px" destroy-on-close append-to-body top="8vh">
     <div class="dpd-head">
       <el-icon class="dpd-ic"><Document /></el-icon>
       <div>
@@ -45,10 +45,7 @@ function download() {
       <el-descriptions-item v-for="(v, k) in meta" :key="k" :label="k">{{ v || '—' }}</el-descriptions-item>
     </el-descriptions>
 
-    <div class="dpd-note">
-      <el-icon><InfoFilled /></el-icon>
-      <span>{{ note || defaultNote }}</span>
-    </div>
+    <el-alert :title="note || defaultNote" type="info" show-icon :closable="false" />
 
     <template #footer>
       <el-button :icon="Download" @click="download">下载原文件</el-button>
@@ -60,9 +57,9 @@ function download() {
 <style scoped>
 .dpd-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
 .dpd-ic { font-size: 28px; color: #0066f2; flex: 0 0 auto; }
-.dpd-head b { display: block; font-size: 15px; color: #24242d; }
-.dpd-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
-.dpd-meta { margin: 16px 0; }
-.dpd-note { display: flex; gap: 8px; padding: 10px 12px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 12px; line-height: 1.7; }
-.dpd-note .el-icon { margin-top: 3px; flex: 0 0 auto; }
+.dpd-head b { display: block; font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.dpd-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
+.dpd-head > div { min-width: 0; overflow-wrap: anywhere; }
+.dpd-meta { margin: var(--space-4) 0; }
+.dpd-meta :deep(.el-descriptions__cell) { overflow-wrap: anywhere; }
 </style>

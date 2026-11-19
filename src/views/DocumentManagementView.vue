@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { documentMenuItems as MENU_GROUPS, documentMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
 import { computed, ref } from 'vue'
 import { useInitialView } from '../composables/useInitialView.js'
@@ -38,7 +40,7 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
         @change="k => (activeMenu = k)"
       />
       <div class="project-secondary-content">
-        <el-empty v-if="!activeAllowed" description="当前角色无权访问此页面" />
+        <PageFrame v-if="!activeAllowed"><PageHeader title="文档管理" /><el-empty description="当前角色无权访问此页面" /></PageFrame>
         <div v-if="openedMenu === activeMenu" v-show="activeAllowed" :inert="!activeAllowed || undefined" class="ctms-view-content">
         <DocumentFileManager v-if="activeMenu === 'files'" />
         <DocumentPermissionView v-else-if="activeMenu === 'permission'" />

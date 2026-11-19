@@ -203,11 +203,11 @@ const mode = computed(() => {
 <template>
   <div class="rc-root">
     <!-- 表格 -->
-    <div v-if="mode === 'table'" class="rc-table-wrap">
+    <div v-if="mode === 'table'" class="rc-table-wrap" role="region" aria-label="报表数据表，支持横向滚动" tabindex="0">
       <table class="rc-table">
         <thead>
           <tr>
-            <th v-for="f in tbl.fields" :key="f.prop" :style="{ minWidth: f.width + 'px' }">{{ f.label }}</th>
+            <th scope="col" v-for="f in tbl.fields" :key="f.prop" :style="{ minWidth: f.width + 'px' }">{{ f.label }}</th>
           </tr>
         </thead>
         <tbody>
@@ -447,21 +447,21 @@ const mode = computed(() => {
 .rc-svg { width: 100%; height: auto; display: block; }
 .rc-grid { stroke: #e6e6e7; stroke-width: 1; }
 .rc-axis { stroke: #cacdd3; stroke-width: 1; }
-.rc-axis-text { font-size: 10.5px; fill: #898C95; }
-.rc-val { font-size: 10.5px; fill: #50505b; }
-.rc-legend { font-size: 11px; fill: #3c4450; }
-.rc-legend-val { fill: #898c95; }
+.rc-axis-text { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); fill: var(--ctms-text-2); }
+.rc-val { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); fill: #50505b; }
+.rc-legend { font-size: var(--ctms-fs-aux); fill: var(--ctms-text-1); }
+.rc-legend-val { fill: var(--ctms-text-2); }
 .rc-pie-total { font-size: 18px; font-weight: 600; fill: #24242d; }
-.rc-heat-val { font-size: 11px; }
-.rc-funnel-label { font-size: 11px; fill: #fff; }
+.rc-heat-val { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.rc-funnel-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); fill: #fff; }
 
 .rc-stat { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; padding: 6px 2px; }
 .rc-stat-card { border: 1px solid #eef0f3; border-radius: 6px; padding: 10px 12px; background: #fafbfc; }
-.rc-stat-label { font-size: 11.5px; color: #898c95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-stat-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rc-stat-value { font-size: 22px; font-weight: 600; line-height: 1.4; }
 .rc-stat-bar { height: 4px; border-radius: 2px; background: #eef0f3; overflow: hidden; margin: 4px 0 3px; }
 .rc-stat-bar span { display: block; height: 100%; border-radius: 2px; }
-.rc-stat-pct { font-size: 11px; color: #898c95; }
+.rc-stat-pct { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 .rc-table-wrap { max-height: 260px; overflow: auto; }
 .rc-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -470,5 +470,5 @@ const mode = computed(() => {
   text-align: left; padding: 6px 9px; border-bottom: 1px solid #e6e6e7; white-space: nowrap;
 }
 .rc-table td { padding: 5px 9px; border-bottom: 1px solid #f2f3f5; color: #3c4450; white-space: nowrap; }
-.rc-empty { padding: 40px 0; text-align: center; font-size: 12.5px; color: #898c95; }
+.rc-empty { padding: 40px 0; text-align: center; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--ctms-text-2); }
 </style>

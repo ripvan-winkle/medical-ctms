@@ -1,0 +1,10644 @@
+[
+  {
+    "width": 1440,
+    "key": "#/system-home",
+    "expected": "#/system-home",
+    "actual": "#/system-home",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟数据 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/my",
+    "expected": "#/my",
+    "actual": "#/my",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 7
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "会话模拟",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/audit",
+    "expected": "#/audit",
+    "actual": "#/audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 35,
+      "wrong": 0,
+      "fixed": 5
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/institution-templates",
+    "expected": "#/institution-templates",
+    "actual": "#/institution-templates",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 12,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定快照 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/archive-completeness",
+    "expected": "#/archive-completeness",
+    "actual": "#/archive-completeness",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 35,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定清单 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/org-overview",
+    "expected": "#/org-overview",
+    "actual": "#/org-overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 31,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定样本 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/access-scope-demo",
+    "expected": "#/access-scope-demo",
+    "actual": "#/access-scope-demo",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定样本 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project",
+    "expected": "#/project",
+    "actual": "#/project",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "5",
+        "27px",
+        "metric-value"
+      ],
+      [
+        "在研 5 / 已关闭 0",
+        "11px",
+        "metric-note"
+      ],
+      [
+        "1",
+        "27px",
+        "metric-value"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=overview",
+    "expected": "#/project?view=overview",
+    "actual": "#/project?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "5",
+        "27px",
+        "metric-value"
+      ],
+      [
+        "在研 5 / 已关闭 0",
+        "11px",
+        "metric-note"
+      ],
+      [
+        "1",
+        "27px",
+        "metric-value"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=intention",
+    "expected": "#/project?view=intention",
+    "actual": "#/project?view=intention",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 103,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项",
+        "11px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=application",
+    "expected": "#/project?view=application",
+    "actual": "#/project?view=application",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 60,
+      "wrong": 0,
+      "fixed": 15
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "待受理",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "审批中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已退回",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=documents",
+    "expected": "#/project?view=documents",
+    "actual": "#/project?view=documents",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 128,
+      "wrong": 0,
+      "fixed": 32
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "当前项目",
+        "11px",
+        ""
+      ],
+      [
+        "CT-101实体瘤I期（CTMS-2026-001）",
+        "11px",
+        ""
+      ],
+      [
+        "项目类型",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=approval",
+    "expected": "#/project?view=approval",
+    "actual": "#/project?view=approval",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 35,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3 项待处理 · 共 4 条",
+        "11px",
+        "panel-note"
+      ],
+      [
+        "专业组长",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "药品管理员",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=returned",
+    "expected": "#/project?view=returned",
+    "actual": "#/project?view=returned",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 8,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=project",
+    "expected": "#/project?view=project",
+    "actual": "#/project?view=project",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 90,
+      "wrong": 0,
+      "fixed": 30
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "72%",
+        "11px",
+        ""
+      ],
+      [
+        "进行中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "38%",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=checklist",
+    "expected": "#/project?view=checklist",
+    "actual": "#/project?view=checklist",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 36
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=certificate",
+    "expected": "#/project?view=certificate",
+    "actual": "#/project?view=certificate",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 8
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=workflow",
+    "expected": "#/project?view=workflow",
+    "actual": "#/project?view=workflow",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "Flowable 7.0.x+",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "最新",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "最新",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=formDesign",
+    "expected": "#/project?view=formDesign",
+    "actual": "#/project?view=formDesign",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "form://project-application",
+        "11px",
+        ""
+      ],
+      [
+        "6 个字段 · v1",
+        "11px",
+        ""
+      ],
+      [
+        "form://formal-review",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/project?view=report",
+    "expected": "#/project?view=report",
+    "actual": "#/project?view=report",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 45,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "当前结果",
+        "11px",
+        ""
+      ],
+      [
+        "平均受理耗时（演示）",
+        "11px",
+        ""
+      ],
+      [
+        "平均审批周期（演示）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform",
+    "expected": "#/platform",
+    "actual": "#/platform",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 147,
+      "wrong": 0,
+      "fixed": 84
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform?view=role",
+    "expected": "#/platform?view=role",
+    "actual": "#/platform?view=role",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 147,
+      "wrong": 0,
+      "fixed": 84
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform?view=user",
+    "expected": "#/platform?view=user",
+    "actual": "#/platform?view=user",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 80,
+      "wrong": 0,
+      "fixed": 50
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform?view=company",
+    "expected": "#/platform?view=company",
+    "actual": "#/platform?view=company",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 32,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合作中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "合作中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "合作中",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform?view=dictionary",
+    "expected": "#/platform?view=dictionary",
+    "actual": "#/platform?view=dictionary",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform?view=message",
+    "expected": "#/platform?view=message",
+    "actual": "#/platform?view=message",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform?view=log",
+    "expected": "#/platform?view=log",
+    "actual": "#/platform?view=log",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 231,
+      "wrong": 0,
+      "fixed": 84
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "POST",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "成功",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "PUT",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/platform/drug-dictionary",
+    "expected": "#/platform/drug-dictionary",
+    "actual": "#/platform/drug-dictionary",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 71,
+      "wrong": 0,
+      "fixed": 14
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "共 6 个药品品种 · 8 个包装规格 · 单中心原型（未区分多",
+        "11px",
+        ""
+      ],
+      [
+        "Abexinib · ABEXIN",
+        "11px",
+        "dd-sub"
+      ],
+      [
+        "对照药",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment",
+    "expected": "#/recruitment",
+    "actual": "#/recruitment",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "使用中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "14 人",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=screening",
+    "expected": "#/recruitment?view=screening",
+    "actual": "#/recruitment?view=screening",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "使用中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "14 人",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=review",
+    "expected": "#/recruitment?view=review",
+    "actual": "#/recruitment?view=review",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 11,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "按候选对应条件组重新计算；推荐时分数为历史快照",
+        "11px",
+        ""
+      ],
+      [
+        "0 项待处理",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=mine",
+    "expected": "#/recruitment?view=mine",
+    "actual": "#/recruitment?view=mine",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 12,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=protocol",
+    "expected": "#/recruitment?view=protocol",
+    "actual": "#/recruitment?view=protocol",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "LP-2026-012 · II 期 · 拟入组 120 例",
+        "11px",
+        "proto-head-sub"
+      ],
+      [
+        "已维护",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=criteria",
+    "expected": "#/recruitment?view=criteria",
+    "actual": "#/recruitment?view=criteria",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 102,
+      "wrong": 0,
+      "fixed": 13
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "v2.1 · 草稿",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "当前使用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=engine",
+    "expected": "#/recruitment?view=engine",
+    "actual": "#/recruitment?view=engine",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "示例配置",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "虚构数据 · 非实测",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=overview",
+    "expected": "#/recruitment?view=overview",
+    "actual": "#/recruitment?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 49,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "▲ 12.4% 环比",
+        "11px",
+        "ov-kpi-delta"
+      ],
+      [
+        "▲ 8.1% 环比",
+        "11px",
+        "ov-kpi-delta"
+      ]
+    ],
+    "targets": [
+      [
+        "累计筛查",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "自动命中",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=audit",
+    "expected": "#/recruitment?view=audit",
+    "actual": "#/recruitment?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 90,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "8",
+        "22px",
+        ""
+      ],
+      [
+        "7",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch",
+    "expected": "#/drug-batch",
+    "actual": "#/drug-batch",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 116,
+      "wrong": 0,
+      "fixed": 64
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "在库批次",
+        "11px",
+        ""
+      ],
+      [
+        "12 个",
+        "18px",
+        ""
+      ],
+      [
+        "覆盖 5 个项目",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch?view=dispatch",
+    "expected": "#/drug-batch?view=dispatch",
+    "actual": "#/drug-batch?view=dispatch",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 116,
+      "wrong": 0,
+      "fixed": 64
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "在库批次",
+        "11px",
+        ""
+      ],
+      [
+        "12 个",
+        "18px",
+        ""
+      ],
+      [
+        "覆盖 5 个项目",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch?view=warning",
+    "expected": "#/drug-batch?view=warning",
+    "actual": "#/drug-batch?view=warning",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 48,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合成批次 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch?view=receive",
+    "expected": "#/drug-batch?view=receive",
+    "actual": "#/drug-batch?view=receive",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 150,
+      "wrong": 0,
+      "fixed": 48
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "待审核",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "有",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "药检报告",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch?view=recover",
+    "expected": "#/drug-batch?view=recover",
+    "actual": "#/drug-batch?view=recover",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 55,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "4",
+        "22px",
+        ""
+      ],
+      [
+        "10",
+        "22px",
+        ""
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch?view=return",
+    "expected": "#/drug-batch?view=return",
+    "actual": "#/drug-batch?view=return",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 30
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "4",
+        "22px",
+        ""
+      ],
+      [
+        "30",
+        "22px",
+        ""
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/drug-batch?view=isolate",
+    "expected": "#/drug-batch?view=isolate",
+    "actual": "#/drug-batch?view=isolate",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 52,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "28",
+        "22px",
+        ""
+      ],
+      [
+        "3",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/finance-overview",
+    "expected": "#/finance-overview",
+    "actual": "#/finance-overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "全院合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥7,790,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/workbench",
+    "expected": "#/workspace/1/workbench",
+    "actual": "#/workspace/1/workbench",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup",
+    "expected": "#/workspace/1/startup",
+    "actual": "#/workspace/1/startup",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 176,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目基本信息",
+        "15px",
+        "project-info-title"
+      ],
+      [
+        "进行中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=project-archive",
+    "expected": "#/workspace/1/startup?view=project-archive",
+    "actual": "#/workspace/1/startup?view=project-archive",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 176,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目基本信息",
+        "15px",
+        "project-info-title"
+      ],
+      [
+        "进行中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=protocol-design",
+    "expected": "#/workspace/1/startup?view=protocol-design",
+    "actual": "#/workspace/1/startup?view=protocol-design",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 26,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=study-team",
+    "expected": "#/workspace/1/startup?view=study-team",
+    "actual": "#/workspace/1/startup?view=study-team",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 11,
+      "wrong": 0,
+      "fixed": 5
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=institution-review",
+    "expected": "#/workspace/1/startup?view=institution-review",
+    "actual": "#/workspace/1/startup?view=institution-review",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 39,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "待确认",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=ethics-review",
+    "expected": "#/workspace/1/startup?view=ethics-review",
+    "actual": "#/workspace/1/startup?view=ethics-review",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 39,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "待确认",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=hgrac-approval",
+    "expected": "#/workspace/1/startup?view=hgrac-approval",
+    "actual": "#/workspace/1/startup?view=hgrac-approval",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 41,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=contract-budget",
+    "expected": "#/workspace/1/startup?view=contract-budget",
+    "actual": "#/workspace/1/startup?view=contract-budget",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 9,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        "stat-value"
+      ],
+      [
+        "0",
+        "22px",
+        "stat-value success"
+      ],
+      [
+        "0",
+        "22px",
+        "stat-value warning"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=startup-prep",
+    "expected": "#/workspace/1/startup?view=startup-prep",
+    "actual": "#/workspace/1/startup?view=startup-prep",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "批",
+        "18px",
+        "stat-icon blue"
+      ],
+      [
+        "2 / 3",
+        "22px",
+        "stat-value"
+      ],
+      [
+        "已登记且未过期",
+        "11px",
+        "stat-note"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=audit",
+    "expected": "#/workspace/1/startup?view=audit",
+    "actual": "#/workspace/1/startup?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 110,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启动审计留痕",
+        "15px",
+        ""
+      ],
+      [
+        "共 9 条",
+        "11px",
+        ""
+      ],
+      [
+        "业务管理员",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/startup?view=personnel-change",
+    "expected": "#/workspace/1/startup?view=personnel-change",
+    "actual": "#/workspace/1/startup?view=personnel-change",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 10,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/meeting",
+    "expected": "#/workspace/1/meeting",
+    "actual": "#/workspace/1/meeting",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "方案讨论会",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已批准",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "伦理会",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/meeting?view=list",
+    "expected": "#/workspace/1/meeting?view=list",
+    "actual": "#/workspace/1/meeting?view=list",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "方案讨论会",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已批准",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "伦理会",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject",
+    "expected": "#/workspace/1/subject",
+    "actual": "#/workspace/1/subject",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 46,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "筛选登记",
+        "11px",
+        ""
+      ],
+      [
+        "16",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject?view=overview",
+    "expected": "#/workspace/1/subject?view=overview",
+    "actual": "#/workspace/1/subject?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 46,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "筛选登记",
+        "11px",
+        ""
+      ],
+      [
+        "16",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject?view=subjects",
+    "expected": "#/workspace/1/subject?view=subjects",
+    "actual": "#/workspace/1/subject?view=subjects",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 204,
+      "wrong": 0,
+      "fixed": 85
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "给药中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "随访",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "入组",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject?view=enrollment",
+    "expected": "#/workspace/1/subject?view=enrollment",
+    "actual": "#/workspace/1/subject?view=enrollment",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 34,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject?view=exit",
+    "expected": "#/workspace/1/subject?view=exit",
+    "actual": "#/workspace/1/subject?view=exit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "脱落/退出",
+        "11px",
+        ""
+      ],
+      [
+        "1",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject?view=funnel",
+    "expected": "#/workspace/1/subject?view=funnel",
+    "actual": "#/workspace/1/subject?view=funnel",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "筛选登记",
+        "11px",
+        ""
+      ],
+      [
+        "16",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/subject?view=audit",
+    "expected": "#/workspace/1/subject?view=audit",
+    "actual": "#/workspace/1/subject?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "审计记录",
+        "15px",
+        ""
+      ],
+      [
+        "共 11 条",
+        "11px",
+        ""
+      ],
+      [
+        "CRC",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit",
+    "expected": "#/workspace/1/visit",
+    "actual": "#/workspace/1/visit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 93,
+      "wrong": 0,
+      "fixed": 9
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划访视",
+        "11px",
+        ""
+      ],
+      [
+        "18",
+        "19px",
+        ""
+      ],
+      [
+        "次",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=overview",
+    "expected": "#/workspace/1/visit?view=overview",
+    "actual": "#/workspace/1/visit?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 93,
+      "wrong": 0,
+      "fixed": 9
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划访视",
+        "11px",
+        ""
+      ],
+      [
+        "18",
+        "19px",
+        ""
+      ],
+      [
+        "次",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=schedule",
+    "expected": "#/workspace/1/visit?view=schedule",
+    "actual": "#/workspace/1/visit?view=schedule",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 284,
+      "wrong": 0,
+      "fixed": 151
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "共 18 条 · 版本 V2.0",
+        "11px",
+        ""
+      ],
+      [
+        "（PI）",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=calendar",
+    "expected": "#/workspace/1/visit?view=calendar",
+    "actual": "#/workspace/1/visit?view=calendar",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "2026-09-01 ~ 2026-09-07 · 本时段 11",
+        "11px",
+        ""
+      ],
+      [
+        "S001-021",
+        "11px",
+        ""
+      ],
+      [
+        "C1D1",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=timeline",
+    "expected": "#/workspace/1/visit?view=timeline",
+    "actual": "#/workspace/1/visit?view=timeline",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "1 待处理",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "1 待处理",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "1 待处理",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=compliance",
+    "expected": "#/workspace/1/visit?view=compliance",
+    "actual": "#/workspace/1/visit?view=compliance",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 150,
+      "wrong": 0,
+      "fixed": 45
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "39",
+        "22px",
+        ""
+      ],
+      [
+        "11",
+        "22px",
+        ""
+      ],
+      [
+        "依从性明细",
+        "15px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=windowRule",
+    "expected": "#/workspace/1/visit?view=windowRule",
+    "actual": "#/workspace/1/visit?view=windowRule",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 90,
+      "wrong": 0,
+      "fixed": 40
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "时间窗规则",
+        "15px",
+        ""
+      ],
+      [
+        "版本 V2.0 · 共 9 条",
+        "11px",
+        ""
+      ],
+      [
+        "一屏对比各访视的允许执行区间；新增 / 修改请到「方案版本与访视",
+        "11px",
+        "vr-hint"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=activity",
+    "expected": "#/workspace/1/visit?view=activity",
+    "actual": "#/workspace/1/visit?view=activity",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "版本 V2.0 · 筛选结果 9 个访视 / 15 项活动 · ",
+        "11px",
+        ""
+      ],
+      [
+        "已有活动项可逐项编辑；导入模板仅追加新项，不更新已有项",
+        "11px",
+        "va-hint"
+      ],
+      [
+        "筛选/基线",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=config",
+    "expected": "#/workspace/1/visit?view=config",
+    "actual": "#/workspace/1/visit?view=config",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "当前版本",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "历史版本",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": [
+      [
+        "访视配置随管理：每次方案修订（时间窗、访视组、活动项",
+        "14px",
+        "22px",
+        "rgb(69, 96, 125)"
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=phase1",
+    "expected": "#/workspace/1/visit?view=phase1",
+    "actual": "#/workspace/1/visit?view=phase1",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/visit?view=audit",
+    "expected": "#/workspace/1/visit?view=audit",
+    "actual": "#/workspace/1/visit?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 121,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "3",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/followup",
+    "expected": "#/workspace/1/followup",
+    "actual": "#/workspace/1/followup",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 63,
+      "wrong": 0,
+      "fixed": 42
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划内随访",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条 · 参考日 2026-09-03",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/followup?view=planned",
+    "expected": "#/workspace/1/followup?view=planned",
+    "actual": "#/workspace/1/followup?view=planned",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 63,
+      "wrong": 0,
+      "fixed": 42
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划内随访",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条 · 参考日 2026-09-03",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/followup?view=unplanned",
+    "expected": "#/workspace/1/followup?view=unplanned",
+    "actual": "#/workspace/1/followup?view=unplanned",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 50,
+      "wrong": 0,
+      "fixed": 30
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划外随访",
+        "15px",
+        ""
+      ],
+      [
+        "共 4 条 · 参考日 2026-09-03",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/followup?view=plan",
+    "expected": "#/workspace/1/followup?view=plan",
+    "actual": "#/workspace/1/followup?view=plan",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 24,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用中",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug",
+    "expected": "#/workspace/1/drug",
+    "actual": "#/workspace/1/drug",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "药品总览",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "3",
+        "25px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=overview",
+    "expected": "#/workspace/1/drug?view=overview",
+    "actual": "#/workspace/1/drug?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "药品总览",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "3",
+        "25px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=trialdrugs",
+    "expected": "#/workspace/1/drug?view=trialdrugs",
+    "actual": "#/workspace/1/drug?view=trialdrugs",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 24,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=receive",
+    "expected": "#/workspace/1/drug?view=receive",
+    "actual": "#/workspace/1/drug?view=receive",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 95,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "待审核",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "有",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "药检报告",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=inventory",
+    "expected": "#/workspace/1/drug?view=inventory",
+    "actual": "#/workspace/1/drug?view=inventory",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 21
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "6",
+        "21px",
+        ""
+      ],
+      [
+        "266",
+        "21px",
+        ""
+      ],
+      [
+        "8",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": [
+      [
+        "库存批次",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "可用总量",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=dispense",
+    "expected": "#/workspace/1/drug?view=dispense",
+    "actual": "#/workspace/1/drug?view=dispense",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 48
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "22px",
+        ""
+      ],
+      [
+        "22",
+        "22px",
+        ""
+      ],
+      [
+        "5",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=recover",
+    "expected": "#/workspace/1/drug?view=recover",
+    "actual": "#/workspace/1/drug?view=recover",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "9",
+        "22px",
+        ""
+      ],
+      [
+        "3",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=return",
+    "expected": "#/workspace/1/drug?view=return",
+    "actual": "#/workspace/1/drug?view=return",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 18
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "14",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=warning",
+    "expected": "#/workspace/1/drug?view=warning",
+    "actual": "#/workspace/1/drug?view=warning",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 35
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "6",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=isolate",
+    "expected": "#/workspace/1/drug?view=isolate",
+    "actual": "#/workspace/1/drug?view=isolate",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 26,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "1",
+        "22px",
+        ""
+      ],
+      [
+        "8",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=report",
+    "expected": "#/workspace/1/drug?view=report",
+    "actual": "#/workspace/1/drug?view=report",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 99,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "8",
+        "22px",
+        ""
+      ],
+      [
+        "7",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=audit",
+    "expected": "#/workspace/1/drug?view=audit",
+    "actual": "#/workspace/1/drug?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 143,
+      "wrong": 0,
+      "fixed": 26
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "12",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "4",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=dictionary",
+    "expected": "#/workspace/1/drug?view=overview",
+    "actual": "#/workspace/1/drug?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "药品总览",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "3",
+        "25px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=packaging",
+    "expected": "#/workspace/1/drug?view=packaging",
+    "actual": "#/workspace/1/drug?view=packaging",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 18,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/drug?view=blinding",
+    "expected": "#/workspace/1/drug?view=blinding",
+    "actual": "#/workspace/1/drug?view=blinding",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample",
+    "expected": "#/workspace/1/sample",
+    "actual": "#/workspace/1/sample",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "23px",
+        ""
+      ],
+      [
+        "5",
+        "23px",
+        ""
+      ],
+      [
+        "3",
+        "23px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=overview",
+    "expected": "#/workspace/1/sample?view=overview",
+    "actual": "#/workspace/1/sample?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "23px",
+        ""
+      ],
+      [
+        "5",
+        "23px",
+        ""
+      ],
+      [
+        "3",
+        "23px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=inventory",
+    "expected": "#/workspace/1/sample?view=inventory",
+    "actual": "#/workspace/1/sample?view=inventory",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 143,
+      "wrong": 0,
+      "fixed": 44
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "-80℃",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "接口自动回传",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "在库",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=chain",
+    "expected": "#/workspace/1/sample?view=chain",
+    "actual": "#/workspace/1/sample?view=chain",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 144,
+      "wrong": 0,
+      "fixed": 54
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "S001-027 郑** · 全血",
+        "11px",
+        "sc-sub"
+      ],
+      [
+        "返还",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "S001-027 郑** · 全血",
+        "11px",
+        "sc-sub"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=disposal",
+    "expected": "#/workspace/1/sample?view=disposal",
+    "actual": "#/workspace/1/sample?view=disposal",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 26,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0 管",
+        "11px",
+        ""
+      ],
+      [
+        "2 管",
+        "11px",
+        ""
+      ],
+      [
+        "销毁",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=compliance",
+    "expected": "#/workspace/1/sample?view=compliance",
+    "actual": "#/workspace/1/sample?view=compliance",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 81,
+      "wrong": 0,
+      "fixed": 49
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "23px",
+        ""
+      ],
+      [
+        "0",
+        "23px",
+        ""
+      ],
+      [
+        "11",
+        "23px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=export",
+    "expected": "#/workspace/1/sample?view=export",
+    "actual": "#/workspace/1/sample?view=export",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 18,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/sample?view=audit",
+    "expected": "#/workspace/1/sample?view=audit",
+    "actual": "#/workspace/1/sample?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 11,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance",
+    "expected": "#/workspace/1/finance",
+    "actual": "#/workspace/1/finance",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥3,480,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=contract",
+    "expected": "#/workspace/1/finance?view=contract",
+    "actual": "#/workspace/1/finance?view=contract",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥3,480,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=contract-approval",
+    "expected": "#/workspace/1/finance?view=contract-approval",
+    "actual": "#/workspace/1/finance?view=contract-approval",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 16,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同审批",
+        "15px",
+        ""
+      ],
+      [
+        "共 1 份待处理 · 金额合计 ¥480,000",
+        "11px",
+        ""
+      ],
+      [
+        "待审批",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=fund",
+    "expected": "#/workspace/1/finance?view=fund",
+    "actual": "#/workspace/1/finance?view=fund",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 143,
+      "wrong": 0,
+      "fixed": 78
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "经费管理",
+        "15px",
+        ""
+      ],
+      [
+        "共 12 条",
+        "11px",
+        ""
+      ],
+      [
+        "合同预算",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=subject",
+    "expected": "#/workspace/1/finance?view=subject",
+    "actual": "#/workspace/1/finance?view=subject",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 7
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "经费科目",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 个科目 · 用于经费入账 / 支出的科目归类与统计口径",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=expense-approval",
+    "expected": "#/workspace/1/finance?view=expense-approval",
+    "actual": "#/workspace/1/finance?view=expense-approval",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "支出审批",
+        "15px",
+        ""
+      ],
+      [
+        "共 3 笔待处理 · 金额合计 ¥150,800",
+        "11px",
+        ""
+      ],
+      [
+        "待审批",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=statistics",
+    "expected": "#/workspace/1/finance?view=statistics",
+    "actual": "#/workspace/1/finance?view=statistics",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 7
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥3,480,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/finance?view=audit",
+    "expected": "#/workspace/1/finance?view=audit",
+    "actual": "#/workspace/1/finance?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "4",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality",
+    "expected": "#/workspace/1/quality",
+    "actual": "#/workspace/1/quality",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "11px",
+        ""
+      ],
+      [
+        "10",
+        "18px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=overview",
+    "expected": "#/workspace/1/quality?view=overview",
+    "actual": "#/workspace/1/quality?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "11px",
+        ""
+      ],
+      [
+        "10",
+        "18px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=tasks",
+    "expected": "#/workspace/1/quality?view=tasks",
+    "actual": "#/workspace/1/quality?view=tasks",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 154,
+      "wrong": 0,
+      "fixed": 55
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "15px",
+        ""
+      ],
+      [
+        "共 10 条",
+        "11px",
+        ""
+      ],
+      [
+        "一般",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=plans",
+    "expected": "#/workspace/1/quality?view=plans",
+    "actual": "#/workspace/1/quality?view=plans",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 77,
+      "wrong": 0,
+      "fixed": 14
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控计划",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "1 项",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=monitoring",
+    "expected": "#/workspace/1/quality?view=monitoring",
+    "actual": "#/workspace/1/quality?view=monitoring",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 48,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "监查记录",
+        "15px",
+        ""
+      ],
+      [
+        "共 3 条 · 与质控任务同源，发现项直接进问题台账",
+        "11px",
+        ""
+      ],
+      [
+        "监查总数",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=auditRecord",
+    "expected": "#/workspace/1/quality?view=auditRecord",
+    "actual": "#/workspace/1/quality?view=auditRecord",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "稽查记录",
+        "15px",
+        ""
+      ],
+      [
+        "共 2 条 · 按主题的检查表 + 发现项分级 + CAPA，与",
+        "11px",
+        ""
+      ],
+      [
+        "稽查总数",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=issues",
+    "expected": "#/workspace/1/quality?view=issues",
+    "actual": "#/workspace/1/quality?view=issues",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 131,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "21px",
+        ""
+      ],
+      [
+        "3",
+        "21px",
+        ""
+      ],
+      [
+        "2",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=tracking",
+    "expected": "#/workspace/1/quality?view=tracking",
+    "actual": "#/workspace/1/quality?view=tracking",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 66,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=stats",
+    "expected": "#/workspace/1/quality?view=stats",
+    "actual": "#/workspace/1/quality?view=stats",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 124,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "11px",
+        ""
+      ],
+      [
+        "10",
+        "18px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=problemConfig",
+    "expected": "#/workspace/1/quality?view=problemConfig",
+    "actual": "#/workspace/1/quality?view=problemConfig",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "问题目录",
+        "15px",
+        ""
+      ],
+      [
+        "共 5 条",
+        "11px",
+        ""
+      ],
+      [
+        "重大",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=sop",
+    "expected": "#/workspace/1/quality?view=sop",
+    "actual": "#/workspace/1/quality?view=sop",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "例行/阶段质控",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "6 项 · 全项目任务 6 · 计划 10",
+        "11px",
+        "qc-sop-usage"
+      ],
+      [
+        "专项质控",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=auditChecklist",
+    "expected": "#/workspace/1/quality?view=auditChecklist",
+    "actual": "#/workspace/1/quality?view=auditChecklist",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 111,
+      "wrong": 0,
+      "fixed": 45
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "检查项字典",
+        "15px",
+        ""
+      ],
+      [
+        "共 21 条",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/quality?view=audit",
+    "expected": "#/workspace/1/quality?view=audit",
+    "actual": "#/workspace/1/quality?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 121,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "1",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote",
+    "expected": "#/workspace/1/remote",
+    "actual": "#/workspace/1/remote",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 25,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=overview",
+    "expected": "#/workspace/1/remote?view=overview",
+    "actual": "#/workspace/1/remote?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 25,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=applications",
+    "expected": "#/workspace/1/remote?view=applications",
+    "actual": "#/workspace/1/remote?view=applications",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 99,
+      "wrong": 0,
+      "fixed": 36
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=visits",
+    "expected": "#/workspace/1/remote?view=visits",
+    "actual": "#/workspace/1/remote?view=visits",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 35
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=medical",
+    "expected": "#/workspace/1/remote?view=medical",
+    "actual": "#/workspace/1/remote?view=medical",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 121,
+      "wrong": 0,
+      "fixed": 55
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=investigator",
+    "expected": "#/workspace/1/remote?view=investigator",
+    "actual": "#/workspace/1/remote?view=investigator",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 5,
+      "wrong": 0,
+      "fixed": 1
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=subject",
+    "expected": "#/workspace/1/remote?view=subject",
+    "actual": "#/workspace/1/remote?view=subject",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 14,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/remote?view=logs",
+    "expected": "#/workspace/1/remote?view=logs",
+    "actual": "#/workspace/1/remote?view=logs",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 5
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety",
+    "expected": "#/workspace/1/safety",
+    "actual": "#/workspace/1/safety",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 89,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "安全事件",
+        "11px",
+        ""
+      ],
+      [
+        "5",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": [
+      [
+        "严重程度分布",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "与试验药物相关性（研究者判断）",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety?view=overview",
+    "expected": "#/workspace/1/safety?view=overview",
+    "actual": "#/workspace/1/safety?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 89,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "安全事件",
+        "11px",
+        ""
+      ],
+      [
+        "5",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": [
+      [
+        "严重程度分布",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "与试验药物相关性（研究者判断）",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety?view=events",
+    "expected": "#/workspace/1/safety?view=events",
+    "actual": "#/workspace/1/safety?view=events",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 78,
+      "wrong": 0,
+      "fixed": 42
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "SUSAR",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "模拟阈值内",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已上报",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety?view=sae",
+    "expected": "#/workspace/1/safety?view=sae",
+    "actual": "#/workspace/1/safety?view=sae",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 55,
+      "wrong": 0,
+      "fixed": 25
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "超模拟阈值",
+        "11px",
+        ""
+      ],
+      [
+        "0",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety?view=susar",
+    "expected": "#/workspace/1/safety?view=susar",
+    "actual": "#/workspace/1/safety?view=susar",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 22,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "SUSAR",
+        "11px",
+        ""
+      ],
+      [
+        "1",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety?view=audit",
+    "expected": "#/workspace/1/safety?view=audit",
+    "actual": "#/workspace/1/safety?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 154,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "13",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "2",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/safety?view=reportTemplate",
+    "expected": "#/workspace/1/safety?view=reportTemplate",
+    "actual": "#/workspace/1/safety?view=reportTemplate",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/document",
+    "expected": "#/workspace/1/document",
+    "actual": "#/workspace/1/document",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 77,
+      "wrong": 0,
+      "fixed": 33
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "文档库",
+        "11px",
+        ""
+      ],
+      [
+        "›",
+        "11px",
+        ""
+      ],
+      [
+        "CT-101 晚期实体瘤 I 期",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/document?view=files",
+    "expected": "#/workspace/1/document?view=files",
+    "actual": "#/workspace/1/document?view=files",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 77,
+      "wrong": 0,
+      "fixed": 33
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "文档库",
+        "11px",
+        ""
+      ],
+      [
+        "›",
+        "11px",
+        ""
+      ],
+      [
+        "CT-101 晚期实体瘤 I 期",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/document?view=permission",
+    "expected": "#/workspace/1/document?view=permission",
+    "actual": "#/workspace/1/document?view=permission",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 167,
+      "wrong": 0,
+      "fixed": 62
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "文档权限",
+        "15px",
+        ""
+      ],
+      [
+        "共 161 个节点",
+        "11px",
+        ""
+      ],
+      [
+        "目录",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/document?view=audit",
+    "expected": "#/workspace/1/document?view=audit",
+    "actual": "#/workspace/1/document?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "4",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/closing",
+    "expected": "#/workspace/1/closing",
+    "actual": "#/workspace/1/closing",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 →",
+        "11px",
+        ""
+      ],
+      [
+        "当前节点：入组与在研（第 5 / 7 级）",
+        "11px",
+        ""
+      ],
+      [
+        "支持多级串行 / 并行审批",
+        "11px",
+        "approval-flow-note"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/closing?view=stage",
+    "expected": "#/workspace/1/closing?view=stage",
+    "actual": "#/workspace/1/closing?view=stage",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 →",
+        "11px",
+        ""
+      ],
+      [
+        "当前节点：入组与在研（第 5 / 7 级）",
+        "11px",
+        ""
+      ],
+      [
+        "支持多级串行 / 并行审批",
+        "11px",
+        "approval-flow-note"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/closing?view=audit",
+    "expected": "#/workspace/1/closing?view=audit",
+    "actual": "#/workspace/1/closing?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 110,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "9",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "3",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment",
+    "expected": "#/workspace/1/recruitment",
+    "actual": "#/workspace/1/recruitment",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "11 人",
+        "11px",
+        ""
+      ],
+      [
+        "符合 0",
+        "11px",
+        "c-pass"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=screening",
+    "expected": "#/workspace/1/recruitment?view=screening",
+    "actual": "#/workspace/1/recruitment?view=screening",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "11 人",
+        "11px",
+        ""
+      ],
+      [
+        "符合 0",
+        "11px",
+        "c-pass"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=review",
+    "expected": "#/workspace/1/recruitment?view=review",
+    "actual": "#/workspace/1/recruitment?view=review",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 22,
+      "wrong": 0,
+      "fixed": 8
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "按候选对应条件组重新计算；推荐时分数为历史快照",
+        "11px",
+        ""
+      ],
+      [
+        "1 项待处理",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=mine",
+    "expected": "#/workspace/1/recruitment?view=mine",
+    "actual": "#/workspace/1/recruitment?view=mine",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 60,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=protocol",
+    "expected": "#/workspace/1/recruitment?view=protocol",
+    "actual": "#/workspace/1/recruitment?view=protocol",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "项目资料",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "共 5 个 · 现行 4 个",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=criteria",
+    "expected": "#/workspace/1/recruitment?view=criteria",
+    "actual": "#/workspace/1/recruitment?view=criteria",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 96,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "v2.1 · 草稿",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "当前使用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=engine",
+    "expected": "#/workspace/1/recruitment?view=engine",
+    "actual": "#/workspace/1/recruitment?view=engine",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "示例配置",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "虚构数据 · 非实测",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=overview",
+    "expected": "#/workspace/1/recruitment?view=overview",
+    "actual": "#/workspace/1/recruitment?view=overview",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/workspace/1/recruitment?view=audit",
+    "expected": "#/workspace/1/recruitment?view=audit",
+    "actual": "#/workspace/1/recruitment?view=audit",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 10,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 1440,
+    "key": "#/recruitment?view=prescreen-replay",
+    "expected": "#/recruitment?view=screening",
+    "actual": "#/recruitment?view=screening",
+    "content": true,
+    "w": 1440,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "使用中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "14 人",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/system-home",
+    "expected": "#/system-home",
+    "actual": "#/system-home",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟数据 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/my",
+    "expected": "#/my",
+    "actual": "#/my",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "会话模拟",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/audit",
+    "expected": "#/audit",
+    "actual": "#/audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/institution-templates",
+    "expected": "#/institution-templates",
+    "actual": "#/institution-templates",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定快照 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/archive-completeness",
+    "expected": "#/archive-completeness",
+    "actual": "#/archive-completeness",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 35,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定清单 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/org-overview",
+    "expected": "#/org-overview",
+    "actual": "#/org-overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 31,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定样本 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/access-scope-demo",
+    "expected": "#/access-scope-demo",
+    "actual": "#/access-scope-demo",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "固定样本 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project",
+    "expected": "#/project",
+    "actual": "#/project",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "5",
+        "27px",
+        "metric-value"
+      ],
+      [
+        "在研 5 / 已关闭 0",
+        "11px",
+        "metric-note"
+      ],
+      [
+        "1",
+        "27px",
+        "metric-value"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=overview",
+    "expected": "#/project?view=overview",
+    "actual": "#/project?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "5",
+        "27px",
+        "metric-value"
+      ],
+      [
+        "在研 5 / 已关闭 0",
+        "11px",
+        "metric-note"
+      ],
+      [
+        "1",
+        "27px",
+        "metric-value"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=intention",
+    "expected": "#/project?view=intention",
+    "actual": "#/project?view=intention",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 103,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项",
+        "11px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=application",
+    "expected": "#/project?view=application",
+    "actual": "#/project?view=application",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 60,
+      "wrong": 0,
+      "fixed": 15
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "待受理",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "审批中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已退回",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=documents",
+    "expected": "#/project?view=documents",
+    "actual": "#/project?view=documents",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 128,
+      "wrong": 0,
+      "fixed": 32
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "当前项目",
+        "11px",
+        ""
+      ],
+      [
+        "CT-101实体瘤I期（CTMS-2026-001）",
+        "11px",
+        ""
+      ],
+      [
+        "项目类型",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=approval",
+    "expected": "#/project?view=approval",
+    "actual": "#/project?view=approval",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 35,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3 项待处理 · 共 4 条",
+        "11px",
+        "panel-note"
+      ],
+      [
+        "专业组长",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "药品管理员",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=returned",
+    "expected": "#/project?view=returned",
+    "actual": "#/project?view=returned",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 8,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=project",
+    "expected": "#/project?view=project",
+    "actual": "#/project?view=project",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 90,
+      "wrong": 0,
+      "fixed": 30
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "72%",
+        "11px",
+        ""
+      ],
+      [
+        "进行中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "38%",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=checklist",
+    "expected": "#/project?view=checklist",
+    "actual": "#/project?view=checklist",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 36
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=certificate",
+    "expected": "#/project?view=certificate",
+    "actual": "#/project?view=certificate",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 8
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=workflow",
+    "expected": "#/project?view=workflow",
+    "actual": "#/project?view=workflow",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "Flowable 7.0.x+",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "最新",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "最新",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=formDesign",
+    "expected": "#/project?view=formDesign",
+    "actual": "#/project?view=formDesign",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "form://project-application",
+        "11px",
+        ""
+      ],
+      [
+        "6 个字段 · v1",
+        "11px",
+        ""
+      ],
+      [
+        "form://formal-review",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/project?view=report",
+    "expected": "#/project?view=report",
+    "actual": "#/project?view=report",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 45,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "当前结果",
+        "11px",
+        ""
+      ],
+      [
+        "平均受理耗时（演示）",
+        "11px",
+        ""
+      ],
+      [
+        "平均审批周期（演示）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform",
+    "expected": "#/platform",
+    "actual": "#/platform",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 147,
+      "wrong": 0,
+      "fixed": 84
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform?view=role",
+    "expected": "#/platform?view=role",
+    "actual": "#/platform?view=role",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 147,
+      "wrong": 0,
+      "fixed": 84
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform?view=user",
+    "expected": "#/platform?view=user",
+    "actual": "#/platform?view=user",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 80,
+      "wrong": 0,
+      "fixed": 50
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform?view=company",
+    "expected": "#/platform?view=company",
+    "actual": "#/platform?view=company",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 32,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合作中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "合作中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "合作中",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform?view=dictionary",
+    "expected": "#/platform?view=dictionary",
+    "actual": "#/platform?view=dictionary",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform?view=message",
+    "expected": "#/platform?view=message",
+    "actual": "#/platform?view=message",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "启用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform?view=log",
+    "expected": "#/platform?view=log",
+    "actual": "#/platform?view=log",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 231,
+      "wrong": 0,
+      "fixed": 84
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "POST",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "成功",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "PUT",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/platform/drug-dictionary",
+    "expected": "#/platform/drug-dictionary",
+    "actual": "#/platform/drug-dictionary",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 71,
+      "wrong": 0,
+      "fixed": 14
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "共 6 个药品品种 · 8 个包装规格 · 单中心原型（未区分多",
+        "11px",
+        ""
+      ],
+      [
+        "Abexinib · ABEXIN",
+        "11px",
+        "dd-sub"
+      ],
+      [
+        "对照药",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment",
+    "expected": "#/recruitment",
+    "actual": "#/recruitment",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "使用中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "14 人",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=screening",
+    "expected": "#/recruitment?view=screening",
+    "actual": "#/recruitment?view=screening",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "使用中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "14 人",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=review",
+    "expected": "#/recruitment?view=review",
+    "actual": "#/recruitment?view=review",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 11,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "按候选对应条件组重新计算；推荐时分数为历史快照",
+        "11px",
+        ""
+      ],
+      [
+        "0 项待处理",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=mine",
+    "expected": "#/recruitment?view=mine",
+    "actual": "#/recruitment?view=mine",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 12,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=protocol",
+    "expected": "#/recruitment?view=protocol",
+    "actual": "#/recruitment?view=protocol",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "LP-2026-012 · II 期 · 拟入组 120 例",
+        "11px",
+        "proto-head-sub"
+      ],
+      [
+        "已维护",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=criteria",
+    "expected": "#/recruitment?view=criteria",
+    "actual": "#/recruitment?view=criteria",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 102,
+      "wrong": 0,
+      "fixed": 13
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "v2.1 · 草稿",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "当前使用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=engine",
+    "expected": "#/recruitment?view=engine",
+    "actual": "#/recruitment?view=engine",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "示例配置",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "虚构数据 · 非实测",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=overview",
+    "expected": "#/recruitment?view=overview",
+    "actual": "#/recruitment?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 49,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "▲ 12.4% 环比",
+        "11px",
+        "ov-kpi-delta"
+      ],
+      [
+        "▲ 8.1% 环比",
+        "11px",
+        "ov-kpi-delta"
+      ]
+    ],
+    "targets": [
+      [
+        "累计筛查",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "自动命中",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=audit",
+    "expected": "#/recruitment?view=audit",
+    "actual": "#/recruitment?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 90,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "8",
+        "22px",
+        ""
+      ],
+      [
+        "7",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch",
+    "expected": "#/drug-batch",
+    "actual": "#/drug-batch",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 116,
+      "wrong": 0,
+      "fixed": 64
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "在库批次",
+        "11px",
+        ""
+      ],
+      [
+        "12 个",
+        "18px",
+        ""
+      ],
+      [
+        "覆盖 5 个项目",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch?view=dispatch",
+    "expected": "#/drug-batch?view=dispatch",
+    "actual": "#/drug-batch?view=dispatch",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 116,
+      "wrong": 0,
+      "fixed": 64
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "在库批次",
+        "11px",
+        ""
+      ],
+      [
+        "12 个",
+        "18px",
+        ""
+      ],
+      [
+        "覆盖 5 个项目",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch?view=warning",
+    "expected": "#/drug-batch?view=warning",
+    "actual": "#/drug-batch?view=warning",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 48,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合成批次 · 只读",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch?view=receive",
+    "expected": "#/drug-batch?view=receive",
+    "actual": "#/drug-batch?view=receive",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 150,
+      "wrong": 0,
+      "fixed": 48
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "待审核",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "有",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "药检报告",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch?view=recover",
+    "expected": "#/drug-batch?view=recover",
+    "actual": "#/drug-batch?view=recover",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 55,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "4",
+        "22px",
+        ""
+      ],
+      [
+        "10",
+        "22px",
+        ""
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch?view=return",
+    "expected": "#/drug-batch?view=return",
+    "actual": "#/drug-batch?view=return",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 30
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "4",
+        "22px",
+        ""
+      ],
+      [
+        "30",
+        "22px",
+        ""
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/drug-batch?view=isolate",
+    "expected": "#/drug-batch?view=isolate",
+    "actual": "#/drug-batch?view=isolate",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 52,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "28",
+        "22px",
+        ""
+      ],
+      [
+        "3",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/finance-overview",
+    "expected": "#/finance-overview",
+    "actual": "#/finance-overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "全院合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥7,790,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/workbench",
+    "expected": "#/workspace/1/workbench",
+    "actual": "#/workspace/1/workbench",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup",
+    "expected": "#/workspace/1/startup",
+    "actual": "#/workspace/1/startup",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 176,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目基本信息",
+        "15px",
+        "project-info-title"
+      ],
+      [
+        "进行中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=project-archive",
+    "expected": "#/workspace/1/startup?view=project-archive",
+    "actual": "#/workspace/1/startup?view=project-archive",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 176,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目基本信息",
+        "15px",
+        "project-info-title"
+      ],
+      [
+        "进行中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=protocol-design",
+    "expected": "#/workspace/1/startup?view=protocol-design",
+    "actual": "#/workspace/1/startup?view=protocol-design",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 26,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=study-team",
+    "expected": "#/workspace/1/startup?view=study-team",
+    "actual": "#/workspace/1/startup?view=study-team",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 11,
+      "wrong": 0,
+      "fixed": 5
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=institution-review",
+    "expected": "#/workspace/1/startup?view=institution-review",
+    "actual": "#/workspace/1/startup?view=institution-review",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 39,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "待确认",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=ethics-review",
+    "expected": "#/workspace/1/startup?view=ethics-review",
+    "actual": "#/workspace/1/startup?view=ethics-review",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 39,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已归档",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "待确认",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=hgrac-approval",
+    "expected": "#/workspace/1/startup?view=hgrac-approval",
+    "actual": "#/workspace/1/startup?view=hgrac-approval",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 41,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=contract-budget",
+    "expected": "#/workspace/1/startup?view=contract-budget",
+    "actual": "#/workspace/1/startup?view=contract-budget",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 9,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        "stat-value"
+      ],
+      [
+        "0",
+        "22px",
+        "stat-value success"
+      ],
+      [
+        "0",
+        "22px",
+        "stat-value warning"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=startup-prep",
+    "expected": "#/workspace/1/startup?view=startup-prep",
+    "actual": "#/workspace/1/startup?view=startup-prep",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "批",
+        "18px",
+        "stat-icon blue"
+      ],
+      [
+        "2 / 3",
+        "22px",
+        "stat-value"
+      ],
+      [
+        "已登记且未过期",
+        "11px",
+        "stat-note"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=audit",
+    "expected": "#/workspace/1/startup?view=audit",
+    "actual": "#/workspace/1/startup?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 110,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启动审计留痕",
+        "15px",
+        ""
+      ],
+      [
+        "共 9 条",
+        "11px",
+        ""
+      ],
+      [
+        "业务管理员",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/startup?view=personnel-change",
+    "expected": "#/workspace/1/startup?view=personnel-change",
+    "actual": "#/workspace/1/startup?view=personnel-change",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 10,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/meeting",
+    "expected": "#/workspace/1/meeting",
+    "actual": "#/workspace/1/meeting",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "方案讨论会",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已批准",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "伦理会",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/meeting?view=list",
+    "expected": "#/workspace/1/meeting?view=list",
+    "actual": "#/workspace/1/meeting?view=list",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "方案讨论会",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已批准",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "伦理会",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject",
+    "expected": "#/workspace/1/subject",
+    "actual": "#/workspace/1/subject",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 46,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "筛选登记",
+        "11px",
+        ""
+      ],
+      [
+        "16",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject?view=overview",
+    "expected": "#/workspace/1/subject?view=overview",
+    "actual": "#/workspace/1/subject?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 46,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "筛选登记",
+        "11px",
+        ""
+      ],
+      [
+        "16",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject?view=subjects",
+    "expected": "#/workspace/1/subject?view=subjects",
+    "actual": "#/workspace/1/subject?view=subjects",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 204,
+      "wrong": 0,
+      "fixed": 85
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "给药中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "随访",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "入组",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject?view=enrollment",
+    "expected": "#/workspace/1/subject?view=enrollment",
+    "actual": "#/workspace/1/subject?view=enrollment",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 34,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject?view=exit",
+    "expected": "#/workspace/1/subject?view=exit",
+    "actual": "#/workspace/1/subject?view=exit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "脱落/退出",
+        "11px",
+        ""
+      ],
+      [
+        "1",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject?view=funnel",
+    "expected": "#/workspace/1/subject?view=funnel",
+    "actual": "#/workspace/1/subject?view=funnel",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "筛选登记",
+        "11px",
+        ""
+      ],
+      [
+        "16",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/subject?view=audit",
+    "expected": "#/workspace/1/subject?view=audit",
+    "actual": "#/workspace/1/subject?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "审计记录",
+        "15px",
+        ""
+      ],
+      [
+        "共 11 条",
+        "11px",
+        ""
+      ],
+      [
+        "CRC",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit",
+    "expected": "#/workspace/1/visit",
+    "actual": "#/workspace/1/visit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 93,
+      "wrong": 0,
+      "fixed": 9
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划访视",
+        "11px",
+        ""
+      ],
+      [
+        "18",
+        "19px",
+        ""
+      ],
+      [
+        "次",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=overview",
+    "expected": "#/workspace/1/visit?view=overview",
+    "actual": "#/workspace/1/visit?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 93,
+      "wrong": 0,
+      "fixed": 9
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划访视",
+        "11px",
+        ""
+      ],
+      [
+        "18",
+        "19px",
+        ""
+      ],
+      [
+        "次",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=schedule",
+    "expected": "#/workspace/1/visit?view=schedule",
+    "actual": "#/workspace/1/visit?view=schedule",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 284,
+      "wrong": 0,
+      "fixed": 151
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "共 18 条 · 版本 V2.0",
+        "11px",
+        ""
+      ],
+      [
+        "（PI）",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=calendar",
+    "expected": "#/workspace/1/visit?view=calendar",
+    "actual": "#/workspace/1/visit?view=calendar",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "2026-09-01 ~ 2026-09-07 · 本时段 11",
+        "11px",
+        ""
+      ],
+      [
+        "S001-021",
+        "11px",
+        ""
+      ],
+      [
+        "C1D1",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=timeline",
+    "expected": "#/workspace/1/visit?view=timeline",
+    "actual": "#/workspace/1/visit?view=timeline",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "1 待处理",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "1 待处理",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "1 待处理",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=compliance",
+    "expected": "#/workspace/1/visit?view=compliance",
+    "actual": "#/workspace/1/visit?view=compliance",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 150,
+      "wrong": 0,
+      "fixed": 45
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "39",
+        "22px",
+        ""
+      ],
+      [
+        "11",
+        "22px",
+        ""
+      ],
+      [
+        "依从性明细",
+        "15px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=windowRule",
+    "expected": "#/workspace/1/visit?view=windowRule",
+    "actual": "#/workspace/1/visit?view=windowRule",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 90,
+      "wrong": 0,
+      "fixed": 40
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "时间窗规则",
+        "15px",
+        ""
+      ],
+      [
+        "版本 V2.0 · 共 9 条",
+        "11px",
+        ""
+      ],
+      [
+        "一屏对比各访视的允许执行区间；新增 / 修改请到「方案版本与访视",
+        "11px",
+        "vr-hint"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=activity",
+    "expected": "#/workspace/1/visit?view=activity",
+    "actual": "#/workspace/1/visit?view=activity",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "版本 V2.0 · 筛选结果 9 个访视 / 15 项活动 · ",
+        "11px",
+        ""
+      ],
+      [
+        "已有活动项可逐项编辑；导入模板仅追加新项，不更新已有项",
+        "11px",
+        "va-hint"
+      ],
+      [
+        "筛选/基线",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=config",
+    "expected": "#/workspace/1/visit?view=config",
+    "actual": "#/workspace/1/visit?view=config",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "当前版本",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "历史版本",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": [
+      [
+        "访视配置随管理：每次方案修订（时间窗、访视组、活动项",
+        "14px",
+        "22px",
+        "rgb(69, 96, 125)"
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=phase1",
+    "expected": "#/workspace/1/visit?view=phase1",
+    "actual": "#/workspace/1/visit?view=phase1",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/visit?view=audit",
+    "expected": "#/workspace/1/visit?view=audit",
+    "actual": "#/workspace/1/visit?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 121,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "3",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/followup",
+    "expected": "#/workspace/1/followup",
+    "actual": "#/workspace/1/followup",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 63,
+      "wrong": 0,
+      "fixed": 42
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划内随访",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条 · 参考日 2026-09-03",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/followup?view=planned",
+    "expected": "#/workspace/1/followup?view=planned",
+    "actual": "#/workspace/1/followup?view=planned",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 63,
+      "wrong": 0,
+      "fixed": 42
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划内随访",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条 · 参考日 2026-09-03",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/followup?view=unplanned",
+    "expected": "#/workspace/1/followup?view=unplanned",
+    "actual": "#/workspace/1/followup?view=unplanned",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 50,
+      "wrong": 0,
+      "fixed": 30
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "计划外随访",
+        "15px",
+        ""
+      ],
+      [
+        "共 4 条 · 参考日 2026-09-03",
+        "11px",
+        ""
+      ],
+      [
+        "（CRC）",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/followup?view=plan",
+    "expected": "#/workspace/1/followup?view=plan",
+    "actual": "#/workspace/1/followup?view=plan",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 24,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "启用中",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug",
+    "expected": "#/workspace/1/drug",
+    "actual": "#/workspace/1/drug",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "药品总览",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "3",
+        "25px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=overview",
+    "expected": "#/workspace/1/drug?view=overview",
+    "actual": "#/workspace/1/drug?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "药品总览",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "3",
+        "25px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=trialdrugs",
+    "expected": "#/workspace/1/drug?view=trialdrugs",
+    "actual": "#/workspace/1/drug?view=trialdrugs",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 24,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=receive",
+    "expected": "#/workspace/1/drug?view=receive",
+    "actual": "#/workspace/1/drug?view=receive",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 95,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "待审核",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "有",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "药检报告",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=inventory",
+    "expected": "#/workspace/1/drug?view=inventory",
+    "actual": "#/workspace/1/drug?view=inventory",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 21
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "6",
+        "21px",
+        ""
+      ],
+      [
+        "266",
+        "21px",
+        ""
+      ],
+      [
+        "8",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": [
+      [
+        "库存批次",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "可用总量",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=dispense",
+    "expected": "#/workspace/1/drug?view=dispense",
+    "actual": "#/workspace/1/drug?view=dispense",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 48
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "22px",
+        ""
+      ],
+      [
+        "22",
+        "22px",
+        ""
+      ],
+      [
+        "5",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=recover",
+    "expected": "#/workspace/1/drug?view=recover",
+    "actual": "#/workspace/1/drug?view=recover",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "9",
+        "22px",
+        ""
+      ],
+      [
+        "3",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=return",
+    "expected": "#/workspace/1/drug?view=return",
+    "actual": "#/workspace/1/drug?view=return",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 18
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "14",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=warning",
+    "expected": "#/workspace/1/drug?view=warning",
+    "actual": "#/workspace/1/drug?view=warning",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 35
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "6",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=isolate",
+    "expected": "#/workspace/1/drug?view=isolate",
+    "actual": "#/workspace/1/drug?view=isolate",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 26,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "1",
+        "22px",
+        ""
+      ],
+      [
+        "8",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=report",
+    "expected": "#/workspace/1/drug?view=report",
+    "actual": "#/workspace/1/drug?view=report",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 99,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "8",
+        "22px",
+        ""
+      ],
+      [
+        "7",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=audit",
+    "expected": "#/workspace/1/drug?view=audit",
+    "actual": "#/workspace/1/drug?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 143,
+      "wrong": 0,
+      "fixed": 26
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "12",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "4",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=dictionary",
+    "expected": "#/workspace/1/drug?view=overview",
+    "actual": "#/workspace/1/drug?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 98,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "药品总览",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "3",
+        "25px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=packaging",
+    "expected": "#/workspace/1/drug?view=packaging",
+    "actual": "#/workspace/1/drug?view=packaging",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 18,
+      "wrong": 0,
+      "fixed": 2
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/drug?view=blinding",
+    "expected": "#/workspace/1/drug?view=blinding",
+    "actual": "#/workspace/1/drug?view=blinding",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "3",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ],
+      [
+        "2",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample",
+    "expected": "#/workspace/1/sample",
+    "actual": "#/workspace/1/sample",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "23px",
+        ""
+      ],
+      [
+        "5",
+        "23px",
+        ""
+      ],
+      [
+        "3",
+        "23px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=overview",
+    "expected": "#/workspace/1/sample?view=overview",
+    "actual": "#/workspace/1/sample?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "23px",
+        ""
+      ],
+      [
+        "5",
+        "23px",
+        ""
+      ],
+      [
+        "3",
+        "23px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=inventory",
+    "expected": "#/workspace/1/sample?view=inventory",
+    "actual": "#/workspace/1/sample?view=inventory",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 143,
+      "wrong": 0,
+      "fixed": 44
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "-80℃",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "接口自动回传",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "在库",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=chain",
+    "expected": "#/workspace/1/sample?view=chain",
+    "actual": "#/workspace/1/sample?view=chain",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 144,
+      "wrong": 0,
+      "fixed": 54
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "S001-027 郑** · 全血",
+        "11px",
+        "sc-sub"
+      ],
+      [
+        "返还",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "S001-027 郑** · 全血",
+        "11px",
+        "sc-sub"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=disposal",
+    "expected": "#/workspace/1/sample?view=disposal",
+    "actual": "#/workspace/1/sample?view=disposal",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 26,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0 管",
+        "11px",
+        ""
+      ],
+      [
+        "2 管",
+        "11px",
+        ""
+      ],
+      [
+        "销毁",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=compliance",
+    "expected": "#/workspace/1/sample?view=compliance",
+    "actual": "#/workspace/1/sample?view=compliance",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 81,
+      "wrong": 0,
+      "fixed": 49
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "23px",
+        ""
+      ],
+      [
+        "0",
+        "23px",
+        ""
+      ],
+      [
+        "11",
+        "23px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=export",
+    "expected": "#/workspace/1/sample?view=export",
+    "actual": "#/workspace/1/sample?view=export",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 18,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/sample?view=audit",
+    "expected": "#/workspace/1/sample?view=audit",
+    "actual": "#/workspace/1/sample?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 11,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance",
+    "expected": "#/workspace/1/finance",
+    "actual": "#/workspace/1/finance",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥3,480,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=contract",
+    "expected": "#/workspace/1/finance?view=contract",
+    "actual": "#/workspace/1/finance?view=contract",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 44,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥3,480,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=contract-approval",
+    "expected": "#/workspace/1/finance?view=contract-approval",
+    "actual": "#/workspace/1/finance?view=contract-approval",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 16,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同审批",
+        "15px",
+        ""
+      ],
+      [
+        "共 1 份待处理 · 金额合计 ¥480,000",
+        "11px",
+        ""
+      ],
+      [
+        "待审批",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=fund",
+    "expected": "#/workspace/1/finance?view=fund",
+    "actual": "#/workspace/1/finance?view=fund",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 143,
+      "wrong": 0,
+      "fixed": 78
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "经费管理",
+        "15px",
+        ""
+      ],
+      [
+        "共 12 条",
+        "11px",
+        ""
+      ],
+      [
+        "合同预算",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=subject",
+    "expected": "#/workspace/1/finance?view=subject",
+    "actual": "#/workspace/1/finance?view=subject",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 7
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "经费科目",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 个科目 · 用于经费入账 / 支出的科目归类与统计口径",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=expense-approval",
+    "expected": "#/workspace/1/finance?view=expense-approval",
+    "actual": "#/workspace/1/finance?view=expense-approval",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "支出审批",
+        "15px",
+        ""
+      ],
+      [
+        "共 3 笔待处理 · 金额合计 ¥150,800",
+        "11px",
+        ""
+      ],
+      [
+        "待审批",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=statistics",
+    "expected": "#/workspace/1/finance?view=statistics",
+    "actual": "#/workspace/1/finance?view=statistics",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 42,
+      "wrong": 0,
+      "fixed": 7
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "合同总额",
+        "11px",
+        ""
+      ],
+      [
+        "¥3,480,000",
+        "18px",
+        ""
+      ],
+      [
+        "按已生效合同自动汇总",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/finance?view=audit",
+    "expected": "#/workspace/1/finance?view=audit",
+    "actual": "#/workspace/1/finance?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "4",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality",
+    "expected": "#/workspace/1/quality",
+    "actual": "#/workspace/1/quality",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "11px",
+        ""
+      ],
+      [
+        "10",
+        "18px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=overview",
+    "expected": "#/workspace/1/quality?view=overview",
+    "actual": "#/workspace/1/quality?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 68,
+      "wrong": 0,
+      "fixed": 4
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "11px",
+        ""
+      ],
+      [
+        "10",
+        "18px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=tasks",
+    "expected": "#/workspace/1/quality?view=tasks",
+    "actual": "#/workspace/1/quality?view=tasks",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 154,
+      "wrong": 0,
+      "fixed": 55
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "15px",
+        ""
+      ],
+      [
+        "共 10 条",
+        "11px",
+        ""
+      ],
+      [
+        "一般",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=plans",
+    "expected": "#/workspace/1/quality?view=plans",
+    "actual": "#/workspace/1/quality?view=plans",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 77,
+      "wrong": 0,
+      "fixed": 14
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控计划",
+        "15px",
+        ""
+      ],
+      [
+        "共 6 条",
+        "11px",
+        ""
+      ],
+      [
+        "1 项",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=monitoring",
+    "expected": "#/workspace/1/quality?view=monitoring",
+    "actual": "#/workspace/1/quality?view=monitoring",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 48,
+      "wrong": 0,
+      "fixed": 16
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "监查记录",
+        "15px",
+        ""
+      ],
+      [
+        "共 3 条 · 与质控任务同源，发现项直接进问题台账",
+        "11px",
+        ""
+      ],
+      [
+        "监查总数",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=auditRecord",
+    "expected": "#/workspace/1/quality?view=auditRecord",
+    "actual": "#/workspace/1/quality?view=auditRecord",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "稽查记录",
+        "15px",
+        ""
+      ],
+      [
+        "共 2 条 · 按主题的检查表 + 发现项分级 + CAPA，与",
+        "11px",
+        ""
+      ],
+      [
+        "稽查总数",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=issues",
+    "expected": "#/workspace/1/quality?view=issues",
+    "actual": "#/workspace/1/quality?view=issues",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 131,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "21px",
+        ""
+      ],
+      [
+        "3",
+        "21px",
+        ""
+      ],
+      [
+        "2",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=tracking",
+    "expected": "#/workspace/1/quality?view=tracking",
+    "actual": "#/workspace/1/quality?view=tracking",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 66,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=stats",
+    "expected": "#/workspace/1/quality?view=stats",
+    "actual": "#/workspace/1/quality?view=stats",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 124,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "质控任务",
+        "11px",
+        ""
+      ],
+      [
+        "10",
+        "18px",
+        ""
+      ],
+      [
+        "项",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=problemConfig",
+    "expected": "#/workspace/1/quality?view=problemConfig",
+    "actual": "#/workspace/1/quality?view=problemConfig",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 36,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "问题目录",
+        "15px",
+        ""
+      ],
+      [
+        "共 5 条",
+        "11px",
+        ""
+      ],
+      [
+        "重大",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=sop",
+    "expected": "#/workspace/1/quality?view=sop",
+    "actual": "#/workspace/1/quality?view=sop",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "例行/阶段质控",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "6 项 · 全项目任务 6 · 计划 10",
+        "11px",
+        "qc-sop-usage"
+      ],
+      [
+        "专项质控",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=auditChecklist",
+    "expected": "#/workspace/1/quality?view=auditChecklist",
+    "actual": "#/workspace/1/quality?view=auditChecklist",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 111,
+      "wrong": 0,
+      "fixed": 45
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "检查项字典",
+        "15px",
+        ""
+      ],
+      [
+        "共 21 条",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/quality?view=audit",
+    "expected": "#/workspace/1/quality?view=audit",
+    "actual": "#/workspace/1/quality?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 121,
+      "wrong": 0,
+      "fixed": 22
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "10",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "1",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote",
+    "expected": "#/workspace/1/remote",
+    "actual": "#/workspace/1/remote",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 25,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=overview",
+    "expected": "#/workspace/1/remote?view=overview",
+    "actual": "#/workspace/1/remote?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 25,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=applications",
+    "expected": "#/workspace/1/remote?view=applications",
+    "actual": "#/workspace/1/remote?view=applications",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 99,
+      "wrong": 0,
+      "fixed": 36
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=visits",
+    "expected": "#/workspace/1/remote?view=visits",
+    "actual": "#/workspace/1/remote?view=visits",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 35
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=medical",
+    "expected": "#/workspace/1/remote?view=medical",
+    "actual": "#/workspace/1/remote?view=medical",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 121,
+      "wrong": 0,
+      "fixed": 55
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=investigator",
+    "expected": "#/workspace/1/remote?view=investigator",
+    "actual": "#/workspace/1/remote?view=investigator",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 5,
+      "wrong": 0,
+      "fixed": 1
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=subject",
+    "expected": "#/workspace/1/remote?view=subject",
+    "actual": "#/workspace/1/remote?view=subject",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 14,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/remote?view=logs",
+    "expected": "#/workspace/1/remote?view=logs",
+    "actual": "#/workspace/1/remote?view=logs",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 70,
+      "wrong": 0,
+      "fixed": 5
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "模拟当前登录角色",
+        "11px",
+        ""
+      ],
+      [
+        "RM-20260901-01 · 远程监查授权有效",
+        "11px",
+        ""
+      ],
+      [
+        "2026-09-03 08:00 ~ 2026-09-05 20",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety",
+    "expected": "#/workspace/1/safety",
+    "actual": "#/workspace/1/safety",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 89,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "安全事件",
+        "11px",
+        ""
+      ],
+      [
+        "5",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": [
+      [
+        "严重程度分布",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "与试验药物相关性（研究者判断）",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety?view=overview",
+    "expected": "#/workspace/1/safety?view=overview",
+    "actual": "#/workspace/1/safety?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 89,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "安全事件",
+        "11px",
+        ""
+      ],
+      [
+        "5",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": [
+      [
+        "严重程度分布",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ],
+      [
+        "与试验药物相关性（研究者判断）",
+        "12px",
+        "18px",
+        "rgb(100, 116, 139)"
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety?view=events",
+    "expected": "#/workspace/1/safety?view=events",
+    "actual": "#/workspace/1/safety?view=events",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 78,
+      "wrong": 0,
+      "fixed": 42
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "SUSAR",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "模拟阈值内",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "已上报",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety?view=sae",
+    "expected": "#/workspace/1/safety?view=sae",
+    "actual": "#/workspace/1/safety?view=sae",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 55,
+      "wrong": 0,
+      "fixed": 25
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "超模拟阈值",
+        "11px",
+        ""
+      ],
+      [
+        "0",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety?view=susar",
+    "expected": "#/workspace/1/safety?view=susar",
+    "actual": "#/workspace/1/safety?view=susar",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 22,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "SUSAR",
+        "11px",
+        ""
+      ],
+      [
+        "1",
+        "18px",
+        ""
+      ],
+      [
+        "例",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety?view=audit",
+    "expected": "#/workspace/1/safety?view=audit",
+    "actual": "#/workspace/1/safety?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 154,
+      "wrong": 0,
+      "fixed": 28
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "13",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "2",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/safety?view=reportTemplate",
+    "expected": "#/workspace/1/safety?view=reportTemplate",
+    "actual": "#/workspace/1/safety?view=reportTemplate",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ],
+      [
+        "个",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/document",
+    "expected": "#/workspace/1/document",
+    "actual": "#/workspace/1/document",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 77,
+      "wrong": 0,
+      "fixed": 33
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "文档库",
+        "11px",
+        ""
+      ],
+      [
+        "›",
+        "11px",
+        ""
+      ],
+      [
+        "CT-101 晚期实体瘤 I 期",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/document?view=files",
+    "expected": "#/workspace/1/document?view=files",
+    "actual": "#/workspace/1/document?view=files",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 77,
+      "wrong": 0,
+      "fixed": 33
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "文档库",
+        "11px",
+        ""
+      ],
+      [
+        "›",
+        "11px",
+        ""
+      ],
+      [
+        "CT-101 晚期实体瘤 I 期",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/document?view=permission",
+    "expected": "#/workspace/1/document?view=permission",
+    "actual": "#/workspace/1/document?view=permission",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 167,
+      "wrong": 0,
+      "fixed": 62
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "文档权限",
+        "15px",
+        ""
+      ],
+      [
+        "共 161 个节点",
+        "11px",
+        ""
+      ],
+      [
+        "目录",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/document?view=audit",
+    "expected": "#/workspace/1/document?view=audit",
+    "actual": "#/workspace/1/document?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 132,
+      "wrong": 0,
+      "fixed": 24
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "11",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "4",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/closing",
+    "expected": "#/workspace/1/closing",
+    "actual": "#/workspace/1/closing",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 →",
+        "11px",
+        ""
+      ],
+      [
+        "当前节点：入组与在研（第 5 / 7 级）",
+        "11px",
+        ""
+      ],
+      [
+        "支持多级串行 / 并行审批",
+        "11px",
+        "approval-flow-note"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/closing?view=stage",
+    "expected": "#/workspace/1/closing?view=stage",
+    "actual": "#/workspace/1/closing?view=stage",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 40,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 →",
+        "11px",
+        ""
+      ],
+      [
+        "当前节点：入组与在研（第 5 / 7 级）",
+        "11px",
+        ""
+      ],
+      [
+        "支持多级串行 / 并行审批",
+        "11px",
+        "approval-flow-note"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/closing?view=audit",
+    "expected": "#/workspace/1/closing?view=audit",
+    "actual": "#/workspace/1/closing?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 110,
+      "wrong": 0,
+      "fixed": 20
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "9",
+        "21px",
+        ""
+      ],
+      [
+        "0",
+        "21px",
+        ""
+      ],
+      [
+        "3",
+        "21px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment",
+    "expected": "#/workspace/1/recruitment",
+    "actual": "#/workspace/1/recruitment",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "11 人",
+        "11px",
+        ""
+      ],
+      [
+        "符合 0",
+        "11px",
+        "c-pass"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=screening",
+    "expected": "#/workspace/1/recruitment?view=screening",
+    "actual": "#/workspace/1/recruitment?view=screening",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "11 人",
+        "11px",
+        ""
+      ],
+      [
+        "符合 0",
+        "11px",
+        "c-pass"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=review",
+    "expected": "#/workspace/1/recruitment?view=review",
+    "actual": "#/workspace/1/recruitment?view=review",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 22,
+      "wrong": 0,
+      "fixed": 8
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "按候选对应条件组重新计算；推荐时分数为历史快照",
+        "11px",
+        ""
+      ],
+      [
+        "1 项待处理",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=mine",
+    "expected": "#/workspace/1/recruitment?view=mine",
+    "actual": "#/workspace/1/recruitment?view=mine",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 60,
+      "wrong": 0,
+      "fixed": 10
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "4",
+        "22px",
+        ""
+      ],
+      [
+        "1",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=protocol",
+    "expected": "#/workspace/1/recruitment?view=protocol",
+    "actual": "#/workspace/1/recruitment?view=protocol",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 6
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "项目资料",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "共 5 个 · 现行 4 个",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=criteria",
+    "expected": "#/workspace/1/recruitment?view=criteria",
+    "actual": "#/workspace/1/recruitment?view=criteria",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 96,
+      "wrong": 0,
+      "fixed": 12
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "v2.1 · 草稿",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "当前使用",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=engine",
+    "expected": "#/workspace/1/recruitment?view=engine",
+    "actual": "#/workspace/1/recruitment?view=engine",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "示例配置",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "虚构数据 · 非实测",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=overview",
+    "expected": "#/workspace/1/recruitment?view=overview",
+    "actual": "#/workspace/1/recruitment?view=overview",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 0,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/workspace/1/recruitment?view=audit",
+    "expected": "#/workspace/1/recruitment?view=audit",
+    "actual": "#/workspace/1/recruitment?view=audit",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 10,
+      "wrong": 0,
+      "fixed": 0
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "项目内招募 · 候选直接归本项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ],
+      [
+        "0",
+        "22px",
+        ""
+      ]
+    ],
+    "targets": []
+  },
+  {
+    "width": 390,
+    "key": "#/recruitment?view=prescreen-replay",
+    "expected": "#/recruitment?view=screening",
+    "actual": "#/recruitment?view=screening",
+    "content": true,
+    "w": 390,
+    "cells": {
+      "all": 54,
+      "wrong": 0,
+      "fixed": 27
+    },
+    "stats": {
+      "oldGray": 0,
+      "fraction": 0
+    },
+    "extra": [
+      [
+        "不绑定项目",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "使用中",
+        "11px",
+        "el-tag__content"
+      ],
+      [
+        "14 人",
+        "11px",
+        ""
+      ]
+    ],
+    "targets": []
+  }
+]

@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -38,6 +41,7 @@ const projectChanges = computed(() => validScope.value ? personnelChangeRows.fil
 const typeFilter = ref('')
 const statusFilter = ref('')
 const keyword = ref('')
+const { draft: filterDraft, apply: applyFilters } = useFilterDraft({ keyword, typeFilter, statusFilter })
 const route = useRoute(), router = useRouter()
 const createVisible = computed(() => route.query.detail === 'startup-personnel-create')
 const createForm = ref(null)
@@ -180,24 +184,16 @@ function doReview(approved) {
 
 <template>
   <div class="startup-detail-root">
-  <div v-show="!detailOpen && !createVisible" class="startup-page">
+  <PageFrame v-show="!detailOpen && !createVisible" class="startup-page">
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示明确归属当前项目的申请，历史未归属记录不显示。' : '当前项目无法唯一确认。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb">
-          <span>启动管理</span><span class="sep">/</span>
-          <a class="crumb-link" @click="emit('back')">研究团队</a><span class="sep">/</span>
-          <span class="current">人员变更申请</span>
-        </span>
-        <h2>人员变更申请</h2>
-        <p class="page-desc">项目人员的新增、信息变更与离职交接均须发起变更申请，经机构办审核通过后该人员方获得项目权限</p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="人员变更申请">
+      <template #description>项目人员的新增、信息变更与离职交接均须发起变更申请，经机构办审核通过后该人员方获得项目权限</template>
+      <template #actions>
         <el-button :icon="Back" @click="emit('back')">返回研究团队</el-button>
         <el-button @click="exportChanges"><el-icon><Download /></el-icon>导出</el-button>
         <el-button type="primary" @click="openCreate" :disabled="!detailAllowed"><el-icon><Plus /></el-icon>发起变更</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <div class="st-kpis">
       <div v-for="k in kpis" :key="k.label" class="st-kpi" :class="{ warn: k.warn }">
@@ -208,14 +204,15 @@ function doReview(approved) {
     <div class="file-section">
       <div class="section-header">
         <span class="section-title">变更申请台账</span>
-        <div class="pc-filters">
-          <el-select v-model="typeFilter" clearable placeholder="变更类型" style="width:130px">
+        <div class="pc-filters ctms-filter-strip">
+          <el-select v-model="filterDraft.typeFilter" clearable placeholder="变更类型" style="width:130px">
             <el-option v-for="t in CHANGE_TYPES" :key="t" :label="t" :value="t" />
           </el-select>
-          <el-select v-model="statusFilter" clearable placeholder="审核状态" style="width:130px">
+          <el-select v-model="filterDraft.statusFilter" clearable placeholder="审核状态" style="width:130px">
             <el-option v-for="s in CHANGE_STATUS" :key="s" :label="s" :value="s" />
           </el-select>
-          <el-input v-model="keyword" clearable placeholder="搜索姓名 / 编号 / 机构" :prefix-icon="Search" style="width:210px" />
+          <el-input v-model="filterDraft.keyword" clearable placeholder="搜索姓名 / 编号 / 机构" :prefix-icon="Search" style="width:210px" />
+          <el-button type="primary" @click="applyFilters">确定</el-button>
         </div>
       </div>
       <TableScrollRegion label="人员变更申请">
@@ -257,10 +254,10 @@ function doReview(approved) {
 
 
 
-  </div>
+  </PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目、账号或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="发起人员变更申请" intro="人员变更须经机构办审核；邮箱须与系统账号绑定的邮箱一致。" :fields="createFields" confirm-text="提交机构审核" @update:model-value="closeCreate" @save="save" />
-    <section v-if="detailOpen" class="startup-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回人员变更列表</el-button><h1>人员变更申请</h1></header>
+    <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
+      <PageHeader title="人员变更申请"><template #actions><el-button link type="primary" @click="closeDetail">← 返回人员变更列表</el-button></template></PageHeader>
       <template v-if="activeRow">
         <div class="pc-head">
           <div>
@@ -325,26 +322,15 @@ function doReview(approved) {
         <el-button v-if="reviewAllowed && activeRow.status === '待机构审核'" type="primary" @click="doReview(true)">审核通过</el-button>
       </div>
       <el-empty v-if="!activeRow" description="申请不存在、所属项目不匹配或无权访问" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .startup-detail-root { height: 100%; min-height: 0; }
-.startup-detail-page { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.startup-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.startup-detail-page { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .startup-detail-page { padding: 12px; } }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.breadcrumb .crumb-link { color: #0066f2; cursor: pointer; }
-.breadcrumb .crumb-link:hover { text-decoration: underline; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.startup-page { display: flex; flex-direction: column; min-height: 100%; }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
@@ -353,33 +339,27 @@ function doReview(approved) {
 .st-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .st-kpi { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .st-kpi.warn b { color: var(--ctms-warning); }
-.st-kpi span { font-size: 12px; color: #898C95; }
+.st-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .st-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.st-kpi b em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 3px; font-weight: 400; }
+.st-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 /* 业务权限只显示首个 + 计数：两个 tag 会把单元格撑到换行（实测 cellH 46px），
    换行仍落在「行高 44~52px」区间内，令牌校验抓不到，只能靠 cellH 探针发现 */
 .pc-perms { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; white-space: nowrap; }
 .pc-perm { margin: 0 4px 0 0; }
-.pc-more { font-size: 11px; color: #898C95; }
+.pc-more { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 .pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
-.pc-head strong { font-size: 15px; color: #24242d; }
-.pc-head strong em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 6px; }
-.pc-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.pc-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.pc-head strong em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 6px; }
+.pc-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .pc-head-tags { display: flex; gap: 6px; flex-shrink: 0; }
 .pc-block-title { font-size: 13px; font-weight: 600; color: #24242d; margin: 18px 0 10px; }
 .pc-hint { margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 12px; line-height: 1.65; }
 
 @media (max-width: 1280px) { .st-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1100px) {
-  .page-header { flex-direction: column; gap: 14px; }
-  .page-actions { flex-wrap: wrap; }
-  .page-actions :deep(.el-button + .el-button) { margin-left: 0; }
-}
 @media (max-width: 767px) {
-  .startup-page { min-width: 0; padding: 12px; }
-  .page-header { padding: 16px; }
+  .startup-page { min-width: 0; }
   .breadcrumb, .section-header, .pc-filters { flex-wrap: wrap; gap: 8px; }
   .pc-filters { width: 100%; }
   .pc-filters :deep(.el-input), .pc-filters :deep(.el-select) { max-width: 100%; }

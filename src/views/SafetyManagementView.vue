@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { safetyMenuItems as MENU_GROUPS, safetyMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -151,7 +153,7 @@ function closeDetail() { const { detail, record, tab, mode, ...query } = route.q
         @change="k => (activeMenu = k)"
       />
       <div class="project-secondary-content">
-        <el-empty v-if="!activeAllowed" description="当前角色无权访问此页面" />
+        <PageFrame v-if="!activeAllowed"><PageHeader title="安全事件" /><el-empty description="当前角色无权访问此页面" /></PageFrame>
         <div v-if="openedMenu === activeMenu" v-show="activeAllowed" :inert="!activeAllowed || undefined" class="ctms-view-content">
         <div v-show="!detailOpen && !processOpen" class="ctms-view-content">
         <KeepAlive>
@@ -164,11 +166,13 @@ function closeDetail() { const { detail, record, tab, mode, ...query } = route.q
         <ReportTemplateView v-if="activeMenu === 'reportTemplate'" />
         </div>
         <SafetyProcessDialog v-if="processOpen" :key="processSessionKey" ref="processForm" :model-value="true" :available="processAvailable" :editable="processEditable" :stale="processStale" :saving="processSaving" :record="processDisplayRecord" :preflight="processPreflight" @update:model-value="closeProcess" @action="handleProcessAction" @processed="handleEngineProcessed" />
-        <section v-if="detailOpen" class="subject-detail-container">
-          <el-button link type="primary" @click="closeDetail">← 返回</el-button>
+        <PageFrame v-if="detailOpen" kind="workspace" class="oversight-detail-frame">
+          <PageHeader title="安全事件详情">
+            <template #actions><el-button link type="primary" @click="closeDetail">← 返回</el-button></template>
+          </PageHeader>
           <SafetyDetailDrawer v-if="detailEvent" page :record="detailEvent" />
           <el-empty v-else description="安全事件不存在或当前页面不可访问" />
-        </section>
+        </PageFrame>
         </div>
       </div>
     </div>
@@ -176,5 +180,6 @@ function closeDetail() { const { detail, record, tab, mode, ...query } = route.q
 </template>
 
 <style scoped>
+.oversight-detail-frame { height: 100%; overflow: auto; }
 .safety-management-page { height: 100%; min-height: 0; overflow: hidden; }
 </style>

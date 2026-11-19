@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useStartupScope } from '../../composables/useStartupScope.js'
@@ -579,27 +582,22 @@ function statusType(s) {
 }
 
 
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
   <div class="protocol-root">
-  <div v-show="!designEditOpen && !protocolDetailOpen && !createVisible && !changeVisible && !docVerVisible && !designVerVisible" class="startup-page">
+  <PageFrame v-show="!designEditOpen && !protocolDetailOpen && !createVisible && !changeVisible && !docVerVisible && !designVerVisible" class="startup-page">
     <el-alert :type="designAllowed ? 'info' : 'warning'" :title="designAllowed ? '仅显示明确归属当前项目的会话方案文档；历史未归属演示文档不显示。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb">
-          <span>启动管理</span><span class="sep">/</span>
-          <span class="current">方案与研究设计</span>
-        </span>
-        <h2>方案与研究设计</h2>
-        <p class="page-desc">管理临床试验方案、研究者手册、CRF 表等核心研究设计文档；方案版本须经审核与申办方确认后生效</p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="方案与研究设计">
+      <template #description>管理临床试验方案、研究者手册、CRF 表等核心研究设计文档；方案版本须经审核与申办方确认后生效</template>
+      <template #actions>
         <el-button @click="exportList"><el-icon><Download /></el-icon>导出</el-button>
         <el-button v-if="writeAllowed" type="warning" plain @click="openChange">方案变更</el-button>
         <el-button v-if="writeAllowed" type="primary" @click="openCreate"><el-icon><Plus /></el-icon>登记方案</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
     <!-- 方案变更待办：登记变更后出现，按「阻断项优先」提示该做什么 -->
     <div v-if="changeRecord" class="file-section pc-panel">
       <div class="pc-panel-head">
@@ -641,9 +639,10 @@ function statusType(s) {
     </div>
 
     <div class="file-section">
-      <div class="section-header">
+      <div class="section-header ctms-filter-strip">
         <span class="section-title">方案文档列表</span>
-        <el-input v-model="keyword" clearable placeholder="搜索文档" :prefix-icon="Search" style="width:200px" />
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索文档" :prefix-icon="Search" style="width:200px" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
       <TableScrollRegion label="方案文档列表">
       <el-table data-ctms-table-id="b967b872-1" :data="filtered" border stripe size="small" class="project-display-table">
@@ -721,10 +720,10 @@ function statusType(s) {
     />
 
     <!-- 方案变更登记：登记后生成影响待办 -->
-  </div>
+  </PageFrame>
     <!-- ============ 文档版本历史（jack 2026-10-21） ============ -->
-    <section v-if="docVerVisible" class="design-edit-page">
-      <header><el-button link type="primary" @click="closeVersions">← 返回方案与研究设计</el-button><h1>文档版本历史</h1></header>
+    <PageFrame kind="workspace" v-if="docVerVisible" class="design-edit-page">
+      <PageHeader title="文档版本历史"><template #actions><el-button link type="primary" @click="closeVersions">← 返回方案与研究设计</el-button></template></PageHeader>
       <template v-if="docVerDoc">
         <div class="vh-doc-head">
           <div>
@@ -784,11 +783,11 @@ function statusType(s) {
         </div>
       </template>
       <el-empty v-else description="文档不存在、编号不唯一或当前角色无权访问" />
-    </section>
+    </PageFrame>
 
     <!-- ============ 分组与随机化设计版本历史（jack 2026-10-21） ============ -->
-    <section v-if="designVerVisible" class="design-edit-page">
-      <header><el-button link type="primary" @click="closeVersions">← 返回方案与研究设计</el-button><h1>分组与随机化设计 · 版本历史</h1></header>
+    <PageFrame kind="workspace" v-if="designVerVisible" class="design-edit-page">
+      <PageHeader title="分组与随机化设计 · 版本历史"><template #actions><el-button link type="primary" @click="closeVersions">← 返回方案与研究设计</el-button></template></PageHeader>
       <template v-if="designAllowed">
       <div class="vh-toolbar">
         <span class="vh-toolbar-tip">勾选两个版本进行对比；「当前设计」会参与对比</span>
@@ -832,7 +831,7 @@ function statusType(s) {
       </div>
       </template>
       <el-empty v-else description="当前项目无法确认或当前角色无权访问" />
-    </section>
+    </PageFrame>
 
     <!-- ============ 版本对比（jack 2026-10-21） ============ -->
     <VersionDiffDialog
@@ -856,10 +855,10 @@ function statusType(s) {
 
 
     <ProtocolChangeDialog v-if="changeVisible && changeContext" :key="route.fullPath" ref="changeForm" :model-value="true" :allowed="changeAllowed" :doc="changeTarget" @update:model-value="closeChange" @save="onChangeSaved" />
-    <section v-else-if="changeVisible" class="design-edit-page"><header><el-button link type="primary" @click="closeChange">← 返回方案与研究设计</el-button><h1>方案变更登记</h1></header><el-empty description="方案不存在、编号不唯一或当前角色无权访问" /></section>
+    <PageFrame kind="workspace" v-else-if="changeVisible" class="design-edit-page"><PageHeader title="方案变更登记"><template #actions><el-button link type="primary" @click="closeChange">← 返回方案与研究设计</el-button></template></PageHeader><el-empty description="方案不存在、编号不唯一或当前角色无权访问" /></PageFrame>
     <CreateRecordPage v-if="createVisible" :key="wsProjectNo" ref="createForm" :model-value="true" :available="createAllowed" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="登记方案文档" intro="仅登记文档信息，不上传实际文件；登记后进入审核中状态。" :fields="createFields" confirm-text="登记方案" @update:model-value="closeCreate" @save="saveProtocol" />
-    <section v-if="protocolDetailOpen" class="design-edit-page">
-      <header><el-button link type="primary" @click="closeProtocolDetail">← 返回方案列表</el-button><h1>方案文档审批流程</h1></header>
+    <PageFrame kind="workspace" v-if="protocolDetailOpen" class="design-edit-page">
+      <PageHeader title="方案文档审批流程"><template #actions><el-button link type="primary" @click="closeProtocolDetail">← 返回方案列表</el-button></template></PageHeader>
       <template v-if="active">
         <div class="pd-head">
           <el-icon class="pd-ic"><Document /></el-icon>
@@ -889,9 +888,9 @@ function statusType(s) {
         </div>
       </template>
       <el-empty v-if="!active" description="文档不存在、所属项目不匹配或无权访问" />
-    </section>
-    <section v-if="designEditOpen" class="design-edit-page">
-      <header><el-button link type="primary" @click="closeDesignEdit">← 返回方案与研究设计</el-button><h1>分组与随机化设计</h1></header>
+    </PageFrame>
+    <PageFrame kind="workspace" v-if="designEditOpen" class="design-edit-page">
+      <PageHeader title="分组与随机化设计"><template #actions><el-button link type="primary" @click="closeDesignEdit">← 返回方案与研究设计</el-button></template></PageHeader>
       <div v-if="designEditorMounted" v-show="designCurrent" :inert="!designCurrent || undefined">
       <el-form label-width="110px" class="management-form">
         <el-form-item label="设计类型">
@@ -935,46 +934,38 @@ function statusType(s) {
       </div>
       </div>
       <el-empty v-if="!designCurrent" :description="designEditorMounted ? '项目、角色或设计已变化，草稿已保留；恢复原上下文后可继续' : '当前项目无法确认或当前角色无权编辑'" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .protocol-root { height: 100%; min-height: 0; }
-.design-edit-page { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.design-edit-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.design-edit-page { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .design-edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .design-edit-page { padding: 12px; } .gd-arm-row { flex-wrap: wrap; } }
+@media (max-width: 767px) { .gd-arm-row { flex-wrap: wrap; } }
 /* ---- 方案变更待办 ---- */
 .pc-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
 .pc-panel-title b { font-size: 14px; color: #24242d; }
-.pc-panel-meta { margin-left: 10px; font-size: 12px; color: #898c95; }
+.pc-panel-meta { margin-left: 10px; font-size: 12px; color: var(--ctms-text-2); }
 .pc-panel-right { display: flex; align-items: center; gap: 8px; }
 .pc-pct { font-size: 12px; color: #50505b; }
 .pc-block { color: #c45656; }
 .pc-alert { margin-bottom: 10px; }
 .pc-group { margin-bottom: 8px; }
-.pc-group-name { font-size: 11.5px; color: #898c95; margin: 6px 0 5px; }
+.pc-group-name { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin: 6px 0 5px; }
 .pc-item { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 5px 8px; border-radius: 4px; font-size: 12px; background: #fafbfc; margin-bottom: 4px; }
 .pc-item.done { opacity: .6; }
 .pc-item.done .pc-item-name { text-decoration: line-through; }
 .pc-item-name { font-weight: 500; color: #24242d; }
 .pc-item-owner { color: #50505b; }
-.pc-item-why { flex: 1; min-width: 220px; color: #898c95; font-size: 11.5px; }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: transparent; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.pc-item-why { flex: 1; min-width: 220px; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.startup-page { display: flex; flex-direction: column; background: transparent; min-height: 100%; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
 .gd-head-right { display: flex; align-items: center; gap: 10px; }
-.gd-kv { display: grid; grid-template-columns: 100px 1fr 100px 1fr; gap: 9px 12px; font-size: 12.5px; margin-bottom: 12px; }
-.gd-kv .k { color: #898C95; }
+.gd-kv { display: grid; grid-template-columns: 100px 1fr 100px 1fr; gap: 9px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin-bottom: 12px; }
+.gd-kv .k { color: var(--ctms-text-2); }
 .gd-kv .v { color: #24242d; }
 .gd-note { margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: #f7f7f8; color: #50505b; font-size: 12px; line-height: 1.7; }
 .gd-arms { display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -984,10 +975,10 @@ function statusType(s) {
 .pd-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
 .pd-ic { font-size: 26px; color: #0066f2; }
 .pd-head strong { font-size: 14px; color: #24242d; display: block; }
-.pd-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.pd-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .pd-head .el-tag { margin-left: auto; }
-.pd-kv { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: 12.5px; margin: 14px 0; }
-.pd-kv .k { color: #898C95; }
+.pd-kv { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin: 14px 0; }
+.pd-kv .k { color: var(--ctms-text-2); }
 .pd-kv .v { color: #24242d; }
 .pd-block-title { font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
 .pd-note { margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: #f0f6ff; color: #0066f2; font-size: 12px; line-height: 1.7; }
@@ -995,21 +986,21 @@ function statusType(s) {
 /* ---- 版本历史 / 对比（jack 2026-10-21） ---- */
 .vh-doc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
 .vh-doc-head strong { display: block; font-size: 14px; color: #24242d; }
-.vh-doc-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.vh-doc-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .vh-timeline { padding: 6px 0 0 4px; }
 .vh-item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .vh-item-head .vh-ver { font-size: 13px; font-weight: 600; color: #24242d; }
-.vh-item-head .vh-time { font-size: 12px; color: #898C95; }
+.vh-item-head .vh-time { font-size: 12px; color: var(--ctms-text-2); }
 .vh-item-head .el-button { margin-left: auto; }
 .vh-item-meta { margin-top: 3px; font-size: 12px; color: #6b7280; }
 .vh-dot { margin: 0 5px; color: #b4b7be; }
 .vh-item-changed {
   margin-top: 5px; padding: 5px 9px; border-radius: 4px;
-  background: #f7f7f8; font-size: 11.5px; color: #50505b; line-height: 1.6;
+  background: #f7f7f8; font-size: var(--ctms-fs-aux); color: #50505b; line-height: var(--ctms-lh-aux);
 }
 .vh-changed-label { margin-right: 6px; color: #0066f2; font-weight: 500; }
 .vh-item.is-current .vh-item-changed { background: #f0f6ff; color: #0066f2; }
 .vh-note { margin-top: 14px; padding: 10px 12px; border-radius: 6px; background: #f7f7f8; color: #50505b; font-size: 12px; line-height: 1.7; }
 .vh-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.vh-toolbar-tip { font-size: 12px; color: #898C95; }
+.vh-toolbar-tip { font-size: 12px; color: var(--ctms-text-2); }
 </style>

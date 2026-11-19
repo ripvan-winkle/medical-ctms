@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
+import { useFilterDraft } from '../composables/useFilterDraft.js'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useFormLeaveGuard } from '../composables/useFormLeaveGuard.js'
@@ -284,26 +287,30 @@ async function deleteMaster(master) {
   })
   ElMessage.success('已删除药品')
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, filterType })
 </script>
 
 <template>
-  <div class="platform-settings-shell">
+  <div class="platform-settings-shell ctms-framed-route">
     <PlatformSecondaryMenu
       :items="visiblePlatformMenus"
       :active-key="'drugDictionary'"
       @change="router.push({ path: $event === 'drugDictionary' ? '/platform/drug-dictionary' : '/platform', query: { menu: $event } })"
     />
-    <div v-show="allowed && !detailOpen && !editorOpen" class="platform-content-area">
+    <PageFrame v-show="allowed && !detailOpen && !editorOpen" class="platform-content-area">
+    <PageHeader title="药品字典" />
       <div class="platform-content-header">
         <div class="platform-content-title">
           <strong>药品基础信息维护</strong>
           <span>共 {{ masterMap && Object.keys(masterMap).length }} 个药品品种 · {{ kpis[1].value }} 个包装规格 · 单中心原型（未区分多中心）</span>
         </div>
-        <div class="platform-content-actions">
-          <el-input v-model="keyword" clearable placeholder="搜索通用名 / 英文名 / 商品名 / 规格 / 适应症 / 申办方 / 厂商" class="management-search" :prefix-icon="Search" />
-          <el-select v-model="filterType" clearable placeholder="药品类型" class="management-select">
+        <div class="platform-content-actions ctms-filter-strip">
+          <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索通用名 / 英文名 / 商品名 / 规格 / 适应症 / 申办方 / 厂商" class="management-search" :prefix-icon="Search" />
+          <el-select v-model="tableFilterDraft.filterType" clearable placeholder="药品类型" class="management-select">
             <el-option v-for="t in drugTypeOptions" :key="t" :label="t" :value="t" />
           </el-select>
+          <el-button type="primary" @click="confirmTableFilters">确定</el-button>
           <el-button type="primary" :icon="Plus" @click="openCreate">新增药品</el-button>
         </div>
       </div>
@@ -355,10 +362,10 @@ async function deleteMaster(master) {
         </el-table>
         </TableScrollRegion>
       </div>
-    </div>
+    </PageFrame>
 
-    <section v-if="detailOpen" class="dd-page">
-      <header><el-button link type="primary" @click="closePage">← 返回药品字典</el-button><h1>药品详情</h1></header>
+    <PageFrame kind="workspace" v-if="detailOpen" class="dd-page">
+      <PageHeader title="药品详情"><template #actions><el-button link type="primary" @click="closePage">← 返回药品字典</el-button></template></PageHeader>
       <template v-if="detailMaster">
         <el-descriptions :column="2" border size="small" class="dd-detail">
           <el-descriptions-item v-for="f in detailFields" :key="f.label" :label="f.label" :span="f.span || 1">
@@ -379,10 +386,10 @@ async function deleteMaster(master) {
         </TableScrollRegion>
       </template>
       <el-empty v-else description="药品不存在、已被移除或无权访问" />
-    </section>
+    </PageFrame>
 
-    <section v-if="editorOpen" class="dd-page">
-      <header><el-button link type="primary" @click="closePage">← 返回药品字典</el-button><h1>{{ recordKey === 'new' ? '新增药品' : '编辑药品基础信息' }}</h1></header>
+    <PageFrame kind="workspace" v-if="editorOpen" class="dd-page">
+      <PageHeader :title="recordKey === 'new' ? '新增药品' : '编辑药品基础信息'"><template #actions><el-button link type="primary" @click="closePage">← 返回药品字典</el-button></template></PageHeader>
       <el-form v-if="editorAvailable" :model="form.base" label-width="92px" class="dd-form">
         <div class="dd-form-title">基础信息（同药品各规格共享）</div>
         <el-row :gutter="14">
@@ -524,14 +531,13 @@ async function deleteMaster(master) {
         <el-button v-if="editorAvailable" type="primary" @click="saveMaster">保存</el-button>
       </div>
       <el-empty v-if="!editorAvailable" :description="editorRole && role !== editorRole ? '角色已变化，请切回原角色继续编辑' : '药品不存在、已被移除或无权访问'" />
-    </section>
+    </PageFrame>
     <el-empty v-if="!allowed && !detailOpen && !editorOpen" description="当前角色无权访问药品字典" />
   </div>
 </template>
 
 <style scoped>
-.dd-page { min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.dd-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.dd-page { min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .dd-page-actions { display: flex; gap: 8px; margin-top: 24px; }
 
 .platform-content-area {
@@ -553,15 +559,15 @@ async function deleteMaster(master) {
 }
 .platform-content-title { display: flex; flex-direction: column; gap: 2px; }
 .platform-content-title strong { font-size: 14px; color: #1a2332; }
-.platform-content-title span { font-size: 11px; color: #8a9199; }
+.platform-content-title span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #8a9199; }
 .platform-content-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 .dd-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 16px 0; }
 .dd-kpi { background: #fff; border-radius: 8px; padding: 12px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .dd-kpi.warn b { color: var(--ctms-warning); }
-.dd-kpi span { font-size: 12px; color: #898c95; }
+.dd-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .dd-kpi b { display: block; margin-top: 4px; font-size: 20px; color: #24242d; }
-.dd-kpi b em { font-style: normal; font-size: 12px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.dd-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .platform-table-wrap { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
 .dd-table { width: 100%; }
@@ -572,7 +578,7 @@ async function deleteMaster(master) {
 .dd-ico { font-size: 18px; color: #0066f2; background: #e8f1fe; border-radius: 6px; padding: 5px; flex-shrink: 0; }
 .dd-name strong { font-size: 14px; color: #1a2332; }
 .dd-mt { margin-left: 6px; }
-.dd-sub { font-size: 11px; color: #8a9199; margin-top: 2px; }
+.dd-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 2px; }
 .dd-code { font-family: ui-monospace, Menlo, Consolas, monospace; color: #0066f2; font-size: 12px; }
 
 .dd-detail { margin-bottom: 14px; }
@@ -580,12 +586,12 @@ async function deleteMaster(master) {
 
 .dd-form-title { font-size: 13px; font-weight: 600; color: #24242d; margin: 4px 0 10px; padding-left: 8px; border-left: 3px solid #0066f2; }
 .dd-form-title2 { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
-.dd-hint { font-size: 11px; color: #9aa3ad; font-weight: 400; }
+.dd-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); font-weight: 400; }
 .dd-spec-edit { margin-top: 6px; }
 .dd-shelf { display: flex; gap: 6px; width: 100%; }
 .dd-shelf-num { flex: 1; min-width: 0; width: 100%; }
 .dd-shelf-num :deep(.el-input) { width: 100%; }
 .dd-shelf-unit { width: 84px; flex-shrink: 0; }
 @media (max-width: 1280px) { .dd-page :deep(.dd-status-col) { max-width: 100%; flex: 0 0 100%; } }
-@media (max-width: 767px) { .dd-page { padding: 12px; } .dd-page :deep(.el-col) { max-width: 100%; flex: 0 0 100%; } .platform-content-header { height: auto; flex-wrap: wrap; padding: 12px; } .platform-content-actions { flex-wrap: wrap; margin-left: 0; } .dd-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dd-action-object, .dd-spec-object { display: block; font-size: 11px; color: var(--ctms-text-2); overflow-wrap: anywhere; line-height: 1.4; } }
+@media (max-width: 767px) { .dd-page :deep(.el-col) { max-width: 100%; flex: 0 0 100%; } .platform-content-header { height: auto; flex-wrap: wrap; padding: 12px; } .platform-content-actions { flex-wrap: wrap; margin-left: 0; } .dd-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dd-action-object, .dd-spec-object { display: block; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); overflow-wrap: anywhere; line-height: var(--ctms-lh-aux); } }
 </style>

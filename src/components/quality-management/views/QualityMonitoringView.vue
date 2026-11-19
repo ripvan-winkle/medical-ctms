@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 /**
  * 监查记录
@@ -165,7 +167,8 @@ function exportRows() {
 
 <template>
   <div class="monitoring-root">
-  <div v-show="!planVisible && !workbenchVisible" class="management-table-wrap">
+  <PageFrame v-show="!planVisible && !workbenchVisible" class="management-table-wrap">
+    <PageHeader title="监查记录" />
     <div class="project-table-toolbar quality-toolbar">
       <div class="project-table-toolbar-left">
         <strong>监查记录</strong>
@@ -260,7 +263,7 @@ function exportRows() {
     </PaginationScrollRegion>
 
 
-  </div>
+  </PageFrame>
   <MonitoringWorkbenchDrawer v-if="workbenchVisible" :key="`${workspaceProjectNo}:${route.query.record}`" :model-value="true" :available="!!workbenchTask" :editable="canEdit" :task="workbenchTask" @update:model-value="closePlan" />
   <MonitoringPlanDialog v-if="planVisible" :key="`${workspaceProjectNo}:${recordKey}`" ref="planForm" :model-value="true" :available="editorAvailable" :task="editingTask" :default-owner="OPERATOR" @update:model-value="closePlan" @save="savePlan" />
   </div>
@@ -271,12 +274,12 @@ function exportRows() {
 @media (max-width: 767px) { .qc-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 .qc-kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 10px 12px 0; }
 .qc-kpi-card { padding: 10px 12px; border: 1px solid #e6e6e7; background: #f7f7f8; }
-.qc-kpi-card span { display: block; color: #898c95; font-size: 11px; }
+.qc-kpi-card span { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .qc-kpi-card b { display: inline-block; margin-top: 4px; color: #24242d; font-size: 19px; font-weight: 500; }
-.qc-kpi-card em { display: block; margin-top: 2px; font-style: normal; color: #898c95; font-size: 11px; }
-.qm-actual { font-style: normal; color: #898c95; font-size: 11px; }
+.qc-kpi-card em { display: block; margin-top: 2px; font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.qm-actual { font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .qm-na { color: #b3b8bf; }
-.qm-diff { font-style: normal; color: #a01838; font-size: 11px; }
+.qm-diff { font-style: normal; color: #a01838; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 @media (max-width: 1280px) { .qc-kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .qc-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

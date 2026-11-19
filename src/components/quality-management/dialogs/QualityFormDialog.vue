@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import { qualityFrequencyOptions, qualityLevelOptions, qualityStageOptions, qcTaskTypeOptions, qcOwnerOptions, qcScopeOptions } from '../../../data/qualityManagement.js'
@@ -96,8 +98,8 @@ async function submit() {
 </script>
 
 <template>
-  <section class="quality-task-editor">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控任务</el-button><h1>{{ record ? '修改质控任务' : '新建质控任务' }}</h1></header>
+  <PageFrame kind="workspace" class="quality-task-editor">
+    <PageHeader :title="record ? '修改质控任务' : '新建质控任务'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控任务</el-button></template></PageHeader>
     <el-form v-if="available" ref="formRef" :model="form" :rules="rules" label-width="96px" class="management-form">
       <div class="form-grid-2">
         <el-form-item class="span-2" label="来源计划">
@@ -126,13 +128,12 @@ async function submit() {
     </el-form>
     <div class="quality-task-actions"><el-button @click="emit('update:modelValue', false)">返回</el-button><el-button v-if="available" type="primary" @click="submit">保存</el-button></div>
     <el-empty v-if="!available" description="项目、角色或任务已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。" />
-  </section>
+  </PageFrame>
 </template>
 
 
 <style scoped>
-.quality-task-editor { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.quality-task-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.quality-task-editor { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .quality-task-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .quality-task-editor { padding: 12px; } .quality-task-editor :deep(.form-grid-2) { grid-template-columns: 1fr; } .quality-task-editor :deep(.form-grid-2 .span-2) { grid-column: auto; } }
+@media (max-width: 767px) { .quality-task-editor :deep(.form-grid-2) { grid-template-columns: 1fr; } .quality-task-editor :deep(.form-grid-2 .span-2) { grid-column: auto; } }
 </style>

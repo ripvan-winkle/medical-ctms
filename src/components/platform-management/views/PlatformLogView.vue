@@ -1,6 +1,7 @@
 <template>
   <div class="plv">
-    <div v-show="!detailOpen" class="plv-list">
+    <PageFrame v-show="!detailOpen" class="plv-list">
+    <PageHeader title="日志管理" />
     <!-- 指标 -->
     <div class="plv-kpis">
       <div class="plv-kpi">
@@ -31,30 +32,30 @@
     </div>
 
     <!-- 与审计留痕的区别（这页的定位） -->
-    <div class="plv-note">
-      <el-icon><InfoFilled /></el-icon>
+    <el-alert type="info" :closable="false" show-icon>
       <div>
         <b>本页展示系统级技术日志模拟数据</b>：示例包含接口、耗时、结果和错误信息，不代表实际请求记录。
         面向系统管理员 / 安全审计员，用于排障与安全事件追踪。
         <br />
         业务数据变更（改前改后、审批依据、业务对象）请看各模块的「<b>审计留痕</b>」—— 那边是<b>业务事件级</b>记录，面向质控与稽查。
       </div>
-    </div>
+    </el-alert>
 
     <!-- 筛选 -->
-    <div class="plv-filters">
-      <el-input v-model="filter.keyword" clearable placeholder="操作人 / 操作 / 接口路径" :prefix-icon="Search" style="width: 230px" />
-      <el-select v-model="filter.module" clearable placeholder="模块" style="width: 140px">
+    <div class="plv-filters ctms-filter-strip">
+      <el-input v-model="filterDraft.keyword" clearable placeholder="操作人 / 操作 / 接口路径" :prefix-icon="Search" style="width: 230px" />
+      <el-select v-model="filterDraft.module" clearable placeholder="模块" style="width: 140px">
         <el-option v-for="m in LOG_MODULES" :key="m" :label="m" :value="m" />
       </el-select>
-      <el-select v-model="filter.method" clearable placeholder="请求方法" style="width: 120px">
+      <el-select v-model="filterDraft.method" clearable placeholder="请求方法" style="width: 120px">
         <el-option v-for="m in METHODS" :key="m" :label="m" :value="m" />
       </el-select>
-      <el-select v-model="filter.status" clearable placeholder="结果" style="width: 110px">
+      <el-select v-model="filterDraft.status" clearable placeholder="结果" style="width: 110px">
         <el-option label="成功" value="成功" />
         <el-option label="失败" value="失败" />
       </el-select>
-      <el-date-picker v-model="filter.range" type="daterange" value-format="YYYY-MM-DD" start-placeholder="开始日期" end-placeholder="结束日期" style="width: 250px" />
+      <el-date-picker v-model="filterDraft.range" type="daterange" value-format="YYYY-MM-DD" start-placeholder="开始日期" end-placeholder="结束日期" style="width: 250px" />
+      <el-button type="primary" @click="applyFilters">确定</el-button>
       <el-button :icon="Refresh" @click="resetFilter">重置</el-button>
       <div class="plv-spacer"></div>
       <el-button type="primary" :icon="Download" @click="doExport">导出日志</el-button>
@@ -96,9 +97,11 @@
       </el-table>
     </TableScrollRegion>
 
-    </div>
-    <section v-if="detailOpen" class="plv-detail">
-      <header><el-button link type="primary" @click="closeDetail">← 返回日志列表</el-button><h1>操作日志详情</h1></header>
+    </PageFrame>
+    <PageFrame v-if="detailOpen" kind="workspace" class="plv-detail">
+      <PageHeader title="操作日志详情">
+        <template #actions><el-button link type="primary" @click="closeDetail">返回日志列表</el-button></template>
+      </PageHeader>
       <el-alert title="以下为模拟技术日志，不代表实际接口请求记录。" type="info" :closable="false" show-icon />
       <template v-if="detail">
         <el-descriptions :column="1" border size="small">
@@ -129,11 +132,13 @@
         </div>
       </template>
       <el-empty v-if="!detail" description="日志不存在或编号不唯一" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
  * 系统平台 · 日志管理（系统级技术日志）
@@ -146,7 +151,7 @@ import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, toRefs } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Search, Download, Refresh, InfoFilled } from '@element-plus/icons-vue'
+import { Search, Download, Refresh } from '@element-plus/icons-vue'
 import { currentAccount, logRows, LOG_MODULES } from '../../../data/platformManagement.js'
 import { useRoleManagement } from '../../../composables/useRoleManagement.js'
 import { useRoleListState } from '../../../composables/useRoleListState.js'
@@ -155,11 +160,14 @@ import { downloadCsv } from '../../../utils/csvExport.js'
 const METHODS = ['GET', 'POST', 'PUT', 'DELETE']
 
 const filter = reactive({ keyword: '', module: '', method: '', status: '', range: null })
+const filterDraft = reactive({ ...filter })
+function applyFilters() { Object.assign(filter, filterDraft) }
 const { role } = useRoleManagement()
 useRoleListState(role, JSON.stringify([currentAccount, 'platform-log']), toRefs(filter))
 
 function resetFilter() {
-  Object.assign(filter, { keyword: '', module: '', method: '', status: '', range: null })
+  Object.assign(filterDraft, { keyword: '', module: '', method: '', status: '', range: null })
+  applyFilters()
 }
 
 const rows = computed(() => {
@@ -222,44 +230,24 @@ function doExport() {
 </script>
 
 <style scoped>
-.plv { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; padding: 2px; }
-.plv-list { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
-.plv-detail { min-width: 0; overflow: auto; padding: 16px; background: #fff; }
-.plv-detail header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
-.plv-detail h1 { margin: 0; font-size: var(--ctms-fs-page-title); }
-.plv-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.plv-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 14px; }
-.plv-kpi span { font-size: 11.5px; color: #898c95; }
-.plv-kpi b { display: block; margin-top: 4px; font-size: 21px; color: #24242d; font-weight: 600; }
-.plv-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
-.plv-kpi small { display: block; margin-top: 2px; font-size: 11px; color: #b4b7be; }
-.plv-kpi.danger b { color: #c45656; }
-.plv-kpi-text { font-size: 16px !important; line-height: 1.9; }
-
-.plv-note {
-  display: flex; gap: 9px; padding: 10px 13px; border-radius: 6px;
-  background: #eef4fe; border: 1px solid #d6e2f8; color: #2f5d9e;
-  font-size: 12.5px; line-height: 1.8;
+.plv { display: flex; flex: 1; min-height: 0; min-width: 0; height: 100%; overflow: auto; }
+.plv-list, .plv-detail { min-height: 0; overflow: auto; }
+.plv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 143px), 1fr)); gap: var(--space-2); }
+.plv-kpi { min-width: 0; padding: var(--space-3); border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); overflow-wrap: anywhere; }
+.plv-kpi b { display: block; margin-block: var(--space-1); font-size: var(--ctms-fs-page-title); font-weight: 600; line-height: 32px; color: var(--ctms-text-1); }
+.plv-kpi b.plv-kpi-text { font-size: var(--ctms-fs-section-title); line-height: 24px; }
+.plv-kpi span, .plv-kpi small, .plv-kpi b em, .plv-sub, .plv-detail-tip {
+  color: var(--ctms-text-2);
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
 }
-.plv-note .el-icon { margin-top: 3px; flex: none; }
-
-.plv-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plv-kpi b em { font-style: normal; font-weight: 400; margin-inline-start: var(--space-1); }
+.plv-kpi small { display: block; }
+.plv-kpi.danger b { color: var(--ctms-danger); }
 .plv-spacer { flex: 1; }
-
-.plv-table { flex: 1; min-height: 0; }
-.plv-user { font-size: 12.5px; color: #24242d; }
-.plv-sub { font-size: 11px; color: #898c95; }
-.plv-path { font-size: 11.5px; color: #3c4450; background: #f5f6f8; padding: 1px 5px; border-radius: 3px; }
-.plv-slow { color: #d69e00; }
-
-.plv-block-title { margin: 14px 0 6px; font-size: 12.5px; font-weight: 600; color: #3c4450; }
-.plv-code {
-  margin: 0; padding: 10px 12px; border-radius: 6px; background: #f7f8fa;
-  border: 1px solid #eceef2; font-size: 12px; line-height: 1.7; color: #3c4450;
-  white-space: pre-wrap; word-break: break-all;
-}
-.plv-detail-tip { margin-top: 16px; font-size: 12px; color: #898c95; line-height: 1.7; }
-
-@media (max-width: 1280px) { .plv-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .plv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plv-table { flex: 1 0 180px; min-height: 0; }
+.plv-slow { color: var(--ctms-warning); }
+.plv-block-title { font-size: var(--ctms-fs-section-title); line-height: 24px; font-weight: 600; }
+.plv-code { margin: 0; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--ctms-border); background: var(--ctms-fill); white-space: pre-wrap; overflow-wrap: anywhere; }
+.plv-path, .plv-code { font-family: var(--font-mono); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

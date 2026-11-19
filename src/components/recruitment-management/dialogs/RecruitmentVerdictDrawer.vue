@@ -40,7 +40,7 @@ function act(action) { if (props.editable) emit(action === '通过' ? 'accept' :
 </script>
 
 <template>
-  <section class="subject-detail-page recruitment-verdict-page">
+  <section class="recruitment-verdict-page">
     <template v-if="patient && result">
       <div class="vd-head">
         <div>
@@ -111,45 +111,45 @@ function act(action) { if (props.editable) emit(action === '通过' ? 'accept' :
 
 <style scoped>
 .vd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
-.vd-head strong { font-size: 15px; color: #24242d; }
-.vd-head strong em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 6px; }
-.vd-head span { display: block; font-size: 12px; color: #898c95; margin-top: 4px; }
+.vd-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.vd-head strong em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 6px; }
+.vd-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 4px; }
 
 .vd-conclusion { display: flex; align-items: center; gap: 12px; margin: 14px 0; padding: 13px 15px; border-radius: 8px; border: 1px solid #e6e6e7; background: #f7f7f8; }
 .vd-conclusion.is-pass { background: #e6f1e4; border-color: #cfe4ca; }
 .vd-conclusion.is-pending { background: #fbf4e2; border-color: #f0e3bd; }
 .vd-conclusion.is-disq { background: #f4e4e8; border-color: #e8ccd4; }
 .vd-conclusion-icon { font-size: 25px; }
-.vd-conclusion.is-pass .vd-conclusion-icon { color: #2a8018; }
+.vd-conclusion.is-pass .vd-conclusion-icon { color: var(--el-color-success); }
 .vd-conclusion.is-pending .vd-conclusion-icon { color: #d69e00; }
 .vd-conclusion.is-disq .vd-conclusion-icon { color: #a01838; }
 .vd-conclusion-main { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .vd-conclusion-main strong { font-size: 14px; color: #24242d; }
-.vd-conclusion-main span { font-size: 12px; color: #898c95; line-height: 1.5; }
+.vd-conclusion-main span { font-size: 12px; color: var(--ctms-text-2); line-height: 1.5; }
 .vd-fails { color: #a01838 !important; }
 .vd-score { text-align: right; }
-.vd-score span { display: block; font-size: 11px; color: #898c95; }
+.vd-score span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vd-score b { font-size: 23px; color: #24242d; }
 
 .vd-block-title { display: flex; align-items: center; gap: 6px; margin: 16px 0 10px; font-size: 13px; font-weight: 600; color: #24242d; }
 .vd-block-title .el-icon { color: #7c5cf0; }
-.vd-block-title em { margin-left: auto; font-style: normal; font-size: 11px; color: #898c95; font-weight: 400; }
+.vd-block-title em { margin-left: auto; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); font-weight: 400; }
 
 .vd-rows { display: flex; flex-direction: column; gap: 8px; }
 .vd-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e6e6e7; border-radius: 6px; }
 .vd-side { flex-shrink: 0; margin-top: 1px; }
 .vd-row-body { flex: 1; min-width: 0; }
-.vd-row-text { font-size: 12.5px; color: #24242d; line-height: 1.5; }
-.vd-row-ev { margin-top: 5px; padding: 5px 8px; border-left: 2px solid #cacdd3; background: #f7f7f8; border-radius: 0 4px 4px 0; font-size: 11px; color: #898c95; }
+.vd-row-text { font-size: var(--ctms-fs-body); color: #24242d; line-height: var(--ctms-lh-body); }
+.vd-row-ev { margin-top: 5px; padding: 5px 8px; border-left: 2px solid #cacdd3; background: #f7f7f8; border-radius: 0 4px 4px 0; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 .vd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .vd-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 20px; font-size: 12px; background: #f0f6ff; color: #0066f2; }
 .vd-chip.low { background: #fdf2df; color: #a5680a; }
-.vd-chip em { font-style: normal; font-size: 10px; opacity: 0.8; }
+.vd-chip em { font-style: normal; font-size: var(--ctms-fs-aux); opacity: 0.8; }
 
 .vd-note { margin-top: 16px; }
 .vd-note span { font-size: 12px; line-height: 1.6; }
 .vd-footer { width: 100%; display: flex; align-items: center; justify-content: space-between; }
-.vd-footer > span { font-size: 11px; color: #898c95; }
+.vd-footer > span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vd-footer > div { display: flex; gap: 8px; }
 </style>

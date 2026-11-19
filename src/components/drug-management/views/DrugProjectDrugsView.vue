@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -204,26 +206,18 @@ async function onRemove(row) {
 
 <template>
   <div class="project-drug-root">
-  <div v-show="!editorOpen" class="startup-page">
-    <el-alert v-if="!allowed" title="当前项目无法唯一确认或无权访问试验用药。" type="warning" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb">
-          <span>药品管理</span><span class="sep">/</span><span class="current">试验用药</span>
-        </span>
-        <h2>试验用药品目录</h2>
-        <p class="page-desc">
-          定义「本次临床试验用到药品字典里的哪些药」——记录其在研究中的角色/用途、是否设盲、使用哪些规格与方案用法。
-          平台【药品字典】描述药物本身，本目录描述「本项目如何用药」。
-        </p>
-      </div>
-      <div class="page-actions">
+  <PageFrame v-show="!editorOpen" class="startup-page">
+    <PageHeader title="试验用药品目录">
+      <template #description>定义「本次临床试验用到药品字典里的哪些药」——记录其在研究中的角色/用途、是否设盲、使用哪些规格与方案用法。
+          平台【药品字典】描述药物本身，本目录描述「本项目如何用药」。</template>
+      <template #actions>
         <span class="proj-chip" v-if="currentProject">
           {{ currentProject.projectName || currentProject.name }}（{{ projectNo }}）
         </span>
         <el-button type="primary" :icon="Plus" @click="openCreate">新增试验用药品</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
+    <el-alert v-if="!allowed" title="当前项目无法唯一确认或无权访问试验用药。" type="warning" :closable="false" show-icon />
 
     <div class="st-kpis">
       <div v-for="k in kpis" :key="k.label" class="st-kpi">
@@ -285,9 +279,9 @@ async function onRemove(row) {
       </TableScrollRegion>
     </div>
 
-    </div>
-    <section v-if="editorOpen" class="project-drug-editor">
-      <header><el-button link type="primary" @click="closeEditor">← 返回试验用药</el-button><h1>{{ recordKey !== 'new' ? `编辑试验用药品 · ${selectedBase?.genericName || ''}` : '新增试验用药品' }}</h1></header>
+    </PageFrame>
+    <PageFrame kind="workspace" v-if="editorOpen" class="project-drug-editor">
+      <PageHeader :title="recordKey !== 'new' ? `编辑试验用药品 · ${selectedBase?.genericName || ''}` : '新增试验用药品'"><template #actions><el-button link type="primary" @click="closeEditor">← 返回试验用药</el-button></template></PageHeader>
       <template v-if="editorCurrent">
       <div class="pd-form">
         <div class="pd-row">
@@ -337,45 +331,37 @@ async function onRemove(row) {
       </div>
       </template>
       <el-empty v-else :description="loadedEditor ? '项目、角色或药品记录已变化，草稿已保留；恢复原上下文后可继续。' : '药品不存在、编号不唯一、所属项目不匹配或无权访问'" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .project-drug-root { height: 100%; min-height: 0; }
-.project-drug-editor { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.project-drug-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.project-drug-editor { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .project-drug-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .project-drug-editor { padding: 12px; } .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; max-width: 760px; }
-.page-actions { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 767px) { .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.startup-page { display: flex; flex-direction: column; gap: 16px; min-height: 100%; }
 .proj-chip { font-size: 12px; color: #0066f2; background: #e8f1fe; padding: 4px 10px; border-radius: 14px; white-space: nowrap; }
 
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
-.count-tip { font-size: 12px; color: #898C95; }
+.count-tip { font-size: 12px; color: var(--ctms-text-2); }
 
 .st-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .st-kpi { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.st-kpi span { font-size: 12px; color: #898C95; }
+.st-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .st-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.st-kpi b em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 3px; font-weight: 400; }
+.st-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .pk-spec { color: #0066f2; font-weight: 600; }
-.sub-text { font-size: 12px; color: #898C95; margin-top: 2px; }
+.sub-text { font-size: 12px; color: var(--ctms-text-2); margin-top: 2px; }
 .spec-tag { margin: 0 4px 4px 0; }
 
 .pd-form { display: flex; flex-direction: column; gap: 16px; }
 .pd-row { display: flex; flex-direction: column; gap: 6px; }
 .pd-label { font-size: 13px; color: #51565d; font-weight: 500; }
-.pd-base { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 14px; background: #f7f8fa; border-radius: 6px; font-size: 12.5px; color: #6b7280; }
+.pd-base { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 14px; background: #f7f8fa; border-radius: 6px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #6b7280; }
 
 @media (max-width: 1280px) { .st-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

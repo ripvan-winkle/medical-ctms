@@ -23,7 +23,7 @@ try {
   const valid = await render('doc-1')
   assert.match(valid, /document-version-page/)
   assert.match(valid, /研究资料/)
-  assert.match(valid, /id="documents"[^>]*style="display:none/)
+  assert.match(valid, /<section(?=[^>]*\bid="documents")(?=[^>]*\bstyle="display:none)/)
   for (const html of [await render('missing'), await render('doc-1', 'P-2'), await render('doc-1', 'P-1', [row, { ...row }]), await render('doc-1', 'P-1', [row], false)]) assert.match(html, /项目或资料不存在、编号不唯一或当前角色无权访问/)
   const details = await render('doc-1', 'P-1', [row], true, 'project-document')
   assert.match(details, /资料详情 · 研究资料/)
@@ -31,7 +31,7 @@ try {
   const readonlyDetails = await render('doc-1', 'P-1', [row], true, 'project-document', false)
   assert.match(readonlyDetails, /版本历史/)
   assert.doesNotMatch(readonlyDetails, />\s*(登记文件|批量上传|同步至 TMF)\s*<\/button>/)
-  assert.match(details, /id="documents"[^>]*style="display:none/)
+  assert.match(details, /<section(?=[^>]*\bid="documents")(?=[^>]*\bstyle="display:none)/)
   for (const html of [await render('missing', 'P-1', [row], true, 'project-document'), await render('doc-1', 'P-2', [row], true, 'project-document'), await render('doc-1', 'P-1', [row, { ...row }], true, 'project-document'), await render('doc-1', 'P-1', [row], false, 'project-document')]) assert.match(html, /项目或资料不存在、编号不唯一或当前角色无权访问/)
   console.log('Project document history resolves within one project and retains its list')
 } finally { await server.close() }

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import AuditTrailView from '../../common/AuditTrailView.vue'
 import { documentAuditStore } from '../../../data/documentAudit.js'
 
@@ -21,11 +23,14 @@ const NOTE = `
 </script>
 
 <template>
-  <AuditTrailView
-    title="文档审计留痕"
+  <PageFrame class="audit-workspace">
+    <PageHeader title="文档审计留痕" />
+    <AuditTrailView class="audit-workspace-body"
+    title="审计记录"
     :store="documentAuditStore"
     :metrics="METRICS"
     :note="NOTE"
     export-name="文档审计留痕"
-  />
+    />
+  </PageFrame>
 </template>

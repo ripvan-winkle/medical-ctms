@@ -665,11 +665,11 @@ const typeLabel = (t) => ({
 .wf-palette-item.is-disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
 .wf-palette-icon { color: var(--el-color-primary); font-size: 15px; }
 .wf-palette-label { font-size: 12px; line-height: 1.3; }
-.wf-palette-desc { font-size: 11px; color: var(--el-text-color-secondary); line-height: 1.3; }
+.wf-palette-desc { font-size: var(--ctms-fs-aux); color: var(--el-text-color-secondary); line-height: var(--ctms-lh-aux); }
 .wf-palette-tip {
   margin-top: 10px; padding-top: 8px;
   border-top: 1px dashed var(--el-border-color-lighter);
-  font-size: 11px; color: var(--el-text-color-secondary); line-height: 1.6;
+  font-size: var(--ctms-fs-aux); color: var(--el-text-color-secondary); line-height: var(--ctms-lh-aux);
 }
 
 /* 中：画布（横向泳道图 ✓ 仿钉钉/飞书审批流） */
@@ -755,7 +755,7 @@ const typeLabel = (t) => ({
 }
 .wf-node-tags { display: flex; align-items: center; gap: 4px; }
 .wf-type-tag {
-  font-size: 11px; line-height: 1.5;
+  font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
   padding: 0 4px; border-radius: 3px;
   color: var(--el-text-color-secondary);
   background: var(--el-fill-color);
@@ -763,7 +763,7 @@ const typeLabel = (t) => ({
 .wf-type-tag.is-meetingTask { color: var(--el-color-success-dark-2); }
 .wf-type-tag.is-serviceTask { color: var(--el-color-warning-dark-2); }
 .wf-type-tag.is-sign { color: var(--el-color-warning-dark-2); }
-.wf-node-warn { font-size: 11px; color: var(--el-color-danger); }
+.wf-node-warn { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--el-color-danger); }
 
 /* 连接线 + 「+」 */
 .wf-conn {
@@ -825,27 +825,28 @@ const typeLabel = (t) => ({
 }
 .wf-props-title { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
 .wf-props-type { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.wf-props-idx { font-size: 11px; color: var(--el-text-color-secondary); }
+.wf-props-idx { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--el-text-color-secondary); }
 .wf-field { margin-bottom: 10px; }
 .wf-field > label {
   display: block; margin-bottom: 4px;
   font-size: 12px; color: var(--el-text-color-regular);
 }
-.wf-field-hint { color: var(--el-text-color-placeholder); font-size: 11px; margin-left: 4px; }
-.wf-field-error { margin-top: 3px; font-size: 11px; color: var(--el-color-danger); }
+.wf-field-hint { color: var(--el-text-color-placeholder); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); margin-left: 4px; }
+.wf-field-error { margin-top: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--el-color-danger); }
 .wf-adv-toggle {
   display: flex; align-items: center; gap: 6px; width: 100%; text-align: left;
   margin: 12px 0 0; padding: 7px 0;
   border: 0; border-top: 1px dashed var(--el-border-color-lighter); background: transparent;
-  font-size: 12.5px; color: var(--el-text-color-secondary);
+  font-size: var(--ctms-fs-body);
+  line-height: var(--ctms-lh-body); color: var(--el-text-color-secondary);
   cursor: pointer; user-select: none;
 }
 .wf-adv-toggle:hover { color: var(--el-color-primary); }
 .wf-adv-toggle:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }
 .wf-adv-arrow { font-size: 12px; }
-.wf-adv-hint { font-size: 11.5px; color: var(--el-text-color-placeholder); }
+.wf-adv-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--el-text-color-placeholder); }
 .wf-adv-body { padding-top: 8px; }
-.wf-field-tip { margin-top: 3px; font-size: 11px; color: var(--el-text-color-placeholder); line-height: 1.5; }
+.wf-field-tip { margin-top: 3px; font-size: var(--ctms-fs-aux); color: var(--el-text-color-placeholder); line-height: var(--ctms-lh-aux); }
 .wf-field-row { display: flex; align-items: center; gap: 10px; }
 .wf-field-row > label { margin-bottom: 0; }
 .wf-radio { margin-left: auto; }
@@ -859,7 +860,7 @@ const typeLabel = (t) => ({
   border: 1px solid var(--el-color-warning-light-5);
 }
 .wf-issues-title { font-size: 12px; font-weight: 500; color: var(--el-color-warning-dark-2); margin-bottom: 4px; }
-.wf-issues-item { font-size: 11px; color: var(--el-color-warning-dark-2); line-height: 1.7; }
+.wf-issues-item { font-size: var(--ctms-fs-aux); color: var(--el-color-warning-dark-2); line-height: var(--ctms-lh-aux); }
 @media (max-width: 1650px) {
   .wf-designer { grid-template-columns: minmax(0, 1fr); }
   .wf-palette { display: flex; flex-wrap: wrap; gap: 6px; }

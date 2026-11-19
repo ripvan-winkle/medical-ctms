@@ -1,0 +1,86 @@
+{
+  "asset": "app-kH_j_kzQ.js",
+  "role": "系统管理员",
+  "scope": "Ego Lite 中按实际业务入口打开本地演示详情和浮层。项目 001 病历预览沿用 CRA 模拟授权和脱敏。电子签名、复制和导出未确认。",
+  "entries": [
+    {
+      "id": "hospital-project.overlay.d2a82b4bc809",
+      "hash": "#/project?view=workflow",
+      "actions": ["BPMN XML", "关闭"],
+      "title": "BPMN 2.0 XML · CTMS_ProjectApproval v3",
+      "measurements": [{"viewport":1440,"root":1440,"overlay":720,"xmlClient":675,"xmlScroll":996},{"viewport":390,"root":390,"overlay":390,"xmlClient":345,"xmlScroll":996}]
+    },
+    {
+      "id": "hospital-project.overlay.10ee1f3c84fc",
+      "hash": "#/project?view=workflow",
+      "actions": ["流程图", "关闭"],
+      "title": "流程图 · CTMS_ProjectApproval v3",
+      "diagramRendered": true,
+      "measurements": [{"viewport":1440,"root":1440,"overlay":720},{"viewport":390,"root":390,"overlay":390}]
+    },
+    {
+      "id": "workspace-subject.overlay.45267070c503",
+      "hash": "#/workspace/1/subject?view=subjects&detail=subject-edit&record=S001-018",
+      "actions": ["修改试验参与者 S001-018", "保存", "关闭签名"],
+      "title": "电子签名",
+      "measurements": [{"viewport":390,"root":390,"overlay":366}]
+    },
+    {
+      "id": "workspace-document.overlay.1c95e2bdbaf0",
+      "hash": "#/workspace/1/document?view=files",
+      "actions": ["打开文件夹 01 试验方案与研究资料", "预览文件 临床试验方案_KX301_V3.2.pdf", "关闭"],
+      "title": "临床试验方案_KX301_V3.2.pdf",
+      "measurements": [{"viewport":390,"root":390,"overlay":366}]
+    },
+    {
+      "id": "workspace-remote.overlay.014e0f0c6b12",
+      "hash": "#/workspace/1/remote?view=medical",
+      "actions": ["阅览 S001-018 的入院记录", "关闭"],
+      "title": "试验参与者病历安全阅览",
+      "measurements": [{"viewport":390,"root":390,"overlay":366}]
+    },
+    {
+      "id": "shell.overlay.99d2afc825a8",
+      "hash": "#/workspace/1/remote?view=medical",
+      "actions": ["提醒信息", "关闭"],
+      "title": "提醒信息",
+      "measurements": [{"viewport":390,"root":390,"overlay":390}]
+    },
+    {
+      "id": "hospital-project.overlay.a06b680bc8ef",
+      "hash": "#/project?view=application&detail=application-form&mode=new",
+      "actions": ["新建立项申请", "编辑临时项目名称", "返回", "继续编辑", "返回", "离开"],
+      "title": "确认离开",
+      "condition": "未保存的临时立项申请。继续编辑可保留输入，离开后返回立项申请列表。",
+      "measurements": [{"viewport":390,"root":390,"overlay":358}]
+    },
+    {
+      "id": "hospital-project.overlay.de0b17b91220",
+      "hash": "#/project?view=workflow",
+      "actions": ["审批设置", "关闭"],
+      "title": "发布审批设置",
+      "measurements": [{"viewport":390,"root":390,"overlay":366}]
+    },
+    {
+      "id": "hospital-project.detail.approval-task",
+      "hash": "#/project?view=approval&detail=approval-task&record=9001",
+      "actions": ["项目概览", "待办与审批", "ABX-102联合标准治疗随机对照研究"],
+      "title": "在线立项审批",
+      "measurements": [{"viewport":390,"root":390}]
+    },
+    {
+      "id": "hospital-project.overlay.ec5a38dc35ad",
+      "hash": "#/project?view=checklist",
+      "actions": ["从其他类型复制", "关闭"],
+      "title": "从其他类型复制清单",
+      "measurements": [{"viewport":390,"root":390,"overlay":366}]
+    },
+    {
+      "id": "hospital-project.overlay.4313e0544d37",
+      "hash": "#/project?view=report",
+      "actions": ["导出统计表", "关闭"],
+      "title": "导出立项统计表",
+      "measurements": [{"viewport":390,"root":390,"overlay":366}]
+    }
+  ]
+}

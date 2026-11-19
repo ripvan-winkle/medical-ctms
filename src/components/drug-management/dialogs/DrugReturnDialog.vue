@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { drugInventoryRows } from '../../../data/drugManagement.js'
@@ -58,7 +60,7 @@ function save(){
   }
 }
 </script>
-<template><section class="drug-operation-page"><header><el-button link type="primary" @click="close()">← 返回列表</el-button><h1>药品退回 / 销毁</h1></header><el-alert v-if="!allowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false"/><div v-show="allowed"><div class="drug-pick">
+<template><PageFrame kind="workspace" class="drug-operation-page"><PageHeader title="药品退回 / 销毁"><template #actions><el-button link type="primary" @click="close()">← 返回列表</el-button></template></PageHeader><el-alert v-if="!allowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false"/><div v-show="allowed"><div class="drug-pick">
   <span class="drug-pick-label">操作药品</span>
   <el-select v-model="pickedKey" filterable size="small" style="width:100%" placeholder="选择要操作的药品批次">
     <el-option v-for="o in drugOptions" :key="o.value" :label="o.label" :value="o.value" />
@@ -106,18 +108,18 @@ function save(){
       <el-option v-for="r in g.items" :key="r.value" :label="r.value" :value="r.value" />
     </el-option-group>
   </el-select>
-  <div v-if="reasonHint" class="reason-hint" style="margin-top:6px;font-size:12px;color:#898c95;line-height:1.6">
+  <div v-if="reasonHint" class="reason-hint" style="margin-top:6px;font-size:12px;color:var(--ctms-text-2);line-height:1.6">
     <el-tag size="small" :type="reasonIsAuto ? 'success' : 'warning'" effect="plain">{{ reasonIsAuto ? '系统可判定' : '需人工判断' }}</el-tag>
     {{ reasonHint }}
   </div>
-</el-form-item></el-form></div><footer class="drug-operation-actions"><el-button @click="close()">取消</el-button><el-button type="primary" :disabled="!allowed" @click="save">确认处理</el-button></footer></section></template>
+</el-form-item></el-form></div><footer class="drug-operation-actions"><el-button @click="close()">取消</el-button><el-button type="primary" :disabled="!allowed" @click="save">确认处理</el-button></footer></PageFrame></template>
 <style scoped>
 .issue-code-tip { margin: 4px 0 10px; }
 .operation-context { margin: 8px 0; color: var(--ctms-text-2); font-size: 12px; line-height: 1.5; }
 .code-auto { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .code-auto-tags { flex: 1; min-width: 200px; display: flex; flex-wrap: wrap; gap: 4px; }
 .code-tag { margin: 0; }
-.code-hint { font-size: 11.5px; color: #898c95; margin-top: 4px; }
+.code-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 4px; }
 .code-hint b { color: #0066f2; }
 .df-dash { color: var(--ctms-text-4); font-size: 12px; }
 </style>

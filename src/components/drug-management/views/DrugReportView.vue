@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -127,10 +130,13 @@ function onSave(payload) {
   closeUpload()
   ElMessage.success('报告已上传')
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, typeFilter })
 </script>
 
 <template>
-  <div class="drug-rep-view">
+  <PageFrame class="drug-rep-view">
+    <PageHeader title="药品报告" />
     <div v-show="!uploadVisible" class="dr-list">
     <div class="dr-kpis">
       <div class="dr-kpi"><span>报告总数</span><b>{{ kpis.total }}<em>份</em></b></div>
@@ -140,14 +146,15 @@ function onSave(payload) {
     </div>
 
     <div class="dr-card">
-      <div class="dr-toolbar">
+      <div class="dr-toolbar ctms-filter-strip">
         <strong>质检与温度报告</strong>
         <span class="dr-desc">含药检报告（COA）、运输温度报告、偏差说明</span>
         <div class="dr-spacer"></div>
-        <el-input v-model="keyword" clearable placeholder="文件名 / 批号 / 药品" :prefix-icon="Search" style="width: 200px" />
-        <el-select v-model="typeFilter" clearable placeholder="报告类型" style="width: 150px">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="文件名 / 批号 / 药品" :prefix-icon="Search" style="width: 200px" />
+        <el-select v-model="tableFilterDraft.typeFilter" clearable placeholder="报告类型" style="width: 150px">
           <el-option v-for="t in types" :key="t" :label="t" :value="t" />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-select v-model="selectedBatchId" placeholder="选择批次" style="width: 210px">
           <el-option v-for="b in scopedRows" :key="b.id" :label="`${b.drug} ${b.spec} / ${b.batch}`" :value="b.id" />
         </el-select>
@@ -193,25 +200,25 @@ function onSave(payload) {
       :file-name="previewRow?.fileName || ''"
       :meta="previewRow ? { 报告类型: previewRow.type, 上传人: previewRow.uploadedBy, 上传时间: previewRow.uploadedAt, 说明: previewRow.remark } : {}"
     />
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.drug-rep-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.drug-rep-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .dr-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 @media (max-width: 767px) { .dr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 .dr-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .dr-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
 .dr-kpi.ok b { color: var(--ctms-success); }
 .dr-kpi.warn b { color: var(--ctms-warning); }
-.dr-kpi span { font-size: 11.5px; color: #898c95; }
+.dr-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .dr-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.dr-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.dr-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .dr-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .dr-toolbar { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; flex-wrap: wrap; }
 .dr-toolbar strong { font-size: 13px; color: #24242d; }
-.dr-desc { font-size: 11.5px; color: #898c95; }
+.dr-desc { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .dr-spacer { flex: 1; }
-.dr-note { padding: 10px 13px; background: #f7f7f8; font-size: 11.5px; color: #50505b; line-height: 1.6; }
+.dr-note { padding: 10px 13px; background: #f7f7f8; font-size: var(--ctms-fs-aux); color: #50505b; line-height: var(--ctms-lh-aux); }
 </style>

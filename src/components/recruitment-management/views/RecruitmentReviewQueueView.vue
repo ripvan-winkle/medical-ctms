@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -179,7 +181,8 @@ function actByPatient(patient, action) {
 
 <template>
   <div class="rq-view">
-    <div v-show="!detailOpen" class="rq-list-content">
+    <PageFrame v-show="!detailOpen" class="rq-list-content">
+    <PageHeader title="待我审核" />
     <div class="rq-note">
       <el-icon><MagicStick /></el-icon>
       <div>
@@ -251,9 +254,11 @@ function actByPatient(patient, action) {
       </TableScrollRegion>
     </div>
 
-    </div>
-    <section v-if="detailOpen" class="rq-detail">
-      <el-button link type="primary" @click="closeDetail">← 返回审核队列</el-button>
+    </PageFrame>
+    <PageFrame kind="workspace" v-if="detailOpen" class="rq-detail">
+      <PageHeader title="候选判定详情">
+        <template #actions><el-button link type="primary" @click="closeDetail">返回审核队列</el-button></template>
+      </PageHeader>
       <RecruitmentVerdictDrawer
         v-if="detailRow?.patient && detailRow.group"
         :patient="detailRow.patient"
@@ -265,7 +270,7 @@ function actByPatient(patient, action) {
         @reject="p => actByPatient(p, '驳回')"
       />
       <el-empty v-else :description="detailRow ? '候选缺少患者资料或判定依据，无法展示详情' : '候选不存在、编号不唯一、已处理或不属于当前审核范围'" />
-    </section>
+    </PageFrame>
 
     <!-- 最后审核通过：选择已立项的项目（跨项目候选的归属确认） -->
     <RecruitmentApproveProjectDialog
@@ -281,12 +286,11 @@ function actByPatient(patient, action) {
 
 <style scoped>
 .rq-list-content { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-.rq-detail { padding: 8px 0; }
 .rq-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 .rq-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
   background: linear-gradient(135deg, rgba(124, 92, 240, 0.08), rgba(15, 181, 164, 0.08));
-  border: 1px solid #e4e0fb; color: #4a3f7a; font-size: 12.5px; line-height: 1.7;
+  border: 1px solid #e4e0fb; color: #4a3f7a; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .rq-note .el-icon { margin-top: 3px; color: #7c5cf0; }
 .rq-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
@@ -295,9 +299,9 @@ function actByPatient(patient, action) {
   padding: 10px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .rq-card-head strong { font-size: 13px; color: #24242d; }
-.rq-card-head span { font-size: 11px; color: #898c95; }
+.rq-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .rq-count { margin-left: auto; }
-.rq-project { font-size: 11.5px; color: #50505b; }
+.rq-project { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
 .rq-muted { color: #b4b7be; }
 .review-queue-table :deep(.el-table__row) { cursor: pointer; }
 </style>

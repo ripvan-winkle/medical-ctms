@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, toRef } from 'vue'
 import { useRoleListState } from '../../../composables/useRoleListState.js'
@@ -76,7 +78,8 @@ function handleUpdate(list, snapshot, context) {
 
 <template>
   <div class="quality-problem-root">
-  <div v-show="!configVisible" class="management-table-wrap">
+  <PageFrame v-show="!configVisible" class="management-table-wrap">
+    <PageHeader title="质控问题目录" />
     <el-alert v-if="!allowed" title="当前项目无法确认或无权访问" type="warning" :closable="false" show-icon />
     <div v-show="allowed" class="qc-note">
       问题目录是质控管理员登记问题时可选的标准条目：<b>统一编码与分级口径</b>，
@@ -124,7 +127,7 @@ function handleUpdate(list, snapshot, context) {
       </el-table>
     </TableScrollRegion>
 
-  </div>
+  </PageFrame>
   <QualityProblemConfigDialog v-if="configVisible" :model-value="true" :available="canEdit" :project-no="workspaceProjectNo" :role="role" :catalog="problemCatalog" @update:model-value="closeConfig" @update-catalog="handleUpdate" />
   </div>
 </template>
@@ -135,7 +138,7 @@ function handleUpdate(list, snapshot, context) {
 .qc-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .qc-level-summary { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .qc-level-chip {
@@ -145,6 +148,6 @@ function handleUpdate(list, snapshot, context) {
 .qc-level-chip b { margin-left: 4px; font-size: 13px; }
 .qc-level-chip.重大 { background: #f4e4e8; color: #a01838; }
 .qc-level-chip.一般 { background: #fbf4e2; color: #d69e00; }
-.qc-level-chip.提示 { background: #f4f4f5; color: #898C95; }
-.qc-level-total { margin-left: auto; font-size: 12px; color: #898c95; }
+.qc-level-chip.提示 { background: #f4f4f5; color: var(--ctms-text-2); }
+.qc-level-total { margin-left: auto; font-size: 12px; color: var(--ctms-text-2); }
 </style>

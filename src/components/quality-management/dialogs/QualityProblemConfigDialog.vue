@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -47,8 +49,8 @@ function save() {
 function remove(row) { close(() => { if (!canChange()) return; rows.value = rows.value.filter(x => x.id !== row.id); sync(); reset(); ElMessage.success('问题配置已删除') }) }
 </script>
 <template>
-  <section class="quality-problem-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回问题目录</el-button><h1>质控问题配置</h1></header>
+  <PageFrame kind="workspace" class="quality-problem-page">
+    <PageHeader title="质控问题配置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回问题目录</el-button></template></PageHeader>
     <template v-if="current">
       <el-alert title="问题目录为共享配置，维护后对所有项目生效。" type="info" :closable="false" show-icon class="dialog-info-alert" />
       <div class="quality-problem-editor">
@@ -77,10 +79,9 @@ function remove(row) { close(() => { if (!canChange()) return; rows.value = rows
       </TableScrollRegion>
     </template>
     <el-empty v-else :description="openedRole ? '项目、角色或目录已变化，草稿已保留；恢复原上下文后可继续。' : '当前项目或角色无权维护问题目录。'" />
-  </section>
+  </PageFrame>
 </template>
 <style scoped>
-.quality-problem-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.quality-problem-page h1 { margin: 8px 0 18px; color: var(--ctms-text-1); font-size: 24px; }
-@media (max-width: 767px) { .quality-problem-page { padding: 12px; } .quality-problem-editor { grid-template-columns: 1fr !important; } }
+.quality-problem-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
+@media (max-width: 767px) { .quality-problem-editor { grid-template-columns: 1fr !important; } }
 </style>

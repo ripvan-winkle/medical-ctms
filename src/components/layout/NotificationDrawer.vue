@@ -8,7 +8,6 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Bell } from '@element-plus/icons-vue'
 import { navigateNotification, notificationActionLabel } from '../../utils/notificationNavigation.js'
 import { projectRows } from '../../data/projectManagement.js'
 import { useRoleManagement } from '../../composables/useRoleManagement.js'
@@ -66,15 +65,12 @@ async function go(item) {
     <p class="nt-demo">演示提醒：已读状态仅在当前会话保留，提醒时效和处理状态不会同步业务数据。</p>
     <div class="nt-toolbar">
       <el-radio-group v-model="activeCategory" size="small" aria-label="提醒分类">
-        <el-radio-button v-for="c in notificationCategories" :key="c" :label="c" />
+        <el-radio-button v-for="c in notificationCategories" :key="c" :value="c">{{ c }}</el-radio-button>
       </el-radio-group>
       <el-button link type="primary" :disabled="notificationUnread === 0" @click="markAll">全部已读</el-button>
     </div>
 
-    <div v-if="!rows.length" class="nt-empty">
-      <el-icon><Bell /></el-icon>
-      暂无提醒
-    </div>
+    <el-empty v-if="!rows.length" description="暂无提醒" :image-size="80" />
 
     <ul v-else class="nt-list">
       <li
@@ -83,22 +79,22 @@ async function go(item) {
         class="nt-item"
         :class="{ unread: !n.read }"
       >
-        <button type="button" class="nt-button" @click="go(n)">
-        <span class="nt-dot" :class="{ on: !n.read }" />
-        <div class="nt-main">
-          <div class="nt-title">
+        <el-button text class="nt-button" @click="go(n)">
+        <span class="nt-dot" :class="{ on: !n.read }" aria-hidden="true" />
+        <span class="nt-main">
+          <span class="nt-title">
             <el-tag :type="levelTagType(n.level)" effect="plain" size="small">{{ n.category }}</el-tag>
             <b>{{ n.title }}</b>
             <span class="nt-read-state">{{ n.read ? '已读' : '未读' }}</span>
-          </div>
-          <div class="nt-detail">{{ n.detail }}</div>
-          <div class="nt-foot">
+          </span>
+          <span class="nt-detail">{{ n.detail }}</span>
+          <span class="nt-foot">
             <span class="nt-time">{{ n.time }}</span>
             <span v-if="n.target" class="nt-go">{{ notificationActionLabel(n.target, pid, projectRows, router, role) }} →</span>
-          </div>
-        </div>
-        </button>
-        <button v-if="!n.read" type="button" class="nt-mark-read" :aria-label="`将${n.title}标记为已读`" @click="markNotificationRead(n.id)">标记已读</button>
+          </span>
+        </span>
+        </el-button>
+        <el-button v-if="!n.read" link type="primary" class="nt-mark-read" :aria-label="`将${n.title}标记为已读`" @click="markNotificationRead(n.id)">标记已读</el-button>
       </li>
     </ul>
   </el-drawer>
@@ -110,32 +106,26 @@ async function go(item) {
   margin-bottom: 12px; flex-wrap: wrap;
 }
 .nt-demo { margin: 0 0 12px; color: var(--ctms-text-secondary, #64748b); font-size: 12px; line-height: 1.6; }
-.nt-empty {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 60px 0; color: #898c95; font-size: 13px;
-}
 .nt-list { list-style: none; margin: 0; padding: 0; }
 .nt-item {
   display: flex; align-items: flex-start;
   border-bottom: 1px solid #f1f1f2;
   transition: background .15s;
 }
-.nt-button { display: flex; flex: 1; min-width: 0; gap: 10px; padding: 12px 10px; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
-.nt-button:focus-visible { outline: 2px solid var(--ctms-primary); outline-offset: -2px; }
-.nt-mark-read { flex: none; margin: 12px 10px 0 0; padding: 4px 6px; border: 0; border-radius: 4px; color: #1a5fb4; background: transparent; cursor: pointer; font-size: 12px; }
-.nt-mark-read:hover { background: #e5effb; }
-.nt-mark-read:focus-visible { outline: 2px solid var(--ctms-primary); outline-offset: 1px; }
+.nt-button.el-button.is-text { flex: 1; justify-content: flex-start; min-width: 0; height: auto; padding: var(--space-3); color: inherit; text-align: left; }
+.nt-button.el-button > :deep(span) { display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; white-space: normal; }
+.nt-mark-read.el-button { flex: none; margin: var(--space-3) var(--space-2) 0 0; }
 .nt-item:hover { background: #f7f9fc; }
 .nt-item.unread { background: #f5f9ff; }
 .nt-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 6px; flex: none; background: transparent; }
 .nt-dot.on { background: #a01838; }
 .nt-main { min-width: 0; flex: 1; }
 .nt-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nt-title b { min-width: 0; overflow-wrap: anywhere; font-size: 13.5px; color: #24242d; font-weight: 500; }
+.nt-title b { min-width: 0; overflow-wrap: anywhere; font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; font-weight: 500; }
 .nt-read-state { color: #686e7b; font-size: 12px; }
 .nt-item.unread .nt-title b { font-weight: 600; }
-.nt-detail { margin-top: 4px; overflow-wrap: anywhere; font-size: 12.5px; color: #50505b; line-height: 1.6; }
+.nt-detail { display: block; margin-top: 4px; overflow-wrap: anywhere; font-size: var(--ctms-fs-body); color: #50505b; line-height: var(--ctms-lh-body); }
 .nt-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.nt-time { font-size: 11.5px; color: #a0a3ab; }
-.nt-go { min-width: 0; overflow-wrap: anywhere; font-size: 11.5px; color: #1a5fb4; }
+.nt-time { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #a0a3ab; }
+.nt-go { min-width: 0; overflow-wrap: anywhere; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #1a5fb4; }
 </style>

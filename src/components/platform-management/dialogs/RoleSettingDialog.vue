@@ -1,4 +1,5 @@
 <script setup>
+import PlatformEditorFrame from '../PlatformEditorFrame.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ROLE_SCOPES } from '../../../data/platformManagement.js'
 import { ElMessage } from 'element-plus'
@@ -132,13 +133,9 @@ function save() {
 </script>
 
 <template>
-  <section class="platform-role-editor">
-    <header class="platform-role-editor-head">
-      <el-button link type="primary" @click="visible = false">← 返回角色管理</el-button>
-      <h1>{{ mode === 'create' ? '新建角色' : '角色设置' }}</h1>
-    </header>
+  <PlatformEditorFrame :title="mode === 'create' ? '新建角色' : '角色设置'" back-label="返回角色管理" @back="visible = false">
     <el-alert v-if="!allowed" title="当前角色无权编辑，草稿已保留" type="warning" :closable="false" />
-    <el-form v-show="allowed" label-width="92px" class="platform-setting-form role-setting-form">
+    <el-form v-show="allowed" label-position="top" @submit.prevent class="platform-setting-form role-setting-form">
       <div class="role-setting-base-grid">
         <el-form-item label="角色名称" required>
           <el-input v-model="form.name" />
@@ -204,5 +201,5 @@ function save() {
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" :disabled="!allowed" @click="save">保存</el-button>
     </footer>
-  </section>
+  </PlatformEditorFrame>
 </template>

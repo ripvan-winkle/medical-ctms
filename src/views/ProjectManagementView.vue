@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { projectMenuItems as projectMenus } from '../data/sidebarMenus.js'
 import { computed, reactive, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { nowTextSec } from '../utils/datetime.js'
@@ -711,17 +713,23 @@ async function submitApplication() {
         </div>
         <IntentionDialog v-if="intentionVisible" ref="intentionEditor" :model-value="true" :available="intentionAvailable" :form="intentionForm" @update:model-value="closeIntention" @submit="submitIntention" />
         <UploadDialog v-if="uploadVisible" :key="String(route.query.record || '')" ref="uploadEditor" :model-value="true" :available="uploadAllowed" :form="uploadForm" @update:model-value="closeUpload" @submit="saveUpload" />
-        <section v-if="applicationDetailOpen" class="ctms-application-detail">
-          <el-button link type="primary" @click="closeApplicationDetail">← 返回立项申请</el-button>
-          <h1>立项申请详情<template v-if="applicationDetailRow"> · {{ applicationDetailRow.id }}</template></h1>
+        <PageFrame v-if="applicationDetailOpen" kind="workspace" class="ctms-application-detail">
+          <PageHeader :title="applicationDetailRow ? `立项申请详情 · ${applicationDetailRow.id}` : '立项申请详情'">
+            <template #actions><el-button link type="primary" @click="closeApplicationDetail">返回立项申请</el-button></template>
+          </PageHeader>
           <ApplicationDetailDrawer v-if="applicationDetailRow" :row="applicationDetailRow" />
           <el-empty v-else description="申请不存在、编号不唯一或当前页面不可访问" />
-        </section>
+        </PageFrame>
         <template v-if="applicationVisible">
           <ApplicationDialog v-if="applicationReady && canOpenApplication" :form="applicationForm" :intention-options="approvedIntentions"
             :require-intention="orgSop.requireIntentionBeforeApplication" :busy="applicationBusy"
             @close="closeApplication" @submit="submitApplication" @save-draft="saveDraft" @pick-intention="onPickIntention" />
-          <section v-else class="application-unavailable"><el-button link type="primary" @click="closeApplication">← 返回</el-button><el-empty :description="applicationReady ? '角色、权限或原申请已变化，草稿已保留；恢复原上下文后可继续。' : '申请或来源意向不存在、编号不唯一、状态不允许或当前角色无权维护'" /></section>
+          <PageFrame v-else kind="workspace">
+            <PageHeader title="立项申请">
+              <template #actions><el-button link type="primary" @click="closeApplication">返回</el-button></template>
+            </PageHeader>
+            <el-empty :description="applicationReady ? '角色、权限或原申请已变化，草稿已保留；恢复原上下文后可继续。' : '申请或来源意向不存在、编号不唯一、状态不允许或当前角色无权维护'" />
+          </PageFrame>
         </template>
       </div>
     </div>
@@ -735,8 +743,5 @@ async function submitApplication() {
 
 <style scoped>
 .ctms-project-list-cache, .ctms-project-underlay { height: 100%; min-height: 0; }
-.application-unavailable { padding: 20px; }
-.ctms-application-detail { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.ctms-application-detail h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .ctms-application-detail { padding: 12px; } }
+.ctms-application-detail { height: 100%; min-height: 0; overflow: auto; }
 </style>

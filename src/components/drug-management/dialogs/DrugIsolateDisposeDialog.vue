@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 隔离药品处置
  *
@@ -71,8 +73,8 @@ function save() {
 </script>
 
 <template>
-  <section class="drug-operation-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回列表</el-button><h1>隔离药品处置</h1></header>
+  <PageFrame kind="workspace" class="drug-operation-page">
+    <PageHeader title="隔离药品处置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回列表</el-button></template></PageHeader>
     <el-alert v-if="!allowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="allowed">
     <div v-if="drug" class="compact-summary">
@@ -144,16 +146,16 @@ function save() {
       <el-button @click="emit('update:modelValue', false)">取消</el-button>
       <el-button type="primary" :disabled="!allowed || !max" @click="save">确认处置</el-button>
     </footer>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.dispose-tip { margin-left: 10px; font-size: 11.5px; color: var(--ctms-text-3); }
+.dispose-tip { margin-left: 10px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .dispose-code-tip { margin-bottom: 12px; }
 .code-auto { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .code-auto-tags { flex: 1; min-width: 200px; display: flex; flex-wrap: wrap; gap: 4px; }
 .code-tag { margin: 0; }
-.code-hint { font-size: 11.5px; color: #898c95; margin-top: 4px; }
+.code-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 4px; }
 .code-hint b { color: #0066f2; }
 .df-dash { color: var(--ctms-text-4); font-size: 12px; }
 </style>

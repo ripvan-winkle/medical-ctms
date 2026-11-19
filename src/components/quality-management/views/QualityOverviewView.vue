@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -57,7 +59,8 @@ function exportRisk() {
 </script>
 
 <template>
-  <div class="management-table-wrap qc-overview-view">
+  <PageFrame class="management-table-wrap qc-overview-view">
+    <PageHeader title="质控总览" />
     <div class="qc-ov-filter">
       <span class="qc-ov-filter-label">质控计划</span>
       <el-select v-model="planFilter" clearable placeholder="全部计划" style="width: 340px">
@@ -154,7 +157,7 @@ function exportRisk() {
       </div>
     </div>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -166,8 +169,8 @@ function exportRisk() {
   padding: 10px 12px; margin-bottom: 10px;
   border: 1px solid #e6e6e7; border-radius: 6px; background: #fff;
 }
-.qc-ov-filter-label { font-size: 12.5px; color: #50505b; font-weight: 500; }
-.qc-ov-filter-tip { font-size: 12px; color: #898c95; }
+.qc-ov-filter-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; font-weight: 500; }
+.qc-ov-filter-tip { font-size: 12px; color: var(--ctms-text-2); }
 @media (max-width: 767px) {
   .qc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qc-ov-filter > .el-select { max-width: 100%; }

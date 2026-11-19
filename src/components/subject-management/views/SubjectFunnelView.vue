@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed } from 'vue'
 import { useSubjectManagement } from '../../../composables/useSubjectManagement.js'
 import { centerRows } from '../../../data/centerManagement.js'
@@ -28,7 +30,8 @@ const stageStats = computed(() => subjectLifecycleStats(projectSubjects.value))
 </script>
 
 <template>
-  <div class="management-table-wrap subj-funnel-view">
+  <PageFrame kind="overview" class="management-table-wrap subj-funnel-view">
+    <PageHeader title="招募漏斗" />
     <div class="subj-kpis subj-funnel-kpis">
       <div class="subj-kpi"><span>筛选登记</span><b>{{ kpis.screened }}<em>例</em></b></div>
       <div class="subj-kpi"><span>签署知情同意</span><b>{{ kpis.icf }}<em>例</em></b></div>
@@ -112,7 +115,7 @@ const stageStats = computed(() => subjectLifecycleStats(projectSubjects.value))
         </TableScrollRegion>
       </div>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -122,7 +125,7 @@ const stageStats = computed(() => subjectLifecycleStats(projectSubjects.value))
 .subj-funnel-grid > * { min-width: 0; }
 .subj-sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #e6e6e7; }
 .subj-sec-head strong { font-size: 13px; }
-.subj-sec-head span { font-size: 11.5px; color: #898c95; }
+.subj-sec-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .subj-lost { color: #a01838; font-weight: 600; }
 
 @media (max-width: 1280px) { .subj-funnel-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .subj-funnel-grid { grid-template-columns: minmax(0, 1fr); } }

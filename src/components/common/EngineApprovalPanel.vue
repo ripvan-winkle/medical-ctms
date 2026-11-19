@@ -353,19 +353,19 @@ const flowSteps = computed(() => {
 .eap-meta { margin-bottom: 12px; }
 .eap-instance { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 6px; background: #f0f6ff; color: #0066f2; font-size: 12px; line-height: 1.7; }
 .eap-title { display: flex; align-items: center; gap: 8px; margin: 16px 0 10px; font-size: 13px; font-weight: 600; color: #24242d; }
-.eap-hint { font-size: 11px; font-weight: 400; color: #898c95; }
+.eap-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400; color: var(--ctms-text-2); }
 .eap-toggle { margin-left: auto; }
-.eap-his { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #24242d; }
-.eap-his-user { margin-left: auto; font-size: 11.5px; color: #898c95; }
+.eap-his { display: flex; align-items: center; gap: 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.eap-his-user { margin-left: auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .eap-his-comment { margin-top: 4px; font-size: 12px; color: #50505b; background: #f7f7f8; padding: 6px 9px; border-radius: 4px; border-left: 2px solid #cacdd3; }
 .eap-assignee { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: #50505b; }
 .eap-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 .eap-alert { margin-top: 12px; }
 .eap-alert span { font-size: 12px; line-height: 1.7; }
-.eap-alert code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; color: #5b3fd0; }
+.eap-alert code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
 .eap-start { display: flex; justify-content: center; margin-top: 14px; }
 .eap-form { margin-bottom: 12px; padding: 12px; border: 1px solid var(--ctms-border-light); border-radius: 6px; background: #fafbfc; }
-.eap-form-title { margin-bottom: 10px; font-size: 12.5px; font-weight: 600; color: var(--ctms-text-1); }
+.eap-form-title { margin-bottom: 10px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); font-weight: 600; color: var(--ctms-text-1); }
 @media (max-width: 767px) {
   .eap-meta :deep(.el-descriptions__table tr) { display: grid; grid-template-columns: 92px minmax(0, 1fr); }
   .eap-meta :deep(.el-descriptions__cell) { min-width: 0; overflow-wrap: anywhere; }

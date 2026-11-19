@@ -219,21 +219,21 @@ function handleEarlyDeclare(m) {
       <span class="k">项目阶段</span><span class="v">{{ project.phase }}</span>
       <span class="k">立项日期</span><span class="v">{{ project.startupDate }}</span>
       <span class="k">项目进度</span>
-      <span class="v"><el-progress :percentage="project.progress" :stroke-width="10" /></span>
+      <span class="v"><el-progress :percentage="project.progress" :stroke-width="10"><span class="ctms-progress-value">{{ project.progress }}%</span></el-progress></span>
     </div>
 
-    <div class="pd-block-title">
-      <el-icon><TrendCharts /></el-icon>
+    <h2 class="pd-block-title">
+      <el-icon aria-hidden="true"><TrendCharts /></el-icon>
       <span>项目阶段流转</span>
       <em>立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档</em>
-    </div>
+    </h2>
     <ApprovalFlowDiagram :steps="lifecycleSteps" />
 
-    <div class="pd-block-title">
-      <el-icon><Flag /></el-icon>
+    <h2 class="pd-block-title">
+      <el-icon aria-hidden="true"><Flag /></el-icon>
       <span>里程碑 / 关键节点</span>
       <em>共 {{ milestones.length }} 个 · 逾期 {{ milestones.filter(m => m.overdue).length }} 个 · 滞后完成 {{ milestones.filter(m => m.slipped).length }} 个</em>
-    </div>
+    </h2>
     <div class="pd-milestones">
       <div v-for="(m, i) in milestones" :key="m.name" class="pd-milestone" :class="{ done: m.status === '已完成', doing: m.status === '进行中', late: m.overdue }">
         <div class="pd-ms-dot">{{ m.status === '已完成' ? '✓' : i + 1 }}</div>
@@ -278,11 +278,11 @@ function handleEarlyDeclare(m) {
       </div>
     </div>
 
-    <div class="pd-block-title">
-      <el-icon><UserFilled /></el-icon>
+    <h2 class="pd-block-title">
+      <el-icon aria-hidden="true"><UserFilled /></el-icon>
       <span>项目团队与分工</span>
       <em>授权到人 · 分工到任务</em>
-    </div>
+    </h2>
     <TableScrollRegion label="项目研究团队">
     <el-table data-ctms-table-id="55df327f-1" :data-ctms-table-variant="project.projectNo" :data="team" border stripe size="small" class="project-display-table">
       <el-table-column prop="name" label="姓名" width="90" />
@@ -311,12 +311,12 @@ function handleEarlyDeclare(m) {
 <style scoped>
 .pd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
 .pd-head strong { font-size: 14px; color: #24242d; display: block; }
-.pd-head span { display: block; font-size: 12px; color: #898c95; margin-top: 4px; }
-.pd-kv { display: grid; grid-template-columns: 82px 1fr 82px 1fr; gap: 9px 12px; font-size: 12.5px; margin: 14px 0; }
-.pd-kv .k { color: #898c95; }
+.pd-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 4px; }
+.pd-kv { display: grid; grid-template-columns: 82px 1fr 82px 1fr; gap: 9px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin: 14px 0; }
+.pd-kv .k { color: var(--ctms-text-2); }
 .pd-kv .v { color: #24242d; }
 .pd-block-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
-.pd-block-title em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 400; color: #898c95; }
+.pd-block-title em { margin-left: auto; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400; color: var(--ctms-text-2); }
 .pd-milestones { display: flex; flex-direction: column; gap: 6px; }
 .pd-milestone { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid #e6e6e7; border-radius: 6px; }
 .pd-milestone.done { border-color: #cfe4ca; background: #fbfff8; }
@@ -325,29 +325,40 @@ function handleEarlyDeclare(m) {
 .pd-ms-dot {
   width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: #f0f2f5; color: #898C95; font-size: 11px;
+  background: #f0f2f5; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .pd-ms-evidence {
   margin-top: 6px; padding: 6px 9px; border-radius: 4px;
   background: #fef6f6; border: 1px solid #e8ccd4;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: 11.5px; color: #a94442;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux); color: #a94442;
 }
 .pd-ms-evidence.is-info { background: #f4f7fb; border-color: #d9e3f0; color: #4a5a6b; }
 .pd-ms-gates { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .pd-ms-gate-title { font-weight: 600; }
-.pd-ms-gate { font-size: 11.5px; }
+.pd-ms-gate { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .pd-ms-gate.ok { color: #3f8f14; }
 .pd-ms-gate.manual { color: #8a6d3b; }
 .pd-ms-gate em { font-style: normal; opacity: .8; margin-left: 4px; }
-.pd-milestone.done .pd-ms-dot { background: #2a8018; color: #fff; }
+.pd-milestone.done .pd-ms-dot { background: var(--el-color-success); color: #fff; }
 .pd-milestone.doing .pd-ms-dot { background: #d69e00; color: #fff; }
 .pd-milestone.late .pd-ms-dot { background: #a01838; color: #fff; }
 .pd-ms-body { flex: 1; min-width: 0; }
 .pd-ms-name { display: flex; align-items: center; gap: 7px; }
-.pd-ms-name b { font-size: 12.5px; color: #24242d; }
-.pd-ms-date { font-size: 11px; color: #898c95; margin-top: 3px; }
+.pd-ms-name b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.pd-ms-date { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 3px; }
 .pd-note { margin-top: 16px; }
+.project-detail-container .pd-head { padding-bottom: var(--space-4); border-color: var(--ctms-border); }
+.project-detail-container .pd-head strong,
+.project-detail-container .pd-block-title { font-size: var(--ctms-fs-section-title); line-height: 24px; color: var(--ctms-text-1); }
+.project-detail-container .pd-kv { gap: var(--space-2) var(--space-3); font-size: var(--ctms-fs-body); margin: var(--space-4) 0; }
+.project-detail-container .pd-kv .v { min-width: 0; overflow-wrap: anywhere; }
+.project-detail-container .pd-kv .k, .project-detail-container .pd-block-title em {
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
+  color: var(--ctms-text-2);
+}
 @media (max-width: 767px) {
   .pd-kv { grid-template-columns: 82px minmax(0, 1fr); }
   .pd-kv .v { min-width: 0; overflow-wrap: anywhere; }

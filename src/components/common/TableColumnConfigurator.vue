@@ -27,7 +27,6 @@ import { createTableNaturalOrderCache } from '../../utils/tableNaturalOrder.js'
  *    否则后面的固定列会留出被隐藏列宽度的空隙（实测隐藏「操作」后「状态」仍 right:110px）。
  */
 const STORAGE_KEY = 'ctms_table_columns_v1'
-const ROW_CLASS = 'ctms-table-tools-row'
 const BTN_CLASS = 'ctms-colcfg-trigger'
 
 const route = useRoute()
@@ -292,21 +291,8 @@ function recalcFixed(el) {
   })
 }
 
-/**
- * 在表格上方保证有一行工具行 + 一个「列配置」按钮
- *
- * 用 data-ctms-colcfg 标记归属，refresh 时按标记复用，避免每次重建 DOM
- * （重建会触发 MutationObserver → 又刷新 → 死循环）。
- */
 function ensureTrigger(entry) {
   const el = entry.el
-  const parent = el.parentElement
-  if (!parent) return
-
-  // 查找范围要往上抬一层：表格常被 .list-table-scroll 包着，而工具条是它的**兄弟**，
-  // 只在 el.parentElement 里找不到槽位/已有按钮，会导致「多出一行」+ 每次刷新重复注入。
-  const scope = el.closest('.panel') || el.closest('.management-table-wrap, .finance-overview-shell') || parent
-
   const owned = triggers.get(el)
   if (owned?.isConnected) {
     owned.dataset.ctmsColcfg = entry.key
@@ -320,22 +306,8 @@ function ensureTrigger(entry) {
   btn.setAttribute('aria-label', '列配置')
   btn.dataset.ctmsColcfg = entry.key
   triggers.set(el, btn)
-  btn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
-    + '<rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>'
-    + '<path d="M2.2 6.2h11.6M6.2 6.2v7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
-
-  // 若表格上方已有工具行，并且预留了槽位（data-ctms-tools-slot），
-  // 就把按钮放进那一行，**不再额外插一整行**（否则会出现「说明一行 + 列配置一行」）。
-  const slot = scope.querySelector('[data-ctms-tools-slot]')
-  if (slot) {
-    slot.appendChild(btn)
-    return
-  }
-
-  const row = document.createElement('div')
-  row.className = ROW_CLASS
-  parent.insertBefore(row, el)
-  row.appendChild(btn)
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-1.9 3.3L4 10.6v2.8l-1.7 1.7 1.9 3.3 2.2-.7 2 .9L9 21h4l.6-2.4 2-.9 2.2.7 1.9-3.3-1.7-1.7v-2.8l1.7-1.7-1.9-3.3-2.2.7-2-.9L13 3z"/><circle cx="11" cy="12" r="3"/></svg>'
+  el.appendChild(btn)
 }
 
 function refresh() {
@@ -352,9 +324,7 @@ function refresh() {
     const liveTables = new Set(tables)
     for (const [table, button] of triggers) {
       if (liveTables.has(table) && button.isConnected) continue
-      const row = button.parentElement
       button.remove()
-      if (row?.classList.contains(ROW_CLASS) && !row.children.length) row.remove()
       triggers.delete(table)
     }
     tables.forEach((el, i) => {
@@ -556,7 +526,7 @@ onMounted(() => {
     const relevant = muts.some(m => {
       const t = m.target
       // 忽略我们自己的注入与表格内部的样式变化
-      if (t.closest && t.closest(`.${ROW_CLASS}, .${BTN_CLASS}, [data-ctms-tools-slot]`)) return false
+      if (t.closest && t.closest(`.${BTN_CLASS}`)) return false
       if (m.type === 'attributes' && m.attributeName !== 'data-ctms-table-variant' && t.closest && t.closest('.el-table')) return false
       return true
     })
@@ -578,9 +548,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onDocKeydown, true)
   clearTimeout(timer)
   for (const button of triggers.values()) {
-    const row = button.parentElement
     button.remove()
-    if (row?.classList.contains(ROW_CLASS) && !row.children.length) row.remove()
   }
   triggers.clear()
 })
@@ -591,6 +559,7 @@ onBeforeUnmount(() => {
     :visible="popVisible"
     :virtual-ref="anchorEl"
     virtual-triggering
+    :teleported="true"
     placement="bottom-end"
     :width="252"
     popper-class="ctms-colcfg-pop"
@@ -638,10 +607,10 @@ onBeforeUnmount(() => {
             :aria-label="`显示列 ${d.label}`"
             @change="v => (d.checked = v)"
           >{{ d.label }}</el-checkbox>
-          <button v-if="!dragOff" type="button" class="ctms-colcfg__move" :aria-label="`上移列 ${d.label}`" :aria-disabled="i === 0" @click="moveDraft(i, -1, $event)">↑</button>
-          <button v-if="!dragOff" type="button" class="ctms-colcfg__move" :aria-label="`下移列 ${d.label}`" :aria-disabled="i === draft.length - 1" @click="moveDraft(i, 1, $event)">↓</button>
-          <button
-            type="button"
+          <el-button v-if="!dragOff" text class="ctms-colcfg__move" :aria-label="`上移列 ${d.label}`" :aria-disabled="i === 0" @click="moveDraft(i, -1, $event)">↑</el-button>
+          <el-button v-if="!dragOff" text class="ctms-colcfg__move" :aria-label="`下移列 ${d.label}`" :aria-disabled="i === draft.length - 1" @click="moveDraft(i, 1, $event)">↓</el-button>
+          <el-button
+            text
             class="ctms-colcfg__pin"
             :class="{ 'is-left': d.pin === 'left', 'is-right': d.pin === 'right', 'is-locked': d.locked }"
             :disabled="d.locked"
@@ -655,7 +624,7 @@ onBeforeUnmount(() => {
               <path d="M6.2 2h3.6v3l1.5 2.1V9H4.7V7.1L6.2 5V2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
               <path d="M8 9v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
             </svg>
-          </button>
+          </el-button>
         </div>
       </div>
 
@@ -683,7 +652,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-height: 300px;
+  max-height: min(300px, 46dvh);
   overflow: auto;
   padding: 2px 0;
 }
@@ -712,7 +681,7 @@ onBeforeUnmount(() => {
 }
 .ctms-colcfg__row:hover .ctms-colcfg__grip:not(.is-off) {
   opacity: 1;
-  color: var(--ctms-text-2, #50505b);
+  color: #565656;
 }
 .ctms-colcfg__grip:active {
   cursor: grabbing;
@@ -727,8 +696,8 @@ onBeforeUnmount(() => {
   border-radius: var(--ctms-radius, 4px);
   background: var(--ctms-warning-light, #fbf4e2);
   color: var(--ctms-warning, #d69e00);
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
 }
 .ctms-colcfg__row :deep(.el-checkbox) {
   flex: 1;
@@ -736,7 +705,8 @@ onBeforeUnmount(() => {
   height: 26px;
   margin-right: 0;
 }
-.ctms-colcfg__pin {
+.ctms-colcfg__pin.el-button.is-text {
+  margin: 0;
   flex: 0 0 auto;
   width: 22px;
   height: 22px;
@@ -747,7 +717,7 @@ onBeforeUnmount(() => {
   border: 1px solid transparent;
   border-radius: var(--ctms-radius, 4px);
   background: transparent;
-  color: var(--ctms-text-3, #898c95);
+  color: var(--ctms-text-3);
   cursor: pointer;
   opacity: .65;
   transition: opacity .12s, color .12s, background .12s;
@@ -759,7 +729,7 @@ onBeforeUnmount(() => {
 .ctms-colcfg__pin.is-right {
   opacity: 1;
 }
-.ctms-colcfg__move { width: 22px; height: 26px; flex: none; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--ctms-text-2, #50505b); cursor: pointer; }
+.ctms-colcfg__move.el-button.is-text { margin: 0; width: 22px; height: 26px; flex: none; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #565656; cursor: pointer; }
 .ctms-colcfg__move:hover, .ctms-colcfg__move:focus-visible { background: var(--ctms-primary-lighter, #f0f6ff); }
 .ctms-colcfg__move[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
 .ctms-colcfg__pin:hover {
@@ -777,7 +747,7 @@ onBeforeUnmount(() => {
 }
 .ctms-colcfg__pin.is-locked:hover {
   background: transparent;
-  color: var(--ctms-text-3, #898c95);
+  color: var(--ctms-text-3);
 }
 .ctms-colcfg__foot {
   display: flex;
@@ -796,17 +766,12 @@ onBeforeUnmount(() => {
   ⚠️ 工具行与按钮是**运行时注入的 DOM**，不在模板里，样式必须放全局块。
 -->
 <style>
-/* 表格上方的工具行：右侧一个「列配置」图标 */
-.ctms-table-tools-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  height: 30px;
-  padding: 0 12px 2px;
-  background: transparent;
-}
+.el-table:has(> .ctms-colcfg-trigger) .el-table__header tr > th:has(+ .gutter:last-child) > .cell,
+.el-table:has(> .ctms-colcfg-trigger) .el-table__header tr > th:last-child:not(.gutter) > .cell { padding-right: 32px; }
 .ctms-colcfg-trigger {
+  position: absolute;
+  inset: 3px 4px auto auto;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -816,7 +781,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--ctms-border-light, #e6e6e7);
   border-radius: var(--ctms-radius, 4px);
   background: #fff;
-  color: var(--ctms-text-2, #50505b);
+  color: #565656;
   cursor: pointer;
   transition: color .15s, background .15s, border-color .15s;
 }

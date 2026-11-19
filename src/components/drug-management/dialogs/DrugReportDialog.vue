@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -27,8 +29,8 @@ function mockReportText(report){
 </script>
 
 <template>
-  <section class="drug-report-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质检报告</el-button><h1>质检报告管理</h1></header>
+  <PageFrame kind="workspace" class="drug-report-page">
+    <PageHeader title="质检报告管理"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质检报告</el-button></template></PageHeader>
     <el-empty v-if="!available" description="批次不存在、不唯一或项目、角色已变化" />
     <div v-show="available">
     <div v-if="drug" class="compact-summary"><div><span>药品</span><b>{{drug.drug}} {{drug.spec}}</b></div><div><span>批号</span><b>{{drug.batch}}</b></div><div><span>已有报告</span><b>{{reports.length}} 份</b></div></div>
@@ -56,7 +58,7 @@ function mockReportText(report){
     </el-form>
     <footer class="drug-report-actions"><el-button @click="emit('update:modelValue',false)">关闭</el-button><el-button type="primary" :disabled="!fileName || !available" @click="save">保存报告</el-button></footer>
     </div>
-  </section>
+  </PageFrame>
 
   <el-dialog v-model="previewVisible" title="查看质检报告" width="720px" append-to-body>
     <template v-if="previewReport">
@@ -84,9 +86,8 @@ function mockReportText(report){
 </template>
 
 <style scoped>
-.drug-report-page { min-width: 0; padding: 8px 12px 20px; }
-.drug-report-page h1 { margin: 8px 0 20px; font-size: 24px; }
+.drug-report-page { min-width: 0; }
 .drug-report-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 @media (max-width: 767px) { .report-form-grid { grid-template-columns: 1fr !important; } .drug-report-page :deep(.el-form-item) { display: block; } .drug-report-page :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .drug-report-page :deep(.el-form-item__content) { margin-left: 0 !important; } .report-preview-head { grid-template-columns: 1fr !important; } .mock-report-page { padding: 16px !important; } }
-.report-section-title{margin:16px 0 10px;font-size:14px;font-weight:700;color:#24242d}.upload-title{padding-top:4px;border-top:1px solid #e6e6e7}.report-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.report-preview-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}.report-preview-head>div{padding:10px 12px;border:1px solid #e6e6e7;border-radius:6px;background:#fafafa}.report-preview-head span{display:block;font-size:12px;color:#898C95;margin-bottom:5px}.report-file-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #cacdd3;border-radius:6px;margin-bottom:14px}.report-file-icon{width:44px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#f2f6fc;font-size:12px;font-weight:700;color:#50505b}.report-file-info{flex:1;min-width:0}.report-file-info b,.report-file-info span{display:block}.report-file-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.report-file-info span{font-size:12px;color:#898C95;margin-top:5px}.mock-report-page{min-height:270px;padding:28px 36px;border:1px solid #cacdd3;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05);line-height:1.8;color:#24242d}.mock-report-title{text-align:center;font-size:22px;font-weight:700;margin-bottom:8px}.mock-report-meta{text-align:center;color:#50505b;font-size:13px;border-bottom:1px solid #e6e6e7;padding-bottom:14px;margin-bottom:20px}.mock-report-result{margin-top:22px;padding:10px 12px;background:#f7f7f8;border-radius:4px}.mock-report-sign{text-align:right;color:#898C95;font-size:12px;margin-top:28px}
+.report-section-title{margin:16px 0 10px;font-size:14px;font-weight:700;color:#24242d}.upload-title{padding-top:4px;border-top:1px solid #e6e6e7}.report-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.report-preview-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}.report-preview-head>div{padding:10px 12px;border:1px solid #e6e6e7;border-radius:6px;background:#fafafa}.report-preview-head span{display:block;font-size:12px;color:var(--ctms-text-2);margin-bottom:5px}.report-file-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #cacdd3;border-radius:6px;margin-bottom:14px}.report-file-icon{width:44px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#f2f6fc;font-size:12px;font-weight:700;color:#50505b}.report-file-info{flex:1;min-width:0}.report-file-info b,.report-file-info span{display:block}.report-file-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.report-file-info span{font-size:12px;color:var(--ctms-text-2);margin-top:5px}.mock-report-page{min-height:270px;padding:28px 36px;border:1px solid #cacdd3;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05);line-height:1.8;color:#24242d}.mock-report-title{text-align:center;font-size:22px;font-weight:700;margin-bottom:8px}.mock-report-meta{text-align:center;color:#50505b;font-size:13px;border-bottom:1px solid #e6e6e7;padding-bottom:14px;margin-bottom:20px}.mock-report-result{margin-top:22px;padding:10px 12px;background:#f7f7f8;border-radius:4px}.mock-report-sign{text-align:right;color:var(--ctms-text-2);font-size:12px;margin-top:28px}
 </style>

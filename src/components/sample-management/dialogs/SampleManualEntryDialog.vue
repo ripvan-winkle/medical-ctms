@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import { useRoleManagement } from '../../../composables/useRoleManagement.js'
@@ -64,8 +66,8 @@ form.subjectNo = form.subjectNo.trim()
 </script>
 
 <template>
-  <section class="sample-entry-page">
-    <header><el-button link type="primary" @click="emit('close')">← 返回样本台账</el-button><h1>手工录入样本</h1></header>
+  <PageFrame kind="workspace" class="sample-entry-page">
+    <PageHeader title="手工录入样本"><template #actions><el-button link type="primary" @click="emit('close')">← 返回样本台账</el-button></template></PageHeader>
     <el-alert v-if="!canSubmit" title="当前项目或角色无法录入，草稿已保留" type="warning" :closable="false" />
     <div v-show="canSubmit">
     <el-alert type="info" :closable="false" show-icon class="me-note">
@@ -154,12 +156,11 @@ form.subjectNo = form.subjectNo.trim()
       <el-button type="primary" :icon="Edit" @click="submit">录入并入库</el-button>
     </footer>
     </div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.sample-entry-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.sample-entry-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.sample-entry-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .me-form { padding: 18px; background: #fff; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); }
 .me-footer { display: flex; justify-content: flex-end; margin-top: 16px; }
 .me-note { margin-bottom: 14px; }
@@ -167,7 +168,7 @@ form.subjectNo = form.subjectNo.trim()
 .me-row { display: flex; gap: 12px; }
 .me-row .el-form-item { flex: 1; min-width: 0; }
 .me-box { display: flex; gap: 8px; }
-.me-tip { display: flex; gap: 8px; padding: 9px 12px; border-radius: 6px; background: #f7f7f8; font-size: 11.5px; color: #50505b; }
+.me-tip { display: flex; gap: 8px; padding: 9px 12px; border-radius: 6px; background: #f7f7f8; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
 .me-tip .el-icon { margin-top: 2px; color: #0066f2; }
-@media (max-width: 767px) { .sample-entry-page { padding: 12px; } .me-row { flex-wrap: wrap; } .me-row .el-form-item { flex: 1 1 100%; } }
+@media (max-width: 767px) { .me-row { flex-wrap: wrap; } .me-row .el-form-item { flex: 1 1 100%; } }
 </style>

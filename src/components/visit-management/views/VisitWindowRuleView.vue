@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -29,7 +31,8 @@ function exportRules() {
 </script>
 
 <template>
-  <div class="management-table-wrap visit-rule-view">
+  <PageFrame class="management-table-wrap visit-rule-view">
+    <PageHeader title="访视窗规则" />
     <div class="vr-note">
       <el-icon><InfoFilled /></el-icon>
       <div>
@@ -82,15 +85,15 @@ function exportRules() {
     </TableScrollRegion>
 
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.vr-hint { margin-left: 4px; color: #898c95; }
+.vr-hint { margin-left: 4px; color: var(--ctms-text-2); }
 .visit-rule-view { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
 .vr-note, .vr-warn {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .vr-note { background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d; }
 .vr-note .el-icon { margin-top: 3px; }

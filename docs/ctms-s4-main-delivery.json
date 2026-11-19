@@ -1,0 +1,4839 @@
+{
+  "date": "2026-11-19",
+  "base": "d9e833375db8dd69b57ba77cea3fb31cb135219a",
+  "scope": "从 main 独立组装 UI 交付。在本地静态生产预览中用 Ego Lite 按 1440 × 900 和 390 × 844 复验。验收沿用项目及全院的合成演示入口。",
+  "assets": [
+    {
+      "file": "app-OwVeaOnt.js",
+      "sha256": "b665207aabcc5857f063f277b9cc5a21d206918833a02334d174ba64ef912ef6"
+    },
+    {
+      "file": "FormRenderer-BKnmvj_6.js",
+      "sha256": "cc33e1c1e23dc49baf2156ff10170b6bfaf2e4ce2d3cacfbbf3b2e3dd2634c46"
+    },
+    {
+      "file": "FormRenderer-bAGyKflg.css",
+      "sha256": "9832eaaa8ffaef1d93a204d7f879da7909cea0eb48acafbcc654ab26eefbf34c"
+    },
+    {
+      "file": "app-SH-h0XQt.css",
+      "sha256": "39ec418fe8ad091120657e1db83ff7f6cafc469e76a3e23376e2e61201be34cb"
+    }
+  ],
+  "verified": {
+    "checks": 228,
+    "tableIds": 179,
+    "permissionMatrix": true
+  },
+  "viewportTotals": [
+    {
+      "width": 1440,
+      "entries": 157,
+      "cells": 10095,
+      "wrong": 0
+    },
+    {
+      "width": 390,
+      "entries": 157,
+      "cells": 10006,
+      "wrong": 0
+    }
+  ],
+  "routes": [
+    {
+      "width": 1440,
+      "requested": "#/system-home",
+      "expected": "#/system-home",
+      "hash": "#/system-home",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/my",
+      "expected": "#/my",
+      "hash": "#/my",
+      "root": 1440,
+      "view": 1440,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/audit",
+      "expected": "#/audit",
+      "hash": "#/audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 35,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/institution-templates",
+      "expected": "#/institution-templates",
+      "hash": "#/institution-templates",
+      "root": 1440,
+      "view": 1440,
+      "cells": 12,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/archive-completeness",
+      "expected": "#/archive-completeness",
+      "hash": "#/archive-completeness",
+      "root": 1440,
+      "view": 1440,
+      "cells": 35,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/org-overview",
+      "expected": "#/org-overview",
+      "hash": "#/org-overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 31,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/access-scope-demo",
+      "expected": "#/access-scope-demo",
+      "hash": "#/access-scope-demo",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project",
+      "expected": "#/project",
+      "hash": "#/project",
+      "root": 1440,
+      "view": 1440,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=overview",
+      "expected": "#/project?view=overview",
+      "hash": "#/project?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=intention",
+      "expected": "#/project?view=intention",
+      "hash": "#/project?view=intention",
+      "root": 1440,
+      "view": 1440,
+      "cells": 103,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=application",
+      "expected": "#/project?view=application",
+      "hash": "#/project?view=application",
+      "root": 1440,
+      "view": 1440,
+      "cells": 60,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=documents",
+      "expected": "#/project?view=documents",
+      "hash": "#/project?view=documents",
+      "root": 1440,
+      "view": 1440,
+      "cells": 128,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(100, 116, 139)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=approval",
+      "expected": "#/project?view=approval",
+      "hash": "#/project?view=approval",
+      "root": 1440,
+      "view": 1440,
+      "cells": 35,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=returned",
+      "expected": "#/project?view=returned",
+      "hash": "#/project?view=returned",
+      "root": 1440,
+      "view": 1440,
+      "cells": 8,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=project",
+      "expected": "#/project?view=project",
+      "hash": "#/project?view=project",
+      "root": 1440,
+      "view": 1440,
+      "cells": 90,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=checklist",
+      "expected": "#/project?view=checklist",
+      "hash": "#/project?view=checklist",
+      "root": 1440,
+      "view": 1440,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=certificate",
+      "expected": "#/project?view=certificate",
+      "hash": "#/project?view=certificate",
+      "root": 1440,
+      "view": 1440,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=workflow",
+      "expected": "#/project?view=workflow",
+      "hash": "#/project?view=workflow",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=formDesign",
+      "expected": "#/project?view=formDesign",
+      "hash": "#/project?view=formDesign",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/project?view=report",
+      "expected": "#/project?view=report",
+      "hash": "#/project?view=report",
+      "root": 1440,
+      "view": 1440,
+      "cells": 45,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform",
+      "expected": "#/platform",
+      "hash": "#/platform",
+      "root": 1440,
+      "view": 1440,
+      "cells": 147,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform?view=role",
+      "expected": "#/platform?view=role",
+      "hash": "#/platform?view=role",
+      "root": 1440,
+      "view": 1440,
+      "cells": 147,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform?view=user",
+      "expected": "#/platform?view=user",
+      "hash": "#/platform?view=user",
+      "root": 1440,
+      "view": 1440,
+      "cells": 80,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform?view=company",
+      "expected": "#/platform?view=company",
+      "hash": "#/platform?view=company",
+      "root": 1440,
+      "view": 1440,
+      "cells": 32,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform?view=dictionary",
+      "expected": "#/platform?view=dictionary",
+      "hash": "#/platform?view=dictionary",
+      "root": 1440,
+      "view": 1440,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform?view=message",
+      "expected": "#/platform?view=message",
+      "hash": "#/platform?view=message",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform?view=log",
+      "expected": "#/platform?view=log",
+      "hash": "#/platform?view=log",
+      "root": 1440,
+      "view": 1440,
+      "cells": 231,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/platform/drug-dictionary",
+      "expected": "#/platform/drug-dictionary",
+      "hash": "#/platform/drug-dictionary",
+      "root": 1440,
+      "view": 1440,
+      "cells": 71,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment",
+      "expected": "#/recruitment",
+      "hash": "#/recruitment",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=screening",
+      "expected": "#/recruitment?view=screening",
+      "hash": "#/recruitment?view=screening",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=review",
+      "expected": "#/recruitment?view=review",
+      "hash": "#/recruitment?view=review",
+      "root": 1440,
+      "view": 1440,
+      "cells": 11,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=mine",
+      "expected": "#/recruitment?view=mine",
+      "hash": "#/recruitment?view=mine",
+      "root": 1440,
+      "view": 1440,
+      "cells": 12,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=protocol",
+      "expected": "#/recruitment?view=protocol",
+      "hash": "#/recruitment?view=protocol",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=criteria",
+      "expected": "#/recruitment?view=criteria",
+      "hash": "#/recruitment?view=criteria",
+      "root": 1440,
+      "view": 1440,
+      "cells": 102,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=engine",
+      "expected": "#/recruitment?view=engine",
+      "hash": "#/recruitment?view=engine",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=overview",
+      "expected": "#/recruitment?view=overview",
+      "hash": "#/recruitment?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 49,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=audit",
+      "expected": "#/recruitment?view=audit",
+      "hash": "#/recruitment?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 90,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch",
+      "expected": "#/drug-batch",
+      "hash": "#/drug-batch",
+      "root": 1440,
+      "view": 1440,
+      "cells": 116,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch?view=dispatch",
+      "expected": "#/drug-batch?view=dispatch",
+      "hash": "#/drug-batch?view=dispatch",
+      "root": 1440,
+      "view": 1440,
+      "cells": 116,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch?view=warning",
+      "expected": "#/drug-batch?view=warning",
+      "hash": "#/drug-batch?view=warning",
+      "root": 1440,
+      "view": 1440,
+      "cells": 48,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch?view=receive",
+      "expected": "#/drug-batch?view=receive",
+      "hash": "#/drug-batch?view=receive",
+      "root": 1440,
+      "view": 1440,
+      "cells": 150,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch?view=recover",
+      "expected": "#/drug-batch?view=recover",
+      "hash": "#/drug-batch?view=recover",
+      "root": 1440,
+      "view": 1440,
+      "cells": 55,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch?view=return",
+      "expected": "#/drug-batch?view=return",
+      "hash": "#/drug-batch?view=return",
+      "root": 1440,
+      "view": 1440,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/drug-batch?view=isolate",
+      "expected": "#/drug-batch?view=isolate",
+      "hash": "#/drug-batch?view=isolate",
+      "root": 1440,
+      "view": 1440,
+      "cells": 52,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/finance-overview",
+      "expected": "#/finance-overview",
+      "hash": "#/finance-overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/workbench",
+      "expected": "#/workspace/1/workbench",
+      "hash": "#/workspace/1/workbench",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup",
+      "expected": "#/workspace/1/startup",
+      "hash": "#/workspace/1/startup",
+      "root": 1440,
+      "view": 1440,
+      "cells": 176,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=project-archive",
+      "expected": "#/workspace/1/startup?view=project-archive",
+      "hash": "#/workspace/1/startup?view=project-archive",
+      "root": 1440,
+      "view": 1440,
+      "cells": 176,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=protocol-design",
+      "expected": "#/workspace/1/startup?view=protocol-design",
+      "hash": "#/workspace/1/startup?view=protocol-design",
+      "root": 1440,
+      "view": 1440,
+      "cells": 26,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=study-team",
+      "expected": "#/workspace/1/startup?view=study-team",
+      "hash": "#/workspace/1/startup?view=study-team",
+      "root": 1440,
+      "view": 1440,
+      "cells": 11,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=institution-review",
+      "expected": "#/workspace/1/startup?view=institution-review",
+      "hash": "#/workspace/1/startup?view=institution-review",
+      "root": 1440,
+      "view": 1440,
+      "cells": 39,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=ethics-review",
+      "expected": "#/workspace/1/startup?view=ethics-review",
+      "hash": "#/workspace/1/startup?view=ethics-review",
+      "root": 1440,
+      "view": 1440,
+      "cells": 39,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=hgrac-approval",
+      "expected": "#/workspace/1/startup?view=hgrac-approval",
+      "hash": "#/workspace/1/startup?view=hgrac-approval",
+      "root": 1440,
+      "view": 1440,
+      "cells": 41,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=contract-budget",
+      "expected": "#/workspace/1/startup?view=contract-budget",
+      "hash": "#/workspace/1/startup?view=contract-budget",
+      "root": 1440,
+      "view": 1440,
+      "cells": 9,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=startup-prep",
+      "expected": "#/workspace/1/startup?view=startup-prep",
+      "hash": "#/workspace/1/startup?view=startup-prep",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=audit",
+      "expected": "#/workspace/1/startup?view=audit",
+      "hash": "#/workspace/1/startup?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 110,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/startup?view=personnel-change",
+      "expected": "#/workspace/1/startup?view=personnel-change",
+      "hash": "#/workspace/1/startup?view=personnel-change",
+      "root": 1440,
+      "view": 1440,
+      "cells": 10,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/meeting",
+      "expected": "#/workspace/1/meeting",
+      "hash": "#/workspace/1/meeting",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/meeting?view=list",
+      "expected": "#/workspace/1/meeting?view=list",
+      "hash": "#/workspace/1/meeting?view=list",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject",
+      "expected": "#/workspace/1/subject",
+      "hash": "#/workspace/1/subject",
+      "root": 1440,
+      "view": 1440,
+      "cells": 46,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject?view=overview",
+      "expected": "#/workspace/1/subject?view=overview",
+      "hash": "#/workspace/1/subject?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 46,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject?view=subjects",
+      "expected": "#/workspace/1/subject?view=subjects",
+      "hash": "#/workspace/1/subject?view=subjects",
+      "root": 1440,
+      "view": 1440,
+      "cells": 204,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject?view=enrollment",
+      "expected": "#/workspace/1/subject?view=enrollment",
+      "hash": "#/workspace/1/subject?view=enrollment",
+      "root": 1440,
+      "view": 1440,
+      "cells": 34,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject?view=exit",
+      "expected": "#/workspace/1/subject?view=exit",
+      "hash": "#/workspace/1/subject?view=exit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject?view=funnel",
+      "expected": "#/workspace/1/subject?view=funnel",
+      "hash": "#/workspace/1/subject?view=funnel",
+      "root": 1440,
+      "view": 1440,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/subject?view=audit",
+      "expected": "#/workspace/1/subject?view=audit",
+      "hash": "#/workspace/1/subject?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit",
+      "expected": "#/workspace/1/visit",
+      "hash": "#/workspace/1/visit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 93,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=overview",
+      "expected": "#/workspace/1/visit?view=overview",
+      "hash": "#/workspace/1/visit?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 93,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=schedule",
+      "expected": "#/workspace/1/visit?view=schedule",
+      "hash": "#/workspace/1/visit?view=schedule",
+      "root": 1440,
+      "view": 1440,
+      "cells": 284,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=calendar",
+      "expected": "#/workspace/1/visit?view=calendar",
+      "hash": "#/workspace/1/visit?view=calendar",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=timeline",
+      "expected": "#/workspace/1/visit?view=timeline",
+      "hash": "#/workspace/1/visit?view=timeline",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=compliance",
+      "expected": "#/workspace/1/visit?view=compliance",
+      "hash": "#/workspace/1/visit?view=compliance",
+      "root": 1440,
+      "view": 1440,
+      "cells": 150,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=windowRule",
+      "expected": "#/workspace/1/visit?view=windowRule",
+      "hash": "#/workspace/1/visit?view=windowRule",
+      "root": 1440,
+      "view": 1440,
+      "cells": 90,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=activity",
+      "expected": "#/workspace/1/visit?view=activity",
+      "hash": "#/workspace/1/visit?view=activity",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=config",
+      "expected": "#/workspace/1/visit?view=config",
+      "hash": "#/workspace/1/visit?view=config",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=phase1",
+      "expected": "#/workspace/1/visit?view=phase1",
+      "hash": "#/workspace/1/visit?view=phase1",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/visit?view=audit",
+      "expected": "#/workspace/1/visit?view=audit",
+      "hash": "#/workspace/1/visit?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 121,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/followup",
+      "expected": "#/workspace/1/followup",
+      "hash": "#/workspace/1/followup",
+      "root": 1440,
+      "view": 1440,
+      "cells": 63,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/followup?view=planned",
+      "expected": "#/workspace/1/followup?view=planned",
+      "hash": "#/workspace/1/followup?view=planned",
+      "root": 1440,
+      "view": 1440,
+      "cells": 63,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/followup?view=unplanned",
+      "expected": "#/workspace/1/followup?view=unplanned",
+      "hash": "#/workspace/1/followup?view=unplanned",
+      "root": 1440,
+      "view": 1440,
+      "cells": 50,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/followup?view=plan",
+      "expected": "#/workspace/1/followup?view=plan",
+      "hash": "#/workspace/1/followup?view=plan",
+      "root": 1440,
+      "view": 1440,
+      "cells": 24,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug",
+      "expected": "#/workspace/1/drug",
+      "hash": "#/workspace/1/drug",
+      "root": 1440,
+      "view": 1440,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=overview",
+      "expected": "#/workspace/1/drug?view=overview",
+      "hash": "#/workspace/1/drug?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=trialdrugs",
+      "expected": "#/workspace/1/drug?view=trialdrugs",
+      "hash": "#/workspace/1/drug?view=trialdrugs",
+      "root": 1440,
+      "view": 1440,
+      "cells": 24,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=receive",
+      "expected": "#/workspace/1/drug?view=receive",
+      "hash": "#/workspace/1/drug?view=receive",
+      "root": 1440,
+      "view": 1440,
+      "cells": 95,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=inventory",
+      "expected": "#/workspace/1/drug?view=inventory",
+      "hash": "#/workspace/1/drug?view=inventory",
+      "root": 1440,
+      "view": 1440,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=dispense",
+      "expected": "#/workspace/1/drug?view=dispense",
+      "hash": "#/workspace/1/drug?view=dispense",
+      "root": 1440,
+      "view": 1440,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=recover",
+      "expected": "#/workspace/1/drug?view=recover",
+      "hash": "#/workspace/1/drug?view=recover",
+      "root": 1440,
+      "view": 1440,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=return",
+      "expected": "#/workspace/1/drug?view=return",
+      "hash": "#/workspace/1/drug?view=return",
+      "root": 1440,
+      "view": 1440,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=warning",
+      "expected": "#/workspace/1/drug?view=warning",
+      "hash": "#/workspace/1/drug?view=warning",
+      "root": 1440,
+      "view": 1440,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=isolate",
+      "expected": "#/workspace/1/drug?view=isolate",
+      "hash": "#/workspace/1/drug?view=isolate",
+      "root": 1440,
+      "view": 1440,
+      "cells": 26,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=report",
+      "expected": "#/workspace/1/drug?view=report",
+      "hash": "#/workspace/1/drug?view=report",
+      "root": 1440,
+      "view": 1440,
+      "cells": 99,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=audit",
+      "expected": "#/workspace/1/drug?view=audit",
+      "hash": "#/workspace/1/drug?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 143,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=dictionary",
+      "expected": "#/workspace/1/drug?view=overview",
+      "hash": "#/workspace/1/drug?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=packaging",
+      "expected": "#/workspace/1/drug?view=packaging",
+      "hash": "#/workspace/1/drug?view=packaging",
+      "root": 1440,
+      "view": 1440,
+      "cells": 18,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/drug?view=blinding",
+      "expected": "#/workspace/1/drug?view=blinding",
+      "hash": "#/workspace/1/drug?view=blinding",
+      "root": 1440,
+      "view": 1440,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample",
+      "expected": "#/workspace/1/sample",
+      "hash": "#/workspace/1/sample",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=overview",
+      "expected": "#/workspace/1/sample?view=overview",
+      "hash": "#/workspace/1/sample?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=inventory",
+      "expected": "#/workspace/1/sample?view=inventory",
+      "hash": "#/workspace/1/sample?view=inventory",
+      "root": 1440,
+      "view": 1440,
+      "cells": 143,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=chain",
+      "expected": "#/workspace/1/sample?view=chain",
+      "hash": "#/workspace/1/sample?view=chain",
+      "root": 1440,
+      "view": 1440,
+      "cells": 144,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=disposal",
+      "expected": "#/workspace/1/sample?view=disposal",
+      "hash": "#/workspace/1/sample?view=disposal",
+      "root": 1440,
+      "view": 1440,
+      "cells": 26,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=compliance",
+      "expected": "#/workspace/1/sample?view=compliance",
+      "hash": "#/workspace/1/sample?view=compliance",
+      "root": 1440,
+      "view": 1440,
+      "cells": 81,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=export",
+      "expected": "#/workspace/1/sample?view=export",
+      "hash": "#/workspace/1/sample?view=export",
+      "root": 1440,
+      "view": 1440,
+      "cells": 18,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/sample?view=audit",
+      "expected": "#/workspace/1/sample?view=audit",
+      "hash": "#/workspace/1/sample?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 11,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance",
+      "expected": "#/workspace/1/finance",
+      "hash": "#/workspace/1/finance",
+      "root": 1440,
+      "view": 1440,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=contract",
+      "expected": "#/workspace/1/finance?view=contract",
+      "hash": "#/workspace/1/finance?view=contract",
+      "root": 1440,
+      "view": 1440,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=contract-approval",
+      "expected": "#/workspace/1/finance?view=contract-approval",
+      "hash": "#/workspace/1/finance?view=contract-approval",
+      "root": 1440,
+      "view": 1440,
+      "cells": 16,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=fund",
+      "expected": "#/workspace/1/finance?view=fund",
+      "hash": "#/workspace/1/finance?view=fund",
+      "root": 1440,
+      "view": 1440,
+      "cells": 143,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=subject",
+      "expected": "#/workspace/1/finance?view=subject",
+      "hash": "#/workspace/1/finance?view=subject",
+      "root": 1440,
+      "view": 1440,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=expense-approval",
+      "expected": "#/workspace/1/finance?view=expense-approval",
+      "hash": "#/workspace/1/finance?view=expense-approval",
+      "root": 1440,
+      "view": 1440,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=statistics",
+      "expected": "#/workspace/1/finance?view=statistics",
+      "hash": "#/workspace/1/finance?view=statistics",
+      "root": 1440,
+      "view": 1440,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/finance?view=audit",
+      "expected": "#/workspace/1/finance?view=audit",
+      "hash": "#/workspace/1/finance?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality",
+      "expected": "#/workspace/1/quality",
+      "hash": "#/workspace/1/quality",
+      "root": 1440,
+      "view": 1440,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=overview",
+      "expected": "#/workspace/1/quality?view=overview",
+      "hash": "#/workspace/1/quality?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=tasks",
+      "expected": "#/workspace/1/quality?view=tasks",
+      "hash": "#/workspace/1/quality?view=tasks",
+      "root": 1440,
+      "view": 1440,
+      "cells": 154,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=plans",
+      "expected": "#/workspace/1/quality?view=plans",
+      "hash": "#/workspace/1/quality?view=plans",
+      "root": 1440,
+      "view": 1440,
+      "cells": 77,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=monitoring",
+      "expected": "#/workspace/1/quality?view=monitoring",
+      "hash": "#/workspace/1/quality?view=monitoring",
+      "root": 1440,
+      "view": 1440,
+      "cells": 48,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=auditRecord",
+      "expected": "#/workspace/1/quality?view=auditRecord",
+      "hash": "#/workspace/1/quality?view=auditRecord",
+      "root": 1440,
+      "view": 1440,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=issues",
+      "expected": "#/workspace/1/quality?view=issues",
+      "hash": "#/workspace/1/quality?view=issues",
+      "root": 1440,
+      "view": 1440,
+      "cells": 131,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=tracking",
+      "expected": "#/workspace/1/quality?view=tracking",
+      "hash": "#/workspace/1/quality?view=tracking",
+      "root": 1440,
+      "view": 1440,
+      "cells": 66,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=stats",
+      "expected": "#/workspace/1/quality?view=stats",
+      "hash": "#/workspace/1/quality?view=stats",
+      "root": 1440,
+      "view": 1440,
+      "cells": 124,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=problemConfig",
+      "expected": "#/workspace/1/quality?view=problemConfig",
+      "hash": "#/workspace/1/quality?view=problemConfig",
+      "root": 1440,
+      "view": 1440,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=sop",
+      "expected": "#/workspace/1/quality?view=sop",
+      "hash": "#/workspace/1/quality?view=sop",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=auditChecklist",
+      "expected": "#/workspace/1/quality?view=auditChecklist",
+      "hash": "#/workspace/1/quality?view=auditChecklist",
+      "root": 1440,
+      "view": 1440,
+      "cells": 111,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/quality?view=audit",
+      "expected": "#/workspace/1/quality?view=audit",
+      "hash": "#/workspace/1/quality?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 121,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote",
+      "expected": "#/workspace/1/remote",
+      "hash": "#/workspace/1/remote",
+      "root": 1440,
+      "view": 1440,
+      "cells": 25,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=overview",
+      "expected": "#/workspace/1/remote?view=overview",
+      "hash": "#/workspace/1/remote?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 25,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=applications",
+      "expected": "#/workspace/1/remote?view=applications",
+      "hash": "#/workspace/1/remote?view=applications",
+      "root": 1440,
+      "view": 1440,
+      "cells": 99,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=visits",
+      "expected": "#/workspace/1/remote?view=visits",
+      "hash": "#/workspace/1/remote?view=visits",
+      "root": 1440,
+      "view": 1440,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=medical",
+      "expected": "#/workspace/1/remote?view=medical",
+      "hash": "#/workspace/1/remote?view=medical",
+      "root": 1440,
+      "view": 1440,
+      "cells": 121,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=investigator",
+      "expected": "#/workspace/1/remote?view=investigator",
+      "hash": "#/workspace/1/remote?view=investigator",
+      "root": 1440,
+      "view": 1440,
+      "cells": 5,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=subject",
+      "expected": "#/workspace/1/remote?view=subject",
+      "hash": "#/workspace/1/remote?view=subject",
+      "root": 1440,
+      "view": 1440,
+      "cells": 14,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/remote?view=logs",
+      "expected": "#/workspace/1/remote?view=logs",
+      "hash": "#/workspace/1/remote?view=logs",
+      "root": 1440,
+      "view": 1440,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety",
+      "expected": "#/workspace/1/safety",
+      "hash": "#/workspace/1/safety",
+      "root": 1440,
+      "view": 1440,
+      "cells": 89,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety?view=overview",
+      "expected": "#/workspace/1/safety?view=overview",
+      "hash": "#/workspace/1/safety?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 89,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety?view=events",
+      "expected": "#/workspace/1/safety?view=events",
+      "hash": "#/workspace/1/safety?view=events",
+      "root": 1440,
+      "view": 1440,
+      "cells": 78,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety?view=sae",
+      "expected": "#/workspace/1/safety?view=sae",
+      "hash": "#/workspace/1/safety?view=sae",
+      "root": 1440,
+      "view": 1440,
+      "cells": 55,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety?view=susar",
+      "expected": "#/workspace/1/safety?view=susar",
+      "hash": "#/workspace/1/safety?view=susar",
+      "root": 1440,
+      "view": 1440,
+      "cells": 22,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety?view=audit",
+      "expected": "#/workspace/1/safety?view=audit",
+      "hash": "#/workspace/1/safety?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 154,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/safety?view=reportTemplate",
+      "expected": "#/workspace/1/safety?view=reportTemplate",
+      "hash": "#/workspace/1/safety?view=reportTemplate",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/document",
+      "expected": "#/workspace/1/document",
+      "hash": "#/workspace/1/document",
+      "root": 1440,
+      "view": 1440,
+      "cells": 77,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/document?view=files",
+      "expected": "#/workspace/1/document?view=files",
+      "hash": "#/workspace/1/document?view=files",
+      "root": 1440,
+      "view": 1440,
+      "cells": 77,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/document?view=permission",
+      "expected": "#/workspace/1/document?view=permission",
+      "hash": "#/workspace/1/document?view=permission",
+      "root": 1440,
+      "view": 1440,
+      "cells": 167,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/document?view=audit",
+      "expected": "#/workspace/1/document?view=audit",
+      "hash": "#/workspace/1/document?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/closing",
+      "expected": "#/workspace/1/closing",
+      "hash": "#/workspace/1/closing",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/closing?view=stage",
+      "expected": "#/workspace/1/closing?view=stage",
+      "hash": "#/workspace/1/closing?view=stage",
+      "root": 1440,
+      "view": 1440,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/closing?view=audit",
+      "expected": "#/workspace/1/closing?view=audit",
+      "hash": "#/workspace/1/closing?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 110,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment",
+      "expected": "#/workspace/1/recruitment",
+      "hash": "#/workspace/1/recruitment",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=screening",
+      "expected": "#/workspace/1/recruitment?view=screening",
+      "hash": "#/workspace/1/recruitment?view=screening",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=review",
+      "expected": "#/workspace/1/recruitment?view=review",
+      "hash": "#/workspace/1/recruitment?view=review",
+      "root": 1440,
+      "view": 1440,
+      "cells": 22,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=mine",
+      "expected": "#/workspace/1/recruitment?view=mine",
+      "hash": "#/workspace/1/recruitment?view=mine",
+      "root": 1440,
+      "view": 1440,
+      "cells": 60,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=protocol",
+      "expected": "#/workspace/1/recruitment?view=protocol",
+      "hash": "#/workspace/1/recruitment?view=protocol",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=criteria",
+      "expected": "#/workspace/1/recruitment?view=criteria",
+      "hash": "#/workspace/1/recruitment?view=criteria",
+      "root": 1440,
+      "view": 1440,
+      "cells": 96,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=engine",
+      "expected": "#/workspace/1/recruitment?view=engine",
+      "hash": "#/workspace/1/recruitment?view=engine",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=overview",
+      "expected": "#/workspace/1/recruitment?view=overview",
+      "hash": "#/workspace/1/recruitment?view=overview",
+      "root": 1440,
+      "view": 1440,
+      "cells": 0,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/workspace/1/recruitment?view=audit",
+      "expected": "#/workspace/1/recruitment?view=audit",
+      "hash": "#/workspace/1/recruitment?view=audit",
+      "root": 1440,
+      "view": 1440,
+      "cells": 10,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 1440,
+      "requested": "#/recruitment?view=prescreen-replay",
+      "expected": "#/recruitment?view=screening",
+      "hash": "#/recruitment?view=screening",
+      "root": 1440,
+      "view": 1440,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/system-home",
+      "expected": "#/system-home",
+      "hash": "#/system-home",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/my",
+      "expected": "#/my",
+      "hash": "#/my",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/audit",
+      "expected": "#/audit",
+      "hash": "#/audit",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/institution-templates",
+      "expected": "#/institution-templates",
+      "hash": "#/institution-templates",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/archive-completeness",
+      "expected": "#/archive-completeness",
+      "hash": "#/archive-completeness",
+      "root": 390,
+      "view": 390,
+      "cells": 35,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/org-overview",
+      "expected": "#/org-overview",
+      "hash": "#/org-overview",
+      "root": 390,
+      "view": 390,
+      "cells": 31,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/access-scope-demo",
+      "expected": "#/access-scope-demo",
+      "hash": "#/access-scope-demo",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project",
+      "expected": "#/project",
+      "hash": "#/project",
+      "root": 390,
+      "view": 390,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=overview",
+      "expected": "#/project?view=overview",
+      "hash": "#/project?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=intention",
+      "expected": "#/project?view=intention",
+      "hash": "#/project?view=intention",
+      "root": 390,
+      "view": 390,
+      "cells": 103,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=application",
+      "expected": "#/project?view=application",
+      "hash": "#/project?view=application",
+      "root": 390,
+      "view": 390,
+      "cells": 60,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=documents",
+      "expected": "#/project?view=documents",
+      "hash": "#/project?view=documents",
+      "root": 390,
+      "view": 390,
+      "cells": 128,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(100, 116, 139)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=approval",
+      "expected": "#/project?view=approval",
+      "hash": "#/project?view=approval",
+      "root": 390,
+      "view": 390,
+      "cells": 35,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=returned",
+      "expected": "#/project?view=returned",
+      "hash": "#/project?view=returned",
+      "root": 390,
+      "view": 390,
+      "cells": 8,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=project",
+      "expected": "#/project?view=project",
+      "hash": "#/project?view=project",
+      "root": 390,
+      "view": 390,
+      "cells": 90,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=checklist",
+      "expected": "#/project?view=checklist",
+      "hash": "#/project?view=checklist",
+      "root": 390,
+      "view": 390,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=certificate",
+      "expected": "#/project?view=certificate",
+      "hash": "#/project?view=certificate",
+      "root": 390,
+      "view": 390,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=workflow",
+      "expected": "#/project?view=workflow",
+      "hash": "#/project?view=workflow",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=formDesign",
+      "expected": "#/project?view=formDesign",
+      "hash": "#/project?view=formDesign",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/project?view=report",
+      "expected": "#/project?view=report",
+      "hash": "#/project?view=report",
+      "root": 390,
+      "view": 390,
+      "cells": 45,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform",
+      "expected": "#/platform",
+      "hash": "#/platform",
+      "root": 390,
+      "view": 390,
+      "cells": 147,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform?view=role",
+      "expected": "#/platform?view=role",
+      "hash": "#/platform?view=role",
+      "root": 390,
+      "view": 390,
+      "cells": 147,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform?view=user",
+      "expected": "#/platform?view=user",
+      "hash": "#/platform?view=user",
+      "root": 390,
+      "view": 390,
+      "cells": 80,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform?view=company",
+      "expected": "#/platform?view=company",
+      "hash": "#/platform?view=company",
+      "root": 390,
+      "view": 390,
+      "cells": 32,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform?view=dictionary",
+      "expected": "#/platform?view=dictionary",
+      "hash": "#/platform?view=dictionary",
+      "root": 390,
+      "view": 390,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform?view=message",
+      "expected": "#/platform?view=message",
+      "hash": "#/platform?view=message",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform?view=log",
+      "expected": "#/platform?view=log",
+      "hash": "#/platform?view=log",
+      "root": 390,
+      "view": 390,
+      "cells": 231,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/platform/drug-dictionary",
+      "expected": "#/platform/drug-dictionary",
+      "hash": "#/platform/drug-dictionary",
+      "root": 390,
+      "view": 390,
+      "cells": 71,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment",
+      "expected": "#/recruitment",
+      "hash": "#/recruitment",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=screening",
+      "expected": "#/recruitment?view=screening",
+      "hash": "#/recruitment?view=screening",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=review",
+      "expected": "#/recruitment?view=review",
+      "hash": "#/recruitment?view=review",
+      "root": 390,
+      "view": 390,
+      "cells": 11,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=mine",
+      "expected": "#/recruitment?view=mine",
+      "hash": "#/recruitment?view=mine",
+      "root": 390,
+      "view": 390,
+      "cells": 12,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=protocol",
+      "expected": "#/recruitment?view=protocol",
+      "hash": "#/recruitment?view=protocol",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=criteria",
+      "expected": "#/recruitment?view=criteria",
+      "hash": "#/recruitment?view=criteria",
+      "root": 390,
+      "view": 390,
+      "cells": 102,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=engine",
+      "expected": "#/recruitment?view=engine",
+      "hash": "#/recruitment?view=engine",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=overview",
+      "expected": "#/recruitment?view=overview",
+      "hash": "#/recruitment?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 49,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=audit",
+      "expected": "#/recruitment?view=audit",
+      "hash": "#/recruitment?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 90,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch",
+      "expected": "#/drug-batch",
+      "hash": "#/drug-batch",
+      "root": 390,
+      "view": 390,
+      "cells": 116,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch?view=dispatch",
+      "expected": "#/drug-batch?view=dispatch",
+      "hash": "#/drug-batch?view=dispatch",
+      "root": 390,
+      "view": 390,
+      "cells": 116,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch?view=warning",
+      "expected": "#/drug-batch?view=warning",
+      "hash": "#/drug-batch?view=warning",
+      "root": 390,
+      "view": 390,
+      "cells": 48,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch?view=receive",
+      "expected": "#/drug-batch?view=receive",
+      "hash": "#/drug-batch?view=receive",
+      "root": 390,
+      "view": 390,
+      "cells": 150,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch?view=recover",
+      "expected": "#/drug-batch?view=recover",
+      "hash": "#/drug-batch?view=recover",
+      "root": 390,
+      "view": 390,
+      "cells": 55,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch?view=return",
+      "expected": "#/drug-batch?view=return",
+      "hash": "#/drug-batch?view=return",
+      "root": 390,
+      "view": 390,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/drug-batch?view=isolate",
+      "expected": "#/drug-batch?view=isolate",
+      "hash": "#/drug-batch?view=isolate",
+      "root": 390,
+      "view": 390,
+      "cells": 52,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/finance-overview",
+      "expected": "#/finance-overview",
+      "hash": "#/finance-overview",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/workbench",
+      "expected": "#/workspace/1/workbench",
+      "hash": "#/workspace/1/workbench",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup",
+      "expected": "#/workspace/1/startup",
+      "hash": "#/workspace/1/startup",
+      "root": 390,
+      "view": 390,
+      "cells": 176,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=project-archive",
+      "expected": "#/workspace/1/startup?view=project-archive",
+      "hash": "#/workspace/1/startup?view=project-archive",
+      "root": 390,
+      "view": 390,
+      "cells": 176,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=protocol-design",
+      "expected": "#/workspace/1/startup?view=protocol-design",
+      "hash": "#/workspace/1/startup?view=protocol-design",
+      "root": 390,
+      "view": 390,
+      "cells": 26,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=study-team",
+      "expected": "#/workspace/1/startup?view=study-team",
+      "hash": "#/workspace/1/startup?view=study-team",
+      "root": 390,
+      "view": 390,
+      "cells": 11,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=institution-review",
+      "expected": "#/workspace/1/startup?view=institution-review",
+      "hash": "#/workspace/1/startup?view=institution-review",
+      "root": 390,
+      "view": 390,
+      "cells": 39,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=ethics-review",
+      "expected": "#/workspace/1/startup?view=ethics-review",
+      "hash": "#/workspace/1/startup?view=ethics-review",
+      "root": 390,
+      "view": 390,
+      "cells": 39,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=hgrac-approval",
+      "expected": "#/workspace/1/startup?view=hgrac-approval",
+      "hash": "#/workspace/1/startup?view=hgrac-approval",
+      "root": 390,
+      "view": 390,
+      "cells": 41,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=contract-budget",
+      "expected": "#/workspace/1/startup?view=contract-budget",
+      "hash": "#/workspace/1/startup?view=contract-budget",
+      "root": 390,
+      "view": 390,
+      "cells": 9,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=startup-prep",
+      "expected": "#/workspace/1/startup?view=startup-prep",
+      "hash": "#/workspace/1/startup?view=startup-prep",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=audit",
+      "expected": "#/workspace/1/startup?view=audit",
+      "hash": "#/workspace/1/startup?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 110,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/startup?view=personnel-change",
+      "expected": "#/workspace/1/startup?view=personnel-change",
+      "hash": "#/workspace/1/startup?view=personnel-change",
+      "root": 390,
+      "view": 390,
+      "cells": 10,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/meeting",
+      "expected": "#/workspace/1/meeting",
+      "hash": "#/workspace/1/meeting",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/meeting?view=list",
+      "expected": "#/workspace/1/meeting?view=list",
+      "hash": "#/workspace/1/meeting?view=list",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject",
+      "expected": "#/workspace/1/subject",
+      "hash": "#/workspace/1/subject",
+      "root": 390,
+      "view": 390,
+      "cells": 46,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject?view=overview",
+      "expected": "#/workspace/1/subject?view=overview",
+      "hash": "#/workspace/1/subject?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 46,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject?view=subjects",
+      "expected": "#/workspace/1/subject?view=subjects",
+      "hash": "#/workspace/1/subject?view=subjects",
+      "root": 390,
+      "view": 390,
+      "cells": 204,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject?view=enrollment",
+      "expected": "#/workspace/1/subject?view=enrollment",
+      "hash": "#/workspace/1/subject?view=enrollment",
+      "root": 390,
+      "view": 390,
+      "cells": 34,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject?view=exit",
+      "expected": "#/workspace/1/subject?view=exit",
+      "hash": "#/workspace/1/subject?view=exit",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject?view=funnel",
+      "expected": "#/workspace/1/subject?view=funnel",
+      "hash": "#/workspace/1/subject?view=funnel",
+      "root": 390,
+      "view": 390,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/subject?view=audit",
+      "expected": "#/workspace/1/subject?view=audit",
+      "hash": "#/workspace/1/subject?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit",
+      "expected": "#/workspace/1/visit",
+      "hash": "#/workspace/1/visit",
+      "root": 390,
+      "view": 390,
+      "cells": 93,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=overview",
+      "expected": "#/workspace/1/visit?view=overview",
+      "hash": "#/workspace/1/visit?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 93,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=schedule",
+      "expected": "#/workspace/1/visit?view=schedule",
+      "hash": "#/workspace/1/visit?view=schedule",
+      "root": 390,
+      "view": 390,
+      "cells": 284,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=calendar",
+      "expected": "#/workspace/1/visit?view=calendar",
+      "hash": "#/workspace/1/visit?view=calendar",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=timeline",
+      "expected": "#/workspace/1/visit?view=timeline",
+      "hash": "#/workspace/1/visit?view=timeline",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=compliance",
+      "expected": "#/workspace/1/visit?view=compliance",
+      "hash": "#/workspace/1/visit?view=compliance",
+      "root": 390,
+      "view": 390,
+      "cells": 150,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=windowRule",
+      "expected": "#/workspace/1/visit?view=windowRule",
+      "hash": "#/workspace/1/visit?view=windowRule",
+      "root": 390,
+      "view": 390,
+      "cells": 90,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=activity",
+      "expected": "#/workspace/1/visit?view=activity",
+      "hash": "#/workspace/1/visit?view=activity",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=config",
+      "expected": "#/workspace/1/visit?view=config",
+      "hash": "#/workspace/1/visit?view=config",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=phase1",
+      "expected": "#/workspace/1/visit?view=phase1",
+      "hash": "#/workspace/1/visit?view=phase1",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/visit?view=audit",
+      "expected": "#/workspace/1/visit?view=audit",
+      "hash": "#/workspace/1/visit?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 121,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/followup",
+      "expected": "#/workspace/1/followup",
+      "hash": "#/workspace/1/followup",
+      "root": 390,
+      "view": 390,
+      "cells": 63,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/followup?view=planned",
+      "expected": "#/workspace/1/followup?view=planned",
+      "hash": "#/workspace/1/followup?view=planned",
+      "root": 390,
+      "view": 390,
+      "cells": 63,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/followup?view=unplanned",
+      "expected": "#/workspace/1/followup?view=unplanned",
+      "hash": "#/workspace/1/followup?view=unplanned",
+      "root": 390,
+      "view": 390,
+      "cells": 50,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/followup?view=plan",
+      "expected": "#/workspace/1/followup?view=plan",
+      "hash": "#/workspace/1/followup?view=plan",
+      "root": 390,
+      "view": 390,
+      "cells": 24,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug",
+      "expected": "#/workspace/1/drug",
+      "hash": "#/workspace/1/drug",
+      "root": 390,
+      "view": 390,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=overview",
+      "expected": "#/workspace/1/drug?view=overview",
+      "hash": "#/workspace/1/drug?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=trialdrugs",
+      "expected": "#/workspace/1/drug?view=trialdrugs",
+      "hash": "#/workspace/1/drug?view=trialdrugs",
+      "root": 390,
+      "view": 390,
+      "cells": 24,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=receive",
+      "expected": "#/workspace/1/drug?view=receive",
+      "hash": "#/workspace/1/drug?view=receive",
+      "root": 390,
+      "view": 390,
+      "cells": 95,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=inventory",
+      "expected": "#/workspace/1/drug?view=inventory",
+      "hash": "#/workspace/1/drug?view=inventory",
+      "root": 390,
+      "view": 390,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=dispense",
+      "expected": "#/workspace/1/drug?view=dispense",
+      "hash": "#/workspace/1/drug?view=dispense",
+      "root": 390,
+      "view": 390,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=recover",
+      "expected": "#/workspace/1/drug?view=recover",
+      "hash": "#/workspace/1/drug?view=recover",
+      "root": 390,
+      "view": 390,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=return",
+      "expected": "#/workspace/1/drug?view=return",
+      "hash": "#/workspace/1/drug?view=return",
+      "root": 390,
+      "view": 390,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=warning",
+      "expected": "#/workspace/1/drug?view=warning",
+      "hash": "#/workspace/1/drug?view=warning",
+      "root": 390,
+      "view": 390,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=isolate",
+      "expected": "#/workspace/1/drug?view=isolate",
+      "hash": "#/workspace/1/drug?view=isolate",
+      "root": 390,
+      "view": 390,
+      "cells": 26,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=report",
+      "expected": "#/workspace/1/drug?view=report",
+      "hash": "#/workspace/1/drug?view=report",
+      "root": 390,
+      "view": 390,
+      "cells": 99,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=audit",
+      "expected": "#/workspace/1/drug?view=audit",
+      "hash": "#/workspace/1/drug?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 143,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=dictionary",
+      "expected": "#/workspace/1/drug?view=overview",
+      "hash": "#/workspace/1/drug?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 98,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=packaging",
+      "expected": "#/workspace/1/drug?view=packaging",
+      "hash": "#/workspace/1/drug?view=packaging",
+      "root": 390,
+      "view": 390,
+      "cells": 18,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/drug?view=blinding",
+      "expected": "#/workspace/1/drug?view=blinding",
+      "hash": "#/workspace/1/drug?view=blinding",
+      "root": 390,
+      "view": 390,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample",
+      "expected": "#/workspace/1/sample",
+      "hash": "#/workspace/1/sample",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=overview",
+      "expected": "#/workspace/1/sample?view=overview",
+      "hash": "#/workspace/1/sample?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=inventory",
+      "expected": "#/workspace/1/sample?view=inventory",
+      "hash": "#/workspace/1/sample?view=inventory",
+      "root": 390,
+      "view": 390,
+      "cells": 143,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=chain",
+      "expected": "#/workspace/1/sample?view=chain",
+      "hash": "#/workspace/1/sample?view=chain",
+      "root": 390,
+      "view": 390,
+      "cells": 144,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=disposal",
+      "expected": "#/workspace/1/sample?view=disposal",
+      "hash": "#/workspace/1/sample?view=disposal",
+      "root": 390,
+      "view": 390,
+      "cells": 26,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=compliance",
+      "expected": "#/workspace/1/sample?view=compliance",
+      "hash": "#/workspace/1/sample?view=compliance",
+      "root": 390,
+      "view": 390,
+      "cells": 81,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=export",
+      "expected": "#/workspace/1/sample?view=export",
+      "hash": "#/workspace/1/sample?view=export",
+      "root": 390,
+      "view": 390,
+      "cells": 18,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/sample?view=audit",
+      "expected": "#/workspace/1/sample?view=audit",
+      "hash": "#/workspace/1/sample?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 11,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance",
+      "expected": "#/workspace/1/finance",
+      "hash": "#/workspace/1/finance",
+      "root": 390,
+      "view": 390,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=contract",
+      "expected": "#/workspace/1/finance?view=contract",
+      "hash": "#/workspace/1/finance?view=contract",
+      "root": 390,
+      "view": 390,
+      "cells": 44,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=contract-approval",
+      "expected": "#/workspace/1/finance?view=contract-approval",
+      "hash": "#/workspace/1/finance?view=contract-approval",
+      "root": 390,
+      "view": 390,
+      "cells": 16,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=fund",
+      "expected": "#/workspace/1/finance?view=fund",
+      "hash": "#/workspace/1/finance?view=fund",
+      "root": 390,
+      "view": 390,
+      "cells": 143,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=subject",
+      "expected": "#/workspace/1/finance?view=subject",
+      "hash": "#/workspace/1/finance?view=subject",
+      "root": 390,
+      "view": 390,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=expense-approval",
+      "expected": "#/workspace/1/finance?view=expense-approval",
+      "hash": "#/workspace/1/finance?view=expense-approval",
+      "root": 390,
+      "view": 390,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=statistics",
+      "expected": "#/workspace/1/finance?view=statistics",
+      "hash": "#/workspace/1/finance?view=statistics",
+      "root": 390,
+      "view": 390,
+      "cells": 42,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/finance?view=audit",
+      "expected": "#/workspace/1/finance?view=audit",
+      "hash": "#/workspace/1/finance?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality",
+      "expected": "#/workspace/1/quality",
+      "hash": "#/workspace/1/quality",
+      "root": 390,
+      "view": 390,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=overview",
+      "expected": "#/workspace/1/quality?view=overview",
+      "hash": "#/workspace/1/quality?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 68,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=tasks",
+      "expected": "#/workspace/1/quality?view=tasks",
+      "hash": "#/workspace/1/quality?view=tasks",
+      "root": 390,
+      "view": 390,
+      "cells": 154,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=plans",
+      "expected": "#/workspace/1/quality?view=plans",
+      "hash": "#/workspace/1/quality?view=plans",
+      "root": 390,
+      "view": 390,
+      "cells": 77,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=monitoring",
+      "expected": "#/workspace/1/quality?view=monitoring",
+      "hash": "#/workspace/1/quality?view=monitoring",
+      "root": 390,
+      "view": 390,
+      "cells": 48,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=auditRecord",
+      "expected": "#/workspace/1/quality?view=auditRecord",
+      "hash": "#/workspace/1/quality?view=auditRecord",
+      "root": 390,
+      "view": 390,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=issues",
+      "expected": "#/workspace/1/quality?view=issues",
+      "hash": "#/workspace/1/quality?view=issues",
+      "root": 390,
+      "view": 390,
+      "cells": 131,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=tracking",
+      "expected": "#/workspace/1/quality?view=tracking",
+      "hash": "#/workspace/1/quality?view=tracking",
+      "root": 390,
+      "view": 390,
+      "cells": 66,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=stats",
+      "expected": "#/workspace/1/quality?view=stats",
+      "hash": "#/workspace/1/quality?view=stats",
+      "root": 390,
+      "view": 390,
+      "cells": 124,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=problemConfig",
+      "expected": "#/workspace/1/quality?view=problemConfig",
+      "hash": "#/workspace/1/quality?view=problemConfig",
+      "root": 390,
+      "view": 390,
+      "cells": 36,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=sop",
+      "expected": "#/workspace/1/quality?view=sop",
+      "hash": "#/workspace/1/quality?view=sop",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=auditChecklist",
+      "expected": "#/workspace/1/quality?view=auditChecklist",
+      "hash": "#/workspace/1/quality?view=auditChecklist",
+      "root": 390,
+      "view": 390,
+      "cells": 111,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/quality?view=audit",
+      "expected": "#/workspace/1/quality?view=audit",
+      "hash": "#/workspace/1/quality?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 121,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote",
+      "expected": "#/workspace/1/remote",
+      "hash": "#/workspace/1/remote",
+      "root": 390,
+      "view": 390,
+      "cells": 25,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=overview",
+      "expected": "#/workspace/1/remote?view=overview",
+      "hash": "#/workspace/1/remote?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 25,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=applications",
+      "expected": "#/workspace/1/remote?view=applications",
+      "hash": "#/workspace/1/remote?view=applications",
+      "root": 390,
+      "view": 390,
+      "cells": 99,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=visits",
+      "expected": "#/workspace/1/remote?view=visits",
+      "hash": "#/workspace/1/remote?view=visits",
+      "root": 390,
+      "view": 390,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=medical",
+      "expected": "#/workspace/1/remote?view=medical",
+      "hash": "#/workspace/1/remote?view=medical",
+      "root": 390,
+      "view": 390,
+      "cells": 121,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=investigator",
+      "expected": "#/workspace/1/remote?view=investigator",
+      "hash": "#/workspace/1/remote?view=investigator",
+      "root": 390,
+      "view": 390,
+      "cells": 5,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=subject",
+      "expected": "#/workspace/1/remote?view=subject",
+      "hash": "#/workspace/1/remote?view=subject",
+      "root": 390,
+      "view": 390,
+      "cells": 14,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/remote?view=logs",
+      "expected": "#/workspace/1/remote?view=logs",
+      "hash": "#/workspace/1/remote?view=logs",
+      "root": 390,
+      "view": 390,
+      "cells": 70,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety",
+      "expected": "#/workspace/1/safety",
+      "hash": "#/workspace/1/safety",
+      "root": 390,
+      "view": 390,
+      "cells": 89,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety?view=overview",
+      "expected": "#/workspace/1/safety?view=overview",
+      "hash": "#/workspace/1/safety?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 89,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety?view=events",
+      "expected": "#/workspace/1/safety?view=events",
+      "hash": "#/workspace/1/safety?view=events",
+      "root": 390,
+      "view": 390,
+      "cells": 78,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety?view=sae",
+      "expected": "#/workspace/1/safety?view=sae",
+      "hash": "#/workspace/1/safety?view=sae",
+      "root": 390,
+      "view": 390,
+      "cells": 55,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety?view=susar",
+      "expected": "#/workspace/1/safety?view=susar",
+      "hash": "#/workspace/1/safety?view=susar",
+      "root": 390,
+      "view": 390,
+      "cells": 22,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety?view=audit",
+      "expected": "#/workspace/1/safety?view=audit",
+      "hash": "#/workspace/1/safety?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 154,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/safety?view=reportTemplate",
+      "expected": "#/workspace/1/safety?view=reportTemplate",
+      "hash": "#/workspace/1/safety?view=reportTemplate",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/document",
+      "expected": "#/workspace/1/document",
+      "hash": "#/workspace/1/document",
+      "root": 390,
+      "view": 390,
+      "cells": 77,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/document?view=files",
+      "expected": "#/workspace/1/document?view=files",
+      "hash": "#/workspace/1/document?view=files",
+      "root": 390,
+      "view": 390,
+      "cells": 77,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/document?view=permission",
+      "expected": "#/workspace/1/document?view=permission",
+      "hash": "#/workspace/1/document?view=permission",
+      "root": 390,
+      "view": 390,
+      "cells": 167,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/document?view=audit",
+      "expected": "#/workspace/1/document?view=audit",
+      "hash": "#/workspace/1/document?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 132,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/closing",
+      "expected": "#/workspace/1/closing",
+      "hash": "#/workspace/1/closing",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/closing?view=stage",
+      "expected": "#/workspace/1/closing?view=stage",
+      "hash": "#/workspace/1/closing?view=stage",
+      "root": 390,
+      "view": 390,
+      "cells": 40,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/closing?view=audit",
+      "expected": "#/workspace/1/closing?view=audit",
+      "hash": "#/workspace/1/closing?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 110,
+      "wrong": 0,
+      "label": null
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment",
+      "expected": "#/workspace/1/recruitment",
+      "hash": "#/workspace/1/recruitment",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=screening",
+      "expected": "#/workspace/1/recruitment?view=screening",
+      "hash": "#/workspace/1/recruitment?view=screening",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=review",
+      "expected": "#/workspace/1/recruitment?view=review",
+      "hash": "#/workspace/1/recruitment?view=review",
+      "root": 390,
+      "view": 390,
+      "cells": 22,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=mine",
+      "expected": "#/workspace/1/recruitment?view=mine",
+      "hash": "#/workspace/1/recruitment?view=mine",
+      "root": 390,
+      "view": 390,
+      "cells": 60,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=protocol",
+      "expected": "#/workspace/1/recruitment?view=protocol",
+      "hash": "#/workspace/1/recruitment?view=protocol",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=criteria",
+      "expected": "#/workspace/1/recruitment?view=criteria",
+      "hash": "#/workspace/1/recruitment?view=criteria",
+      "root": 390,
+      "view": 390,
+      "cells": 96,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=engine",
+      "expected": "#/workspace/1/recruitment?view=engine",
+      "hash": "#/workspace/1/recruitment?view=engine",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=overview",
+      "expected": "#/workspace/1/recruitment?view=overview",
+      "hash": "#/workspace/1/recruitment?view=overview",
+      "root": 390,
+      "view": 390,
+      "cells": 0,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/workspace/1/recruitment?view=audit",
+      "expected": "#/workspace/1/recruitment?view=audit",
+      "hash": "#/workspace/1/recruitment?view=audit",
+      "root": 390,
+      "view": 390,
+      "cells": 10,
+      "wrong": 0,
+      "label": {
+        "font": "12px",
+        "line": "18px",
+        "color": "rgb(80, 80, 91)"
+      }
+    },
+    {
+      "width": 390,
+      "requested": "#/recruitment?view=prescreen-replay",
+      "expected": "#/recruitment?view=screening",
+      "hash": "#/recruitment?view=screening",
+      "root": 390,
+      "view": 390,
+      "cells": 54,
+      "wrong": 0,
+      "label": null
+    }
+  ],
+  "existingRecruitmentEvidence": [
+    {
+      "width": 1440,
+      "actions": [
+        "预筛证据演示",
+        "返回筛选工作台"
+      ],
+      "detail": {
+        "hash": "#/recruitment?view=screening&detail=recruitment-evidence-demo",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "back": {
+        "hash": "#/recruitment?view=screening",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "previousOnly": true
+    },
+    {
+      "width": 390,
+      "actions": [
+        "预筛证据演示",
+        "返回筛选工作台"
+      ],
+      "detail": {
+        "hash": "#/recruitment?view=screening&detail=recruitment-evidence-demo",
+        "viewport": 390,
+        "root": 390
+      },
+      "back": {
+        "hash": "#/recruitment?view=screening",
+        "viewport": 390,
+        "root": 390
+      },
+      "previousOnly": true
+    }
+  ],
+  "thresholds": [
+    {
+      "scope": "001",
+      "width": 1440,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 135,
+        "bottom": 624,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 135,
+        "bottom": 624,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    },
+    {
+      "scope": "全院",
+      "width": 1440,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 135,
+        "bottom": 624,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 135,
+        "bottom": 624,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    },
+    {
+      "scope": "001",
+      "width": 390,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 127,
+        "bottom": 622,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 127,
+        "bottom": 622,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    },
+    {
+      "scope": "全院",
+      "width": 390,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 127,
+        "bottom": 622,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 127,
+        "bottom": 622,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    }
+  ],
+  "thresholdGuard": {
+    "width": 390,
+    "path": "#/workspace/1/recruitment?view=criteria",
+    "warning": {
+      "title": "尚未保存",
+      "hash": "#/workspace/3/recruitment?view=criteria",
+      "viewport": 390,
+      "root": 390,
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "top": 352,
+      "bottom": 492,
+      "height": 844,
+      "text": [
+        "确认离开",
+        "",
+        "填写的内容尚未保存，离开后将丢失。",
+        "",
+        "继续填写",
+        "离开"
+      ],
+      "values": []
+    },
+    "kept": [
+      41,
+      80
+    ],
+    "firstGroup": "晚期实体瘤基础预筛组",
+    "secondGroup": "肺癌候选患者实时组\n使用中",
+    "unavailable": true,
+    "restored": [
+      40,
+      80
+    ],
+    "controlledGroupSwitch": true
+  },
+  "messages": [
+    {
+      "kind": "重命名文件夹",
+      "width": 1440,
+      "modal": {
+        "title": "重命名文件夹",
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 420,
+        "left": 510,
+        "right": 930,
+        "top": 359,
+        "bottom": 541,
+        "height": 900,
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ]
+    },
+    {
+      "kind": "批量登记完成",
+      "width": 1440,
+      "modal": {
+        "title": "批量登记完成",
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 420,
+        "left": 510,
+        "right": 930,
+        "top": 351,
+        "bottom": 549,
+        "height": 900,
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ]
+    },
+    {
+      "kind": "重命名文件夹",
+      "width": 390,
+      "modal": {
+        "title": "重命名文件夹",
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 390,
+        "root": 390,
+        "width": 358,
+        "left": 16,
+        "right": 374,
+        "top": 331,
+        "bottom": 513,
+        "height": 844,
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ]
+    },
+    {
+      "kind": "批量登记完成",
+      "width": 390,
+      "modal": {
+        "title": "批量登记完成",
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 390,
+        "root": 390,
+        "width": 358,
+        "left": 16,
+        "right": 374,
+        "top": 312,
+        "bottom": 532,
+        "height": 844,
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ]
+    }
+  ],
+  "entryFlows": [
+    {
+      "label": "会议详情下钻",
+      "width": 1440,
+      "actions": [
+        "详情与审批 MT-2026-003",
+        "返回会议列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting&record=3",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "会议详情",
+          "返回会议台账",
+          "CT-101 方案 V3.2 修订讨论会",
+          "MT-2026-003",
+          "方案讨论会",
+          "混合",
+          "已批准",
+          "所属项目\tCT-101实体瘤I期\t会议类型\t方案讨论会",
+          "计划时间\t2026-11-05 10:00-12:00\t实际召开\t—",
+          "会议地点\t腾讯会议（线上）+ 肿瘤科会议室\t会议形式\t混合",
+          "主持人\t钱某\t组织者\t机构办",
+          "参会人员\t钱某、申办方医学部、统计师（约 3 人，按填写项估算）",
+          "会议议题\t讨论方案 V3.2 剂量爬坡调整与知情同意书修订",
+          "会议记录",
+          "支持一次选择多份（会议纪要、签到表、照片等）",
+          "将文件拖到此处，或 点击选择",
+          "上传后可在下方列表查看与移除（原型仅登记文件信息，不真实上传）",
+          "暂无会议记录",
+          "会议纪要 / 会议情况",
+          "保存纪要"
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "会议新建内页",
+      "width": 1440,
+      "actions": [
+        "新建会议",
+        "← 返回列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting-create",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "新建会议",
+          "← 返回列表",
+          "会议创建后为「草稿」；在详情中发起审批，审批通过后可标记已召开、上传会议记录并归档。",
+          "会议名称",
+          "会议类型",
+          "请选择会议类型",
+          "会议形式",
+          "现场",
+          "计划日期",
+          "计划时间",
+          "会议地点",
+          "主持人",
+          "组织者",
+          "参会人员",
+          "会议议题",
+          "会前材料",
+          "将文件拖到此处，或 点击选择",
+          "可选：会议通知 / 会前材料，支持一次选多份",
+          "取消",
+          "创建会议"
+        ]
+      },
+      "fields": 11,
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "参与者详情、文件册、上传编辑与两级返回",
+      "width": 1440,
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "上传文件",
+        "← 返回试验参与者文件",
+        "← 返回"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "S001-018 张**",
+          "CT-101 50mg · C2D1",
+          "给药中",
+          "详情",
+          "试验参与者文件（7）",
+          "筛选号",
+          "S001-018",
+          "姓名",
+          "张**",
+          "住院号",
+          "ZY2****0817021",
+          "身份证号",
+          "CTMS-DEMO-ID-***018",
+          "分组",
+          "CT-101 50mg",
+          "状态",
+          "给药中",
+          "知情同意日期"
+        ]
+      },
+      "editor": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files&mode=subject-file-new&fileTarget=SF-S001-018-1",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "← 返回试验参与者文件",
+          "上传试验参与者文件",
+          "上传到",
+          "文件名",
+          "文件类别",
+          "选择类别",
+          "版本号",
+          "版本日期",
+          "版本说明",
+          "上传即置为受控状态：源文件不可删除，只能「作废」（记录与版本全部保留）；每次操作写入文件历史。",
+          "取消",
+          "上传"
+        ]
+      },
+      "fileBack": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "back": {
+        "hash": "#/workspace/1/subject?view=subjects",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "文档版本下钻、两个版本对比及返回原目录",
+      "width": 1440,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "选择版本 V3.2（2026-08-28）进行对比",
+        "选择版本 V3.1（2026-07-16）进行对比",
+        "对比所选",
+        "关闭此对话框",
+        "← 返回文档列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "版本记录",
+          "← 返回文档列表",
+          "临床试验方案_KX301_V3.2.pdf",
+          "当前版本 V3.2",
+          "上传新版本",
+          "版本",
+          "\t",
+          "对比",
+          "\t",
+          "版本日期",
+          "\t",
+          "维护人",
+          "\t",
+          "版本说明",
+          "\t",
+          "状态",
+          "\t",
+          "操作",
+          "V3.2",
+          "\t"
+        ]
+      },
+      "diff": {
+        "title": "版本对比",
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 980,
+        "left": 230,
+        "right": 1210,
+        "top": 54,
+        "bottom": 431,
+        "height": 900,
+        "text": [
+          "版本对比 · 临床试验方案_KX301_V3.2.pdf",
+          "旧",
+          "V3.1（2026-07-16）",
+          "共 4 项 · 3 项有变化",
+          "V3.2（2026-08-28）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V3.1",
+          "\t",
+          "V3.2",
+          "",
+          ""
+        ],
+        "values": []
+      },
+      "versionBack": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "directoryRetained": true
+    },
+    {
+      "label": "访视配置表单弹窗取消",
+      "width": 1440,
+      "actions": [
+        "新增访视组",
+        "取消"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 520,
+        "left": 460,
+        "right": 980,
+        "top": 135,
+        "bottom": 505,
+        "height": 900,
+        "text": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "values": [
+          5
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "全院 BPMN XML 抽屉与返回",
+      "width": 1440,
+      "actions": [
+        "BPMN XML",
+        "关闭"
+      ],
+      "drawer": {
+        "title": "BPMN 2.0 XML",
+        "hash": "#/project?view=workflow",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 720,
+        "left": 720,
+        "right": 1440,
+        "top": 0,
+        "bottom": 900,
+        "height": 900,
+        "text": [
+          "BPMN 2.0 XML · CTMS_ProjectApproval v3",
+          "以下 XML 为已保存节点配置的模拟预览；实际部署前需由流程引擎验证并补全相关配置。",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"",
+          "             xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"",
+          "             xmlns:flowable=\"http://flowable.org/bpmn\"",
+          "             xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+          "             targetNamespace=\"http://ctms/workflow\">",
+          "",
+          "  <process id=\"CTMS_ProjectApproval\" name=\"注册类药物临床试验标准立项流程\" isExecutable=\"true\">",
+          "    <documentation>依据机构 SOP-CTMS-01：申请人提交 → 机构办形式审查 → 专业组与药品管理员并行审核 → 机构主任审批 → 自动生成立项批件</documentation>",
+          "",
+          "    <startEvent id=\"startEvent\" name=\"开始\" />",
+          "",
+          "    <userTask id=\"submitApplication\"",
+          "              name=\"申请人提交\"",
+          "              flowable:assignee=\"${initiator}\"",
+          "              flowable:formKey=\"form://project-application\" />"
+        ],
+        "values": []
+      },
+      "code": {
+        "visible": true,
+        "length": 3056,
+        "hasDefinition": true,
+        "innerWidth": 675,
+        "scroll": 996
+      },
+      "back": {
+        "hash": "#/project?view=workflow",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "SUSAR 个例报告弹窗与原列表",
+      "width": 1440,
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告",
+        "关闭此对话框"
+      ],
+      "report": {
+        "title": "个例安全性报告",
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 920,
+        "left": 260,
+        "right": 1180,
+        "top": 12,
+        "bottom": 888,
+        "height": 900,
+        "text": [
+          "个例安全性报告",
+          "报告模板：CIOMS-I 格式 SUSAR 报告 · V2.1 · 共 43 个字段",
+          "SAE / SUSAR 个例安全性报告",
+          "医药**附属医院",
+          "依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制",
+          "已填 42 / 43 项 · 法规必填 25 项",
+          "A",
+          "报告信息",
+          "报告类型、编号、报告对象",
+          "事件编号*",
+          "SUSAR-260830-02",
+          "报告类型*",
+          "首次报告",
+          "报告编号",
+          "SUSAR-260830-02-R1",
+          "报告对象*",
+          "申办方 / 机构 / 伦理 / 药监",
+          "来源"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "会议详情下钻",
+      "width": 390,
+      "actions": [
+        "详情与审批 MT-2026-003",
+        "返回会议列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting&record=3",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "会议详情",
+          "返回会议台账",
+          "CT-101 方案 V3.2 修订讨论会",
+          "MT-2026-003",
+          "方案讨论会",
+          "混合",
+          "已批准",
+          "所属项目",
+          "CT-101实体瘤I期",
+          "会议类型",
+          "方案讨论会",
+          "计划时间",
+          "2026-11-05 10:00-12:00",
+          "实际召开",
+          "—",
+          "会议地点",
+          "腾讯会议（线上）+ 肿瘤科会议室",
+          "会议形式",
+          "混合",
+          "主持人"
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "会议新建内页",
+      "width": 390,
+      "actions": [
+        "新建会议",
+        "← 返回列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting-create",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "新建会议",
+          "← 返回列表",
+          "会议创建后为「草稿」；在详情中发起审批，审批通过后可标记已召开、上传会议记录并归档。",
+          "会议名称",
+          "会议类型",
+          "请选择会议类型",
+          "会议形式",
+          "现场",
+          "计划日期",
+          "计划时间",
+          "会议地点",
+          "主持人",
+          "组织者",
+          "参会人员",
+          "会议议题",
+          "会前材料",
+          "将文件拖到此处，或 点击选择",
+          "可选：会议通知 / 会前材料，支持一次选多份",
+          "取消",
+          "创建会议"
+        ]
+      },
+      "fields": 11,
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "参与者详情、文件册、上传编辑与两级返回",
+      "width": 390,
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "上传文件",
+        "← 返回试验参与者文件",
+        "← 返回"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "S001-018 张**",
+          "CT-101 50mg · C2D1",
+          "给药中",
+          "详情",
+          "试验参与者文件（7）",
+          "筛选号",
+          "S001-018",
+          "姓名",
+          "张**",
+          "住院号",
+          "ZY2****0817021",
+          "身份证号",
+          "CTMS-DEMO-ID-***018",
+          "分组",
+          "CT-101 50mg",
+          "状态",
+          "给药中",
+          "知情同意日期"
+        ]
+      },
+      "editor": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files&mode=subject-file-new&fileTarget=SF-S001-018-1",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "← 返回试验参与者文件",
+          "上传试验参与者文件",
+          "上传到",
+          "文件名",
+          "文件类别",
+          "选择类别",
+          "版本号",
+          "版本日期",
+          "版本说明",
+          "上传即置为受控状态：源文件不可删除，只能「作废」（记录与版本全部保留）；每次操作写入文件历史。",
+          "取消",
+          "上传"
+        ]
+      },
+      "fileBack": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "viewport": 390,
+        "root": 390
+      },
+      "back": {
+        "hash": "#/workspace/1/subject?view=subjects",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "文档版本下钻、两个版本对比及返回原目录",
+      "width": 390,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "选择版本 V3.2（2026-08-28）进行对比",
+        "选择版本 V3.1（2026-07-16）进行对比",
+        "对比所选",
+        "关闭此对话框",
+        "← 返回文档列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "版本记录",
+          "← 返回文档列表",
+          "临床试验方案_KX301_V3.2.pdf",
+          "当前版本 V3.2",
+          "上传新版本",
+          "版本",
+          "\t",
+          "对比",
+          "\t",
+          "版本日期",
+          "\t",
+          "维护人",
+          "\t",
+          "版本说明",
+          "\t",
+          "状态",
+          "\t",
+          "操作",
+          "V3.2",
+          "\t"
+        ]
+      },
+      "diff": {
+        "title": "版本对比",
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 51,
+        "bottom": 468,
+        "height": 844,
+        "text": [
+          "版本对比 · 临床试验方案_KX301_V3.2.pdf",
+          "旧",
+          "V3.1（2026-07-16）",
+          "共 4 项 · 3 项有变化",
+          "V3.2（2026-08-28）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V3.1",
+          "\t",
+          "V3.2",
+          "",
+          ""
+        ],
+        "values": []
+      },
+      "versionBack": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 390,
+        "root": 390
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 390,
+        "root": 390
+      },
+      "directoryRetained": true
+    },
+    {
+      "label": "访视配置表单弹窗取消",
+      "width": 390,
+      "actions": [
+        "新增访视组",
+        "取消"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 127,
+        "bottom": 481,
+        "height": 844,
+        "text": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "values": [
+          5
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "全院 BPMN XML 抽屉与返回",
+      "width": 390,
+      "actions": [
+        "BPMN XML",
+        "关闭"
+      ],
+      "drawer": {
+        "title": "BPMN 2.0 XML",
+        "hash": "#/project?view=workflow",
+        "viewport": 390,
+        "root": 390,
+        "width": 390,
+        "left": 0,
+        "right": 390,
+        "top": 0,
+        "bottom": 844,
+        "height": 844,
+        "text": [
+          "BPMN 2.0 XML · CTMS_ProjectApproval v3",
+          "以下 XML 为已保存节点配置的模拟预览；实际部署前需由流程引擎验证并补全相关配置。",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"",
+          "             xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"",
+          "             xmlns:flowable=\"http://flowable.org/bpmn\"",
+          "             xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+          "             targetNamespace=\"http://ctms/workflow\">",
+          "",
+          "  <process id=\"CTMS_ProjectApproval\" name=\"注册类药物临床试验标准立项流程\" isExecutable=\"true\">",
+          "    <documentation>依据机构 SOP-CTMS-01：申请人提交 → 机构办形式审查 → 专业组与药品管理员并行审核 → 机构主任审批 → 自动生成立项批件</documentation>",
+          "",
+          "    <startEvent id=\"startEvent\" name=\"开始\" />",
+          "",
+          "    <userTask id=\"submitApplication\"",
+          "              name=\"申请人提交\"",
+          "              flowable:assignee=\"${initiator}\"",
+          "              flowable:formKey=\"form://project-application\" />"
+        ],
+        "values": []
+      },
+      "code": {
+        "visible": true,
+        "length": 3056,
+        "hasDefinition": true,
+        "innerWidth": 345,
+        "scroll": 996
+      },
+      "back": {
+        "hash": "#/project?view=workflow",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "SUSAR 个例报告弹窗与原列表",
+      "width": 390,
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告",
+        "关闭此对话框"
+      ],
+      "report": {
+        "title": "个例安全性报告",
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 12,
+        "bottom": 832,
+        "height": 844,
+        "text": [
+          "个例安全性报告",
+          "报告模板：CIOMS-I 格式 SUSAR 报告 · V2.1 · 共 43 个字段",
+          "SAE / SUSAR 个例安全性报告",
+          "医药**附属医院",
+          "依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制",
+          "已填 42 / 43 项 · 法规必填 25 项",
+          "A",
+          "报告信息",
+          "报告类型、编号、报告对象",
+          "事件编号*",
+          "SUSAR-260830-02",
+          "报告类型*",
+          "首次报告",
+          "报告编号",
+          "SUSAR-260830-02-R1",
+          "报告对象*",
+          "申办方 / 机构 / 伦理 / 药监",
+          "来源"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 390,
+        "root": 390
+      }
+    }
+  ]
+}

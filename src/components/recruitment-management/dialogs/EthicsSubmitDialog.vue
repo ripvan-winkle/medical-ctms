@@ -212,18 +212,18 @@ function submit() {
 .ethics-submit-page > .el-form { max-width: 960px; padding: 20px; background: #fff; }
 .es-actions { display: flex; justify-content: flex-end; max-width: 960px; gap: 8px; padding: 16px 0; }
 .es-tip { margin-bottom: 14px; }
-.es-opt-mode { float: right; font-size: 12px; color: #898c95; }
-.es-typehint { margin: 0 0 14px 92px; padding: 10px 12px; border-radius: 6px; background: #f7f8fa; font-size: 12.5px; color: #50505b; line-height: 1.8; }
-.es-tag { display: inline-block; min-width: 84px; color: #898c95; }
+.es-opt-mode { float: right; font-size: 12px; color: var(--ctms-text-2); }
+.es-typehint { margin: 0 0 14px 92px; padding: 10px 12px; border-radius: 6px; background: #f7f8fa; font-size: var(--ctms-fs-aux); color: #50505b; line-height: var(--ctms-lh-aux); }
+.es-tag { display: inline-block; min-width: 84px; color: var(--ctms-text-2); }
 .es-ref { width: 100%; border: 1px solid #e6e6e7; border-radius: 6px; padding: 8px 12px; max-height: 190px; overflow-y: auto; }
 .es-ref-head { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 1px dashed #e6e6e7; margin-bottom: 6px; }
-.es-ref-count { font-size: 12px; color: #898c95; }
+.es-ref-count { font-size: 12px; color: var(--ctms-text-2); }
 .es-ref-list { display: flex; flex-direction: column; }
 .es-ref-item { height: 26px; }
-.es-ref-name { font-size: 12.5px; color: #24242d; }
-.es-ref-cat { margin-left: 8px; font-size: 11.5px; color: #b4b7be; }
+.es-ref-name { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.es-ref-cat { margin-left: 8px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #b4b7be; }
 .es-upload { width: 100%; }
-.es-upload-tip { font-size: 12px; color: #898c95; }
+.es-upload-tip { font-size: 12px; color: var(--ctms-text-2); }
 .es-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
 @media (max-width: 767px) { .ethics-submit-page { padding: 12px; } .es-grid { grid-template-columns: minmax(0, 1fr); } .es-typehint { margin-left: 0; } .es-ref-item { height: auto; min-height: 30px; } }
 </style>

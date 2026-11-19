@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { computed, reactive, ref, toRef } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -68,7 +70,8 @@ function exportIssues() {
 </script>
 
 <template>
-  <div class="management-table-wrap">
+  <PageFrame class="management-table-wrap">
+    <PageHeader title="质控问题" />
     <div class="qc-issue-kpis">
       <div class="qc-issue-kpi"><span>问题总数</span><b>{{ kpis.issues }}<em>个</em></b></div>
       <div class="qc-issue-kpi danger"><span>重大（未关闭）</span><b>{{ openByLevel.major }}<em>个</em></b></div>
@@ -134,15 +137,15 @@ function exportIssues() {
       <el-pagination v-model:current-page="currentPage" v-model:page-size="pageSize" :page-sizes="[10, 20, 50, 100]" :total="rows.length" layout="total, sizes, prev, pager, next, jumper" small background />
     </PaginationScrollRegion>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .qc-issue-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 10px; }
 .qc-issue-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 11px 14px; }
-.qc-issue-kpi span { font-size: 11.5px; color: #898c95; }
+.qc-issue-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-issue-kpi b { display: block; margin-top: 5px; font-size: 21px; color: #24242d; }
-.qc-issue-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.qc-issue-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .qc-issue-kpi.danger b { color: #a01838; }
 .qc-issue-kpi.warn b { color: #d69e00; }
 

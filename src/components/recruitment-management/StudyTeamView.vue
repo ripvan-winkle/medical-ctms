@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -142,24 +145,22 @@ function approveAuth() {
   ElMessage.success(`${m.name} 授权已生效`)
   closeDetail()
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
   <div class="startup-detail-root">
-  <div v-show="!detailOpen && !createVisible" class="startup-page">
+  <PageFrame v-show="!detailOpen && !createVisible" class="startup-page">
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示明确归属当前项目的团队成员，历史未归属记录不显示。' : '当前项目无法唯一确认。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb"><span>启动管理</span><span class="sep">/</span><span class="current">研究团队</span></span>
-        <h2>研究团队</h2>
-        <p class="page-desc">维护研究团队人员、角色分工与授权（Delegation Log），授权须经 PI 审核并机构备案后生效</p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="研究团队">
+      <template #description>维护研究团队人员、角色分工与授权（Delegation Log），授权须经 PI 审核并机构备案后生效</template>
+      <template #actions>
         <el-button @click="emit('request-change')"><el-icon><Switch /></el-icon>发起人员变更</el-button>
         <el-button @click="exportTeam"><el-icon><Download /></el-icon>导出授权分工表</el-button>
         <el-button v-if="writeAllowed" type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新增成员</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <div class="st-kpis">
       <div v-for="k in kpis" :key="k.label" class="st-kpi" :class="{ warn: k.warn }">
@@ -168,9 +169,10 @@ function approveAuth() {
     </div>
 
     <div class="file-section">
-      <div class="section-header">
+      <div class="section-header ctms-filter-strip">
         <span class="section-title">团队成员与授权状态</span>
-        <el-input v-model="keyword" clearable placeholder="搜索姓名 / 角色 / 机构" :prefix-icon="Search" style="width:220px" />
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索姓名 / 角色 / 机构" :prefix-icon="Search" style="width:220px" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
       <TableScrollRegion label="团队成员与授权状态">
       <el-table data-ctms-table-id="3aba723b-1" :data="filtered" border stripe size="small" class="project-display-table">
@@ -204,10 +206,10 @@ function approveAuth() {
 
 
 
-  </div>
+  </PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目、账号或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="新增团队成员" intro="新增成员默认待授权，需经 PI 审核资质与分工、机构办备案。" :fields="createFields" confirm-text="加入团队" @update:model-value="closeCreate" @save="saveMember" />
-    <section v-if="detailOpen" class="startup-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回研究团队</el-button><h1>授权详情</h1></header>
+    <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
+      <PageHeader title="授权详情"><template #actions><el-button link type="primary" @click="closeDetail">← 返回研究团队</el-button></template></PageHeader>
       <template v-if="activeMember">
         <div class="st-head">
           <el-icon class="st-ic"><UserFilled /></el-icon>
@@ -240,24 +242,15 @@ function approveAuth() {
         <el-button v-if="writeAllowed && activeMember && activeMember.authStatus !== '已授权'" type="primary" @click="approveAuth">批准授权</el-button>
       </div>
       <el-empty v-if="!activeMember" description="团队成员不存在、所属项目不匹配或无权访问" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .startup-detail-root { height: 100%; min-height: 0; }
-.startup-detail-page { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.startup-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.startup-detail-page { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .startup-detail-page { padding: 12px; } }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.startup-page { display: flex; flex-direction: column; min-height: 100%; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
@@ -265,16 +258,16 @@ function approveAuth() {
 .st-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .st-kpi { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .st-kpi.warn b { color: var(--ctms-warning); }
-.st-kpi span { font-size: 12px; color: #898C95; }
+.st-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .st-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.st-kpi b em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 3px; font-weight: 400; }
+.st-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .st-warn { color: #d69e00; font-weight: 600; }
 
 .st-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
 .st-ic { font-size: 26px; color: #0066f2; }
-.st-head strong { font-size: 15px; color: #24242d; }
-.st-head strong em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 6px; }
-.st-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.st-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.st-head strong em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 6px; }
+.st-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .st-head .el-tag { margin-left: auto; }
 .st-block-title { font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
 .st-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -282,14 +275,8 @@ function approveAuth() {
 .st-note { margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 12px; line-height: 1.65; }
 
 @media (max-width: 1280px) { .st-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1100px) {
-  .page-header { flex-direction: column; gap: 14px; }
-  .page-actions { flex-wrap: wrap; }
-  .page-actions :deep(.el-button + .el-button) { margin-left: 0; }
-}
 @media (max-width: 767px) {
-  .startup-page { min-width: 0; padding: 12px; }
-  .page-header { padding: 16px; }
+  .startup-page { min-width: 0; }
   .breadcrumb, .section-header { flex-wrap: wrap; gap: 8px; }
   .section-header :deep(.el-input) { max-width: 100%; }
   .file-section { min-width: 0; padding: 12px; }

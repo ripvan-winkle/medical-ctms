@@ -75,12 +75,13 @@ const ICONS = {
   border-radius: 9px;
   background: #a01838;
   color: #fff;
-  font-size: 10.5px;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .module-menu-badge.warn { background: #d69e00; }
-.module-menu-badge.ok { background: #2a8018; }
+.module-menu-badge.ok { background: var(--el-color-success); }
 </style>

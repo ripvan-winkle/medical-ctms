@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { remoteMenuItems as menus } from '../../data/sidebarMenus.js'
@@ -918,6 +921,10 @@ function chooseSubject(subject) {
   selectedSubject.value = subject
   selectedSubjectFolderId.value = subjectFolders.value.find(item => item.subject === subject)?.id || ''
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, applicationStatus })
+const { draft: tableFilterDraft2, apply: confirmTableFilters2 } = useFilterDraft({ medicalKeyword, medicalSubject, medicalType })
+const { draft: tableFilterDraft3, apply: confirmTableFilters3 } = useFilterDraft({ logKeyword, logAction, logRole })
 </script>
 
 <template>
@@ -936,17 +943,16 @@ function chooseSubject(subject) {
       </aside>
       </Teleport>
 
-      <el-empty v-if="!menuAccessible && !applicationVisible" description="当前角色无权访问此页面" />
-      <main v-if="openedMenu === activeMenu" v-show="menuAccessible && !applicationVisible" :inert="!menuAccessible || undefined" class="remote-v218-main">
+      <PageFrame v-if="!menuAccessible && !applicationVisible">
+        <PageHeader title="远程监查" />
+        <el-empty description="当前角色无权访问此页面" />
+      </PageFrame>
+      <PageFrame v-if="openedMenu === activeMenu" v-show="menuAccessible && !applicationVisible" :inert="!menuAccessible || undefined" class="remote-v218-main">
+        <PageHeader :title="activeMenuMeta.label">
+          <template #description>{{ activeMenuMeta.desc }}。当前为前端模拟，展示权限、脱敏、时间窗、水印和操作记录流程。</template>
+          <template #actions><div class="remote-role-switch"><span>模拟当前登录角色</span><el-select v-model="activeRole" style="width:190px"><el-option v-for="item in Object.keys(roleProfiles)" :key="item" :label="`${item} · ${roleProfiles[item].user}`" :value="item" /></el-select></div></template>
+        </PageHeader>
         <div class="ctms-remote-safety"><el-icon><Lock /></el-icon> 安全阅览模式：只读 · 水印 · 留痕</div>
-        <header class="remote-v218-header">
-          <div>
-            <div class="breadcrumb">药物临床试验管理系统 / 远程监查 / {{ activeMenuMeta.label }}</div>
-            <h1>{{ activeMenuMeta.label }}</h1>
-            <p>{{ activeMenuMeta.desc }}。当前为前端模拟，展示权限、脱敏、时间窗、水印和操作记录流程。</p>
-          </div>
-          <div class="remote-role-switch"><span>模拟当前登录角色</span><el-select v-model="activeRole" style="width:190px"><el-option v-for="item in Object.keys(roleProfiles)" :key="item" :label="`${item} · ${roleProfiles[item].user}`" :value="item" /></el-select></div>
-        </header>
 
         <div class="remote-auth-strip" :class="{ internal: validProjectScope && activeRole === 'CRC', missing: !validProjectScope || (activeRole !== 'CRC' && !activeAuthorization) }">
           <el-icon><Key /></el-icon>
@@ -999,7 +1005,7 @@ function chooseSubject(subject) {
 
         <section v-else-if="activeMenu === 'applications'" class="remote-v218-content">
           <div class="remote-panel full-height-panel">
-            <div class="remote-panel-head toolbar-head"><div><b>远程监查 / 稽查申请</b><span>共 {{ applicationRows.length }} 条</span></div><div class="remote-toolbar-actions"><el-input v-model="keyword" clearable :prefix-icon="Search" placeholder="申请编号 / 项目 / 申请人" style="width:260px" /><el-select v-model="applicationStatus" clearable placeholder="授权状态" style="width:120px"><el-option v-for="item in ['待审批','有效','已终止','已撤回']" :key="item" :label="item" :value="item" /></el-select><el-button v-if="applicationEditAllowed" type="primary" :icon="Plus" @click="openApplication">新建申请</el-button></div></div>
+            <div class="remote-panel-head toolbar-head"><div><b>远程监查 / 稽查申请</b><span>共 {{ applicationRows.length }} 条</span></div><div class="remote-toolbar-actions ctms-filter-strip"><el-input v-model="tableFilterDraft.keyword" clearable :prefix-icon="Search" placeholder="申请编号 / 项目 / 申请人" style="width:260px" /><el-select v-model="tableFilterDraft.applicationStatus" clearable placeholder="授权状态" style="width:120px"><el-option v-for="item in ['待审批','有效','已终止','已撤回']" :key="item" :label="item" :value="item" /></el-select><el-button type="primary" @click="confirmTableFilters">确定</el-button><el-button v-if="applicationEditAllowed" type="primary" :icon="Plus" @click="openApplication">新建申请</el-button></div></div>
             <TableScrollRegion class="list-table-scroll" label="远程监查申请"><el-table data-ctms-table-id="e61c53ed-2" :data-ctms-table-variant="activeRole" :data="pagedApplicationRows" border stripe size="small" height="100%" class="project-display-table">
               <el-table-column prop="requestNo" label="申请编号" width="150" fixed="left" /><el-table-column prop="type" label="申请类型" width="105" /><el-table-column label="研究中心" min-width="170" show-overflow-tooltip><template #default="scope">{{ scope.row.siteNo }} / {{ scope.row.siteName }}</template></el-table-column><el-table-column prop="applicant" label="申请人" width="110" /><el-table-column prop="requestedRole" label="分配角色" width="115" /><el-table-column label="试验参与者范围" min-width="170" show-overflow-tooltip><template #default="scope">{{ scope.row.subjects.join(' / ') }}</template></el-table-column><el-table-column label="授权范围" min-width="250" show-overflow-tooltip><template #default="scope">{{ scope.row.scope.join(' / ') }}</template></el-table-column><el-table-column label="数据策略" width="180"><template #default="scope"><div class="table-two-line"><b>{{ scope.row.masking }}</b><span>{{ scope.row.timeWindow }}</span></div></template></el-table-column><el-table-column label="授权期限" width="205" fixed="right"><template #default="scope"><div class="table-two-line"><b>{{ scope.row.accessStart }}</b><span>至 {{ scope.row.accessEnd }}</span></div></template></el-table-column><el-table-column prop="status" label="状态" width="90" fixed="right"><template #default="scope"><el-tag :type="statusType(scope.row.status)" size="small" effect="plain">{{ scope.row.status }}</el-tag></template></el-table-column>
               <el-table-column label="操作" width="170" fixed="right"><template #default="scope"><template v-if="canApprove(scope.row)"><el-button type="primary" text   @click="approveApplication(scope.row)">审批授权</el-button><el-button type="primary" text   @click="withdrawApplication(scope.row)">撤回</el-button></template><el-button type="primary" text v-else-if="canTerminate(scope.row)"   @click="terminateApplication(scope.row)">终止</el-button><span v-else class="op-none">—</span></template></el-table-column>
@@ -1014,7 +1020,7 @@ function chooseSubject(subject) {
           <div v-else-if="!activeAuthorization" class="permission-block"><el-icon><Lock /></el-icon><b>远程访问授权已失效</b><p>当前角色没有处于有效期内的监查/稽查授权，病历列表和阅览功能已锁定。</p></div>
           <div v-else-if="!canAccessMedicalByScope" class="permission-block"><el-icon><Lock /></el-icon><b>当前授权未包含所选病历权限</b><p>申请审批结果会实际控制脱敏/非脱敏病历的可见范围，而不是只按角色展示。</p></div>
           <div v-else class="remote-panel full-height-panel">
-            <div class="remote-panel-head toolbar-head"><div><b>试验参与者病历安全阅览</b><span>共 {{ medicalRows.length }} 条</span></div><div class="remote-toolbar-actions"><el-input v-model="medicalKeyword" clearable :prefix-icon="Search" placeholder="病历标题 / 科室 / 来源" style="width:245px" /><el-select v-model="medicalSubject" clearable placeholder="试验参与者" style="width:120px"><el-option v-for="item in accessibleSubjects" :key="item.subject" :label="item.subject" :value="item.subject" /></el-select><el-select v-model="medicalType" clearable placeholder="记录类型" style="width:125px"><el-option v-for="item in [...new Set(medicalRecords.map(i => i.recordType))]" :key="item" :label="item" :value="item" /></el-select><el-switch v-if="activeRole === '质控管理员'" v-model="rawMode" inline-prompt active-text="原文" inactive-text="脱敏" @change="handleRawModeChange" /><el-tag v-else :type="activeRole === 'CRA' ? 'success' : 'warning'" effect="plain">{{ activeRole === 'CRA' ? '强制脱敏' : '非脱敏' }}</el-tag></div></div>
+            <div class="remote-panel-head toolbar-head"><div><b>试验参与者病历安全阅览</b><span>共 {{ medicalRows.length }} 条</span></div><div class="remote-toolbar-actions ctms-filter-strip"><el-input v-model="tableFilterDraft2.medicalKeyword" clearable :prefix-icon="Search" placeholder="病历标题 / 科室 / 来源" style="width:245px" /><el-select v-model="tableFilterDraft2.medicalSubject" clearable placeholder="试验参与者" style="width:120px"><el-option v-for="item in accessibleSubjects" :key="item.subject" :label="item.subject" :value="item.subject" /></el-select><el-select v-model="tableFilterDraft2.medicalType" clearable placeholder="记录类型" style="width:125px"><el-option v-for="item in [...new Set(medicalRecords.map(i => i.recordType))]" :key="item" :label="item" :value="item" /></el-select><el-button type="primary" @click="confirmTableFilters2">确定</el-button><el-switch v-if="activeRole === '质控管理员'" v-model="rawMode" inline-prompt active-text="原文" inactive-text="脱敏" @change="handleRawModeChange" /><el-tag v-else :type="activeRole === 'CRA' ? 'success' : 'warning'" effect="plain">{{ activeRole === 'CRA' ? '强制脱敏' : '非脱敏' }}</el-tag></div></div>
             <div class="medical-scope-banner"><el-icon><Clock /></el-icon><div><b>{{ profile.allVisits ? '国家局核查：显示试验参与者全部就诊数据' : '时间窗限制：仅显示临床试验期间数据' }}</b><span v-if="!profile.allVisits">试验前/试验后的普通就诊记录不会出现在 CRA / 质控管理员列表中。</span><span v-else>国家局专门授权例外，可核查试验参与者试验期外就诊数据。</span></div><el-tag :type="profile.allVisits ? 'warning' : 'success'" effect="plain">{{ medicalRows.length }} 条可见</el-tag></div>
             <TableScrollRegion class="list-table-scroll" label="病历安全阅览"><el-table data-ctms-table-id="e61c53ed-3" :data-ctms-table-variant="activeRole" :data="pagedMedicalRows" border stripe size="small" height="100%" class="project-display-table">
               <el-table-column prop="visitDate" label="就诊日期" width="108" fixed="left" /><el-table-column prop="subject" label="试验参与者" width="105" fixed="left" /><el-table-column label="姓名" width="90"><template #default="scope">{{ activeRole === 'CRA' || (!rawMode && activeRole !== '国家局监察员') ? subjectProfiles.find(i=>i.subject===scope.row.subject)?.maskedName : subjectProfiles.find(i=>i.subject===scope.row.subject)?.name }}</template></el-table-column><el-table-column prop="encounterType" label="就诊类型" width="90" /><el-table-column prop="department" label="科室" width="105" /><el-table-column prop="recordType" label="记录类型" width="120" /><el-table-column prop="title" label="病历/报告" min-width="230" show-overflow-tooltip /><el-table-column prop="source" label="来源" width="95" /><el-table-column label="数据范围" width="125" fixed="right"><template #default="scope"><el-tag :type="inTrialWindowOf(scope.row) ? 'success' : 'warning'" size="small" effect="plain">{{ inTrialWindowOf(scope.row) ? '试验期间' : '试验期外' }}</el-tag></template></el-table-column><el-table-column label="保护" width="115" fixed="right"><template #default="scope"><span class="security-badges"><el-tag size="small" effect="plain">只读</el-tag><el-tag v-if="scope.row.watermarkRequired" size="small" type="info" effect="plain">水印</el-tag></span></template></el-table-column><el-table-column label="操作" width="90" fixed="right"><template #default="scope"><el-button type="primary" text   :icon="View" :aria-label="`阅览 ${scope.row.subject} 的 ${scope.row.title}（${scope.row.visitDate}，记录 ${scope.row.id}）`" @click="openMedicalRecord(scope.row)">阅览</el-button></template></el-table-column>
@@ -1121,7 +1127,7 @@ function chooseSubject(subject) {
           <template v-else>
             <div class="subject-permission-banner"><el-icon><Lock /></el-icon><div><b>{{ activeRole }}：{{ profile.subjectFolder }}</b><span>当前展示模式：{{ subjectDataMode }}。{{ canEditSubject ? '可增删改目录（原始文件阅览）。' : '仅只读查阅，不提供下载入口。' }}所有试验参与者文件查阅都会写入操作日志。</span></div><el-switch v-if="activeRole === '质控管理员'" v-model="rawMode" inline-prompt active-text="原文" inactive-text="脱敏" /></div>
             <div class="remote-subject-workspace">
-              <div class="subject-list-pane remote-panel"><div class="remote-panel-head"><div><b>试验参与者</b><span>项目 {{ workspaceProjectNo || '—' }} · 按授权范围过滤</span></div></div><button v-for="subject in accessibleSubjects" :key="subject.subject" :class="{active:selectedSubject===subject.subject}" @click="chooseSubject(subject.subject)"><div><b>{{ subject.subject }}</b><span>{{ subjectDataMode === '脱敏' ? subject.maskedName : subject.name }}</span></div><small>{{ subject.trialStart }} ~ {{ subject.trialEnd }}</small></button></div>
+              <div class="subject-list-pane remote-panel"><div class="remote-panel-head"><div><b>试验参与者</b><span>项目 {{ workspaceProjectNo || '—' }} · 按授权范围过滤</span></div></div><el-button v-for="subject in accessibleSubjects" :key="subject.subject" text class="remote-subject-select" :class="{active:selectedSubject===subject.subject}" :aria-pressed="selectedSubject === subject.subject" @click="chooseSubject(subject.subject)"><span class="remote-subject-identity"><b>{{ subject.subject }}</b><span>{{ subjectDataMode === '脱敏' ? subject.maskedName : subject.name }}</span></span><small>{{ subject.trialStart }} ~ {{ subject.trialEnd }}</small></el-button></div>
               <div class="remote-folder-pane remote-panel">
                 <div class="remote-panel-head"><div><b>试验参与者文件目录</b><span>{{ selectedSubject }}</span></div></div>
                 <div v-if="canEditSubject" class="rf-tree-hint">
@@ -1216,13 +1222,13 @@ function chooseSubject(subject) {
         </section>
 
         <section v-else-if="activeMenu === 'logs'" class="remote-v218-content">
-          <div class="remote-panel full-height-panel"><div class="remote-panel-head toolbar-head"><div><b>操作留痕 / Audit Trail</b><span>共 {{ visibleLogs.length }} 条</span></div><div class="remote-toolbar-actions"><el-input v-model="logKeyword" clearable :prefix-icon="Search" placeholder="文件 / 病历 / 授权编号" style="width:250px" /><el-select v-model="logAction" clearable placeholder="操作" style="width:100px"><el-option v-for="item in ['查看','新增','修改','删除']" :key="item" :label="item" :value="item" /></el-select><el-select v-if="['质控管理员','国家局监察员'].includes(activeRole)" v-model="logRole" clearable placeholder="角色" style="width:120px"><el-option v-for="item in Object.keys(roleProfiles)" :key="item" :label="item" :value="item" /></el-select><el-tooltip content="当前为前端会话演示记录，刷新后重置，不具备真实防篡改能力" placement="top"><el-tag type="info" effect="plain">会话模拟留痕</el-tag></el-tooltip></div></div><el-alert title="当前为前端会话演示记录，刷新后重置，不具备真实防篡改能力。" type="info" :closable="false" show-icon /><TableScrollRegion class="list-table-scroll" label="远程操作留痕"><el-table data-ctms-table-id="e61c53ed-6" :data-ctms-table-variant="activeRole" :data="pagedVisibleLogs" border stripe size="small" height="100%" class="project-display-table"><el-table-column prop="time" label="监查/操作时间" width="160" fixed="left" /><el-table-column prop="project" label="项目" min-width="170" show-overflow-tooltip /><el-table-column prop="requestNo" label="授权编号" width="150" /><el-table-column prop="user" label="用户" width="120" /><el-table-column prop="role" label="角色" width="105" /><el-table-column prop="action" label="动作" width="76"><template #default="scope"><el-tag :type="scope.row.action==='删除'?'danger':scope.row.action==='新增'?'success':scope.row.action==='修改'?'warning':'info'" size="small" effect="plain">{{ scope.row.action }}</el-tag></template></el-table-column><el-table-column prop="objectType" label="对象类型" width="135" /><el-table-column prop="target" label="对象/文件" min-width="260" show-overflow-tooltip /><el-table-column label="修改前" min-width="150" show-overflow-tooltip><template #default="scope"><span v-if="scope.row.before" class="at-before">{{ scope.row.before }}</span><span v-else class="at-empty">—</span></template></el-table-column><el-table-column label="修改后" min-width="150" show-overflow-tooltip><template #default="scope"><span v-if="scope.row.after" class="at-after">{{ scope.row.after }}</span><span v-else class="at-empty">—</span></template></el-table-column><el-table-column prop="dataMode" label="数据模式" width="135" /><el-table-column prop="ip" label="来源IP" width="120" /><el-table-column prop="result" label="结果" width="72" /><el-table-column prop="note" label="说明" min-width="210" show-overflow-tooltip /></el-table></TableScrollRegion><PaginationScrollRegion label="远程操作留痕">
+          <div class="remote-panel full-height-panel"><div class="remote-panel-head toolbar-head"><div><b>操作留痕 / Audit Trail</b><span>共 {{ visibleLogs.length }} 条</span></div><div class="remote-toolbar-actions ctms-filter-strip"><el-input v-model="tableFilterDraft3.logKeyword" clearable :prefix-icon="Search" placeholder="文件 / 病历 / 授权编号" style="width:250px" /><el-select v-model="tableFilterDraft3.logAction" clearable placeholder="操作" style="width:100px"><el-option v-for="item in ['查看','新增','修改','删除']" :key="item" :label="item" :value="item" /></el-select><el-select v-if="['质控管理员','国家局监察员'].includes(activeRole)" v-model="tableFilterDraft3.logRole" clearable placeholder="角色" style="width:120px"><el-option v-for="item in Object.keys(roleProfiles)" :key="item" :label="item" :value="item" /></el-select><el-button type="primary" @click="confirmTableFilters3">确定</el-button><el-tooltip content="当前为前端会话演示记录，刷新后重置，不具备真实防篡改能力" placement="top"><el-tag type="info" effect="plain">会话模拟留痕</el-tag></el-tooltip></div></div><el-alert title="当前为前端会话演示记录，刷新后重置，不具备真实防篡改能力。" type="info" :closable="false" show-icon /><TableScrollRegion class="list-table-scroll" label="远程操作留痕"><el-table data-ctms-table-id="e61c53ed-6" :data-ctms-table-variant="activeRole" :data="pagedVisibleLogs" border stripe size="small" height="100%" class="project-display-table"><el-table-column prop="time" label="监查/操作时间" width="160" fixed="left" /><el-table-column prop="project" label="项目" min-width="170" show-overflow-tooltip /><el-table-column prop="requestNo" label="授权编号" width="150" /><el-table-column prop="user" label="用户" width="120" /><el-table-column prop="role" label="角色" width="105" /><el-table-column prop="action" label="动作" width="76"><template #default="scope"><el-tag :type="scope.row.action==='删除'?'danger':scope.row.action==='新增'?'success':scope.row.action==='修改'?'warning':'info'" size="small" effect="plain">{{ scope.row.action }}</el-tag></template></el-table-column><el-table-column prop="objectType" label="对象类型" width="135" /><el-table-column prop="target" label="对象/文件" min-width="260" show-overflow-tooltip /><el-table-column label="修改前" min-width="150" show-overflow-tooltip><template #default="scope"><span v-if="scope.row.before" class="at-before">{{ scope.row.before }}</span><span v-else class="at-empty">—</span></template></el-table-column><el-table-column label="修改后" min-width="150" show-overflow-tooltip><template #default="scope"><span v-if="scope.row.after" class="at-after">{{ scope.row.after }}</span><span v-else class="at-empty">—</span></template></el-table-column><el-table-column prop="dataMode" label="数据模式" width="135" /><el-table-column prop="ip" label="来源IP" width="120" /><el-table-column prop="result" label="结果" width="72" /><el-table-column prop="note" label="说明" min-width="210" show-overflow-tooltip /></el-table></TableScrollRegion><PaginationScrollRegion label="远程操作留痕">
       <el-pagination v-model:current-page="logPage" v-model:page-size="logPageSize" :page-sizes="[10, 20, 50, 100]" :total="visibleLogs.length" layout="total, sizes, prev, pager, next, jumper" small background />
     </PaginationScrollRegion></div>
         </section>
-      </main>
-      <section v-if="applicationVisible" class="remote-application-page">
-      <header><el-button link type="primary" @click="closeApplication">← 返回监查申请</el-button><h1>远程监查 / 稽查申请</h1></header>
+      </PageFrame>
+      <PageFrame kind="workspace" v-if="applicationVisible" class="remote-application-page">
+      <PageHeader title="远程监查 / 稽查申请"><template #actions><el-button link type="primary" @click="closeApplication">← 返回监查申请</el-button></template></PageHeader>
       <template v-if="applicationCurrent">
       <el-alert title="本申请和授权仅在前端会话中模拟，未连接真实授权系统；刷新后重置。模拟流程按角色授予范围，并支持终止。" type="info" :closable="false" show-icon class="remote-form-alert" />
       <el-form label-width="112px" class="remote-create-form">
@@ -1242,7 +1248,7 @@ function chooseSubject(subject) {
       </template>
       <div class="remote-application-actions"><el-button @click="closeApplication">返回</el-button><el-button v-if="applicationCurrent" type="primary" @click="submitApplication">提交申请</el-button></div>
       <el-empty v-if="!applicationCurrent" :description="applicationProject ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回重新打开。' : '当前项目无法确认或无权申请'" />
-      </section>
+      </PageFrame>
     </div>
 
     <el-dialog v-model="previewVisible" width="980px" top="5vh" append-to-body destroy-on-close class="record-preview-dialog">
@@ -1278,10 +1284,24 @@ function chooseSubject(subject) {
 </template>
 
 <style scoped>
-.remote-application-page { min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.remote-application-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.secure-review-title { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.secure-review-title > .el-icon { flex: none; color: var(--ctms-primary); }
+.secure-review-title > div { min-width: 0; overflow-wrap: anywhere; }
+.secure-review-title b { display: block; font-size: var(--ctms-fs-section-title); }
+.secure-review-title span { display: block; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
+
+.remote-v218-main.ctms-page-frame { overflow: auto; }
+.remote-v218-main > :not(.remote-v218-content) { flex-shrink: 0; }
+.remote-v218-main .remote-v218-content { padding: 0; }
+.remote-v218-main .remote-auth-strip { margin: 0; }
+.remote-v218-main :deep(.ctms-page-frame) { width: 100%; padding: 0; }
+.remote-subject-select.el-button.is-text { height: auto; min-height: 64px; margin: 0; }
+.remote-subject-identity { display: flex; justify-content: space-between; gap: var(--space-2); width: 100%; }
+.remote-subject-select :deep(> span) { width: 100%; display: flex; flex-direction: column; align-items: flex-start; white-space: normal; }
+
+.remote-application-page { min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .remote-application-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .remote-application-page { padding: 12px; } .remote-application-page :deep(.el-col) { max-width: 100%; flex: 0 0 100%; } }
+@media (max-width: 767px) { .remote-application-page :deep(.el-col) { max-width: 100%; flex: 0 0 100%; } }
 
 /* 远程访视工作台自带完整页面布局，这里让它撑满内容区 */
 .remote-visits-content {
@@ -1297,7 +1317,7 @@ function chooseSubject(subject) {
 .remote-folder-pane { display: flex; flex-direction: column; }
 .rf-tree-hint {
   display: flex; align-items: center; gap: 5px;
-  padding: 6px 10px; font-size: 11px; color: #7293ad;
+  padding: 6px 10px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #7293ad;
   background: #f6f9fc; border-bottom: 1px solid #e6e6e7;
 }
 .folder-tree { flex: 1; min-height: 0; overflow: auto; padding: 6px 4px; }
@@ -1307,18 +1327,19 @@ function chooseSubject(subject) {
 .rf-node { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding-right: 6px; }
 .rf-node-icon { color: #7293ad; flex: 0 0 auto; }
 .rf-node b {
-  font-size: 11.5px; font-weight: 500; color: #3d4a55;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux); font-weight: 500; color: #3d4a55;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.rf-node span { margin-left: auto; flex: 0 0 auto; font-size: 11px; color: #949ca4; }
+.rf-node span { margin-left: auto; flex: 0 0 auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #949ca4; }
 /* 拖拽悬停高亮：让"能放在这里"一眼可见 */
 .rf-node-drop {
   background: #e8f4ff; border-radius: 4px;
   outline: 1px dashed #4a90d9; outline-offset: -2px;
 }
-.rf-breadcrumb { margin-left: 8px; font-size: 11px; color: #949ca4; }
+.rf-breadcrumb { margin-left: 8px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #949ca4; }
 /* 明确「此处不提供上传」，避免工具栏空着被当成功能缺失 */
-.rf-no-upload { flex: 0 0 auto; font-size: 11px; color: #b3b8bf; }
+.rf-no-upload { flex: 0 0 auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #b3b8bf; }
 /* 已作废的源文件：记录保留，只在阅览侧显式标出 */
 .rf-void-tag {
   margin-left: 6px;
@@ -1326,8 +1347,8 @@ function chooseSubject(subject) {
   border: 1px solid #f0c4c4;
   background: #fdf1f1;
   color: #a01838;
-  font-size: 11px;
-  line-height: 15px;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
 }
 /* 文件名即拖拽源 */
 .rf-file-name {
@@ -1344,6 +1365,6 @@ function chooseSubject(subject) {
 .op-none { color: var(--el-text-color-placeholder); }
 /* 审计留痕：修改前 / 修改后 占位与着色 */
 .at-empty { color: #b4b7be; }
-.at-before { color: #898C95; }
+.at-before { color: var(--ctms-text-2); }
 .at-after { color: #0066f2; font-weight: 600; }
 </style>

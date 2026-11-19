@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { defaultRolePermissionKeys } from '../../../data/platformManagement.js'
@@ -184,7 +186,8 @@ function doMoveItem(it, delta) {
 </script>
 
 <template>
-  <div class="management-table-wrap qc-sop-view">
+  <PageFrame class="management-table-wrap qc-sop-view">
+    <PageHeader title="SOP 模板" />
     <el-alert v-if="!allowed" title="当前项目无法确认或无权访问" type="warning" :closable="false" show-icon />
     <el-alert v-if="tplDialogVisible && !tplCurrent" title="项目、角色或模板已变化，草稿已保留；恢复原上下文后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="tplForm?.close()">放弃草稿</el-button></el-alert>
     <el-alert v-if="itemDialogVisible && !itemCurrent" title="项目、角色或模板已变化，草稿已保留；恢复原上下文后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="itemForm?.close()">放弃草稿</el-button></el-alert>
@@ -206,19 +209,19 @@ function doMoveItem(it, delta) {
           class="qc-sop-item"
           :class="{ active: t.id === activeId, disabled: t.enabled === false }"
         >
-          <button type="button" class="qc-sop-select" :aria-pressed="t.id === activeId" @click="activeId = t.id">
-          <div class="qc-sop-item-main">
+          <el-button text class="qc-sop-select" :aria-pressed="t.id === activeId" @click="activeId = t.id">
+          <span class="qc-sop-item-main">
             <b>{{ t.name }}</b>
             <span>{{ t.code }} · {{ t.version }}</span>
-          </div>
-          <div class="qc-sop-item-meta">
+          </span>
+          <span class="qc-sop-item-meta">
             <el-tag effect="plain" size="small" type="info">{{ t.applicableType }}</el-tag>
             <el-tag v-if="t.enabled === false" effect="plain" size="small" type="danger">已停用</el-tag>
             <span class="qc-sop-usage">
               {{ (t.items || []).length }} 项 · 全项目任务 {{ usageOf(t.id).tasks }} · 计划 {{ usageOf(t.id).plans }}
             </span>
-          </div>
-          </button>
+          </span>
+          </el-button>
           <div v-if="canEdit" class="qc-sop-item-ops">
             <el-button link type="primary" size="small" @click="openEditTemplate(t)">编辑</el-button>
             <el-button link type="primary" size="small" @click="doCopyTemplate(t)">复制</el-button>
@@ -296,7 +299,7 @@ function doMoveItem(it, delta) {
       :next-id="nextItemId"
       @save="saveItem"
     />
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -304,7 +307,7 @@ function doMoveItem(it, delta) {
 .qc-note {
   padding: 11px 13px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .qc-sop-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; }
 .qc-sop-list {
@@ -313,9 +316,9 @@ function doMoveItem(it, delta) {
 }
 .qc-sop-list-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 6px 8px 8px; font-size: 12px; color: #898c95;
+  padding: 6px 8px 8px; font-size: 12px; color: var(--ctms-text-2);
 }
-.qc-sop-list-empty { padding: 30px 10px; text-align: center; font-size: 12.5px; color: #898c95; }
+.qc-sop-list-empty { padding: 30px 10px; text-align: center; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--ctms-text-2); }
 .qc-sop-item {
   width: 100%; display: flex; flex-direction: column; gap: 6px;
   padding: 10px; margin-bottom: 4px; border: 1px solid transparent;
@@ -325,14 +328,15 @@ function doMoveItem(it, delta) {
 .qc-sop-item:hover { background: #f2f6fb; }
 .qc-sop-item.active { background: #e2edfe; border-color: #b3d8ff; }
 .qc-sop-item.disabled { opacity: .6; }
-.qc-sop-select { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.qc-sop-select.el-button.is-text { width: 100%; min-width: 0; height: auto; margin: 0; padding: 0; color: inherit; text-align: left; }
+.qc-sop-select :deep(> span) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; white-space: normal; }
 .qc-sop-select:focus-visible { outline: 2px solid var(--ctms-primary, #0066f2); outline-offset: 3px; }
 .qc-sop-item-main { display: flex; flex-direction: column; gap: 2px; }
-.qc-sop-item-main b { font-size: 12.5px; color: #24242d; line-height: 1.4; }
-.qc-sop-item-main span { font-size: 11.5px; color: #898c95; }
-.qc-sop-item-meta { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; width: 100%; }
+.qc-sop-item-main b { font-size: var(--ctms-fs-body); color: #24242d; line-height: var(--ctms-lh-body); }
+.qc-sop-item-main span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.qc-sop-item-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
 .qc-sop-item-meta :deep(.el-tag) { flex: none; }
-.qc-sop-usage { margin-left: auto; font-size: 11px; color: #898c95; white-space: nowrap; }
+.qc-sop-usage { margin-left: auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; }
 .qc-sop-item-ops {
   display: flex; gap: 2px; opacity: .45; transition: opacity .15s;
   border-top: 1px dashed #e8ebf0; padding-top: 6px;
@@ -347,23 +351,23 @@ function doMoveItem(it, delta) {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 13px; border-bottom: 1px solid #e6e6e7;
 }
-.qc-sop-detail-title strong { font-size: 13.5px; }
-.qc-sop-detail-title span { display: block; margin-top: 2px; font-size: 11.5px; color: #898c95; }
+.qc-sop-detail-title strong { font-size: var(--ctms-fs-section-title); line-height: 24px; }
+.qc-sop-detail-title span { display: block; margin-top: 2px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-sop-detail-ops { margin-left: auto; display: flex; gap: 8px; }
 .qc-sop-scroll { padding: 12px 14px; overflow: auto; flex: 1; min-height: 0; }
 .qc-sop-group { margin-bottom: 14px; }
 .qc-sop-group-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
 .qc-sop-group-head b { font-size: 13px; color: #24242d; }
-.qc-sop-group-head span { font-size: 11.5px; color: #898c95; }
+.qc-sop-group-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-sop-rows { display: flex; flex-direction: column; gap: 5px; }
 .qc-sop-row {
   display: flex; align-items: center; gap: 10px;
-  padding: 7px 10px; border-radius: 4px; background: #f7f7f8; font-size: 12.5px;
+  padding: 7px 10px; border-radius: 4px; background: #f7f7f8; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .qc-sop-row:hover { background: #f2f6fb; }
 .qc-sop-id {
   flex: none; min-width: 40px; padding: 1px 6px; border-radius: 3px;
-  background: #e8f1fb; color: #3a6fa8; font-size: 11px; font-weight: 600; text-align: center;
+  background: #e8f1fb; color: #3a6fa8; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 600; text-align: center;
 }
 .qc-sop-text { flex: 1; color: #3c4450; }
 .qc-sop-row-ops {
@@ -372,7 +376,7 @@ function doMoveItem(it, delta) {
 }
 .qc-sop-row:hover .qc-sop-row-ops { opacity: 1; }
 .qc-sop-row-ops :deep(.el-button) { padding: 0 4px; height: 20px; }
-.qc-sop-empty { padding: 40px; text-align: center; color: #898c95; font-size: 13px; }
+.qc-sop-empty { padding: 40px; text-align: center; color: var(--ctms-text-2); font-size: 13px; }
 @media (max-width: 1024px) {
   .qc-sop-view { overflow: auto; }
   .qc-sop-layout { grid-template-columns: minmax(0, 1fr); flex: none; }

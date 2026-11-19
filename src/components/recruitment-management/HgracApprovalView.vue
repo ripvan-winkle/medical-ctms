@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { downloadCsv } from '../../utils/csvExport.js'
@@ -29,6 +32,7 @@ const validateApprovalAction = () => writeAllowed.value && !!active.value && uni
 const { open: detailOpen, active, show: openDetail, close: closeDetail, panel: approvalPanel } = useRoutedApprovalDetail('startup-hgrac', projectRecords, detailAllowed)
 const keyword = ref('')
 const typeFilter = ref('')
+const { draft: filterDraft, apply: applyFilters } = useFilterDraft({ keyword, typeFilter })
 useRoleListState(role, computed(() => JSON.stringify([currentAccount, projectNo.value, 'startup', 'hgrac-approval'])), { keyword, typeFilter })
 const route = useRoute(), router = useRouter()
 const createVisible = computed(() => route.query.detail === 'startup-hgrac-create')
@@ -219,19 +223,15 @@ watch([projectNo, validScope], () => { filingDocVisible.value = false })
 
 <template>
   <div class="startup-detail-root">
-  <div v-show="!detailOpen && !createVisible && !approvalVisible" class="startup-page">
+  <PageFrame v-show="!detailOpen && !createVisible && !approvalVisible" class="startup-page">
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示明确归属当前项目的审查记录；历史未归属记录不显示。' : '当前项目无法唯一确认。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb"><span>启动管理</span><span class="sep">/</span><span class="current">遗传办审批</span></span>
-        <h2>遗传办审批</h2>
-        <p class="page-desc">人类遗传资源采集 / 保藏 / 国际合作审批与备案、信息对外提供事先报告与安全审查（科技部 · 人类遗传资源管理办公室）</p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="遗传办审批">
+      <template #description>人类遗传资源采集 / 保藏 / 国际合作审批与备案、信息对外提供事先报告与安全审查（科技部 · 人类遗传资源管理办公室）</template>
+      <template #actions>
         <el-button @click="exportRecords"><el-icon><Download /></el-icon>导出</el-button>
         <el-button type="primary" v-if="writeAllowed" @click="openCreate"><el-icon><Plus /></el-icon>新建申报</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <div class="hg-kpis">
       <div v-for="k in kpis" :key="k.label" class="hg-kpi" :class="{ warn: k.warn }">
@@ -253,11 +253,12 @@ watch([projectNo, validScope], () => { filingDocVisible.value = false })
     <div class="file-section">
       <div class="section-header">
         <span class="section-title">申报 / 备案事项</span>
-        <div class="hg-filters">
-          <el-input v-model="keyword" clearable placeholder="搜索编号 / 事项 / 主体" :prefix-icon="Search" style="width:210px" />
-          <el-select v-model="typeFilter" clearable placeholder="事项类型" style="width:230px">
+        <div class="hg-filters ctms-filter-strip">
+          <el-input v-model="filterDraft.keyword" clearable placeholder="搜索编号 / 事项 / 主体" :prefix-icon="Search" style="width:210px" />
+          <el-select v-model="filterDraft.typeFilter" clearable placeholder="事项类型" style="width:230px">
             <el-option v-for="t in types" :key="t" :label="t" :value="t" />
           </el-select>
+          <el-button type="primary" @click="applyFilters">确定</el-button>
         </div>
       </div>
       <TableScrollRegion label="人遗审批记录">
@@ -351,10 +352,10 @@ watch([projectNo, validScope], () => { filingDocVisible.value = false })
 
 
 
-  </div>
+  </PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="新建遗传办申报" intro="依据《人类遗传资源管理条例实施细则》申报。创建后进入待受理。" :fields="createFields" confirm-text="创建申报" @update:model-value="closeCreate" @save="saveHgrac" />
-    <section v-if="detailOpen" class="startup-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回申报列表</el-button><h1>遗传办审批流程</h1></header>
+    <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
+      <PageHeader title="遗传办审批流程"><template #actions><el-button link type="primary" @click="closeDetail">← 返回申报列表</el-button></template></PageHeader>
       <template v-if="active">
         <div class="hg-head">
           <el-icon class="hg-ic"><Stamp /></el-icon>
@@ -393,36 +394,23 @@ watch([projectNo, validScope], () => { filingDocVisible.value = false })
         </div>
       </template>
       <el-empty v-if="!active" description="申报记录不存在、所属项目不匹配或无权访问" />
-    </section>
+    </PageFrame>
     <ApprovalDocDialog v-if="approvalVisible && approvalRow" ref="approvalForm" page :model-value="true" :available="approvalCurrent" :record="approvalRow" scope="遗传办" issuer-key="issuer" @update:model-value="closeApprovalDoc" @save="saveApprovalDoc" />
-    <section v-else-if="approvalVisible" class="startup-detail-page"><el-button link type="primary" @click="closeApprovalDoc">← 返回审批列表</el-button><el-empty description="记录不存在、编号不唯一或当前角色无权操作" /></section>
+    <PageFrame kind="workspace" v-else-if="approvalVisible" class="startup-detail-page"><el-button link type="primary" @click="closeApprovalDoc">← 返回审批列表</el-button><el-empty description="记录不存在、编号不唯一或当前角色无权操作" /></PageFrame>
   </div>
 </template>
 
 <style scoped>
 .startup-detail-root { height: 100%; min-height: 0; }
-.startup-detail-page { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.startup-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .startup-detail-page { padding: 12px; } }
+.startup-detail-page { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .apd-no { font-size: 12px; color: #24242d; font-weight: 600; margin-bottom: 2px; }
 .apd-none { font-size: 12px; color: #b4b7be; }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.startup-page { display: flex; flex-direction: column; min-height: 100%; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 @media (max-width: 767px) {
-  .startup-page { padding: 12px; }
-  .page-header { flex-direction: column; gap: 12px; padding: 16px; }
-  .page-title { min-width: 0; }
   .page-actions, .hg-filters { flex-wrap: wrap; }
-  .page-actions :deep(.el-button + .el-button) { margin-left: 0; }
   .section-header { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 }
 .hg-filters { display: flex; gap: 10px; }
@@ -430,42 +418,42 @@ watch([projectNo, validScope], () => { filingDocVisible.value = false })
 .hg-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .hg-kpi { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .hg-kpi.warn b { color: var(--ctms-warning); }
-.hg-kpi span { font-size: 12px; color: #898C95; }
+.hg-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .hg-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.hg-kpi b em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 3px; font-weight: 400; }
+.hg-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
-.hg-note { display: flex; gap: 9px; padding: 12px 16px; border-radius: 8px; background: #fbf4e2; color: #8a6a00; font-size: 12.5px; line-height: 1.7; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.hg-note { display: flex; gap: 9px; padding: 12px 16px; border-radius: 8px; background: #fbf4e2; color: #8a6a00; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .hg-note .el-icon { margin-top: 3px; flex: 0 0 auto; }
 
 .hg-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
 .hg-ic { font-size: 26px; color: #0066f2; }
-.hg-head strong { font-size: 15px; color: #24242d; display: block; }
-.hg-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.hg-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; display: block; }
+.hg-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .hg-head .el-tag { margin-left: auto; }
-.hg-kv { display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; font-size: 12.5px; margin: 14px 0; }
-.hg-kv .k { color: #898C95; }
+.hg-kv { display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); margin: 14px 0; }
+.hg-kv .k { color: var(--ctms-text-2); }
 .hg-kv .v { color: #24242d; }
 .hg-block-title { font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
 .hg-note-inline { padding: 10px 12px; border-radius: 6px; background: #f7f7f8; color: #50505b; font-size: 12px; line-height: 1.7; margin-bottom: 10px; }
 .hg-note-inline.blue { background: #f0f6ff; color: #0066f2; }
-.hg-filing-sub { font-size: 12px; color: #898C95; }
+.hg-filing-sub { font-size: 12px; color: var(--ctms-text-2); }
 .hg-filing { border: 1px solid #e6e6e7; border-radius: 8px; padding: 13px 15px; margin-bottom: 12px; }
 .hg-filing.done { border-color: #d6ead9; background: #fbfefc; }
 .hg-filing-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; flex-wrap: wrap; }
 .hg-filing-no { font-size: 14px; color: #0066f2; }
-.hg-filing-head strong { font-size: 13.5px; color: #24242d; }
+.hg-filing-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
 .hg-filing-gate { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #b8801f; background: #fbf4e2; padding: 3px 9px; border-radius: 5px; }
-.hg-filing-body { display: grid; grid-template-columns: 78px 1fr 78px 1fr; gap: 7px 12px; font-size: 12.5px; }
-.hg-filing-body .k { color: #898C95; }
+.hg-filing-body { display: grid; grid-template-columns: 78px 1fr 78px 1fr; gap: 7px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.hg-filing-body .k { color: var(--ctms-text-2); }
 .hg-filing-body .v { color: #24242d; line-height: 1.7; }
 .hg-filing-actions { margin-top: 8px; }
-.hg-filing-folder { display: flex; gap: 9px; padding: 11px 13px; border-radius: 7px; background: #f0f6ff; color: #0066f2; font-size: 12.5px; line-height: 1.75; }
+.hg-filing-folder { display: flex; gap: 9px; padding: 11px 13px; border-radius: 7px; background: #f0f6ff; color: #0066f2; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .hg-filing-folder .el-icon { margin-top: 3px; flex: 0 0 auto; }
 .hg-filing-folder strong { display: block; margin-bottom: 3px; }
-.hg-filing-tip { font-size: 12.5px; color: #50505b; margin-bottom: 12px; }
+.hg-filing-tip { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; margin-bottom: 12px; }
 .hg-doc-group { margin-bottom: 14px; }
 .hg-doc-group-title { font-size: 13px; font-weight: 600; color: #24242d; margin-bottom: 7px; padding-left: 8px; border-left: 3px solid #0066f2; }
-.hg-doc-list { margin: 0; padding-left: 24px; font-size: 12.5px; color: #50505b; line-height: 1.9; }
+.hg-doc-list { margin: 0; padding-left: 24px; font-size: var(--ctms-fs-body); color: #50505b; line-height: var(--ctms-lh-body); }
 
 @media (max-width: 1280px) { .hg-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .hg-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hg-filing-body { grid-template-columns: 78px minmax(0, 1fr); } }

@@ -1,0 +1,892 @@
+{
+  "asset": "app-yR6v-dTB.js",
+  "role": "系统管理员",
+  "scope": "Ego Lite 在固定响应生产预览直接打开指定 Hash。此记录仅证明主视图出现、页框内距和横向溢出情况；不同角色与业务状态由各包独立记录覆盖。",
+  "widths": [
+    {
+      "width": 1440,
+      "framePadding": 24
+    },
+    {
+      "width": 390,
+      "framePadding": 12
+    }
+  ],
+  "outcome": {
+    "openingKeys": 157,
+    "visible": 157,
+    "noOuterOverflow": 157,
+    "exactHashes": 155,
+    "originalFallback": 2
+  },
+  "rows": [
+    {
+      "id": "hospital-system-home.route.default",
+      "requested": "#/system-home",
+      "resolved": "#/system-home"
+    },
+    {
+      "id": "hospital-my.route.default",
+      "requested": "#/my",
+      "resolved": "#/my"
+    },
+    {
+      "id": "hospital-audit.route.default",
+      "requested": "#/audit",
+      "resolved": "#/audit"
+    },
+    {
+      "id": "hospital-institution-templates.route.default",
+      "requested": "#/institution-templates",
+      "resolved": "#/institution-templates"
+    },
+    {
+      "id": "hospital-archive-completeness.route.default",
+      "requested": "#/archive-completeness",
+      "resolved": "#/archive-completeness"
+    },
+    {
+      "id": "hospital-org-overview.route.default",
+      "requested": "#/org-overview",
+      "resolved": "#/org-overview"
+    },
+    {
+      "id": "hospital-access-scope-demo.route.default",
+      "requested": "#/access-scope-demo",
+      "resolved": "#/access-scope-demo"
+    },
+    {
+      "id": "hospital-project.route.default",
+      "requested": "#/project",
+      "resolved": "#/project"
+    },
+    {
+      "id": "hospital-project.view.overview",
+      "requested": "#/project?view=overview",
+      "resolved": "#/project?view=overview"
+    },
+    {
+      "id": "hospital-project.view.intention",
+      "requested": "#/project?view=intention",
+      "resolved": "#/project?view=intention"
+    },
+    {
+      "id": "hospital-project.view.application",
+      "requested": "#/project?view=application",
+      "resolved": "#/project?view=application"
+    },
+    {
+      "id": "hospital-project.view.documents",
+      "requested": "#/project?view=documents",
+      "resolved": "#/project?view=documents"
+    },
+    {
+      "id": "hospital-project.view.approval",
+      "requested": "#/project?view=approval",
+      "resolved": "#/project?view=approval"
+    },
+    {
+      "id": "hospital-project.view.returned",
+      "requested": "#/project?view=returned",
+      "resolved": "#/project?view=returned"
+    },
+    {
+      "id": "hospital-project.view.project",
+      "requested": "#/project?view=project",
+      "resolved": "#/project?view=project"
+    },
+    {
+      "id": "hospital-project.view.checklist",
+      "requested": "#/project?view=checklist",
+      "resolved": "#/project?view=checklist"
+    },
+    {
+      "id": "hospital-project.view.certificate",
+      "requested": "#/project?view=certificate",
+      "resolved": "#/project?view=certificate"
+    },
+    {
+      "id": "hospital-project.view.workflow",
+      "requested": "#/project?view=workflow",
+      "resolved": "#/project?view=workflow"
+    },
+    {
+      "id": "hospital-project.view.formDesign",
+      "requested": "#/project?view=formDesign",
+      "resolved": "#/project?view=formDesign"
+    },
+    {
+      "id": "hospital-project.view.report",
+      "requested": "#/project?view=report",
+      "resolved": "#/project?view=report"
+    },
+    {
+      "id": "hospital-platform.route.default",
+      "requested": "#/platform",
+      "resolved": "#/platform"
+    },
+    {
+      "id": "hospital-platform.view.role",
+      "requested": "#/platform?view=role",
+      "resolved": "#/platform?view=role"
+    },
+    {
+      "id": "hospital-platform.view.user",
+      "requested": "#/platform?view=user",
+      "resolved": "#/platform?view=user"
+    },
+    {
+      "id": "hospital-platform.view.company",
+      "requested": "#/platform?view=company",
+      "resolved": "#/platform?view=company"
+    },
+    {
+      "id": "hospital-platform.view.dictionary",
+      "requested": "#/platform?view=dictionary",
+      "resolved": "#/platform?view=dictionary"
+    },
+    {
+      "id": "hospital-platform.view.message",
+      "requested": "#/platform?view=message",
+      "resolved": "#/platform?view=message"
+    },
+    {
+      "id": "hospital-platform.view.log",
+      "requested": "#/platform?view=log",
+      "resolved": "#/platform?view=log"
+    },
+    {
+      "id": "hospital-drug-dictionary.route.default",
+      "requested": "#/platform/drug-dictionary",
+      "resolved": "#/platform/drug-dictionary"
+    },
+    {
+      "id": "hospital-recruitment.route.default",
+      "requested": "#/recruitment",
+      "resolved": "#/recruitment"
+    },
+    {
+      "id": "hospital-recruitment.view.screening",
+      "requested": "#/recruitment?view=screening",
+      "resolved": "#/recruitment?view=screening"
+    },
+    {
+      "id": "hospital-recruitment.view.review",
+      "requested": "#/recruitment?view=review",
+      "resolved": "#/recruitment?view=review"
+    },
+    {
+      "id": "hospital-recruitment.view.mine",
+      "requested": "#/recruitment?view=mine",
+      "resolved": "#/recruitment?view=mine"
+    },
+    {
+      "id": "hospital-recruitment.view.protocol",
+      "requested": "#/recruitment?view=protocol",
+      "resolved": "#/recruitment?view=protocol"
+    },
+    {
+      "id": "hospital-recruitment.view.criteria",
+      "requested": "#/recruitment?view=criteria",
+      "resolved": "#/recruitment?view=criteria"
+    },
+    {
+      "id": "hospital-recruitment.view.engine",
+      "requested": "#/recruitment?view=engine",
+      "resolved": "#/recruitment?view=engine"
+    },
+    {
+      "id": "hospital-recruitment.view.overview",
+      "requested": "#/recruitment?view=overview",
+      "resolved": "#/recruitment?view=overview"
+    },
+    {
+      "id": "hospital-recruitment.view.audit",
+      "requested": "#/recruitment?view=audit",
+      "resolved": "#/recruitment?view=audit"
+    },
+    {
+      "id": "hospital-drug-batch.route.default",
+      "requested": "#/drug-batch",
+      "resolved": "#/drug-batch"
+    },
+    {
+      "id": "hospital-drug-batch.view.dispatch",
+      "requested": "#/drug-batch?view=dispatch",
+      "resolved": "#/drug-batch?view=dispatch"
+    },
+    {
+      "id": "hospital-drug-batch.view.warning",
+      "requested": "#/drug-batch?view=warning",
+      "resolved": "#/drug-batch?view=warning"
+    },
+    {
+      "id": "hospital-drug-batch.view.receive",
+      "requested": "#/drug-batch?view=receive",
+      "resolved": "#/drug-batch?view=receive"
+    },
+    {
+      "id": "hospital-drug-batch.view.recover",
+      "requested": "#/drug-batch?view=recover",
+      "resolved": "#/drug-batch?view=recover"
+    },
+    {
+      "id": "hospital-drug-batch.view.return",
+      "requested": "#/drug-batch?view=return",
+      "resolved": "#/drug-batch?view=return"
+    },
+    {
+      "id": "hospital-drug-batch.view.isolate",
+      "requested": "#/drug-batch?view=isolate",
+      "resolved": "#/drug-batch?view=isolate"
+    },
+    {
+      "id": "hospital-finance-overview.route.default",
+      "requested": "#/finance-overview",
+      "resolved": "#/finance-overview"
+    },
+    {
+      "id": "workspace-workbench.route.default",
+      "requested": "#/workspace/1/workbench",
+      "resolved": "#/workspace/1/workbench"
+    },
+    {
+      "id": "workspace-startup.route.default",
+      "requested": "#/workspace/1/startup",
+      "resolved": "#/workspace/1/startup"
+    },
+    {
+      "id": "workspace-startup.view.project-archive",
+      "requested": "#/workspace/1/startup?view=project-archive",
+      "resolved": "#/workspace/1/startup?view=project-archive"
+    },
+    {
+      "id": "workspace-startup.view.protocol-design",
+      "requested": "#/workspace/1/startup?view=protocol-design",
+      "resolved": "#/workspace/1/startup?view=protocol-design"
+    },
+    {
+      "id": "workspace-startup.view.study-team",
+      "requested": "#/workspace/1/startup?view=study-team",
+      "resolved": "#/workspace/1/startup?view=study-team"
+    },
+    {
+      "id": "workspace-startup.view.institution-review",
+      "requested": "#/workspace/1/startup?view=institution-review",
+      "resolved": "#/workspace/1/startup?view=institution-review"
+    },
+    {
+      "id": "workspace-startup.view.ethics-review",
+      "requested": "#/workspace/1/startup?view=ethics-review",
+      "resolved": "#/workspace/1/startup?view=ethics-review"
+    },
+    {
+      "id": "workspace-startup.view.hgrac-approval",
+      "requested": "#/workspace/1/startup?view=hgrac-approval",
+      "resolved": "#/workspace/1/startup?view=hgrac-approval"
+    },
+    {
+      "id": "workspace-startup.view.contract-budget",
+      "requested": "#/workspace/1/startup?view=contract-budget",
+      "resolved": "#/workspace/1/startup?view=contract-budget"
+    },
+    {
+      "id": "workspace-startup.view.startup-prep",
+      "requested": "#/workspace/1/startup?view=startup-prep",
+      "resolved": "#/workspace/1/startup?view=startup-prep"
+    },
+    {
+      "id": "workspace-startup.view.audit",
+      "requested": "#/workspace/1/startup?view=audit",
+      "resolved": "#/workspace/1/startup?view=audit"
+    },
+    {
+      "id": "workspace-startup.view.personnel-change",
+      "requested": "#/workspace/1/startup?view=personnel-change",
+      "resolved": "#/workspace/1/startup?view=personnel-change"
+    },
+    {
+      "id": "workspace-meeting.route.default",
+      "requested": "#/workspace/1/meeting",
+      "resolved": "#/workspace/1/meeting"
+    },
+    {
+      "id": "workspace-meeting.view.list",
+      "requested": "#/workspace/1/meeting?view=list",
+      "resolved": "#/workspace/1/meeting?view=list"
+    },
+    {
+      "id": "workspace-subject.route.default",
+      "requested": "#/workspace/1/subject",
+      "resolved": "#/workspace/1/subject"
+    },
+    {
+      "id": "workspace-subject.view.overview",
+      "requested": "#/workspace/1/subject?view=overview",
+      "resolved": "#/workspace/1/subject?view=overview"
+    },
+    {
+      "id": "workspace-subject.view.subjects",
+      "requested": "#/workspace/1/subject?view=subjects",
+      "resolved": "#/workspace/1/subject?view=subjects"
+    },
+    {
+      "id": "workspace-subject.view.enrollment",
+      "requested": "#/workspace/1/subject?view=enrollment",
+      "resolved": "#/workspace/1/subject?view=enrollment"
+    },
+    {
+      "id": "workspace-subject.view.exit",
+      "requested": "#/workspace/1/subject?view=exit",
+      "resolved": "#/workspace/1/subject?view=exit"
+    },
+    {
+      "id": "workspace-subject.view.funnel",
+      "requested": "#/workspace/1/subject?view=funnel",
+      "resolved": "#/workspace/1/subject?view=funnel"
+    },
+    {
+      "id": "workspace-subject.view.audit",
+      "requested": "#/workspace/1/subject?view=audit",
+      "resolved": "#/workspace/1/subject?view=audit"
+    },
+    {
+      "id": "workspace-visit.route.default",
+      "requested": "#/workspace/1/visit",
+      "resolved": "#/workspace/1/visit"
+    },
+    {
+      "id": "workspace-visit.view.overview",
+      "requested": "#/workspace/1/visit?view=overview",
+      "resolved": "#/workspace/1/visit?view=overview"
+    },
+    {
+      "id": "workspace-visit.view.schedule",
+      "requested": "#/workspace/1/visit?view=schedule",
+      "resolved": "#/workspace/1/visit?view=schedule"
+    },
+    {
+      "id": "workspace-visit.view.calendar",
+      "requested": "#/workspace/1/visit?view=calendar",
+      "resolved": "#/workspace/1/visit?view=calendar"
+    },
+    {
+      "id": "workspace-visit.view.timeline",
+      "requested": "#/workspace/1/visit?view=timeline",
+      "resolved": "#/workspace/1/visit?view=timeline"
+    },
+    {
+      "id": "workspace-visit.view.compliance",
+      "requested": "#/workspace/1/visit?view=compliance",
+      "resolved": "#/workspace/1/visit?view=compliance"
+    },
+    {
+      "id": "workspace-visit.view.windowRule",
+      "requested": "#/workspace/1/visit?view=windowRule",
+      "resolved": "#/workspace/1/visit?view=windowRule"
+    },
+    {
+      "id": "workspace-visit.view.activity",
+      "requested": "#/workspace/1/visit?view=activity",
+      "resolved": "#/workspace/1/visit?view=activity"
+    },
+    {
+      "id": "workspace-visit.view.config",
+      "requested": "#/workspace/1/visit?view=config",
+      "resolved": "#/workspace/1/visit?view=config"
+    },
+    {
+      "id": "workspace-visit.view.phase1",
+      "requested": "#/workspace/1/visit?view=phase1",
+      "resolved": "#/workspace/1/visit?view=phase1"
+    },
+    {
+      "id": "workspace-visit.view.audit",
+      "requested": "#/workspace/1/visit?view=audit",
+      "resolved": "#/workspace/1/visit?view=audit"
+    },
+    {
+      "id": "workspace-followup.route.default",
+      "requested": "#/workspace/1/followup",
+      "resolved": "#/workspace/1/followup"
+    },
+    {
+      "id": "workspace-followup.view.planned",
+      "requested": "#/workspace/1/followup?view=planned",
+      "resolved": "#/workspace/1/followup?view=planned"
+    },
+    {
+      "id": "workspace-followup.view.unplanned",
+      "requested": "#/workspace/1/followup?view=unplanned",
+      "resolved": "#/workspace/1/followup?view=unplanned"
+    },
+    {
+      "id": "workspace-followup.view.plan",
+      "requested": "#/workspace/1/followup?view=plan",
+      "resolved": "#/workspace/1/followup?view=plan"
+    },
+    {
+      "id": "workspace-drug.route.default",
+      "requested": "#/workspace/1/drug",
+      "resolved": "#/workspace/1/drug"
+    },
+    {
+      "id": "workspace-drug.view.overview",
+      "requested": "#/workspace/1/drug?view=overview",
+      "resolved": "#/workspace/1/drug?view=overview"
+    },
+    {
+      "id": "workspace-drug.view.trialdrugs",
+      "requested": "#/workspace/1/drug?view=trialdrugs",
+      "resolved": "#/workspace/1/drug?view=trialdrugs"
+    },
+    {
+      "id": "workspace-drug.view.receive",
+      "requested": "#/workspace/1/drug?view=receive",
+      "resolved": "#/workspace/1/drug?view=receive"
+    },
+    {
+      "id": "workspace-drug.view.inventory",
+      "requested": "#/workspace/1/drug?view=inventory",
+      "resolved": "#/workspace/1/drug?view=inventory"
+    },
+    {
+      "id": "workspace-drug.view.dispense",
+      "requested": "#/workspace/1/drug?view=dispense",
+      "resolved": "#/workspace/1/drug?view=dispense"
+    },
+    {
+      "id": "workspace-drug.view.recover",
+      "requested": "#/workspace/1/drug?view=recover",
+      "resolved": "#/workspace/1/drug?view=recover"
+    },
+    {
+      "id": "workspace-drug.view.return",
+      "requested": "#/workspace/1/drug?view=return",
+      "resolved": "#/workspace/1/drug?view=return"
+    },
+    {
+      "id": "workspace-drug.view.warning",
+      "requested": "#/workspace/1/drug?view=warning",
+      "resolved": "#/workspace/1/drug?view=warning"
+    },
+    {
+      "id": "workspace-drug.view.isolate",
+      "requested": "#/workspace/1/drug?view=isolate",
+      "resolved": "#/workspace/1/drug?view=isolate"
+    },
+    {
+      "id": "workspace-drug.view.report",
+      "requested": "#/workspace/1/drug?view=report",
+      "resolved": "#/workspace/1/drug?view=report"
+    },
+    {
+      "id": "workspace-drug.view.audit",
+      "requested": "#/workspace/1/drug?view=audit",
+      "resolved": "#/workspace/1/drug?view=audit"
+    },
+    {
+      "id": "workspace-drug.view.dictionary",
+      "requested": "#/workspace/1/drug?view=dictionary",
+      "resolved": "#/workspace/1/drug?view=overview"
+    },
+    {
+      "id": "workspace-drug.view.packaging",
+      "requested": "#/workspace/1/drug?view=packaging",
+      "resolved": "#/workspace/1/drug?view=packaging"
+    },
+    {
+      "id": "workspace-drug.view.blinding",
+      "requested": "#/workspace/1/drug?view=blinding",
+      "resolved": "#/workspace/1/drug?view=blinding"
+    },
+    {
+      "id": "workspace-sample.route.default",
+      "requested": "#/workspace/1/sample",
+      "resolved": "#/workspace/1/sample"
+    },
+    {
+      "id": "workspace-sample.view.overview",
+      "requested": "#/workspace/1/sample?view=overview",
+      "resolved": "#/workspace/1/sample?view=overview"
+    },
+    {
+      "id": "workspace-sample.view.inventory",
+      "requested": "#/workspace/1/sample?view=inventory",
+      "resolved": "#/workspace/1/sample?view=inventory"
+    },
+    {
+      "id": "workspace-sample.view.chain",
+      "requested": "#/workspace/1/sample?view=chain",
+      "resolved": "#/workspace/1/sample?view=chain"
+    },
+    {
+      "id": "workspace-sample.view.disposal",
+      "requested": "#/workspace/1/sample?view=disposal",
+      "resolved": "#/workspace/1/sample?view=disposal"
+    },
+    {
+      "id": "workspace-sample.view.compliance",
+      "requested": "#/workspace/1/sample?view=compliance",
+      "resolved": "#/workspace/1/sample?view=compliance"
+    },
+    {
+      "id": "workspace-sample.view.export",
+      "requested": "#/workspace/1/sample?view=export",
+      "resolved": "#/workspace/1/sample?view=export"
+    },
+    {
+      "id": "workspace-sample.view.audit",
+      "requested": "#/workspace/1/sample?view=audit",
+      "resolved": "#/workspace/1/sample?view=audit"
+    },
+    {
+      "id": "workspace-finance.route.default",
+      "requested": "#/workspace/1/finance",
+      "resolved": "#/workspace/1/finance"
+    },
+    {
+      "id": "workspace-finance.view.contract",
+      "requested": "#/workspace/1/finance?view=contract",
+      "resolved": "#/workspace/1/finance?view=contract"
+    },
+    {
+      "id": "workspace-finance.view.contract-approval",
+      "requested": "#/workspace/1/finance?view=contract-approval",
+      "resolved": "#/workspace/1/finance?view=contract-approval"
+    },
+    {
+      "id": "workspace-finance.view.fund",
+      "requested": "#/workspace/1/finance?view=fund",
+      "resolved": "#/workspace/1/finance?view=fund"
+    },
+    {
+      "id": "workspace-finance.view.subject",
+      "requested": "#/workspace/1/finance?view=subject",
+      "resolved": "#/workspace/1/finance?view=subject"
+    },
+    {
+      "id": "workspace-finance.view.expense-approval",
+      "requested": "#/workspace/1/finance?view=expense-approval",
+      "resolved": "#/workspace/1/finance?view=expense-approval"
+    },
+    {
+      "id": "workspace-finance.view.statistics",
+      "requested": "#/workspace/1/finance?view=statistics",
+      "resolved": "#/workspace/1/finance?view=statistics"
+    },
+    {
+      "id": "workspace-finance.view.audit",
+      "requested": "#/workspace/1/finance?view=audit",
+      "resolved": "#/workspace/1/finance?view=audit"
+    },
+    {
+      "id": "workspace-quality.route.default",
+      "requested": "#/workspace/1/quality",
+      "resolved": "#/workspace/1/quality"
+    },
+    {
+      "id": "workspace-quality.view.overview",
+      "requested": "#/workspace/1/quality?view=overview",
+      "resolved": "#/workspace/1/quality?view=overview"
+    },
+    {
+      "id": "workspace-quality.view.tasks",
+      "requested": "#/workspace/1/quality?view=tasks",
+      "resolved": "#/workspace/1/quality?view=tasks"
+    },
+    {
+      "id": "workspace-quality.view.plans",
+      "requested": "#/workspace/1/quality?view=plans",
+      "resolved": "#/workspace/1/quality?view=plans"
+    },
+    {
+      "id": "workspace-quality.view.monitoring",
+      "requested": "#/workspace/1/quality?view=monitoring",
+      "resolved": "#/workspace/1/quality?view=monitoring"
+    },
+    {
+      "id": "workspace-quality.view.auditRecord",
+      "requested": "#/workspace/1/quality?view=auditRecord",
+      "resolved": "#/workspace/1/quality?view=auditRecord"
+    },
+    {
+      "id": "workspace-quality.view.issues",
+      "requested": "#/workspace/1/quality?view=issues",
+      "resolved": "#/workspace/1/quality?view=issues"
+    },
+    {
+      "id": "workspace-quality.view.tracking",
+      "requested": "#/workspace/1/quality?view=tracking",
+      "resolved": "#/workspace/1/quality?view=tracking"
+    },
+    {
+      "id": "workspace-quality.view.stats",
+      "requested": "#/workspace/1/quality?view=stats",
+      "resolved": "#/workspace/1/quality?view=stats"
+    },
+    {
+      "id": "workspace-quality.view.problemConfig",
+      "requested": "#/workspace/1/quality?view=problemConfig",
+      "resolved": "#/workspace/1/quality?view=problemConfig"
+    },
+    {
+      "id": "workspace-quality.view.sop",
+      "requested": "#/workspace/1/quality?view=sop",
+      "resolved": "#/workspace/1/quality?view=sop"
+    },
+    {
+      "id": "workspace-quality.view.auditChecklist",
+      "requested": "#/workspace/1/quality?view=auditChecklist",
+      "resolved": "#/workspace/1/quality?view=auditChecklist"
+    },
+    {
+      "id": "workspace-quality.view.audit",
+      "requested": "#/workspace/1/quality?view=audit",
+      "resolved": "#/workspace/1/quality?view=audit"
+    },
+    {
+      "id": "workspace-remote.route.default",
+      "requested": "#/workspace/1/remote",
+      "resolved": "#/workspace/1/remote"
+    },
+    {
+      "id": "workspace-remote.view.overview",
+      "requested": "#/workspace/1/remote?view=overview",
+      "resolved": "#/workspace/1/remote?view=overview"
+    },
+    {
+      "id": "workspace-remote.view.applications",
+      "requested": "#/workspace/1/remote?view=applications",
+      "resolved": "#/workspace/1/remote?view=applications"
+    },
+    {
+      "id": "workspace-remote.view.visits",
+      "requested": "#/workspace/1/remote?view=visits",
+      "resolved": "#/workspace/1/remote?view=visits"
+    },
+    {
+      "id": "workspace-remote.view.medical",
+      "requested": "#/workspace/1/remote?view=medical",
+      "resolved": "#/workspace/1/remote?view=medical"
+    },
+    {
+      "id": "workspace-remote.view.investigator",
+      "requested": "#/workspace/1/remote?view=investigator",
+      "resolved": "#/workspace/1/remote?view=investigator"
+    },
+    {
+      "id": "workspace-remote.view.subject",
+      "requested": "#/workspace/1/remote?view=subject",
+      "resolved": "#/workspace/1/remote?view=subject"
+    },
+    {
+      "id": "workspace-remote.view.logs",
+      "requested": "#/workspace/1/remote?view=logs",
+      "resolved": "#/workspace/1/remote?view=logs"
+    },
+    {
+      "id": "workspace-safety.route.default",
+      "requested": "#/workspace/1/safety",
+      "resolved": "#/workspace/1/safety"
+    },
+    {
+      "id": "workspace-safety.view.overview",
+      "requested": "#/workspace/1/safety?view=overview",
+      "resolved": "#/workspace/1/safety?view=overview"
+    },
+    {
+      "id": "workspace-safety.view.events",
+      "requested": "#/workspace/1/safety?view=events",
+      "resolved": "#/workspace/1/safety?view=events"
+    },
+    {
+      "id": "workspace-safety.view.sae",
+      "requested": "#/workspace/1/safety?view=sae",
+      "resolved": "#/workspace/1/safety?view=sae"
+    },
+    {
+      "id": "workspace-safety.view.susar",
+      "requested": "#/workspace/1/safety?view=susar",
+      "resolved": "#/workspace/1/safety?view=susar"
+    },
+    {
+      "id": "workspace-safety.view.audit",
+      "requested": "#/workspace/1/safety?view=audit",
+      "resolved": "#/workspace/1/safety?view=audit"
+    },
+    {
+      "id": "workspace-safety.view.reportTemplate",
+      "requested": "#/workspace/1/safety?view=reportTemplate",
+      "resolved": "#/workspace/1/safety?view=reportTemplate"
+    },
+    {
+      "id": "workspace-document.route.default",
+      "requested": "#/workspace/1/document",
+      "resolved": "#/workspace/1/document"
+    },
+    {
+      "id": "workspace-document.view.files",
+      "requested": "#/workspace/1/document?view=files",
+      "resolved": "#/workspace/1/document?view=files"
+    },
+    {
+      "id": "workspace-document.view.permission",
+      "requested": "#/workspace/1/document?view=permission",
+      "resolved": "#/workspace/1/document?view=permission"
+    },
+    {
+      "id": "workspace-document.view.audit",
+      "requested": "#/workspace/1/document?view=audit",
+      "resolved": "#/workspace/1/document?view=audit"
+    },
+    {
+      "id": "workspace-closing.route.default",
+      "requested": "#/workspace/1/closing",
+      "resolved": "#/workspace/1/closing"
+    },
+    {
+      "id": "workspace-closing.view.stage",
+      "requested": "#/workspace/1/closing?view=stage",
+      "resolved": "#/workspace/1/closing?view=stage"
+    },
+    {
+      "id": "workspace-closing.view.audit",
+      "requested": "#/workspace/1/closing?view=audit",
+      "resolved": "#/workspace/1/closing?view=audit"
+    },
+    {
+      "id": "workspace-recruitment.route.default",
+      "requested": "#/workspace/1/recruitment",
+      "resolved": "#/workspace/1/recruitment"
+    },
+    {
+      "id": "workspace-recruitment.view.screening",
+      "requested": "#/workspace/1/recruitment?view=screening",
+      "resolved": "#/workspace/1/recruitment?view=screening"
+    },
+    {
+      "id": "workspace-recruitment.view.review",
+      "requested": "#/workspace/1/recruitment?view=review",
+      "resolved": "#/workspace/1/recruitment?view=review"
+    },
+    {
+      "id": "workspace-recruitment.view.mine",
+      "requested": "#/workspace/1/recruitment?view=mine",
+      "resolved": "#/workspace/1/recruitment?view=mine"
+    },
+    {
+      "id": "workspace-recruitment.view.protocol",
+      "requested": "#/workspace/1/recruitment?view=protocol",
+      "resolved": "#/workspace/1/recruitment?view=protocol"
+    },
+    {
+      "id": "workspace-recruitment.view.criteria",
+      "requested": "#/workspace/1/recruitment?view=criteria",
+      "resolved": "#/workspace/1/recruitment?view=criteria"
+    },
+    {
+      "id": "workspace-recruitment.view.engine",
+      "requested": "#/workspace/1/recruitment?view=engine",
+      "resolved": "#/workspace/1/recruitment?view=engine"
+    },
+    {
+      "id": "workspace-recruitment.view.overview",
+      "requested": "#/workspace/1/recruitment?view=overview",
+      "resolved": "#/workspace/1/recruitment?view=overview"
+    },
+    {
+      "id": "workspace-recruitment.view.audit",
+      "requested": "#/workspace/1/recruitment?view=audit",
+      "resolved": "#/workspace/1/recruitment?view=audit"
+    },
+    {
+      "id": "hospital-recruitment.view.prescreen-replay",
+      "requested": "#/recruitment?view=prescreen-replay",
+      "resolved": "#/recruitment?view=screening"
+    }
+  ],
+  "accountRows": [
+    "login.route.default",
+    "activate.route.default",
+    "login.view.forgot",
+    "login.view.alternate"
+  ],
+  "aliasKeys": [
+    {
+      "path": "/",
+      "resolved": "#/login"
+    },
+    {
+      "path": "/workspace/1",
+      "resolved": "#/workspace/1/workbench"
+    },
+    {
+      "path": "/startup",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/meeting",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/subject",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/visit",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/drug",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/finance",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/quality",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/remote",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/safety",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/document",
+      "resolved": "#/project"
+    },
+    {
+      "path": "/closing",
+      "resolved": "#/project"
+    }
+  ],
+  "interview": {
+    "fixture": "bad-source",
+    "segmentsMilliseconds": {
+      "startup": 867,
+      "prescreen": 2565,
+      "handoffAndClosure": 2729
+    },
+    "countsBefore": [
+      5,
+      8,
+      7
+    ],
+    "countsAfter": [
+      6,
+      6,
+      8
+    ],
+    "holdout": {
+      "matched": 6,
+      "total": 6
+    },
+    "scope": "浏览器代理交互与留出集复算，真人讲解及对照计时待测。"
+  }
+}

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -117,8 +119,8 @@ function save() {
 </script>
 
 <template>
-  <section class="remote-create-page">
-    <header class="remote-create-header"><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查工作台</el-button><h1>新建远程监查访视（RMV）</h1></header>
+  <PageFrame kind="workspace" class="remote-create-page">
+    <PageHeader title="新建远程监查访视（RMV）"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查工作台</el-button></template></PageHeader>
     <el-alert title="CTMS 负责访视计划、范围、Finding 和报告闭环；源数据通过授权的只读阅览通道访问。" type="info" :closable="false" show-icon class="remote-form-alert" />
     <el-form label-width="104px" class="management-form remote-create-form">
       <div class="form-grid-2">
@@ -166,7 +168,7 @@ function save() {
       <el-button @click="emit('update:modelValue', false)">取消</el-button>
       <el-button type="primary" @click="save">创建 RMV</el-button>
     </div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -175,12 +177,13 @@ function save() {
   margin-top: 4px;
   font-size: 12px;
   line-height: 1.6;
-  color: #898C95;
+  color: var(--ctms-text-2);
 }
 /* 授权单未授予对应资源权限的监查范围 —— 置灰并说明缺哪一项 */
 .remote-scope-denied {
   margin-left: 4px;
-  font-size: 11px;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
   color: #c45656;
 }
 </style>

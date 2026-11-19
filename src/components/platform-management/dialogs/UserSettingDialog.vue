@@ -1,4 +1,5 @@
 <script setup>
+import PlatformEditorFrame from '../PlatformEditorFrame.vue'
 import { computed, reactive, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { userRows, getUserProjectRoles, currentAccount } from '../../../data/platformManagement.js'
@@ -76,13 +77,9 @@ function save() {
 </script>
 
 <template>
-  <section class="platform-role-editor">
-    <header class="platform-role-editor-head">
-      <el-button link type="primary" @click="visible = false">← 返回用户管理</el-button>
-      <h1>{{ mode === 'create' ? '新建用户' : '用户设置' }}</h1>
-    </header>
+  <PlatformEditorFrame :title="mode === 'create' ? '新建用户' : '用户设置'" back-label="返回用户管理" @back="visible = false">
     <el-alert v-if="!allowed" title="当前角色无权编辑，草稿已保留" type="warning" :closable="false" />
-    <el-form v-show="allowed" label-width="96px" class="platform-setting-form">
+    <el-form v-show="allowed" label-position="top" @submit.prevent class="platform-setting-form">
       <el-row :gutter="16">
         <el-col :xs="24" :sm="12">
           <el-form-item label="姓名" required><el-input v-model="form.name" /></el-form-item>
@@ -120,18 +117,18 @@ function save() {
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" :disabled="!allowed" @click="save">保存</el-button>
     </footer>
-  </section>
+  </PlatformEditorFrame>
 </template>
 
 <style scoped>
 .project-role-section :deep(.el-form-item__content) { width: 100%; }
-.project-role-hint { font-size: 12px; color: #898C95; margin-bottom: 8px; }
+.project-role-hint { font-size: 12px; color: var(--ctms-text-2); margin-bottom: 8px; }
 .project-role-list { display: flex; flex-direction: column; gap: 12px; }
 .project-role-block { border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px; background: #fafafa; }
 .project-role-row { display: flex; align-items: center; gap: 8px; }
 .role-sep { color: #b4b7be; font-size: 14px; flex-shrink: 0; }
 .project-center-row { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
 .center-label { font-size: 12px; color: #50505b; }
-.center-required-hint { font-size: 11px; color: #a01838; }
+.center-required-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #a01838; }
 .add-role-btn { margin-top: 4px; }
 </style>

@@ -1,0 +1,5293 @@
+{
+  "baseline": 87,
+  "observableDenominator": {
+    "priorNormalEntryKeys": 159,
+    "currentBrowserBranchKeys": 35,
+    "currentBrowserBranchSurfaces": 35,
+    "combinedDistinctSurfaceKeys": 194
+  },
+  "notes": "分母仅为 Owner 点名的源码声明分支。候选、重复、角色及单纯上下文测试单列；浏览器打开分支只证明相应条件下可进入，未执行保存或签署。",
+  "totals": {
+    "dev-browser": 35,
+    "automated-context": 47,
+    "duplicate-or-unreachable": 4,
+    "source-and-preconditions": 1
+  },
+  "rows": [
+    {
+      "id": "hospital-project.detail.intention-create",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ProjectManagementView.vue 中的 detail=intention-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/ProjectManagementView.vue",
+      "anchors": [
+        {
+          "line": 95,
+          "code": "const intentionVisible = computed(() => route.path === '/project' && route.query.detail === 'intention-create')"
+        },
+        {
+          "line": 126,
+          "code": "function openIntention() { if (intentionAllowed.value) router.push({ query: { ...route.query, detail: 'intention-create' } }) }"
+        }
+      ],
+      "guards": [
+        "intentionVisible",
+        "intentionAllowed",
+        "uploadVisible",
+        "applicationVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.intention-create",
+          "source": "#/project?view=intention",
+          "actions": [
+            "新建材料评审"
+          ],
+          "expected": "detail=intention-create",
+          "width": 1440,
+          "hash": "#/project?view=intention&detail=intention-create",
+          "headings": [
+            "新建材料评审"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.project-doc-upload",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ProjectManagementView.vue 中的 detail=project-doc-upload 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/ProjectManagementView.vue",
+      "anchors": [
+        {
+          "line": 98,
+          "code": "const uploadVisible = computed(() => route.path === '/project' && route.query.detail === 'project-doc-upload')"
+        },
+        {
+          "line": 118,
+          "code": "function openUpload() { if (docProjectNo.value && visibleMenus.value.some(item => item.key === 'documents') && canEditProjectMenu(role.value, 'documents')) { const { fileTarget, ...query } = route.query; router.push({ query: { ...query, detail: 'project-doc-upload', record: docPr"
+        }
+      ],
+      "guards": [
+        "intentionAllowed",
+        "uploadVisible",
+        "uploadAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.project-doc-upload",
+          "source": "#/project?view=documents",
+          "actions": [
+            "批量上传"
+          ],
+          "expected": "detail=project-doc-upload",
+          "width": 1440,
+          "hash": "#/project?view=documents&detail=project-doc-upload&record=CTMS-2026-001",
+          "headings": [
+            "批量上传立项资料"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true,
+          "screenshot": "docs/ui-screenshots/ep-owner-repair-upload-1440.png"
+        },
+        {
+          "id": "hospital-project.detail.project-doc-upload",
+          "source": "#/project?view=documents",
+          "actions": [
+            "批量上传"
+          ],
+          "expected": "detail=project-doc-upload",
+          "width": 390,
+          "hash": "#/project?view=documents&detail=project-doc-upload&record=CTMS-2026-001",
+          "headings": [
+            "批量上传立项资料"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 390,
+          "ok": true,
+          "screenshot": "docs/ui-screenshots/ep-owner-repair-upload-390.png"
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/project-document-upload.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.application-form",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ProjectManagementView.vue 中的 detail=application-form 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/ProjectManagementView.vue",
+      "anchors": [
+        {
+          "line": 128,
+          "code": "const applicationVisible = computed(() => route.path === '/project' && route.query.detail === 'application-form')"
+        },
+        {
+          "line": 149,
+          "code": "router.push({ path: '/project', query: { view: 'application', detail: 'application-form', mode: 'edit', record: String(row.id) } })"
+        },
+        {
+          "line": 353,
+          "code": "router.push({ query: { ...query, detail: 'application-form', mode, ...(record ? { record } : {}), ...(source ? { applicationSource: source } : {}) } })"
+        },
+        {
+          "line": 391,
+          "code": "if (from.path !== '/project' || from.query.detail !== 'application-form') return true"
+        }
+      ],
+      "guards": [
+        "intentionAllowed",
+        "applicationVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.application-form",
+          "source": "#/project?view=application",
+          "actions": [
+            "新建立项申请"
+          ],
+          "expected": "detail=application-form",
+          "width": 1440,
+          "hash": "#/project?view=application&detail=application-form&mode=new",
+          "headings": [
+            "立项申请"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true,
+          "screenshot": "docs/ui-screenshots/ep-owner-repair-application-1440.png"
+        },
+        {
+          "id": "hospital-project.detail.application-form",
+          "source": "#/project?view=application",
+          "actions": [
+            "新建立项申请"
+          ],
+          "expected": "detail=application-form",
+          "width": 390,
+          "hash": "#/project?view=application&detail=application-form&mode=new",
+          "headings": [
+            "立项申请"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 390,
+          "ok": true,
+          "screenshot": "docs/ui-screenshots/ep-owner-repair-application-390.png"
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/application-drafts.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.application-detail",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ProjectManagementView.vue 中的 detail=application-detail 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/ProjectManagementView.vue",
+      "anchors": [
+        {
+          "line": 138,
+          "code": "const applicationDetailOpen = computed(() => route.path === '/project' && route.query.detail === 'application-detail')"
+        },
+        {
+          "line": 162,
+          "code": "router.push({ query: { ...route.query, detail: 'application-detail', record: String(row.id) } })"
+        },
+        {
+          "line": 716,
+          "code": "<PageFrame v-if=\"applicationDetailOpen\" kind=\"workspace\" class=\"ctms-application-detail\">"
+        },
+        {
+          "line": 746,
+          "code": ".ctms-application-detail { height: 100%; min-height: 0; overflow: auto; }"
+        }
+      ],
+      "guards": [
+        "applicationDetailOpen",
+        "applicationDetailAllowed",
+        "intentionVisible",
+        "uploadVisible",
+        "uploadAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.application-detail",
+          "source": "#/project?view=application",
+          "actions": [
+            "查看"
+          ],
+          "expected": "detail=application-detail",
+          "width": 1440,
+          "hash": "#/project?view=application&detail=application-detail&record=APP-260903-01",
+          "headings": [
+            "立项申请详情 · APP-260903-01"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.tab.mode-materials",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → IntentionDisplayTable.vue 中的 mode=materials 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/IntentionDisplayTable.vue",
+      "anchors": [
+        {
+          "line": 165,
+          "code": "const materialVisible = computed(() => detailVisible.value && route.query.mode === 'materials')"
+        },
+        {
+          "line": 175,
+          "code": "function materialsOf(row) {"
+        },
+        {
+          "line": 176,
+          "code": "return row?.materials || []"
+        },
+        {
+          "line": 180,
+          "code": "return materialsOf(row).find(m => m.key === key)"
+        },
+        {
+          "line": 202,
+          "code": "const matches = (activeRow.value.materials || []).filter(item => String(item.key) === key)"
+        },
+        {
+          "line": 206,
+          "code": "if (!props.allowed || !activeRow.value || row?.key == null || String(row.key) === '' || (activeRow.value.materials || []).filter(item => String(item.key) === String(row.key)).length !== 1 || !(activeRow.value.materials || []).includes(row)) return ElMessage.warning('材料不存在或编号不唯一')"
+        },
+        {
+          "line": 207,
+          "code": "const origin = evalVisible.value ? 'evaluate' : materialVisible.value ? 'materials' : 'detail'"
+        },
+        {
+          "line": 212,
+          "code": "const origin = ['history-evaluate', 'history-materials'].includes(tab) ? tab.slice('history-'.length) : ''"
+        },
+        {
+          "line": 216,
+          "code": "return props.allowed && props.canEdit && !!activeRow.value && materialVersionRow.value === row && (activeRow.value.materials || []).filter(item => item.key === row?.key).length === 1 && (activeRow.value.materials || []).includes(row)"
+        },
+        {
+          "line": 230,
+          "code": "router.push({ query: { ...route.query, mode: 'materials' } })"
+        }
+      ],
+      "guards": [
+        "materialVisible",
+        "detailVisible",
+        "materialVersionVisible",
+        "evalVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/intention-material-history-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-project.tab.mode-material-history",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → IntentionDisplayTable.vue 中的 mode=material-history 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/IntentionDisplayTable.vue",
+      "anchors": [
+        {
+          "line": 198,
+          "code": "const materialVersionVisible = computed(() => detailVisible.value && route.query.mode === 'material-history')"
+        },
+        {
+          "line": 208,
+          "code": "router.push({ query: { ...route.query, mode: 'material-history', tab: `history-${origin}`, fileTarget: String(row.key) } })"
+        },
+        {
+          "line": 413,
+          "code": "const isEvalContext = route => route.path === '/project' && route.query.view === 'intention' && route.query.detail === 'intention-review' && (route.query.mode === 'evaluate' || (route.query.mode === 'material-history' && route.query.tab === 'history-evaluate'))"
+        }
+      ],
+      "guards": [
+        "materialVersionVisible",
+        "detailVisible",
+        "evalVisible",
+        "materialVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/intention-material-history-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-project.detail.intention-review",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → IntentionDisplayTable.vue 中的 detail=intention-review 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/IntentionDisplayTable.vue",
+      "anchors": [
+        {
+          "line": 300,
+          "code": "const detailVisible = computed(() => route.path === '/project' && route.query.view === 'intention' && route.query.detail === 'intention-review')"
+        },
+        {
+          "line": 311,
+          "code": "router.push({ query: { ...query, detail: 'intention-review', record: String(row.id) } })"
+        },
+        {
+          "line": 386,
+          "code": "router.push({ query: { ...route.query, detail: 'intention-review', record: String(row.id), mode: 'evaluate' } })"
+        },
+        {
+          "line": 413,
+          "code": "const isEvalContext = route => route.path === '/project' && route.query.view === 'intention' && route.query.detail === 'intention-review' && (route.query.mode === 'evaluate' || (route.query.mode === 'material-history' && route.query.tab === 'history-evaluate'))"
+        }
+      ],
+      "guards": [
+        "detailVisible",
+        "evalVisible",
+        "materialVersionVisible",
+        "materialPreviewVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.intention-review",
+          "source": "#/project?view=intention",
+          "actions": [
+            "材料与详情"
+          ],
+          "expected": "detail=intention-review",
+          "width": 1440,
+          "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+          "headings": [
+            "材料评审详情 · INT-260901-01"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/intention-material-history-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.tab.mode-evaluate",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → IntentionDisplayTable.vue 中的 mode=evaluate 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/IntentionDisplayTable.vue",
+      "anchors": [
+        {
+          "line": 35,
+          "code": "const emit = defineEmits(['create', 'evaluate', 'start-application'])"
+        },
+        {
+          "line": 207,
+          "code": "const origin = evalVisible.value ? 'evaluate' : materialVisible.value ? 'materials' : 'detail'"
+        },
+        {
+          "line": 212,
+          "code": "const origin = ['history-evaluate', 'history-materials'].includes(tab) ? tab.slice('history-'.length) : ''"
+        },
+        {
+          "line": 301,
+          "code": "const evalVisible = computed(() => detailVisible.value && route.query.mode === 'evaluate')"
+        },
+        {
+          "line": 302,
+          "code": "const evalContextActive = computed(() => evalVisible.value || (materialVersionVisible.value && route.query.tab === 'history-evaluate'))"
+        },
+        {
+          "line": 386,
+          "code": "router.push({ query: { ...route.query, detail: 'intention-review', record: String(row.id), mode: 'evaluate' } })"
+        },
+        {
+          "line": 413,
+          "code": "const isEvalContext = route => route.path === '/project' && route.query.view === 'intention' && route.query.detail === 'intention-review' && (route.query.mode === 'evaluate' || (route.query.mode === 'material-history' && route.query.tab === 'history-evaluate'))"
+        },
+        {
+          "line": 461,
+          "code": "row.evaluatedAt = nowText()"
+        },
+        {
+          "line": 696,
+          "code": "<span>{{ activeRow.evaluator || '—' }} · {{ activeRow.evaluatedAt || '—' }}</span>"
+        }
+      ],
+      "guards": [
+        "evalVisible",
+        "materialVisible",
+        "detailVisible",
+        "materialVersionVisible",
+        "materialPreviewVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.tab.mode-evaluate",
+          "source": "#/project?view=intention",
+          "actions": [
+            "评审"
+          ],
+          "expected": "mode=evaluate",
+          "width": 1440,
+          "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=evaluate",
+          "headings": [
+            "材料评估 · INT-260901-01"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/intention-history-draft.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.tab.tab-history-evaluate",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → IntentionDisplayTable.vue 中的 tab=history-evaluate 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/IntentionDisplayTable.vue",
+      "anchors": [
+        {
+          "line": 212,
+          "code": "const origin = ['history-evaluate', 'history-materials'].includes(tab) ? tab.slice('history-'.length) : ''"
+        },
+        {
+          "line": 302,
+          "code": "const evalContextActive = computed(() => evalVisible.value || (materialVersionVisible.value && route.query.tab === 'history-evaluate'))"
+        },
+        {
+          "line": 413,
+          "code": "const isEvalContext = route => route.path === '/project' && route.query.view === 'intention' && route.query.detail === 'intention-review' && (route.query.mode === 'evaluate' || (route.query.mode === 'material-history' && route.query.tab === 'history-evaluate'))"
+        }
+      ],
+      "guards": [
+        "detailVisible",
+        "evalVisible",
+        "materialVersionVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/intention-history-draft.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "duplicate-or-unreachable",
+      "note": "从材料评审页的材料版本历史复用同一个历史面，tab=history-evaluate 是返回来源标识。"
+    },
+    {
+      "id": "hospital-project.detail.returned-instance",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ReturnedSection.vue 中的 detail=returned-instance 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/ReturnedSection.vue",
+      "anchors": [
+        {
+          "line": 57,
+          "code": "const detailVisible = computed(() => route.path === '/project' && route.query.view === 'returned' && route.query.detail === 'returned-instance')"
+        },
+        {
+          "line": 121,
+          "code": "router.push({ query: { ...route.query, detail: 'returned-instance', record: String(row.instanceId) } })"
+        }
+      ],
+      "guards": [
+        "detailVisible",
+        "props.applicationAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/returned-instance.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-project.detail.project-document-versions",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → DocumentsSection.vue 中的 detail=project-document-versions 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/DocumentsSection.vue",
+      "anchors": [
+        {
+          "line": 29,
+          "code": "const versionVisible = computed(() => route.query.detail === 'project-document-versions')"
+        },
+        {
+          "line": 51,
+          "code": "router.push({ query: { ...route.query, detail: 'project-document-versions', record: String(row.key), fileTarget: props.projectNo } })"
+        }
+      ],
+      "guards": [
+        "versionVisible",
+        "detailVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.project-document-versions",
+          "source": "#/project?view=documents",
+          "actions": [
+            "详情",
+            "版本历史"
+          ],
+          "expected": "detail=project-document-versions",
+          "width": 1440,
+          "hash": "#/project?view=documents&detail=project-document-versions&record=application&fileTarget=CTMS-2026-001",
+          "headings": [
+            "版本历史 · 项目立项申请表"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/project-document-history-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.project-document",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → DocumentsSection.vue 中的 detail=project-document 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/DocumentsSection.vue",
+      "anchors": [
+        {
+          "line": 29,
+          "code": "const versionVisible = computed(() => route.query.detail === 'project-document-versions')"
+        },
+        {
+          "line": 30,
+          "code": "const detailVisible = computed(() => route.query.detail === 'project-document')"
+        },
+        {
+          "line": 39,
+          "code": "router.push({ query: { ...route.query, detail: 'project-document', record: String(row.key), fileTarget: props.projectNo } })"
+        },
+        {
+          "line": 51,
+          "code": "router.push({ query: { ...route.query, detail: 'project-document-versions', record: String(row.key), fileTarget: props.projectNo } })"
+        }
+      ],
+      "guards": [
+        "versionVisible",
+        "detailVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.project-document",
+          "source": "#/project?view=documents",
+          "actions": [
+            "详情"
+          ],
+          "expected": "detail=project-document",
+          "width": 1440,
+          "hash": "#/project?view=documents&detail=project-document&record=application&fileTarget=CTMS-2026-001",
+          "headings": [
+            "资料详情 · 项目立项申请表"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/project-document-history-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.certificate-package",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → CertificateSection.vue 中的 detail=certificate-package 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/CertificateSection.vue",
+      "anchors": [
+        {
+          "line": 26,
+          "code": "const packageVisible = computed(() => route.query.detail === 'certificate-package')"
+        },
+        {
+          "line": 44,
+          "code": "router.push({ query: { ...route.query, detail: 'certificate-package', record: String(row.approvalNo) } })"
+        }
+      ],
+      "guards": [
+        "packageVisible",
+        "archiveVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.certificate-package",
+          "source": "#/project?view=certificate",
+          "actions": [
+            "资料包"
+          ],
+          "expected": "detail=certificate-package",
+          "width": 1440,
+          "hash": "#/project?view=certificate&detail=certificate-package&record=GCP-LX-2026-026",
+          "headings": [
+            "立项批件 · 资料包 · GCP-LX-2026-026"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/certificate-archive-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.certificate-archive",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → CertificateSection.vue 中的 detail=certificate-archive 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/CertificateSection.vue",
+      "anchors": [
+        {
+          "line": 27,
+          "code": "const archiveVisible = computed(() => route.query.detail === 'certificate-archive')"
+        },
+        {
+          "line": 49,
+          "code": "router.push({ query: { ...route.query, detail: 'certificate-archive', record: String(row.approvalNo) } })"
+        },
+        {
+          "line": 111,
+          "code": "<PageFrame kind=\"workspace\" v-if=\"packageVisible\" class=\"certificate-archive-page\">"
+        },
+        {
+          "line": 118,
+          "code": "<PageFrame kind=\"workspace\" v-if=\"archiveVisible\" class=\"certificate-archive-page\">"
+        },
+        {
+          "line": 128,
+          "code": ".certificate-archive-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }"
+        }
+      ],
+      "guards": [
+        "packageVisible",
+        "archiveVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.certificate-archive",
+          "source": "#/project?view=certificate",
+          "actions": [
+            "归档记录"
+          ],
+          "expected": "detail=certificate-archive",
+          "width": 1440,
+          "hash": "#/project?view=certificate&detail=certificate-archive&record=GCP-LX-2026-026",
+          "headings": [
+            "立项批件 · 归档记录"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/certificate-archive-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.workflow-create",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → WorkflowSection.vue 中的 detail=workflow-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/WorkflowSection.vue",
+      "anchors": [
+        {
+          "line": 312,
+          "code": "const createVisible = computed(() => route.query.detail === 'workflow-create')"
+        },
+        {
+          "line": 345,
+          "code": "router.push({ query: { ...route.query, detail: 'workflow-create' } })"
+        },
+        {
+          "line": 402,
+          "code": "<PageFrame v-if=\"createVisible\" kind=\"workspace\" class=\"workflow-create-page\">"
+        },
+        {
+          "line": 451,
+          "code": "<div class=\"workflow-create-actions\">"
+        },
+        {
+          "line": 697,
+          "code": ".workflow-create-page { height: 100%; min-height: 0; overflow: auto; }"
+        },
+        {
+          "line": 698,
+          "code": ".workflow-create-page > .el-form { max-width: 960px; }"
+        },
+        {
+          "line": 699,
+          "code": ".workflow-create-actions { display: flex; gap: 8px; }"
+        },
+        {
+          "line": 700,
+          "code": "@media (max-width: 767px) { .workflow-create-page .wf-form-row { display: block; } }"
+        }
+      ],
+      "guards": [
+        "createVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.workflow-create",
+          "source": "#/project?view=workflow",
+          "actions": [
+            "新建流程"
+          ],
+          "expected": "detail=workflow-create",
+          "width": 1440,
+          "hash": "#/project?view=workflow&detail=workflow-create",
+          "headings": [
+            "新建流程"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/workflow-create-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.report-designer",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ReportSection.vue 中的 detail=report-designer 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/sections/ReportSection.vue",
+      "anchors": [
+        {
+          "line": 10,
+          "code": "import ReportChart from '../../report-designer/ReportChart.vue'"
+        },
+        {
+          "line": 27,
+          "code": "const designerVisible = computed(() => route.query.detail === 'report-designer')"
+        },
+        {
+          "line": 41,
+          "code": "function openDesigner() { if (designerAllowed.value) router.push({ query: { ...route.query, detail: 'report-designer', mode: 'edit' } }) }"
+        },
+        {
+          "line": 151,
+          "code": "<section v-if=\"designerVisible\" class=\"report-designer-page\">"
+        }
+      ],
+      "guards": [
+        "designerVisible",
+        "designerAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-project.detail.report-designer",
+          "source": "#/project?view=report",
+          "actions": [
+            "设计报表"
+          ],
+          "expected": "detail=report-designer",
+          "width": 1440,
+          "hash": "#/project?view=report&detail=report-designer&mode=edit",
+          "headings": [
+            "设计报表"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/report-designer-role-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "hospital-project.detail.interview-case",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → InterviewEvidencePanel.vue 中的 detail=interview-case 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/common/InterviewEvidencePanel.vue",
+      "anchors": [
+        {
+          "line": 13,
+          "code": "const validRecord = computed(() => props.inline || (route.query.detail === 'interview-case' && route.query.record === 'DEMO-APP-001'))"
+        },
+        {
+          "line": 36,
+          "code": "const caseRoute = { path:'/project', query:{ view:'application', detail:'interview-case', record:'DEMO-APP-001' } }"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/interview-finance-return.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-project.detail.returned-evidence-demo",
+      "route": "/project",
+      "declaredEntry": "全院 → 项目管理 → ReturnedEvidenceDemo.vue 中的 detail=returned-evidence-demo 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/common/ReturnedEvidenceDemo.vue",
+      "anchors": [
+        {
+          "line": 7,
+          "code": "const visible = computed(() => route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo')))"
+        },
+        {
+          "line": 9,
+          "code": "function open() { if (props.allowed) router.push({ query: { ...route.query, detail: 'returned-evidence-demo', record: 'DEMO-INS-H01', demoFrom: props.origin }, state: { returnedEvidenceOrigin: props.origin } }) }"
+        }
+      ],
+      "guards": [
+        "applicationAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/returned-evidence-demo.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-recruitment.detail.recruitment-evidence-demo",
+      "route": "/recruitment",
+      "declaredEntry": "全院 → 智能患者招募 → RecruitmentManagementView.vue 中的 detail=recruitment-evidence-demo 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/RecruitmentManagementView.vue",
+      "anchors": [
+        {
+          "line": 60,
+          "code": "const evidenceOpen = computed(() => route.query.detail === 'recruitment-evidence-demo' && activeMenu.value === 'screening')"
+        },
+        {
+          "line": 61,
+          "code": "function openEvidence() { router.push({ query: { ...route.query, detail: 'recruitment-evidence-demo' } }) }"
+        }
+      ],
+      "guards": [
+        "evidenceOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/recruitment-evidence-demo.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-recruitment.detail.recruitment-review",
+      "route": "/recruitment",
+      "declaredEntry": "全院 → 智能患者招募 → RecruitmentReviewQueueView.vue 中的 detail=recruitment-review 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/views/RecruitmentReviewQueueView.vue",
+      "anchors": [
+        {
+          "line": 25,
+          "code": "const detailOpen = computed(() => route.query.detail === 'recruitment-review')"
+        },
+        {
+          "line": 39,
+          "code": "router.push({ query: { ...route.query, detail: 'recruitment-review', record: row.candidateNo } })"
+        }
+      ],
+      "guards": [
+        "detailOpen",
+        "approveVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "hospital-recruitment.detail.recruitment-review",
+          "source": "#/recruitment?view=review",
+          "actions": [
+            "查看详情"
+          ],
+          "expected": "detail=recruitment-review",
+          "width": 1440,
+          "pageText": "项目外招募\n方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过时才选择项目\n不绑定项目\n待我审核\n推荐待人工复核 —— 下列为模拟候选与本地工作台操作示例，未连接真实病历或模型；复核以示例记录为准。 审核通过时需选择该患者归属的已立项项目，随后转入该项目的试验参与者管理（生成筛选号）；驳回原因保留在当前演示会话的推荐记录中。\n审核队列\n按候选对应条件组重新计算；推荐时分数为历史快照\n0 项待处理\n序号\n\t\n候选编号\n\t\n患者编号\n\t\n姓名\n\t\n数据源\n\t\n关键特征\n\t\n判定理由\n\t\n推荐时符合度\n\t\n规则判定\n\t\n归属项目\n\t\n审核\n暂无数据",
+          "ok": false,
+          "error": "未显示可操作按钮 查看详情"
+        }
+      ],
+      "equivalent": null,
+      "disposition": "source-and-preconditions",
+      "note": "系统管理员正常打开全院待我审核，当前预置会话为 0 项待处理；原入口需一条实际归属全院、状态为待审核的候选。项目 001 复核成功不计入该分支。"
+    },
+    {
+      "id": "hospital-recruitment.detail.recruitment-protocol-edit",
+      "route": "/recruitment",
+      "declaredEntry": "全院 → 智能患者招募 → RecruitmentProtocolView.vue 中的 detail=recruitment-protocol-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/views/RecruitmentProtocolView.vue",
+      "anchors": [
+        {
+          "line": 68,
+          "code": "const protoVisible = computed(() => route.query.detail === 'recruitment-protocol-edit')"
+        },
+        {
+          "line": 99,
+          "code": "router.push({ query: { ...route.query, detail: 'recruitment-protocol-edit', record: activeProto.value.id } })"
+        },
+        {
+          "line": 103,
+          "code": "router.push({ query: { ...route.query, detail: 'recruitment-protocol-edit', record: 'new' } })"
+        },
+        {
+          "line": 115,
+          "code": "const failure = await router.push({ query: { ...route.query, detail: 'recruitment-protocol-edit', record: source?.id || 'new' } })"
+        },
+        {
+          "line": 382,
+          "code": "<PageFrame kind=\"workspace\" v-if=\"protoVisible\" class=\"recruitment-protocol-editor\">"
+        },
+        {
+          "line": 402,
+          "code": ".recruitment-protocol-editor { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }"
+        }
+      ],
+      "guards": [
+        "protoVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/recruitment-protocol-role-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-recruitment.detail.recruitment-criteria-rule",
+      "route": "/recruitment",
+      "declaredEntry": "全院 → 智能患者招募 → RecruitmentCriteriaMaintainView.vue 中的 detail=recruitment-criteria-rule 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/views/RecruitmentCriteriaMaintainView.vue",
+      "anchors": [
+        {
+          "line": 46,
+          "code": "const dialogVisible = computed(() => route.query.detail === 'recruitment-criteria-rule')"
+        },
+        {
+          "line": 238,
+          "code": "return router.push({ query: { ...route.query, detail: 'recruitment-criteria-rule', criteriaGroup: String(activeGroup.value.id), criteriaSide: side, criteriaRule: rule } })"
+        }
+      ],
+      "guards": [
+        "dialogVisible",
+        "thresholdVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/recruitment-criteria-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-drug-batch.detail.drug-issue",
+      "route": "/drug-batch",
+      "declaredEntry": "全院 → 全院药品管理 → DrugFlowView.vue 中的 detail=drug-issue 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugFlowView.vue",
+      "anchors": [
+        {
+          "line": 56,
+          "code": "const issueOpen = computed(() => props.flowKey === 'dispense' && route.query.detail === 'drug-issue')"
+        },
+        {
+          "line": 213,
+          "code": "const detail = props.flowKey === 'dispense' ? 'drug-issue' : `drug-${props.flowKey}`"
+        }
+      ],
+      "guards": [
+        "receiveOpen",
+        "issueOpen",
+        "operationOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "CRC",
+        "执行护士",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": null,
+      "disposition": "duplicate-or-unreachable",
+      "note": "全院发放使用 drug-batch-dispatch。共用 DrugFlowView 的 drug-issue 分支要求 flowKey=dispense；全院视图为 dispatch，不挂该分支。"
+    },
+    {
+      "id": "hospital-drug-batch.detail.drug-isolate-dispose",
+      "route": "/drug-batch",
+      "declaredEntry": "全院 → 全院药品管理 → DrugFlowView.vue 中的 detail=drug-isolate-dispose 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugFlowView.vue",
+      "anchors": [
+        {
+          "line": 61,
+          "code": "const disposeOpen = computed(() => props.flowKey === 'isolate' && route.query.detail === 'drug-isolate-dispose')"
+        },
+        {
+          "line": 346,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-isolate-dispose', record: String(b.id) } })"
+        }
+      ],
+      "guards": [
+        "operationOpen",
+        "disposeOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "CRC",
+        "执行护士",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-warning-dispose-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-design-edit",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ProtocolDesignView.vue 中的 detail=startup-design-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ProtocolDesignView.vue",
+      "anchors": [
+        {
+          "line": 58,
+          "code": "const designEditOpen = computed(() => route.query.detail === 'startup-design-edit')"
+        },
+        {
+          "line": 314,
+          "code": "function openDesignEdit() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-design-edit' } }) }"
+        }
+      ],
+      "guards": [
+        "writeAllowed",
+        "designAllowed",
+        "designEditOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-startup.detail.startup-design-edit",
+          "source": "#/workspace/1/startup?view=protocol-design",
+          "actions": [
+            "编辑设计"
+          ],
+          "expected": "detail=startup-design-edit",
+          "width": 1440,
+          "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-design-edit",
+          "headings": [
+            "分组与随机化设计"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/protocol-design-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-startup.detail.startup-document-versions",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ProtocolDesignView.vue 中的 detail=startup-document-versions 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ProtocolDesignView.vue",
+      "anchors": [
+        {
+          "line": 64,
+          "code": "const docVerVisible = computed(() => route.query.detail === 'startup-document-versions')"
+        },
+        {
+          "line": 92,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-document-versions', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "docVerVisible",
+        "designAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/protocol-change-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-design-versions",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ProtocolDesignView.vue 中的 detail=startup-design-versions 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ProtocolDesignView.vue",
+      "anchors": [
+        {
+          "line": 71,
+          "code": "const designVerVisible = computed(() => route.query.detail === 'startup-design-versions')"
+        },
+        {
+          "line": 216,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-design-versions' } })"
+        }
+      ],
+      "guards": [
+        "designVerVisible",
+        "diffVisible",
+        "designAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/protocol-change-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-protocol-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ProtocolDesignView.vue 中的 detail=startup-protocol-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ProtocolDesignView.vue",
+      "anchors": [
+        {
+          "line": 416,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-protocol-create')"
+        },
+        {
+          "line": 424,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-protocol-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "writeAllowed",
+        "createAllowed",
+        "previewVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-startup.detail.startup-protocol-create",
+          "source": "#/workspace/1/startup?view=protocol-design",
+          "actions": [
+            "登记方案"
+          ],
+          "expected": "detail=startup-protocol-create",
+          "width": 1440,
+          "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-protocol-create",
+          "headings": [
+            "登记方案文档"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-startup.detail.startup-protocol-change",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ProtocolDesignView.vue 中的 detail=startup-protocol-change 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ProtocolDesignView.vue",
+      "anchors": [
+        {
+          "line": 512,
+          "code": "const changeVisible = computed(() => route.query.detail === 'startup-protocol-change')"
+        },
+        {
+          "line": 541,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-protocol-change', record: String(changeDoc.value.id) } })"
+        }
+      ],
+      "guards": [
+        "changeVisible",
+        "designAllowed",
+        "writeAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/protocol-change-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-institution-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → InstitutionReviewView.vue 中的 detail=startup-institution-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/InstitutionReviewView.vue",
+      "anchors": [
+        {
+          "line": 37,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-institution-create')"
+        },
+        {
+          "line": 45,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-institution-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "writeAllowed",
+        "createCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-startup.detail.startup-institution-create",
+          "source": "#/workspace/1/startup?view=institution-review",
+          "actions": [
+            "提交申请"
+          ],
+          "expected": "detail=startup-institution-create",
+          "width": 1440,
+          "hash": "#/workspace/1/startup?view=institution-review&detail=startup-institution-create",
+          "headings": [
+            "立项与启动证据 · CTMS-2026-001",
+            "提交审查申请"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-startup.detail.startup-institution-approval",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → InstitutionReviewView.vue 中的 detail=startup-institution-approval 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/InstitutionReviewView.vue",
+      "anchors": [
+        {
+          "line": 81,
+          "code": "const approvalVisible = computed(() => route.query.detail === 'startup-institution-approval')"
+        },
+        {
+          "line": 105,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-institution-approval', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "approvalVisible",
+        "writeAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/startup-approval-pages.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-ethics-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → EthicsReviewView.vue 中的 detail=startup-ethics-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/EthicsReviewView.vue",
+      "anchors": [
+        {
+          "line": 39,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-ethics-create')"
+        },
+        {
+          "line": 47,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-ethics-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "writeAllowed",
+        "createCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-startup.detail.startup-ethics-create",
+          "source": "#/workspace/1/startup?view=ethics-review",
+          "actions": [
+            "提交伦理申请"
+          ],
+          "expected": "detail=startup-ethics-create",
+          "width": 1440,
+          "hash": "#/workspace/1/startup?view=ethics-review&detail=startup-ethics-create",
+          "headings": [
+            "立项与启动证据 · CTMS-2026-001",
+            "提交伦理申请"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-startup.detail.startup-ethics-approval",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → EthicsReviewView.vue 中的 detail=startup-ethics-approval 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/EthicsReviewView.vue",
+      "anchors": [
+        {
+          "line": 115,
+          "code": "const approvalVisible = computed(() => route.query.detail === 'startup-ethics-approval')"
+        },
+        {
+          "line": 154,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-ethics-approval', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "approvalVisible",
+        "writeAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/startup-approval-pages.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-contract",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ContractBudgetView.vue 中的 detail=startup-contract 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ContractBudgetView.vue",
+      "anchors": [
+        {
+          "line": 30,
+          "code": "const detailOpen = computed(() => route.query.detail === 'startup-contract')"
+        },
+        {
+          "line": 38,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-contract-create')"
+        },
+        {
+          "line": 46,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-contract-create' } }) }"
+        },
+        {
+          "line": 86,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-contract', record: String(row.id) } })"
+        },
+        {
+          "line": 90,
+          "code": "if (from.query.detail !== 'startup-contract' || to.fullPath === from.fullPath) return true"
+        }
+      ],
+      "guards": [
+        "writeAllowed",
+        "detailOpen",
+        "createVisible",
+        "createCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/startup-contract-prep-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-contract-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → ContractBudgetView.vue 中的 detail=startup-contract-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/ContractBudgetView.vue",
+      "anchors": [
+        {
+          "line": 38,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-contract-create')"
+        },
+        {
+          "line": 46,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-contract-create' } }) }"
+        }
+      ],
+      "guards": [
+        "writeAllowed",
+        "createVisible",
+        "createCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-startup.detail.startup-contract-create",
+          "source": "#/workspace/1/startup?view=contract-budget",
+          "actions": [
+            "新建合同"
+          ],
+          "expected": "detail=startup-contract-create",
+          "width": 1440,
+          "hash": "#/workspace/1/startup?view=contract-budget&detail=startup-contract-create",
+          "headings": [
+            "立项与启动证据 · CTMS-2026-001",
+            "新建合同"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/startup-contract-prep-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-startup.detail.startup-team-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → StudyTeamView.vue 中的 detail=startup-team-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/StudyTeamView.vue",
+      "anchors": [
+        {
+          "line": 39,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-team-create')"
+        },
+        {
+          "line": 47,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-team-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "writeAllowed",
+        "createCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/startup-team-permissions.mjs",
+        "roleLiterals": [
+          "CRC"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-personnel-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → PersonnelChangeView.vue 中的 detail=startup-personnel-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/PersonnelChangeView.vue",
+      "anchors": [
+        {
+          "line": 46,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-personnel-create')"
+        },
+        {
+          "line": 49,
+          "code": "function openCreate() { if (detailAllowed.value) router.push({ query: { ...route.query, detail: 'startup-personnel-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "detailAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/personnel-change-permissions.mjs",
+        "roleLiterals": [
+          "CRC"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.startup-hgrac-create",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → HgracApprovalView.vue 中的 detail=startup-hgrac-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/HgracApprovalView.vue",
+      "anchors": [
+        {
+          "line": 38,
+          "code": "const createVisible = computed(() => route.query.detail === 'startup-hgrac-create')"
+        },
+        {
+          "line": 46,
+          "code": "function openCreate() { if (writeAllowed.value) router.push({ query: { ...route.query, detail: 'startup-hgrac-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "writeAllowed",
+        "createCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-startup.detail.startup-hgrac-create",
+          "source": "#/workspace/1/startup?view=hgrac-approval",
+          "actions": [
+            "新建申报"
+          ],
+          "expected": "detail=startup-hgrac-create",
+          "width": 1440,
+          "hash": "#/workspace/1/startup?view=hgrac-approval&detail=startup-hgrac-create",
+          "headings": [
+            "新建遗传办申报"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-startup.detail.startup-hgrac-approval",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → HgracApprovalView.vue 中的 detail=startup-hgrac-approval 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/HgracApprovalView.vue",
+      "anchors": [
+        {
+          "line": 121,
+          "code": "const approvalVisible = computed(() => route.query.detail === 'startup-hgrac-approval')"
+        },
+        {
+          "line": 145,
+          "code": "router.push({ query: { ...route.query, detail: 'startup-hgrac-approval', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "approvalVisible",
+        "writeAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/startup-approval-pages.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-startup.detail.interview-case",
+      "route": "/workspace/:projectId/startup",
+      "declaredEntry": "项目列表 → 001 → 启动管理 → InterviewEvidencePanel.vue 中的 detail=interview-case 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/project-management/common/InterviewEvidencePanel.vue",
+      "anchors": [
+        {
+          "line": 13,
+          "code": "const validRecord = computed(() => props.inline || (route.query.detail === 'interview-case' && route.query.record === 'DEMO-APP-001'))"
+        },
+        {
+          "line": 36,
+          "code": "const caseRoute = { path:'/project', query:{ view:'application', detail:'interview-case', record:'DEMO-APP-001' } }"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/interview-finance-return.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "duplicate-or-unreachable",
+      "note": "同一 InterviewEvidencePanel 的启动入口使用不同上下文。面试测试覆盖对应链接，独立的表面重复键不能当作另一个页面。"
+    },
+    {
+      "id": "workspace-meeting.detail.meeting-create",
+      "route": "/workspace/:projectId/meeting",
+      "declaredEntry": "项目列表 → 001 → 会议管理 → MeetingManagementView.vue 中的 detail=meeting-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/MeetingManagementView.vue",
+      "anchors": [
+        {
+          "line": 54,
+          "code": "const createVisible = computed(() => route.query.detail === 'meeting-create')"
+        },
+        {
+          "line": 68,
+          "code": "function openCreate() { if (canEditMeetings.value) router.push({ query: { ...route.query, detail: 'meeting-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "detailVisible",
+        "createAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "Sub-I",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-meeting.detail.meeting-create",
+          "source": "#/workspace/1/meeting",
+          "actions": [
+            "新建会议"
+          ],
+          "expected": "detail=meeting-create",
+          "width": 1440,
+          "hash": "#/workspace/1/meeting?detail=meeting-create",
+          "headings": [
+            "新建会议"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/meeting-create-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-meeting.detail.meeting",
+      "route": "/workspace/:projectId/meeting",
+      "declaredEntry": "项目列表 → 001 → 会议管理 → MeetingManagementView.vue 中的 detail=meeting 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/MeetingManagementView.vue",
+      "anchors": [
+        {
+          "line": 5,
+          "code": "import { meetingMenuItems as menuItems } from '../data/sidebarMenus.js'"
+        },
+        {
+          "line": 13,
+          "code": "import MeetingDetailDrawer from '../components/meeting-management/MeetingDetailDrawer.vue'"
+        },
+        {
+          "line": 20,
+          "code": "meetingsOfProject, createMeeting, attendeeCount"
+        },
+        {
+          "line": 21,
+          "code": "} from '../data/meetingManagement.js'"
+        },
+        {
+          "line": 24,
+          "code": "import { hasUniqueMeetingProject, meetingForScope } from '../utils/meetingScope.js'"
+        },
+        {
+          "line": 47,
+          "code": "const visibleMenus = useMenuAccessFlat(role, 'meeting', menuItems, {}, activeMenu)"
+        },
+        {
+          "line": 54,
+          "code": "const createVisible = computed(() => route.query.detail === 'meeting-create')"
+        },
+        {
+          "line": 57,
+          "code": "const detailVisible = computed(() => route.query.detail === 'meeting')"
+        },
+        {
+          "line": 60,
+          "code": "const canEditMeetings = computed(() => canUseMeetings.value && (defaultRolePermissionKeys[role.value] || []).includes('meeting.list.edit'))"
+        },
+        {
+          "line": 62,
+          "code": "const projectMeetings = computed(() => canUseMeetings.value ? meetingsOfProject(projectNo.value) : [])"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "detailVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "Sub-I",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-meeting.detail.meeting",
+          "source": "#/workspace/1/meeting",
+          "actions": [
+            "详情 / 审批"
+          ],
+          "expected": "detail=meeting",
+          "width": 1440,
+          "hash": "#/workspace/1/meeting?detail=meeting&record=3",
+          "headings": [
+            "会议详情"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/meeting-create-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-subject.tab.mode-subject-file-version",
+      "route": "/workspace/:projectId/subject",
+      "declaredEntry": "项目列表 → 001 → 试验参与者管理 → SubjectDetailDrawer.vue 中的 mode=subject-file-version 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/subject-management/dialogs/SubjectDetailDrawer.vue",
+      "anchors": [
+        {
+          "line": 57,
+          "code": "const formVisible = computed(() => ['subject-file-new', 'subject-file-version'].includes(route.query.mode))"
+        },
+        {
+          "line": 58,
+          "code": "const formMode = computed(() => route.query.mode === 'subject-file-version' ? 'version' : 'new')"
+        },
+        {
+          "line": 278,
+          "code": "router.push({ query: { ...route.query, tab: 'files', mode: 'subject-file-version', fileTarget: row.id } })"
+        }
+      ],
+      "guards": [
+        "formVisible",
+        "historyVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/subject-file-route-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-subject.tab.mode-subject-file-history",
+      "route": "/workspace/:projectId/subject",
+      "declaredEntry": "项目列表 → 001 → 试验参与者管理 → SubjectDetailDrawer.vue 中的 mode=subject-file-history 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/subject-management/dialogs/SubjectDetailDrawer.vue",
+      "anchors": [
+        {
+          "line": 60,
+          "code": "const historyVisible = computed(() => props.page && route.query.mode === 'subject-file-history')"
+        },
+        {
+          "line": 332,
+          "code": "router.push({ query: { ...route.query, tab: 'files', mode: 'subject-file-history', fileTarget: row.id } })"
+        }
+      ],
+      "guards": [
+        "historyVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/subject-file-route-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-subject.tab.tab-files",
+      "route": "/workspace/:projectId/subject",
+      "declaredEntry": "项目列表 → 001 → 试验参与者管理 → SubjectDetailDrawer.vue 中的 tab=files 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/subject-management/dialogs/SubjectDetailDrawer.vue",
+      "anchors": [
+        {
+          "line": 94,
+          "code": "activeTab.value = props.page && route.query.tab === 'files' ? 'files' : 'detail'"
+        },
+        {
+          "line": 116,
+          "code": "watch(() => route.query.tab, tab => { if (props.page) activeTab.value = tab === 'files' ? 'files' : 'detail' })"
+        },
+        {
+          "line": 273,
+          "code": "router.push({ query: { ...route.query, tab: 'files', mode: 'subject-file-new', fileTarget: selectedFolder.value.id } })"
+        },
+        {
+          "line": 278,
+          "code": "router.push({ query: { ...route.query, tab: 'files', mode: 'subject-file-version', fileTarget: row.id } })"
+        },
+        {
+          "line": 332,
+          "code": "router.push({ query: { ...route.query, tab: 'files', mode: 'subject-file-history', fileTarget: row.id } })"
+        },
+        {
+          "line": 334,
+          "code": "function closeHistory() { const { mode, fileTarget, ...query } = route.query; router.replace({ query: { ...query, tab: 'files' } }) }"
+        },
+        {
+          "line": 394,
+          "code": "<el-tab-pane :label=\"`试验参与者文件（${fileTotal}）`\" name=\"files\">"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [
+        {
+          "id": "workspace-subject.tab.tab-files",
+          "source": "#/workspace/1/subject?view=subjects",
+          "actions": [
+            "查看",
+            "tab:试验参与者文件"
+          ],
+          "expected": "tab=files",
+          "width": 1440,
+          "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+          "headings": [
+            "试验参与者详情"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-subject.tab.evidence-overview",
+      "route": "/workspace/:projectId/subject",
+      "declaredEntry": "项目列表 → 001 → 试验参与者管理 → SubjectListView.vue 中的 evidence=overview 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/subject-management/views/SubjectListView.vue",
+      "anchors": [],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [
+        {
+          "id": "workspace-subject.tab.evidence-overview",
+          "source": "#/workspace/1/subject?view=subjects",
+          "actions": [
+            "关联证据概览"
+          ],
+          "expected": "evidence=overview",
+          "width": 1440,
+          "hash": "#/workspace/1/subject?view=subjects&evidence=overview",
+          "headings": [
+            "关联证据概览",
+            "当前项目 · CTMS-2026-001"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-subject.detail.subject-edit",
+      "route": "/workspace/:projectId/subject",
+      "declaredEntry": "项目列表 → 001 → 试验参与者管理 → SubjectListView.vue 中的 detail=subject-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/subject-management/views/SubjectListView.vue",
+      "anchors": [
+        {
+          "line": 48,
+          "code": "const formVisible = computed(() => projectId.value === ownerProjectId && route.query.view === 'subjects' && route.query.detail === 'subject-edit')"
+        },
+        {
+          "line": 72,
+          "code": "function openAdd() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'subject-edit', record: 'new' } }) }"
+        },
+        {
+          "line": 73,
+          "code": "function openEdit(row) { if (canEdit.value && subjectForEdit(subjects.value, workspaceProjectNo.value, row.screenNo) === row) router.push({ query: { ...route.query, detail: 'subject-edit', record: row.screenNo } }) }"
+        },
+        {
+          "line": 221,
+          "code": "<section v-else-if=\"formVisible\" class=\"subject-edit-unavailable\"><el-button link type=\"primary\" @click=\"closeForm\">← 返回试验参与者档案</el-button><el-empty description=\"试验参与者不存在、项目无法确认或无权访问\" /></section>"
+        },
+        {
+          "line": 229,
+          "code": ".subject-edit-unavailable { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }"
+        }
+      ],
+      "guards": [
+        "consentVisible",
+        "formVisible",
+        "evidenceVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/subject-editor-context.mjs",
+        "roleLiterals": [
+          "CRC",
+          "CRA"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-subject.detail.enrollment-plan-edit",
+      "route": "/workspace/:projectId/subject",
+      "declaredEntry": "项目列表 → 001 → 试验参与者管理 → SubjectEnrollmentView.vue 中的 detail=enrollment-plan-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/subject-management/views/SubjectEnrollmentView.vue",
+      "anchors": [
+        {
+          "line": 33,
+          "code": "const editOpen = computed(() => projectId.value === ownerProjectId && route.query.view === 'enrollment' && route.query.detail === 'enrollment-plan-edit')"
+        },
+        {
+          "line": 46,
+          "code": "function openPlan() { if (props.allowed && currentPlan.value) router.push({ query: { ...route.query, detail: 'enrollment-plan-edit' } }) }"
+        }
+      ],
+      "guards": [
+        "editOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [
+        {
+          "id": "workspace-subject.detail.enrollment-plan-edit",
+          "source": "#/workspace/1/subject?view=enrollment",
+          "actions": [
+            "编辑计划"
+          ],
+          "expected": "detail=enrollment-plan-edit",
+          "width": 1440,
+          "hash": "#/workspace/1/subject?view=enrollment&detail=enrollment-plan-edit",
+          "headings": [
+            "编辑入组计划"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-visit.detail.visit-activity-import",
+      "route": "/workspace/:projectId/visit",
+      "declaredEntry": "项目列表 → 001 → 访视管理 → VisitActivityView.vue 中的 detail=visit-activity-import 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/visit-management/views/VisitActivityView.vue",
+      "anchors": [
+        {
+          "line": 68,
+          "code": "const importVisible = computed(() => route.query.detail === 'visit-activity-import')"
+        },
+        {
+          "line": 101,
+          "code": "router.push({ query: { ...route.query, detail: 'visit-activity-import' } })"
+        }
+      ],
+      "guards": [
+        "importVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [
+        {
+          "id": "workspace-visit.detail.visit-activity-import",
+          "source": "#/workspace/1/visit?view=activity",
+          "actions": [
+            "导入模板"
+          ],
+          "expected": "detail=visit-activity-import",
+          "width": 1440,
+          "hash": "#/workspace/1/visit?view=activity&detail=visit-activity-import",
+          "headings": [
+            "导入访视活动项"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/visit-activity-import-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-visit.detail.visit-version",
+      "route": "/workspace/:projectId/visit",
+      "declaredEntry": "项目列表 → 001 → 访视管理 → VisitConfigView.vue 中的 detail=visit-version 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/visit-management/views/VisitConfigView.vue",
+      "anchors": [
+        {
+          "line": 34,
+          "code": "const versionOpen = computed(() => route.query.detail === 'visit-version')"
+        },
+        {
+          "line": 43,
+          "code": "function openVersion() { if (versionAllowed.value) router.push({ query: { ...route.query, detail: 'visit-version' } }) }"
+        }
+      ],
+      "guards": [
+        "versionOpen",
+        "versionAllowed",
+        "importOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [
+        {
+          "id": "workspace-visit.detail.visit-version",
+          "source": "#/workspace/1/visit?view=config",
+          "actions": [
+            "发布"
+          ],
+          "expected": "detail=visit-version",
+          "width": 1440,
+          "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+          "headings": [
+            "访视版本配置"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/visit-config-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-visit.detail.visit-plan-import",
+      "route": "/workspace/:projectId/visit",
+      "declaredEntry": "项目列表 → 001 → 访视管理 → VisitConfigView.vue 中的 detail=visit-plan-import 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/visit-management/views/VisitConfigView.vue",
+      "anchors": [
+        {
+          "line": 46,
+          "code": "const importOpen = computed(() => route.query.detail === 'visit-plan-import')"
+        },
+        {
+          "line": 54,
+          "code": "function openImport() { if (versionAllowed.value) router.push({ query: { ...route.query, detail: 'visit-plan-import' } }) }"
+        }
+      ],
+      "guards": [
+        "importOpen",
+        "importCurrent",
+        "versionAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [
+        {
+          "id": "workspace-visit.detail.visit-plan-import",
+          "source": "#/workspace/1/visit?view=config",
+          "actions": [
+            "方案导入"
+          ],
+          "expected": "detail=visit-plan-import",
+          "width": 1440,
+          "hash": "#/workspace/1/visit?view=config&detail=visit-plan-import",
+          "headings": [
+            "方案导入 · 在 CTMS 组装"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-drug.detail.drug-receive-create",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugFlowView.vue 中的 detail=drug-receive-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugFlowView.vue",
+      "anchors": [
+        {
+          "line": 55,
+          "code": "const receiveOpen = computed(() => props.flowKey === 'receive' && route.query.detail === 'drug-receive-create')"
+        },
+        {
+          "line": 206,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-receive-create' } })"
+        }
+      ],
+      "guards": [
+        "receiveOpen",
+        "issueOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-receive-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.drug-issue",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugFlowView.vue 中的 detail=drug-issue 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugFlowView.vue",
+      "anchors": [
+        {
+          "line": 56,
+          "code": "const issueOpen = computed(() => props.flowKey === 'dispense' && route.query.detail === 'drug-issue')"
+        },
+        {
+          "line": 213,
+          "code": "const detail = props.flowKey === 'dispense' ? 'drug-issue' : `drug-${props.flowKey}`"
+        }
+      ],
+      "guards": [
+        "receiveOpen",
+        "issueOpen",
+        "operationOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-project-context-draft.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.drug-isolate-dispose",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugFlowView.vue 中的 detail=drug-isolate-dispose 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugFlowView.vue",
+      "anchors": [
+        {
+          "line": 61,
+          "code": "const disposeOpen = computed(() => props.flowKey === 'isolate' && route.query.detail === 'drug-isolate-dispose')"
+        },
+        {
+          "line": 346,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-isolate-dispose', record: String(b.id) } })"
+        }
+      ],
+      "guards": [
+        "operationOpen",
+        "disposeOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-warning-dispose-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.drug-isolate",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugWarningView.vue 中的 detail=drug-isolate 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugWarningView.vue",
+      "anchors": [
+        {
+          "line": 114,
+          "code": "const isolateOpen = computed(() => route.query.detail === 'drug-isolate')"
+        },
+        {
+          "line": 117,
+          "code": "const disposeOpen = computed(() => route.query.detail === 'drug-isolate-dispose')"
+        },
+        {
+          "line": 139,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-isolate', record: String(w.row.id) } })"
+        },
+        {
+          "line": 167,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-isolate-dispose', record: String(w.row.id) } })"
+        }
+      ],
+      "guards": [
+        "isolateOpen",
+        "disposeOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-warning-dispose-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.drug-report-upload",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugReportView.vue 中的 detail=drug-report-upload 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugReportView.vue",
+      "anchors": [
+        {
+          "line": 35,
+          "code": "const uploadVisible = computed(() => route.query.detail === 'drug-report-upload')"
+        },
+        {
+          "line": 112,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-report-upload', record: String(selectedBatch.value.id) } })"
+        }
+      ],
+      "guards": [
+        "uploadVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-report-upload-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.drug-packaging-edit",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugPackagingSpecView.vue 中的 detail=drug-packaging-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugPackagingSpecView.vue",
+      "anchors": [
+        {
+          "line": 32,
+          "code": "const editorOpen = computed(() => route.query.detail === 'drug-packaging-edit')"
+        },
+        {
+          "line": 66,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-packaging-edit', record: String(spec.id) } })"
+        },
+        {
+          "line": 70,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-packaging-edit', record: 'new', packDrug: drugId.value } })"
+        }
+      ],
+      "guards": [
+        "editorOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-config-context-draft.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.drug-blinding-edit",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugBlindingView.vue 中的 detail=drug-blinding-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugBlindingView.vue",
+      "anchors": [
+        {
+          "line": 28,
+          "code": "const editorOpen = computed(() => route.query.detail === 'drug-blinding-edit')"
+        },
+        {
+          "line": 66,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-blinding-edit', record: 'new' } })"
+        },
+        {
+          "line": 93,
+          "code": "router.push({ query: { ...route.query, detail: 'drug-blinding-edit', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "editorOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-config-context-draft.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-drug.detail.project-drug-edit",
+      "route": "/workspace/:projectId/drug",
+      "declaredEntry": "项目列表 → 001 → 药品管理 → DrugProjectDrugsView.vue 中的 detail=project-drug-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/drug-management/views/DrugProjectDrugsView.vue",
+      "anchors": [
+        {
+          "line": 64,
+          "code": "const editorOpen = computed(() => route.query.detail === 'project-drug-edit')"
+        },
+        {
+          "line": 91,
+          "code": "router.push({ query: { ...route.query, detail: 'project-drug-edit', record: 'new' } })"
+        },
+        {
+          "line": 95,
+          "code": "router.push({ query: { ...route.query, detail: 'project-drug-edit', record: String(row.id) } })"
+        },
+        {
+          "line": 283,
+          "code": "<PageFrame kind=\"workspace\" v-if=\"editorOpen\" class=\"project-drug-editor\">"
+        },
+        {
+          "line": 340,
+          "code": ".project-drug-editor { height: 100%; overflow: auto; background: var(--ctms-page-bg); }"
+        }
+      ],
+      "guards": [
+        "editorOpen",
+        "editorCurrent"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/drug-config-context-draft.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-sample.detail.sample-dispose",
+      "route": "/workspace/:projectId/sample",
+      "declaredEntry": "项目列表 → 001 → 生物样本管理 → SampleDisposalView.vue 中的 detail=sample-dispose 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/sample-management/views/SampleDisposalView.vue",
+      "anchors": [
+        {
+          "line": 30,
+          "code": "const disposalOpen = computed(() => route.query.detail === 'sample-dispose')"
+        },
+        {
+          "line": 55,
+          "code": "router.push({ query: { ...route.query, detail: 'sample-dispose', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "disposalOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/sample-disposal-render.mjs",
+        "roleLiterals": [
+          "系统管理员",
+          "CRC",
+          "PI"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.quality-issue",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityManagementView.vue 中的 detail=quality-issue 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/QualityManagementView.vue",
+      "anchors": [
+        {
+          "line": 119,
+          "code": "const issueDetailOpen = computed(() => route.query.detail === 'quality-issue')"
+        },
+        {
+          "line": 142,
+          "code": "router.push({ query: { ...route.query, detail: 'quality-issue', record: row.taskNo, finding: String(row.uid) } })"
+        }
+      ],
+      "guards": [
+        "issueDetailOpen",
+        "detailOpen",
+        "detailAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/quality-issue-detail-render.mjs",
+        "roleLiterals": [
+          "系统管理员",
+          "伦理委员"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.quality-checklist",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityTaskView.vue 中的 detail=quality-checklist 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/QualityTaskView.vue",
+      "anchors": [
+        {
+          "line": 127,
+          "code": "const checklistOpen = computed(() => tasksActive.value && route.query.detail === 'quality-checklist')"
+        },
+        {
+          "line": 158,
+          "code": "function openChecklist(row) { if (taskAllowed.value && QC_ROLES.includes(role.value) && scopedQualityTask(projectRecords.value, workspaceProjectNo.value, row.taskNo) === row) router.push({ query: { ...route.query, detail: 'quality-checklist', record: row.taskNo } }) }"
+        }
+      ],
+      "guards": [
+        "taskEditorOpen",
+        "checklistOpen",
+        "issueOpen",
+        "taskAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/quality-task-editor-context.mjs",
+        "roleLiterals": [
+          "CRA",
+          "系统管理员"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.quality-issue-create",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityTaskView.vue 中的 detail=quality-issue-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/QualityTaskView.vue",
+      "anchors": [
+        {
+          "line": 128,
+          "code": "const issueOpen = computed(() => tasksActive.value && route.query.detail === 'quality-issue-create')"
+        },
+        {
+          "line": 149,
+          "code": "function openIssue(row) { if (taskAllowed.value && QC_ROLES.includes(role.value) && scopedQualityTask(projectRecords.value, workspaceProjectNo.value, row.taskNo) === row) router.push({ query: { ...route.query, detail: 'quality-issue-create', record: row.taskNo } }) }"
+        }
+      ],
+      "guards": [
+        "taskEditorOpen",
+        "checklistOpen",
+        "issueOpen",
+        "taskAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/quality-issue-context.mjs",
+        "roleLiterals": [
+          "QC",
+          "CRA"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.quality-plan-config",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityPlanView.vue 中的 detail=quality-plan-config 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/QualityPlanView.vue",
+      "anchors": [
+        {
+          "line": 32,
+          "code": "const planVisibleLocal = computed(() => route.query.detail === 'quality-plan-config')"
+        },
+        {
+          "line": 33,
+          "code": "function openConfig() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'quality-plan-config' } }) }"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-quality.detail.quality-plan-config",
+          "source": "#/workspace/1/quality?view=plans",
+          "actions": [
+            "计划配置"
+          ],
+          "expected": "detail=quality-plan-config",
+          "width": 1440,
+          "hash": "#/workspace/1/quality?view=plans&detail=quality-plan-config",
+          "headings": [
+            "质控计划配置"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/quality-plan-permissions.mjs",
+        "roleLiterals": [
+          "科研处",
+          "质控管理员",
+          "系统管理员"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-quality.detail.monitoring-workbench",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityMonitoringView.vue 中的 detail=monitoring-workbench 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/QualityMonitoringView.vue",
+      "anchors": [
+        {
+          "line": 98,
+          "code": "const workbenchVisible = computed(() => route.query.detail === 'monitoring-workbench')"
+        },
+        {
+          "line": 102,
+          "code": "router.push({ query: { ...route.query, detail: 'monitoring-workbench', record: row.taskNo } })"
+        }
+      ],
+      "guards": [
+        "workbenchVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-quality.detail.monitoring-workbench",
+          "source": "#/workspace/1/quality?view=monitoring",
+          "actions": [
+            "执行监查"
+          ],
+          "expected": "detail=monitoring-workbench",
+          "width": 1440,
+          "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+          "headings": [
+            "监查工作台"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-quality.detail.monitoring-plan-edit",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityMonitoringView.vue 中的 detail=monitoring-plan-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/QualityMonitoringView.vue",
+      "anchors": [
+        {
+          "line": 119,
+          "code": "const planVisible = computed(() => route.query.detail === 'monitoring-plan-edit')"
+        },
+        {
+          "line": 136,
+          "code": "function openCreate() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'monitoring-plan-edit', record: 'new' } }) }"
+        },
+        {
+          "line": 137,
+          "code": "function openEdit(row) { if (canEdit.value && scopedQualityTask(monitoringTasks.value, workspaceProjectNo.value, row.taskNo) === row) router.push({ query: { ...route.query, detail: 'monitoring-plan-edit', record: row.taskNo } }) }"
+        }
+      ],
+      "guards": [
+        "planVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/quality-monitoring-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.audit-workbench",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → AuditRecordView.vue 中的 detail=audit-workbench 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/AuditRecordView.vue",
+      "anchors": [
+        {
+          "line": 108,
+          "code": "const workbenchVisible = computed(() => route.query.detail === 'audit-workbench')"
+        },
+        {
+          "line": 112,
+          "code": "router.push({ query: { ...route.query, detail: 'audit-workbench', record: row.taskNo } })"
+        }
+      ],
+      "guards": [
+        "workbenchVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/audit-capa-route-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.audit-plan-edit",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → AuditRecordView.vue 中的 detail=audit-plan-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/AuditRecordView.vue",
+      "anchors": [
+        {
+          "line": 144,
+          "code": "const planVisible = computed(() => route.query.detail === 'audit-plan-edit')"
+        },
+        {
+          "line": 161,
+          "code": "function openCreate() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'audit-plan-edit', record: 'new' } }) }"
+        },
+        {
+          "line": 162,
+          "code": "function openEdit(row) { if (canEdit.value && scopedQualityTask(auditTasks.value, workspaceProjectNo.value, row.taskNo) === row) router.push({ query: { ...route.query, detail: 'audit-plan-edit', record: row.taskNo } }) }"
+        }
+      ],
+      "guards": [
+        "planVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/quality-audit-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-quality.detail.quality-problem-config",
+      "route": "/workspace/:projectId/quality",
+      "declaredEntry": "项目列表 → 001 → 质控管理 → QualityProblemConfigView.vue 中的 detail=quality-problem-config 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/quality-management/views/QualityProblemConfigView.vue",
+      "anchors": [
+        {
+          "line": 43,
+          "code": "const configVisible = computed(() => route.query.detail === 'quality-problem-config')"
+        },
+        {
+          "line": 44,
+          "code": "function openConfig() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'quality-problem-config' } }) }"
+        }
+      ],
+      "guards": [
+        "configVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-quality.detail.quality-problem-config",
+          "source": "#/workspace/1/quality?view=problemConfig",
+          "actions": [
+            "目录配置"
+          ],
+          "expected": "detail=quality-problem-config",
+          "width": 1440,
+          "hash": "#/workspace/1/quality?view=problemConfig&detail=quality-problem-config",
+          "headings": [
+            "质控问题配置"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/quality-problem-permissions.mjs",
+        "roleLiterals": [
+          "科研处",
+          "质控管理员",
+          "系统管理员"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-remote.detail.remote-application-new",
+      "route": "/workspace/:projectId/remote",
+      "declaredEntry": "项目列表 → 001 → 远程监查 → RemoteMonitoringAccessPlatform.vue 中的 detail=remote-application-new 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/remote-monitoring/RemoteMonitoringAccessPlatform.vue",
+      "anchors": [
+        {
+          "line": 96,
+          "code": "const applicationVisible = computed(() => route.query.detail === 'remote-application-new')"
+        },
+        {
+          "line": 102,
+          "code": "function openApplication() { if (applicationEditAllowed.value) router.push({ query: { ...route.query, detail: 'remote-application-new' } }) }"
+        }
+      ],
+      "guards": [
+        "applicationVisible",
+        "applicationAllowed",
+        "applicationEditAllowed",
+        "applicationCurrent",
+        "previewVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "CRC",
+        "CRA",
+        "资料管理员",
+        "QC",
+        "质控管理员",
+        "国家局监察员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/remote-application-context.mjs",
+        "roleLiterals": [
+          "系统管理员",
+          "科研处"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-remote.detail.remote-visit-create",
+      "route": "/workspace/:projectId/remote",
+      "declaredEntry": "项目列表 → 001 → 远程监查 → RemoteMonitoringWorkbench.vue 中的 detail=remote-visit-create 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/remote-monitoring/RemoteMonitoringWorkbench.vue",
+      "anchors": [
+        {
+          "line": 48,
+          "code": "const createVisible = computed(() => route.query.detail === 'remote-visit-create')"
+        },
+        {
+          "line": 56,
+          "code": "function openCreate() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'remote-visit-create' } }) }"
+        }
+      ],
+      "guards": [
+        "createVisible",
+        "createCurrent",
+        "detailOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "CRC",
+        "CRA",
+        "资料管理员",
+        "QC",
+        "质控管理员",
+        "国家局监察员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/remote-visit-scope-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-remote.tab.mode-finding-new",
+      "route": "/workspace/:projectId/remote",
+      "declaredEntry": "项目列表 → 001 → 远程监查 → RemoteVisitDetailDrawer.vue 中的 mode=finding-new 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/remote-monitoring/dialogs/RemoteVisitDetailDrawer.vue",
+      "anchors": [
+        {
+          "line": 33,
+          "code": "const findingVisible = computed(() => route.query.mode === 'finding-new')"
+        },
+        {
+          "line": 213,
+          "code": "router.push({ query: { ...query, mode: 'finding-new', ...(scope?.category ? { scope: scope.category } : {}) } })"
+        }
+      ],
+      "guards": [
+        "findingVisible",
+        "findingDetailVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "CRC",
+        "CRA",
+        "资料管理员",
+        "QC",
+        "质控管理员",
+        "国家局监察员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/remote-finding-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-remote.tab.mode-finding-detail",
+      "route": "/workspace/:projectId/remote",
+      "declaredEntry": "项目列表 → 001 → 远程监查 → RemoteVisitDetailDrawer.vue 中的 mode=finding-detail 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/remote-monitoring/dialogs/RemoteVisitDetailDrawer.vue",
+      "anchors": [
+        {
+          "line": 34,
+          "code": "const findingDetailVisible = computed(() => route.query.mode === 'finding-detail')"
+        },
+        {
+          "line": 63,
+          "code": "router.push({ query: { ...route.query, tab: 'findings', mode: 'finding-detail', finding: row.no } })"
+        },
+        {
+          "line": 439,
+          "code": "<section v-if=\"findingDetailVisible\" ref=\"findingDetailEl\" class=\"remote-finding-detail\">"
+        },
+        {
+          "line": 448,
+          "code": "<section class=\"finding-detail-section\">"
+        },
+        {
+          "line": 450,
+          "code": "<dl class=\"finding-detail-grid\">"
+        },
+        {
+          "line": 457,
+          "code": "<h3>发现项描述</h3><p class=\"finding-detail-text\">{{ selectedFinding.description || '暂无描述' }}</p>"
+        },
+        {
+          "line": 458,
+          "code": "<h3>行动项</h3><p class=\"finding-detail-text\">{{ selectedFinding.action || '暂无行动项' }}</p>"
+        },
+        {
+          "line": 471,
+          "code": ".remote-finding-detail { max-width: 1440px; margin: 0 auto; }"
+        },
+        {
+          "line": 472,
+          "code": ".finding-detail-section { padding: 20px 24px; background: #fff; border: 1px solid var(--ctms-border, #e6edf5); border-radius: 12px; }"
+        },
+        {
+          "line": 473,
+          "code": ".finding-detail-section h2 { margin: 0 0 16px; font-size: 16px; }"
+        }
+      ],
+      "guards": [
+        "findingVisible",
+        "findingDetailVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "CRC",
+        "CRA",
+        "资料管理员",
+        "QC",
+        "质控管理员",
+        "国家局监察员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/remote-finding-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-remote.tab.mode-secure-review",
+      "route": "/workspace/:projectId/remote",
+      "declaredEntry": "项目列表 → 001 → 远程监查 → RemoteVisitDetailDrawer.vue 中的 mode=secure-review 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/remote-monitoring/dialogs/RemoteVisitDetailDrawer.vue",
+      "anchors": [
+        {
+          "line": 67,
+          "code": "const secureVisible = computed(() => route.query.mode === 'secure-review')"
+        },
+        {
+          "line": 191,
+          "code": "if (!props.editable) return router.push({ query: { ...route.query, mode: 'secure-review', scope: row.category } })"
+        },
+        {
+          "line": 195,
+          "code": "if (syncVisit()) router.push({ query: { ...route.query, mode: 'secure-review', scope: row.category } })"
+        },
+        {
+          "line": 465,
+          "code": "<section v-else-if=\"secureVisible\" class=\"secure-review-page\"><el-button link type=\"primary\" @click=\"closeSecure\">← 返回监查工作台</el-button><el-empty description=\"监查范围不存在或不唯一\" /></section>"
+        }
+      ],
+      "guards": [
+        "secureVisible",
+        "findingVisible",
+        "findingAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "科研处",
+        "CRC",
+        "CRA",
+        "资料管理员",
+        "QC",
+        "质控管理员",
+        "国家局监察员"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/remote-review-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-safety.detail.safety-event-edit",
+      "route": "/workspace/:projectId/safety",
+      "declaredEntry": "项目列表 → 001 → 安全事件管理 → SafetyEventView.vue 中的 detail=safety-event-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/safety-management/views/SafetyEventView.vue",
+      "anchors": [
+        {
+          "line": 43,
+          "code": "const formVisible = computed(() => projectId.value === ownerProjectId && route.query.view === 'events' && route.query.detail === 'safety-event-edit')"
+        },
+        {
+          "line": 63,
+          "code": "function openAdd() { if (canEdit.value) router.push({ query: { ...route.query, detail: 'safety-event-edit', record: 'new' } }) }"
+        },
+        {
+          "line": 64,
+          "code": "function openEdit(row) { if (canEdit.value && scopedSafetyEvent(records.value, workspaceProjectNo.value, row.eventNo) === row) router.push({ query: { ...route.query, detail: 'safety-event-edit', record: row.eventNo } }) }"
+        }
+      ],
+      "guards": [
+        "reportVisible",
+        "formVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-safety.detail.safety-event-edit",
+          "source": "#/workspace/1/safety?view=events",
+          "actions": [
+            "新增事件"
+          ],
+          "expected": "detail=safety-event-edit",
+          "width": 1440,
+          "hash": "#/workspace/1/safety?view=events&detail=safety-event-edit&record=new",
+          "headings": [
+            "新建安全事件"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/safety-event-editor-render.mjs",
+        "roleLiterals": [
+          "系统管理员",
+          "国家局监察员",
+          "CRC"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-safety.detail.safety-template",
+      "route": "/workspace/:projectId/safety",
+      "declaredEntry": "项目列表 → 001 → 安全事件管理 → ReportTemplateView.vue 中的 detail=safety-template 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/safety-management/views/ReportTemplateView.vue",
+      "anchors": [
+        {
+          "line": 55,
+          "code": "const designerOpen = computed(() => route.query.detail === 'safety-template')"
+        },
+        {
+          "line": 77,
+          "code": "const historyVisible = computed(() => route.query.detail === 'safety-template-history')"
+        },
+        {
+          "line": 114,
+          "code": "function openCreate() { if (designerAllowed.value) router.push({ query: { ...route.query, detail: 'safety-template', record: 'new' } }) }"
+        },
+        {
+          "line": 115,
+          "code": "function openDesign(row) { if (designerAllowed.value && reportTemplateById(row.id)) router.push({ query: { ...route.query, detail: 'safety-template', record: row.id } }) }"
+        },
+        {
+          "line": 129,
+          "code": "router.push({ query: { ...route.query, detail: 'safety-template-history', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "designerOpen",
+        "designerAllowed",
+        "historyVisible",
+        "historyAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-safety.detail.safety-template",
+          "source": "#/workspace/1/safety?view=reportTemplate",
+          "actions": [
+            "新建模板"
+          ],
+          "expected": "detail=safety-template",
+          "width": 1440,
+          "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template&record=new",
+          "headings": [
+            "新建报告模板"
+          ],
+          "empty": [
+            "从左侧字段字典勾选字段",
+            "未选择任何报告字段"
+          ],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/report-template-editor-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-safety.detail.safety-template-history",
+      "route": "/workspace/:projectId/safety",
+      "declaredEntry": "项目列表 → 001 → 安全事件管理 → ReportTemplateView.vue 中的 detail=safety-template-history 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/safety-management/views/ReportTemplateView.vue",
+      "anchors": [
+        {
+          "line": 77,
+          "code": "const historyVisible = computed(() => route.query.detail === 'safety-template-history')"
+        },
+        {
+          "line": 129,
+          "code": "router.push({ query: { ...route.query, detail: 'safety-template-history', record: String(row.id) } })"
+        }
+      ],
+      "guards": [
+        "historyVisible",
+        "historyAllowed"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "机构办秘书",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "PM",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-safety.detail.safety-template-history",
+          "source": "#/workspace/1/safety?view=reportTemplate",
+          "actions": [
+            "版本"
+          ],
+          "expected": "detail=safety-template-history",
+          "width": 1440,
+          "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template-history&record=RPT-SUSAR-CIOMS",
+          "headings": [
+            "版本历史 · CIOMS-I 格式 SUSAR 报告"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/report-template-history-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-document.detail.document-batch-upload",
+      "route": "/workspace/:projectId/document",
+      "declaredEntry": "项目列表 → 001 → 文档管理 → DocumentFileManager.vue 中的 detail=document-batch-upload 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/document-management/DocumentFileManager.vue",
+      "anchors": [
+        {
+          "line": 112,
+          "code": "const batchVisible = computed(() => route.query.detail === 'document-batch-upload')"
+        },
+        {
+          "line": 119,
+          "code": "function openBatch() { if (batchAllowed.value && !uploadLockReason.value) router.push({ query: { ...route.query, detail: 'document-batch-upload' } }) }"
+        }
+      ],
+      "guards": [
+        "batchVisible",
+        "fileEditAllowed",
+        "batchAllowed",
+        "batchCurrent",
+        "uploadVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "workspace-document.detail.document-batch-upload",
+          "source": "#/workspace/1/document?view=files",
+          "actions": [
+            "批量上传"
+          ],
+          "expected": "detail=document-batch-upload",
+          "width": 1440,
+          "hash": "#/workspace/1/document?view=files&detail=document-batch-upload",
+          "headings": [
+            "批量上传文档"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/document-file-permissions.mjs",
+        "roleLiterals": [
+          "系统管理员"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-document.detail.document-permission-edit",
+      "route": "/workspace/:projectId/document",
+      "declaredEntry": "项目列表 → 001 → 文档管理 → DocumentPermissionView.vue 中的 detail=document-permission-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/document-management/views/DocumentPermissionView.vue",
+      "anchors": [
+        {
+          "line": 99,
+          "code": "const dialogVisible = computed(() => route.query.detail === 'document-permission-edit')"
+        },
+        {
+          "line": 124,
+          "code": "router.push({ query: { ...route.query, detail: 'document-permission-edit', record: row.id } })"
+        }
+      ],
+      "guards": [
+        "dialogVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "机构主任",
+        "医学部",
+        "伦理秘书",
+        "伦理委员",
+        "伦理主任委员",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "执行护士",
+        "样本管理员",
+        "资料管理员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "质控管理员",
+        "国家局监察员",
+        "药品管理员",
+        "财务人员",
+        "申办方",
+        "法务"
+      ],
+      "browser": [
+        {
+          "id": "workspace-document.detail.document-permission-edit",
+          "source": "#/workspace/1/document?view=permission",
+          "actions": [
+            "配置"
+          ],
+          "expected": "detail=document-permission-edit",
+          "width": 1440,
+          "hash": "#/workspace/1/document?view=permission&detail=document-permission-edit&record=project-root",
+          "headings": [
+            "文档权限配置"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": {
+        "source": "scripts/verify/document-permission-edit-context.mjs",
+        "roleLiterals": [
+          "系统管理员",
+          "质控管理员"
+        ],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-recruitment.detail.recruitment-evidence-demo",
+      "route": "/workspace/:projectId/recruitment",
+      "declaredEntry": "项目列表 → 001 → 智能患者招募 → RecruitmentManagementView.vue 中的 detail=recruitment-evidence-demo 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/RecruitmentManagementView.vue",
+      "anchors": [
+        {
+          "line": 60,
+          "code": "const evidenceOpen = computed(() => route.query.detail === 'recruitment-evidence-demo' && activeMenu.value === 'screening')"
+        },
+        {
+          "line": 61,
+          "code": "function openEvidence() { router.push({ query: { ...route.query, detail: 'recruitment-evidence-demo' } }) }"
+        }
+      ],
+      "guards": [
+        "evidenceOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/recruitment-evidence-demo.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-recruitment.detail.recruitment-prescreen",
+      "route": "/workspace/:projectId/recruitment",
+      "declaredEntry": "项目列表 → 001 → 智能患者招募 → RecruitmentManagementView.vue 中的 detail=recruitment-prescreen 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/views/RecruitmentManagementView.vue",
+      "anchors": [
+        {
+          "line": 85,
+          "code": "const prescreenOpen = computed(() => prescreenAllowed.value && route.query.detail === 'recruitment-prescreen')"
+        },
+        {
+          "line": 116,
+          "code": "if (prescreenAllowed.value) router.push({ query: { ...route.query, detail: 'recruitment-prescreen' } })"
+        }
+      ],
+      "guards": [
+        "activeAllowed",
+        "prescreenAllowed",
+        "prescreenOpen"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": null,
+      "disposition": "duplicate-or-unreachable",
+      "note": "共用宿主中的预筛明示 prescreenAllowed 要求 !props.scoped；项目内关闭该入口，实际小样本预筛计入全院分支。"
+    },
+    {
+      "id": "workspace-recruitment.detail.recruitment-review",
+      "route": "/workspace/:projectId/recruitment",
+      "declaredEntry": "项目列表 → 001 → 智能患者招募 → RecruitmentReviewQueueView.vue 中的 detail=recruitment-review 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/views/RecruitmentReviewQueueView.vue",
+      "anchors": [
+        {
+          "line": 25,
+          "code": "const detailOpen = computed(() => route.query.detail === 'recruitment-review')"
+        },
+        {
+          "line": 39,
+          "code": "router.push({ query: { ...route.query, detail: 'recruitment-review', record: row.candidateNo } })"
+        }
+      ],
+      "guards": [
+        "detailOpen",
+        "approveVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [
+        {
+          "id": "workspace-recruitment.detail.recruitment-review",
+          "source": "#/workspace/1/recruitment?view=review",
+          "actions": [
+            "查看详情"
+          ],
+          "expected": "detail=recruitment-review",
+          "width": 1440,
+          "hash": "#/workspace/1/recruitment?view=review&detail=recruitment-review&record=REC-20260902-001",
+          "headings": [
+            "候选判定详情"
+          ],
+          "empty": [],
+          "role": "系统管理员",
+          "viewport": 1440,
+          "ok": true
+        }
+      ],
+      "equivalent": null,
+      "disposition": "dev-browser"
+    },
+    {
+      "id": "workspace-recruitment.detail.recruitment-protocol-edit",
+      "route": "/workspace/:projectId/recruitment",
+      "declaredEntry": "项目列表 → 001 → 智能患者招募 → RecruitmentProtocolView.vue 中的 detail=recruitment-protocol-edit 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/views/RecruitmentProtocolView.vue",
+      "anchors": [
+        {
+          "line": 68,
+          "code": "const protoVisible = computed(() => route.query.detail === 'recruitment-protocol-edit')"
+        },
+        {
+          "line": 99,
+          "code": "router.push({ query: { ...route.query, detail: 'recruitment-protocol-edit', record: activeProto.value.id } })"
+        },
+        {
+          "line": 103,
+          "code": "router.push({ query: { ...route.query, detail: 'recruitment-protocol-edit', record: 'new' } })"
+        },
+        {
+          "line": 115,
+          "code": "const failure = await router.push({ query: { ...route.query, detail: 'recruitment-protocol-edit', record: source?.id || 'new' } })"
+        },
+        {
+          "line": 382,
+          "code": "<PageFrame kind=\"workspace\" v-if=\"protoVisible\" class=\"recruitment-protocol-editor\">"
+        },
+        {
+          "line": 402,
+          "code": ".recruitment-protocol-editor { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }"
+        }
+      ],
+      "guards": [
+        "protoVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/recruitment-protocol-role-context.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "workspace-recruitment.detail.recruitment-criteria-rule",
+      "route": "/workspace/:projectId/recruitment",
+      "declaredEntry": "项目列表 → 001 → 智能患者招募 → RecruitmentCriteriaMaintainView.vue 中的 detail=recruitment-criteria-rule 分支（从该组件按钮、记录入口触发）",
+      "sourceFile": "src/components/recruitment-management/views/RecruitmentCriteriaMaintainView.vue",
+      "anchors": [
+        {
+          "line": 46,
+          "code": "const dialogVisible = computed(() => route.query.detail === 'recruitment-criteria-rule')"
+        },
+        {
+          "line": 238,
+          "code": "return router.push({ query: { ...route.query, detail: 'recruitment-criteria-rule', criteriaGroup: String(activeGroup.value.id), criteriaSide: side, criteriaRule: rule } })"
+        }
+      ],
+      "guards": [
+        "dialogVisible",
+        "thresholdVisible"
+      ],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构主任",
+        "科研处",
+        "PI",
+        "CRC",
+        "CRA",
+        "Sub-I",
+        "PM",
+        "质控管理员",
+        "国家局监察员",
+        "申办方"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/recruitment-criteria-permissions.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-platform.detail.platform-company",
+      "route": "/platform",
+      "declaredEntry": "全院 → 系统平台 → 公司管理 → 编辑记录或新建（?view=company&detail=platform-company&record=编号或new）",
+      "sourceFile": "src/components/platform-management/dialogs/CompanySettingDialog.vue",
+      "anchors": [
+        {
+          "line": 6,
+          "code": "const props=defineProps({modelValue:Boolean,row:Object,allowed:{type:Boolean,default:true},mode:{type:String,default:'edit'}});const emit=defineEmits(['update:modelValue','save']);const visible=computed({get:()=>props.modelValue,set:v=>emit('update:modelValue',v)})"
+        },
+        {
+          "line": 19,
+          "code": "<template><PlatformEditorFrame :title=\"mode === 'create' ? '新建公司' : '公司设置'\" back-label=\"返回公司管理\" @back=\"visible = false\"><el-alert v-if=\"!allowed\" title=\"角色或记录已变化，草稿已保留\" type=\"warning\" :closable=\"false\"/><el-form v-show=\"allowed\" label-position=\"top\" @submit.prevent class=\"platfor"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "医学部",
+        "伦理主任委员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/platform-editor-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-platform.detail.platform-dictionary",
+      "route": "/platform",
+      "declaredEntry": "全院 → 系统平台 → 数据字典 → 编辑记录或新建（?view=dictionary&detail=platform-dictionary&record=编号或new）",
+      "sourceFile": "src/components/platform-management/dialogs/DictionarySettingDialog.vue",
+      "anchors": [
+        {
+          "line": 6,
+          "code": "const props=defineProps({modelValue:Boolean,row:Object,allowed:{type:Boolean,default:true},mode:{type:String,default:'edit'}});const emit=defineEmits(['update:modelValue','save']);const visible=computed({get:()=>props.modelValue,set:v=>emit('update:modelValue',v)})"
+        },
+        {
+          "line": 19,
+          "code": "<template><PlatformEditorFrame :title=\"mode === 'create' ? '新建字典项' : '字典项设置'\" back-label=\"返回字典管理\" @back=\"visible = false\"><el-alert v-if=\"!allowed\" title=\"角色或记录已变化，草稿已保留\" type=\"warning\" :closable=\"false\"/><el-form v-show=\"allowed\" label-position=\"top\" @submit.prevent class=\"platf"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "机构办秘书",
+        "专业组长",
+        "医学部",
+        "伦理主任委员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/platform-editor-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    },
+    {
+      "id": "hospital-platform.detail.platform-message",
+      "route": "/platform",
+      "declaredEntry": "全院 → 系统平台 → 消息提醒 → 编辑记录或新建（?view=message&detail=platform-message&record=编号或new）",
+      "sourceFile": "src/components/platform-management/dialogs/MessageSettingDialog.vue",
+      "anchors": [
+        {
+          "line": 6,
+          "code": "const props=defineProps({modelValue:Boolean,row:Object,allowed:{type:Boolean,default:true},mode:{type:String,default:'edit'}});const emit=defineEmits(['update:modelValue','save']);const visible=computed({get:()=>props.modelValue,set:v=>emit('update:modelValue',v)})"
+        },
+        {
+          "line": 19,
+          "code": "<template><PlatformEditorFrame :title=\"mode === 'create' ? '新建提醒规则' : '提醒规则设置'\" back-label=\"返回提醒规则\" @back=\"visible = false\"><el-alert v-if=\"!allowed\" title=\"角色或记录已变化，草稿已保留\" type=\"warning\" :closable=\"false\"/><el-form v-show=\"allowed\" label-position=\"top\" @submit.prevent class=\"pla"
+        }
+      ],
+      "guards": [],
+      "routeRoleCandidates": [
+        "系统管理员",
+        "业务管理员",
+        "安全审计员",
+        "专业组长",
+        "医学部",
+        "伦理主任委员",
+        "PM",
+        "QC",
+        "数据管理员",
+        "法务"
+      ],
+      "browser": [],
+      "equivalent": {
+        "source": "scripts/verify/platform-editor-render.mjs",
+        "roleLiterals": [],
+        "scope": "该用例的渲染、流程或权限断言，适用范围由脚本定义。"
+      },
+      "disposition": "automated-context"
+    }
+  ]
+}

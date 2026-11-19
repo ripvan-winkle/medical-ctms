@@ -291,22 +291,22 @@ function completeTask(row) {
 .wfr { display: flex; flex-direction: column; gap: 10px; }
 .wfr-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .wfr-kpis { display: flex; gap: 16px; font-size: 12px; color: #50505b; }
-.wfr-kpi b { font-size: 15px; color: #24242d; margin-right: 3px; }
+.wfr-kpi b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; margin-right: 3px; }
 .wfr-kpi.danger b { color: #a01838; }
 .wfr-actions { display: flex; gap: 8px; align-items: center; }
-.wfr-mono { font-family: Menlo, Consolas, monospace; font-size: 11px; color: #5b3fd0; }
-.wfr-sub { font-size: 10.5px; color: #898c95; margin-top: 2px; }
-.wfr-running { display: inline-flex; align-items: center; gap: 4px; color: #0066f2; font-size: 11.5px; }
+.wfr-mono { font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
+.wfr-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 2px; }
+.wfr-running { display: inline-flex; align-items: center; gap: 4px; color: #0066f2; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .wfr-due-danger { color: #a01838 !important; }
 .wfr-due-warning { color: #d99a29 !important; }
-.wfr-due-ok { color: #898c95 !important; }
+.wfr-due-ok { color: var(--ctms-text-2) !important; }
 .wfr-none { color: #b9c2cc; }
 .wfr-assignee { font-size: 12px; color: #24242d; }
 .wfr-group { margin: 1px 4px 1px 0; }
 .wfr-note {
   display: flex; gap: 8px; padding: 10px 12px; border-radius: 6px;
-  background: #f0f6ff; color: #0066f2; font-size: 11.5px; line-height: 1.7;
+  background: #f0f6ff; color: #0066f2; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .wfr-note .el-icon { margin-top: 3px; flex: 0 0 auto; }
-.wfr-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+.wfr-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

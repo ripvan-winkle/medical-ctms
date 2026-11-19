@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
+import { useFilterDraft } from '../composables/useFilterDraft.js'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useInitialView } from '../composables/useInitialView.js'
@@ -163,6 +166,8 @@ function changeMenu(key) {
 const visibleGroups = useMenuAccess(role, 'drug', menuGroups, {}, active)
 const menuAccessible = computed(() => isMenuViewAccessible(active.value, menuGroups, visibleGroups))
 const openedMenu = useRetainedMenu(active, menuAccessible)
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ projectFilter, keyword })
 </script>
 
 <template>
@@ -173,8 +178,11 @@ const openedMenu = useRetainedMenu(active, menuAccessible)
       <el-empty v-if="!menuAccessible" description="当前角色无权访问此页面" />
       <div v-if="openedMenu === active" v-show="menuAccessible" :inert="!menuAccessible || undefined" class="drug-admin-content">
       <StrategySourcesDemo v-if="active === 'warning' && strategyVisible" />
-      <template v-else-if="active === 'warning'"><div class="strategy-launch"><el-button @click="openStrategy">查看合成策略来源</el-button><span>合成样例 · 只读</span></div><HospitalInventoryWarningDemo /></template>
-      <div v-if="active === 'dispatch'" v-show="!batchVisible" class="drug-batch-panel">
+      <HospitalInventoryWarningDemo v-else-if="active === 'warning'">
+        <template #actions><el-button @click="openStrategy">查看合成策略来源</el-button></template>
+      </HospitalInventoryWarningDemo>
+      <PageFrame v-if="active === 'dispatch'" v-show="!batchVisible" class="drug-batch-panel">
+    <PageHeader title="全院药品批次" />
         <div class="finance-overview-cards drug-batch-kpis">
       <div class="finance-overview-card">
         <span>在库批次</span>
@@ -203,11 +211,12 @@ const openedMenu = useRetainedMenu(active, menuAccessible)
         <strong>药品批次总览</strong>
         <span>共 {{ filteredRows.length }} 个批次</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-select v-model="projectFilter" clearable placeholder="所属项目" class="management-select">
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-select v-model="tableFilterDraft.projectFilter" clearable placeholder="所属项目" class="management-select">
           <el-option v-for="p in projectOptions" :key="p" :label="p" :value="p" />
         </el-select>
-        <el-input v-model="keyword" clearable placeholder="药品 / 批号 / 位置" class="management-search" :prefix-icon="Search" />
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="药品 / 批号 / 位置" class="management-search" :prefix-icon="Search" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button v-if="canDispense" type="primary" :icon="Plus" :disabled="!selectedRows.length" @click="openBatch">批量发药</el-button>
       </div>
     </div>
@@ -236,12 +245,12 @@ const openedMenu = useRetainedMenu(active, menuAccessible)
         </el-table-column>
       </el-table>
     </TableScrollRegion>
-      </div>
+      </PageFrame>
 
       <DrugFlowView v-else-if="active !== 'warning'" :flow-key="active" />
 
-    <section v-if="active === 'dispatch' && batchVisible" class="batch-dispatch-page">
-      <header><el-button link type="primary" @click="closeBatch">← 返回批次列表</el-button><h1>全院批量发放</h1></header>
+    <PageFrame kind="workspace" v-if="active === 'dispatch' && batchVisible" class="batch-dispatch-page">
+      <PageHeader title="全院批量发放"><template #actions><el-button link type="primary" @click="closeBatch">← 返回批次列表</el-button></template></PageHeader>
       <el-alert v-if="!batchAllowed" :title="!batchRows ? '批次不存在或不唯一' : batchContext ? '角色、批次或访视版本已变化，草稿已保留' : '当前角色无权批量发药'" type="warning" :closable="false" />
       <div v-show="batchAllowed">
       <el-alert type="info" :closable="false" show-icon style="margin-bottom:14px">
@@ -288,7 +297,7 @@ const openedMenu = useRetainedMenu(active, menuAccessible)
         <el-button type="primary" :icon="Box" @click="confirmBatch">确认批量发放</el-button>
       </footer>
       </div>
-    </section>
+    </PageFrame>
       </div>
     </div>
   </div>
@@ -297,15 +306,14 @@ const openedMenu = useRetainedMenu(active, menuAccessible)
 <style scoped>
 .drug-admin-shell { height: 100%; }
 .drug-admin-content { height: 100%; min-height: 0; }
-.batch-dispatch-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.batch-dispatch-page h1 { margin: 8px 0 20px; font-size: 24px; }
+.batch-dispatch-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .batch-dispatch-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .batch-dispatch-preview { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--el-border-color-light); border-radius: 8px; color: var(--ctms-text-1); }
 .batch-dispatch-preview ul { margin: 8px 0 0; padding-left: 20px; }
 .batch-dispatch-preview li { overflow-wrap: anywhere; }
 .batch-mobile-identity { display: none; }
 .batch-selection-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-@media (max-width: 767px) { .batch-dispatch-page { padding: 12px; } .batch-dispatch-page :deep(.el-form-item) { display: block; } .batch-dispatch-page :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .batch-dispatch-page :deep(.el-form-item__content) { margin-left: 0 !important; } .batch-mobile-identity { display: block; white-space: normal; overflow-wrap: anywhere; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; } }
+@media (max-width: 767px) { .batch-dispatch-page :deep(.el-form-item) { display: block; } .batch-dispatch-page :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .batch-dispatch-page :deep(.el-form-item__content) { margin-left: 0 !important; } .batch-mobile-identity { display: block; white-space: normal; overflow-wrap: anywhere; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); } }
 .drug-batch-panel { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
 .drug-batch-kpis { flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
 .drug-batch-kpis .finance-overview-card > b, .drug-batch-kpis .finance-overview-card > small { white-space: normal; overflow-wrap: anywhere; }
@@ -320,5 +328,4 @@ const openedMenu = useRetainedMenu(active, menuAccessible)
 }
 .balance-negative { color: #d64545 !important; }
 .pending-warn { color: #d99a29 !important; }
-.strategy-launch{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}.strategy-launch span{font-size:12px;color:var(--ctms-text-2)}
 </style>

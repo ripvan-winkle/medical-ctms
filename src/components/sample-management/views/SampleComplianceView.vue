@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, toRef } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -75,10 +78,13 @@ function submitReport(row) {
   }, projectNo.value)
   ElMessage.success(`${row.year} 年度报告已模拟标记，未向外部系统提交`)
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ statusFilter })
 </script>
 
 <template>
-  <div class="scomp-view">
+  <PageFrame class="scomp-view">
+    <PageHeader title="样本合规" />
     <el-alert v-if="!validScope" title="当前项目不存在、编号不唯一或无权查看合规清单。" type="warning" :closable="false" show-icon />
     <template v-else>
     <el-alert title="以下项目清单由旧版模拟模板生成，初始状态均为待核实；不作为合规结论或法规依据，刷新后重置。" type="info" :closable="false" show-icon />
@@ -98,13 +104,14 @@ function submitReport(row) {
     </div>
 
     <div class="scomp-card">
-      <div class="scomp-toolbar">
+      <div class="scomp-toolbar ctms-filter-strip">
         <el-icon class="scomp-ic"><DocumentChecked /></el-icon>
         <strong>人类遗传资源合规清单</strong>
         <div class="scomp-spacer"></div>
-        <el-select v-model="statusFilter" clearable placeholder="状态" size="small" style="width: 140px">
+        <el-select v-model="tableFilterDraft.statusFilter" clearable placeholder="状态" size="small" style="width: 140px">
           <el-option v-for="s in statuses" :key="s" :label="s" :value="s" />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <span class="scomp-count">共 {{ rows.length }} 项</span>
       </div>
 
@@ -202,21 +209,21 @@ function submitReport(row) {
       </div>
     </div>
     </template>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.scomp-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.scomp-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .scomp-view > * { flex: 0 0 auto; min-width: 0; }
 .scomp-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .scomp-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
 .scomp-kpi.ok b { color: var(--ctms-success); }
 .scomp-kpi.warn b { color: var(--ctms-warning); }
-.scomp-kpi span { font-size: 11.5px; color: #898c95; }
+.scomp-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .scomp-kpi b { display: block; margin-top: 6px; font-size: 23px; color: #24242d; }
-.scomp-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.scomp-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
-.scomp-note { display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px; background: #f0f6ff; border: 1px solid #dbe6ff; color: #0066f2; font-size: 12.5px; line-height: 1.7; }
+.scomp-note { display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px; background: #f0f6ff; border: 1px solid #dbe6ff; color: #0066f2; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .scomp-note .el-icon { margin-top: 3px; }
 
 .scomp-card { min-width: 0; background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
@@ -224,15 +231,15 @@ function submitReport(row) {
 .scomp-toolbar strong { font-size: 13px; color: #24242d; }
 .scomp-ic { color: #7c5cf0; font-size: 16px; }
 .scomp-spacer { flex: 1; }
-.scomp-count { font-size: 11.5px; color: #898c95; }
+.scomp-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .scomp-due { color: #d69e00; font-weight: 600; }
-.scomp-basis { font-size: 11.5px; color: #898c95; background: #f4f4f5; border-radius: 3px; padding: 1px 6px; }
+.scomp-basis { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); background: #f4f4f5; border-radius: 3px; padding: 1px 6px; }
 .scomp-action-object { display: none; }
-.scomp-items { padding: 11px 13px 13px; border-top: 1px solid #e6e6e7; background: #f7f7f8; font-size: 12.5px; color: #24242d; }
+.scomp-items { padding: 11px 13px 13px; border-top: 1px solid #e6e6e7; background: #f7f7f8; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
 .scomp-items ol { margin: 7px 0 0; padding-left: 20px; line-height: 1.9; }
 
 .scomp-tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.scomp-tip { display: flex; gap: 8px; padding: 11px 13px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 11.5px; line-height: 1.65; }
+.scomp-tip { display: flex; gap: 8px; padding: 11px 13px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .scomp-tip .el-icon { margin-top: 3px; flex: 0 0 auto; }
-@media (max-width: 767px) { .scomp-kpis, .scomp-tips { grid-template-columns: minmax(0, 1fr); } .scomp-toolbar { flex-wrap: wrap; } .scomp-action-object { display: block; color: var(--ctms-text-secondary); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; } }
+@media (max-width: 767px) { .scomp-kpis, .scomp-tips { grid-template-columns: minmax(0, 1fr); } .scomp-toolbar { flex-wrap: wrap; } .scomp-action-object { display: block; color: var(--ctms-text-secondary); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; } }
 </style>

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
 import { useQualityManagement } from '../../../composables/useQualityManagement.js'
@@ -116,7 +118,8 @@ const levelTotal = computed(() => levelStats.value.reduce((s, l) => s + l.total,
 </script>
 
 <template>
-  <div class="management-table-wrap qc-stats-view">
+  <PageFrame class="management-table-wrap qc-stats-view">
+    <PageHeader title="质控统计" />
     <div class="qc-kpis">
       <div class="qc-kpi"><span>质控任务</span><b>{{ kpis.total }}<em>项</em></b></div>
       <div class="qc-kpi ok"><span>已关闭</span><b>{{ kpis.closed }}<em>项</em></b></div>
@@ -266,7 +269,7 @@ const levelTotal = computed(() => levelStats.value.reduce((s, l) => s + l.total,
         </TableScrollRegion>
       </div>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -300,11 +303,11 @@ const levelTotal = computed(() => levelStats.value.reduce((s, l) => s + l.total,
 .qc-trend-bars i { width: 22px; border-radius: 3px 3px 0 0; transition: height .3s; }
 .qc-trend-bars i.task { background: #4c8df6; }
 .qc-trend-bars i.issue { background: #e6a23c; }
-.qc-trend-val { margin-top: 6px; font-size: 11.5px; color: #50505b; }
-.qc-trend-month { margin-top: 2px; font-size: 11px; color: #898c95; }
+.qc-trend-val { margin-top: 6px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
+.qc-trend-month { margin-top: 2px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-trend-legend {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
-  padding: 10px 20px 14px; font-size: 11.5px; color: #898c95;
+  padding: 10px 20px 14px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2);
 }
 .qc-trend-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
 .qc-trend-legend i.task { background: #4c8df6; }
@@ -317,21 +320,21 @@ const levelTotal = computed(() => levelStats.value.reduce((s, l) => s + l.total,
   padding: 9px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .qc-panel-head strong { font-size: 13px; }
-.qc-panel-head span { font-size: 11.5px; color: #898c95; }
+.qc-panel-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .qc-level-list { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 12px; }
 .qc-level-row { display: flex; align-items: center; gap: 10px; }
-.qc-level-name { width: 40px; font-size: 12.5px; flex: none; }
+.qc-level-name { width: 40px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); flex: none; }
 .qc-level-name.重大 { color: #a01838; }
 .qc-level-name.一般 { color: #d69e00; }
-.qc-level-name.提示 { color: #898C95; }
+.qc-level-name.提示 { color: var(--ctms-text-2); }
 .qc-level-bar { flex: 1; height: 9px; border-radius: 5px; background: #f0f2f5; overflow: hidden; }
 .qc-level-bar i { display: block; height: 100%; border-radius: 5px; }
 .qc-level-bar i.重大 { background: #a01838; }
 .qc-level-bar i.一般 { background: #d69e00; }
 .qc-level-bar i.提示 { background: #b4b7be; }
 .qc-level-row b { width: 28px; text-align: right; font-size: 13px; }
-.qc-level-row em { font-style: normal; font-size: 11.5px; color: #898c95; }
-.qc-level-foot { padding: 6px 16px 14px; font-size: 12px; color: #898c95; }
+.qc-level-row em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.qc-level-foot { padding: 6px 16px 14px; font-size: 12px; color: var(--ctms-text-2); }
 @media (max-width: 767px) {
   .qc-stats-grid { grid-template-columns: minmax(0, 1fr); }
   .qc-trend-hint { flex-basis: 100%; margin-left: 0; }

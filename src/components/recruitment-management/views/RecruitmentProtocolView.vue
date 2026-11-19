@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -214,7 +216,8 @@ const infoRows = computed(() => [
 
 <template>
   <!-- 项目外：不绑定项目 ⇒ 方案独立维护 -->
-  <div v-if="standalone" v-show="!protoVisible" class="proto-standalone">
+  <PageFrame v-if="standalone" v-show="!protoVisible" class="proto-standalone">
+    <PageHeader title="方案维护" />
     <template v-if="activeProto">
       <!-- 项目外方案可以有多套：纳排标准是按某一套方案维护的，所以必须先能切方案 -->
       <div class="proto-head">
@@ -276,9 +279,10 @@ const infoRows = computed(() => [
         或手工填写方案号、适应症、样本量、入排标准等关键信息。
       </div>
     </template>
-  </div>
+  </PageFrame>
 
-  <div v-else-if="project" class="proto-view">
+  <PageFrame v-else-if="project" class="proto-view">
+    <PageHeader title="项目方案" />
     <div class="proto-grid">
       <div class="proto-card">
         <div class="proto-card-head"><strong>方案基本信息</strong>
@@ -362,7 +366,7 @@ const infoRows = computed(() => [
       </template>
     </el-dialog>
 
-  </div>
+  </PageFrame>
   <el-empty v-else description="当前项目暂无可确认的招募方案数据" />
 
     <!-- 执行招募（共享组件） -->
@@ -375,8 +379,8 @@ const infoRows = computed(() => [
     />
 
     <!-- 项目外方案：录入 / 导入核对 -->
-    <section v-if="protoVisible" class="recruitment-protocol-editor">
-      <header><el-button link type="primary" @click="closeProto">← 返回方案信息</el-button><h1>{{ protoForm.fileName ? '核对方案信息' : '录入方案信息' }}</h1></header>
+    <PageFrame kind="workspace" v-if="protoVisible" class="recruitment-protocol-editor">
+      <PageHeader :title="protoForm.fileName ? '核对方案信息' : '录入方案信息'"><template #actions><el-button link type="primary" @click="closeProto">← 返回方案信息</el-button></template></PageHeader>
       <el-form v-if="draftAvailable" label-width="104px">
         <div class="proto-form-grid">
           <el-form-item label="方案号" required><el-input v-model="protoForm.protocolNo" :disabled="recordKey !== 'new'" placeholder="如 LP-2026-012" /></el-form-item>
@@ -391,23 +395,21 @@ const infoRows = computed(() => [
       </el-form>
       <div class="recruitment-protocol-actions"><el-button @click="closeProto">返回</el-button><el-button v-if="draftAvailable" type="primary" @click="saveProto">保存</el-button></div>
       <el-empty v-if="!draftAvailable" :description="editorAvailable && draftRole !== null ? '角色已变化，草稿已保留；切回原角色后可继续' : '方案不存在或当前入口无权访问'" />
-    </section>
+    </PageFrame>
 </template>
 
 <style scoped>
-.recruitment-protocol-editor { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.recruitment-protocol-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.recruitment-protocol-editor { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .recruitment-protocol-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .recruitment-protocol-editor { padding: 12px; } .proto-form-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 767px) { .proto-form-grid { grid-template-columns: 1fr !important; } }
 
 .rc-stage { font-size: 13px; color: #24242d; margin-bottom: 10px; }
-.rc-tip { margin-top: 12px; font-size: 12px; color: #898c95; line-height: 1.7; }
+.rc-tip { margin-top: 12px; font-size: 12px; color: var(--ctms-text-2); line-height: 1.7; }
 .rc-summary { font-size: 13px; color: #24242d; margin-bottom: 12px; }
 .rc-summary b { color: #0065f2; }
-.rc-disq { color: #898c95; font-size: 12px; }
+.rc-disq { color: var(--ctms-text-2); font-size: 12px; }
 .rc-ok { color: #2e7d32; }
 .proto-standalone {
-  padding: 14px 18px;
   display: flex; flex-direction: column;
   min-height: calc(100vh - 150px);
 }
@@ -420,8 +422,8 @@ const infoRows = computed(() => [
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px 16px; border-bottom: 1px solid #e6e6e7;
 }
-.proto-head-main strong { font-size: 15px; color: #24242d; }
-.proto-head-sub { display: block; margin-top: 4px; font-size: 12px; color: #898c95; }
+.proto-head-main strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.proto-head-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--ctms-text-2); }
 .proto-head-right { display: flex; align-items: center; gap: 8px; flex: none; }
 .proto-body {
   flex: 1;
@@ -430,18 +432,19 @@ const infoRows = computed(() => [
 }
 .proto-col { min-width: 0; }
 .proto-col-title {
-  font-size: 12.5px; font-weight: 600; color: #3c4450;
+  font-size: var(--ctms-fs-body);
+  line-height: var(--ctms-lh-body); font-weight: 600; color: #3c4450;
   margin-bottom: 8px; padding-left: 8px; border-left: 3px solid #0065f2;
 }
-.proto-criteria { padding: 10px 12px; border-radius: 6px; background: #f7f8fa; font-size: 12.5px; line-height: 1.9; color: #3c4450; }
+.proto-criteria { padding: 10px 12px; border-radius: 6px; background: #f7f8fa; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #3c4450; }
 .proto-standalone-ops { display: flex; gap: 8px; margin-top: 14px; }
 .proto-pre { white-space: pre-wrap; }
 .proto-form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
 .proto-standalone-tip {
   max-width: 560px; margin: 0 auto; padding: 12px 14px; border-radius: 6px;
-  background: #f7f7f8; color: #50505b; font-size: 12.5px; line-height: 1.8;
+  background: #f7f7f8; color: #50505b; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
-.proto-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.proto-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .proto-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .proto-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .proto-card-head {
@@ -449,17 +452,17 @@ const infoRows = computed(() => [
   padding: 10px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .proto-card-head strong { font-size: 13px; color: #24242d; }
-.proto-card-head span { font-size: 11px; color: #898c95; }
+.proto-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .proto-tag { margin-left: auto; }
 .proto-card-body { padding: 13px; }
 .proto-name { font-size: 14px; font-weight: 600; color: #24242d; line-height: 1.6; margin-bottom: 12px; }
-.proto-kv { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; font-size: 12.5px; }
-.proto-kv .k { color: #898c95; }
+.proto-kv { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.proto-kv .k { color: var(--ctms-text-2); }
 .proto-kv .v { color: #24242d; overflow-wrap: anywhere; }
 .proto-file-action-context { display: none; }
 .proto-progress-value { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .proto-progress-value b { font-size: 30px; color: #24242d; line-height: 1; }
-.proto-progress-value span { font-size: 12px; color: #898c95; }
+.proto-progress-value span { font-size: 12px; color: var(--ctms-text-2); }
 .proto-mini { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
 .proto-mini-item {
   display: flex; align-items: center; justify-content: space-between;
@@ -474,12 +477,12 @@ const infoRows = computed(() => [
 }
 .proto-note .el-icon { margin-top: 3px; color: #7c5cf0; }
 
-.proto-file-meta { display: flex; align-items: center; gap: 9px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; font-size: 12px; color: #898c95; }
+.proto-file-meta { display: flex; align-items: center; gap: 9px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; font-size: 12px; color: var(--ctms-text-2); }
 .proto-file-status { margin-left: auto; }
 .proto-file-preview { margin-top: 14px; max-height: 52vh; overflow: auto; background: #f4f6fa; border: 1px solid #e6e6e7; border-radius: 6px; padding: 16px; }
 .proto-file-page { background: #fff; border-radius: 4px; padding: 26px 32px; box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.3); font-size: 13px; color: #24242d; line-height: 1.9; }
-.proto-file-page-no { font-size: 11px; color: #a0a8b4; text-align: right; margin-bottom: 14px; }
-.proto-file-page h4 { font-size: 15px; margin: 0 0 8px; }
+.proto-file-page-no { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #a0a8b4; text-align: right; margin-bottom: 14px; }
+.proto-file-page h4 { font-size: var(--ctms-fs-section-title); line-height: 24px; margin: 0 0 8px; }
 .proto-file-h1 { font-size: 12px; color: #50505b; }
 .proto-file-h2 { font-weight: 600; margin: 14px 0 4px; }
 @media (max-width: 1024px) {
@@ -488,7 +491,6 @@ const infoRows = computed(() => [
   .proto-head-right { flex: 1 1 100%; flex-wrap: wrap; }
 }
 @media (max-width: 767px) {
-  .proto-standalone { padding: 12px; }
   .proto-file-action-context { display: block; color: var(--ctms-text-2); font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
   .proto-file-meta { flex-wrap: wrap; }
   .proto-file-page { padding: 16px; }

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -28,8 +30,8 @@ function submit(){ if (!props.available || !template.value) return; emit('save',
 function resultType(v){return v==='符合'?'success':v==='不符合'?'danger':v==='不适用'?'info':'warning'}
 </script>
 <template>
-  <section class="quality-checklist-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控任务</el-button><h1>执行 SOP Checklist</h1></header>
+  <PageFrame kind="workspace" class="quality-checklist-page">
+    <PageHeader title="执行 SOP Checklist"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控任务</el-button></template></PageHeader>
     <template v-if="available && record">
     <div v-if="record" class="compact-summary"><div><span>质控编号</span><b>{{record.taskNo}}</b></div><div><span>核查阶段</span><b>{{record.checkStage}}</b></div></div>
     <div class="checklist-toolbar">
@@ -51,13 +53,11 @@ function resultType(v){return v==='符合'?'success':v==='不符合'?'danger':v=
     </template>
     <div class="quality-checklist-actions"><el-button @click="emit('update:modelValue',false)">返回</el-button><el-button v-if="available && record" type="primary" @click="submit">保存 Checklist</el-button></div>
     <el-empty v-if="!available || !record" description="质控任务不存在、项目无法确认或无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.quality-checklist-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.quality-checklist-page h1 { margin: 8px 0 18px; color: var(--ctms-text-1); font-size: 24px; }
+.quality-checklist-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .quality-checklist-actions { display: flex; gap: 8px; margin-top: 20px; }
 .checklist-toolbar { flex-wrap: wrap; }
-@media (max-width: 767px) { .quality-checklist-page { padding: 12px; } }
 </style>

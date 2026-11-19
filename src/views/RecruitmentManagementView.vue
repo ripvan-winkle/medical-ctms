@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { recruitmentMenuItems as MENU_GROUPS, recruitmentMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -73,7 +75,6 @@ const groupsWithBadge = computed(() => {
 const visibleGroups = useMenuAccess(role, 'recruitment', groupsWithBadge, MENU_ROLES, activeMenu)
 const activeAllowed = computed(() => visibleGroups.value.some(group => group.items.some(item => item.key === activeMenu.value)))
 const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
-
 </script>
 
 <template>
@@ -104,9 +105,15 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
         @change="key => (activeMenu = key)"
       />
       <div class="project-secondary-content">
-        <el-empty v-if="!activeAllowed" description="当前角色无权访问此页面" />
+        <PageFrame v-if="!activeAllowed">
+          <PageHeader title="智能患者招募" />
+          <el-empty description="当前角色无权访问此页面" />
+        </PageFrame>
         <div v-if="openedMenu === activeMenu" v-show="activeAllowed" :inert="!activeAllowed || undefined" class="ctms-view-content">
-        <el-empty v-if="!validProject" description="项目不存在、编号已变化或无法唯一确认；恢复原项目后可继续。" />
+        <PageFrame v-if="!validProject">
+          <PageHeader title="项目内招募" />
+          <el-empty description="项目不存在、编号已变化或无法唯一确认；恢复原项目后可继续。" />
+        </PageFrame>
         <div v-if="scopeOpened" v-show="validProject" :inert="!validProject || undefined" class="ctms-view-content">
         <KeepAlive :max="1"><RecruitmentAuditView v-if="activeMenu === 'audit'" :key="scoped ? `project:${projectNo}` : 'hospital'" :project-no="projectNo" :standalone="!scoped" /></KeepAlive>
         <div v-if="activeMenu === 'screening'" v-show="!evidenceOpen" :inert="evidenceOpen || undefined" class="ctms-view-content">
@@ -117,7 +124,10 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
         <RecruitmentProtocolView v-else-if="activeMenu === 'protocol'" :project-no="projectNo" :standalone="!scoped" />
         <RecruitmentCriteriaMaintainView v-else-if="activeMenu === 'criteria'" :project-no="projectNo" :standalone="!scoped" :scope-valid="validProject" />
         <RecruitmentAiEngineView v-else-if="activeMenu === 'engine'" />
-        <el-empty v-else-if="activeMenu === 'overview' && scoped" description="现有演示汇总未按项目区分，暂无可可靠展示的项目统计" />
+        <PageFrame v-else-if="activeMenu === 'overview' && scoped" kind="overview">
+          <PageHeader title="招募总览" />
+          <el-empty description="现有演示汇总未按项目区分，暂无可可靠展示的项目统计" />
+        </PageFrame>
         <RecruitmentOverviewView v-else-if="activeMenu === 'overview'" />
         <RecruitmentEvidenceDemo v-if="evidenceOpen" @close="closeEvidence" />
         </div>
@@ -135,9 +145,9 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
   min-height: 44px; flex: 0 0 auto; padding: 8px 16px;
   background: #fff; border-bottom: 1px solid #e6e6e7;
 }
-.rm-project-label { font-size: 12.5px; color: #50505b; white-space: nowrap; }
+.rm-project-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; white-space: nowrap; }
 .rm-project-select { width: 320px; }
-.rm-project-meta { font-size: 11.5px; color: #898c95; white-space: nowrap; }
+.rm-project-meta { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; }
 .rm-project-tip { margin-left: auto; }
 @media (max-width: 767px) {
   .rm-project-bar { flex-wrap: wrap; gap: 6px 10px; }

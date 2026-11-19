@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -164,8 +166,8 @@ function publish() {
 </script>
 
 <template>
-  <div ref="root" class="rtd-page">
-    <header class="rtd-page-head"><el-button link type="primary" @click="emit('close')">← 返回模板列表</el-button><h1>{{ template ? `报告模板设计器 · ${template.name}` : '新建报告模板' }}</h1></header>
+  <PageFrame kind="workspace" ref="root" class="rtd-page">
+    <PageHeader :title="template ? `报告模板设计器 · ${template.name}` : '新建报告模板'"><template #actions><el-button link type="primary" @click="emit('close')">← 返回模板列表</el-button></template></PageHeader>
     <div class="rtd">
       <!-- 左：字段字典 -->
       <aside class="rtd-pane rtd-dict">
@@ -277,12 +279,11 @@ function publish() {
       <el-button :icon="Refresh" @click="saveDraft">保存草稿</el-button>
       <el-button type="primary" :disabled="!canPublish" :icon="Check" @click="publish">保存并发布</el-button>
     </footer>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.rtd-page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px 24px; background: var(--ctms-page-bg); }
-.rtd-page-head h1 { margin: 8px 0 0; font-size: 24px; color: var(--ctms-text-1); }
+.rtd-page { height: 100%; overflow: auto; }
 .rtd-page-footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .rtd-page-footer .rtd-foot-note { margin-right: auto; }
 .rtd {
@@ -304,14 +305,14 @@ function publish() {
   padding: 7px 10px; border-bottom: 1px solid #f1f1f2; background: #f7f7f8;
 }
 .rtd-pane-head b { font-size: var(--ctms-fs-body); font-weight: 500; color: var(--ctms-text-1); }
-.rtd-pane-head span { font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
+.rtd-pane-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .rtd-pane-body { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; }
 
 .rtd-group + .rtd-group { margin-top: 10px; }
 .rtd-group-title { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: var(--ctms-fs-aux); font-weight: 500; color: var(--ctms-text-2); }
 .rtd-group-title em {
-  font-style: normal; font-size: var(--ctms-fs-min);
-  width: 15px; height: 15px; line-height: 15px; text-align: center;
+  font-style: normal; font-size: var(--ctms-fs-aux);
+  width: 15px; height: 15px; line-height: var(--ctms-lh-aux); text-align: center;
   border-radius: var(--ctms-radius); background: #eef0f2; color: var(--ctms-text-2);
 }
 .rtd-field { display: flex; align-items: center; width: 100%; height: auto; margin-right: 0; padding: 2px 0 2px 4px; border-radius: var(--ctms-radius); cursor: pointer; }
@@ -319,18 +320,18 @@ function publish() {
 .rtd-field:hover { background: #f6f9fc; }
 .rtd-field.on { background: var(--ctms-primary-light); }
 .rtd-field-name { flex: 1; min-width: 0; font-size: var(--ctms-fs-aux); color: var(--ctms-text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rtd-req { flex: 0 0 auto; height: 16px; padding: 0 4px; font-size: var(--ctms-fs-min); }
+.rtd-req { flex: 0 0 auto; height: 16px; padding: 0 4px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 .rtd-block { border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); overflow: hidden; }
 .rtd-block + .rtd-block { margin-top: 8px; }
 .rtd-block-head { display: flex; align-items: center; gap: 7px; padding: 6px 9px; background: #f7f7f8; border-bottom: 1px solid #f1f1f2; }
 .rtd-block-head em {
-  font-style: normal; font-size: var(--ctms-fs-min); font-weight: 500;
-  width: 16px; height: 16px; line-height: 16px; text-align: center;
+  font-style: normal; font-size: var(--ctms-fs-aux); font-weight: 500;
+  width: 16px; height: 16px; line-height: var(--ctms-lh-aux); text-align: center;
   border-radius: var(--ctms-radius); background: var(--ctms-primary-light); color: var(--ctms-primary);
 }
 .rtd-block-title { flex: 1; min-width: 0; }
-.rtd-block-count { font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
+.rtd-block-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .rtd-item { display: flex; align-items: center; gap: 6px; padding: 4px 9px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-1); }
 .rtd-item + .rtd-item { border-top: 1px solid #f7f7f7; }
 .rtd-item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -341,14 +342,14 @@ function publish() {
 .rtd-check.is-ok { background: #f6fcf2; border: 1px solid #cfe4ca; color: #3f8f14; }
 .rtd-check.is-bad { background: #fff8f8; border: 1px solid #e8ccd4; color: #a94442; }
 .rtd-check b { display: block; font-weight: 500; }
-.rtd-check span { display: block; font-size: var(--ctms-fs-min); opacity: .85; }
+.rtd-check span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); opacity: .85; }
 .rtd-check .el-icon { margin-top: 2px; flex: 0 0 auto; }
 
 .rtd-preview { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); overflow: hidden; }
 .rtd-preview-body { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px; }
 .rtd-preview-body :deep(.rp-body) { max-height: none; }
 
-.rtd-foot-note { float: left; display: inline-flex; align-items: center; gap: 5px; font-size: var(--ctms-fs-min); color: var(--ctms-text-3); line-height: 32px; }
+.rtd-foot-note { float: left; display: inline-flex; align-items: center; gap: 5px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-3); line-height: var(--ctms-lh-aux); }
 @media (max-width: 1200px) {
   .rtd-page { overflow-y: auto; }
   .rtd { display: flex; flex-direction: column; flex: 0 0 auto; overflow: visible; }
@@ -362,7 +363,6 @@ function publish() {
   .rtd-preview { grid-column: auto; min-height: 0; }
 }
 @media (max-width: 767px) {
-  .rtd-page { padding: 12px; }
   .rtd-pane { min-height: 240px; flex-basis: 240px; }
   .rtd-pane-head { flex-wrap: wrap; }
   .rtd-item-name { white-space: normal; overflow-wrap: anywhere; }

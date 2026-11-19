@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 经费预算与税费
  *
@@ -73,8 +75,8 @@ function applyContract() {
 </script>
 
 <template>
-  <section class="finance-budget-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回合同列表</el-button><h1>经费预算与税费</h1><p>以下为预算与税费试算，不会自动写入合同或保存。</p></header>
+  <PageFrame kind="workspace" class="finance-budget-page">
+    <PageHeader title="经费预算与税费"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回合同列表</el-button></template></PageHeader>
     <el-alert type="info" :closable="false" show-icon class="fb-alert">
       <template #title>合同必须插入医院《经费预算表》</template>
       <span>预算科目名称<b>不允许增加、删除、修改</b>；税费按增值税 3% + 附加税 12% 计算，总经费 <b>E = F × 2575/2491</b>（F 为不含税经费合计）。</span>
@@ -151,12 +153,11 @@ function applyContract() {
     </div>
 
     <div class="fb-actions"><el-button @click="emit('update:modelValue', false)">返回合同列表</el-button></div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
 .finance-budget-page { max-width: 1200px; margin: 0 auto; }
-.finance-budget-page h1 { margin: 10px 0 6px; font-size: 24px; }
 .finance-budget-page header p { margin: 0 0 18px; color: var(--ctms-text-2, #60656d); }
 .fb-actions { display: flex; justify-content: flex-end; padding: 18px 0; }
 .fb-alert { margin-bottom: 14px; }
@@ -165,28 +166,28 @@ function applyContract() {
 .fb-col-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #f7f7f8; font-size: 13px; }
 .fb-col-head .el-icon { color: #0066f2; }
 .fb-col-head strong { color: #24242d; }
-.fb-col-head span { margin-left: auto; font-size: 12px; color: #898C95; }
+.fb-col-head span { margin-left: auto; font-size: 12px; color: var(--ctms-text-2); }
 .fb-row { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: 8px; padding: 7px 12px; border-top: 1px solid #f1f1f2; font-size: 12px; line-height: 1.6; }
-.fb-row-head { background: #f7f7f8; color: #898C95; font-size: 11.5px; }
+.fb-row-head { background: #f7f7f8; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .fb-name { color: #24242d; }
 .fb-std { color: #50505b; }
-.fb-std em { font-style: normal; display: block; color: #9aa1a8; font-size: 11px; }
+.fb-std em { font-style: normal; display: block; color: #9aa1a8; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 .fb-calc { border: 1px solid #e6e6e7; border-radius: 8px; padding: 14px; }
 .fb-calc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .fb-calc-head .el-icon { color: #0066f2; }
-.fb-calc-head strong { font-size: 13.5px; color: #24242d; }
+.fb-calc-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
 .fb-inputs { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 14px; }
-.fb-field { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #50505b; }
+.fb-field { display: flex; align-items: center; gap: 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; }
 .fb-estimate-note { margin: 0 0 12px; color: var(--ctms-text-2, #60656d); font-size: 12px; line-height: 1.6; }
 .fb-result { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
-.fb-kv { display: flex; align-items: baseline; justify-content: space-between; font-size: 12.5px; color: #50505b; padding: 5px 10px; background: #f9fafb; border-radius: 5px; }
+.fb-kv { display: flex; align-items: baseline; justify-content: space-between; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; padding: 5px 10px; background: #f9fafb; border-radius: 5px; }
 .fb-kv b { color: #24242d; font-weight: 500; font-variant-numeric: tabular-nums; }
 .fb-kv-strong { background: #f0f6ff; }
 .fb-kv-strong b { color: #0066f2; }
 .fb-kv-total { background: #f0faf3; }
 .fb-kv-total b { color: #2f7d52; font-size: 14px; }
-.fb-formula { margin-top: 12px; padding: 8px 10px; background: #f7f7f8; border-radius: 5px; font-size: 11.5px; color: #898c95; }
+.fb-formula { margin-top: 12px; padding: 8px 10px; background: #f7f7f8; border-radius: 5px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 @media (max-width: 767px) {
   .fb-cols, .fb-result { grid-template-columns: minmax(0, 1fr); }
   .fb-calc-head, .fb-field { flex-wrap: wrap; }

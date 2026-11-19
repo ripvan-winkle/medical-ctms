@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -409,10 +412,13 @@ function rejectDelivery(d) {
     ElMessage.success('已退回该递送单')
   }).catch(() => {})
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, projectFilter })
 </script>
 
 <template>
-  <div v-show="!receiveOpen && !issueOpen && !operationOpen && !disposeOpen" class="drug-flow-view">
+  <PageFrame v-show="!receiveOpen && !issueOpen && !operationOpen && !disposeOpen" class="drug-flow-view">
+    <PageHeader title="药品流转" />
     <!-- ① 药品递送单审核（仅接收页：登记递送单 → 审核入库） -->
     <section v-if="flowKey === 'receive'" class="df-section df-deliveries">
       <header class="df-section-head">
@@ -510,13 +516,14 @@ function rejectDelivery(d) {
     </div>
 
     <div class="df-card">
-      <div class="df-toolbar">
+      <div class="df-toolbar ctms-filter-strip">
         <div class="df-spacer"></div>
-        <el-input v-model="keyword" clearable :placeholder="flowKey === 'return' ? '批号 / 药品 / 记录编号 / 原因' : '批号 / 药品 / 备注'" :prefix-icon="Search" style="width: 190px" />
+        <el-input v-model="tableFilterDraft.keyword" clearable :placeholder="flowKey === 'return' ? '批号 / 药品 / 记录编号 / 原因' : '批号 / 药品 / 备注'" :prefix-icon="Search" style="width: 190px" />
         <!-- 项目内已锁定当前项目 ⇒ 不再显示项目筛选；全院药品管理才显示 -->
-        <el-select v-if="!scopeNo" v-model="projectFilter" clearable placeholder="项目" style="width: 150px">
+        <el-select v-if="!scopeNo" v-model="tableFilterDraft.projectFilter" clearable placeholder="项目" style="width: 150px">
           <el-option v-for="p in projects" :key="p" :label="p" :value="p" />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-select
           v-if="flowKey !== 'receive' && canEditFlow"
           v-model="selectedBatchId"
@@ -599,32 +606,44 @@ function rejectDelivery(d) {
     <!-- 登记弹窗 -->
 
     <!-- 隔离处置（与「药品预警」页共用同一弹窗与处置逻辑） -->
-  </div>
+  </PageFrame>
   <DrugReceiveDialog v-if="receiveOpen && receiveContext" ref="receiveForm" :model-value="true" :project="scopedProject" :allowed="canReceive" @update:model-value="closeReceive" @save="onSave" />
-  <section v-else-if="receiveOpen" class="drug-receive-unavailable"><el-button link type="primary" @click="closeReceive">← 返回药品接收</el-button><el-empty description="当前项目无法确认或当前角色无权登记递送单" /></section>
+  <PageFrame kind="workspace" v-else-if="receiveOpen" class="drug-receive-unavailable">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeReceive">← 返回药品接收</el-button></template></PageHeader>
+    <el-empty description="当前项目无法确认或当前角色无权登记递送单" />
+  </PageFrame>
   <DrugIssueDialog v-if="issueOpen && operationContext" :key="String(route.query.record)" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="onSave" />
-  <section v-else-if="issueOpen" class="drug-receive-unavailable"><el-button link type="primary" @click="closeIssue">← 返回药品发放</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="issueOpen" class="drug-receive-unavailable">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回药品发放</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
   <component :is="operationComponents[flowKey]" v-if="operationOpen && operationContext" :key="route.fullPath" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="onSave" />
-  <section v-else-if="operationOpen" class="drug-receive-unavailable"><el-button link type="primary" @click="closeIssue">← 返回列表</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="operationOpen" class="drug-receive-unavailable">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回列表</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
   <DrugIsolateDisposeDialog v-if="disposeOpen && operationContext" :key="route.fullPath" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="onDispose" />
-  <section v-else-if="disposeOpen" class="drug-operation-page"><el-button link type="primary" @click="closeIssue">← 返回列表</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="disposeOpen" class="drug-operation-page">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回列表</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
 </template>
 
 <style scoped>
-.drug-flow-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.drug-flow-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .df-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 14px 16px 4px; }
 .df-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
-.df-kpi span { font-size: 11.5px; color: #898c95; }
+.df-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .df-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.df-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.df-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .df-time { font-size: 14px !important; }
 
 .df-card { background: #fff; border: none; border-top: 1px solid #eef0f2; border-radius: 0; overflow: hidden; }
 .df-toolbar { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; flex-wrap: wrap; }
 .df-toolbar strong { font-size: 13px; color: #24242d; }
-.df-desc { font-size: 11.5px; color: #898c95; }
+.df-desc { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .df-spacer { flex: 1; }
-.df-note { padding: 10px 13px; background: #f7f7f8; font-size: 11.5px; color: #50505b; line-height: 1.6; }
+.df-note { padding: 10px 13px; background: #f7f7f8; font-size: var(--ctms-fs-aux); color: #50505b; line-height: var(--ctms-lh-aux); }
 .df-dash { color: var(--ctms-text-4); }
 .df-att { margin-right: 4px; }
 
@@ -633,8 +652,8 @@ function rejectDelivery(d) {
 .df-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #eef0f2; background: #fafbfc; }
 .df-sh-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .df-sh-index { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #0066f2; color: #fff; font-size: 12px; font-weight: 600; flex-shrink: 0; }
-.df-sh-left strong { font-size: 13.5px; color: #24242d; }
-.df-sh-sub { font-size: 11.5px; color: #898c95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.df-sh-left strong { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.df-sh-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .df-sh-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
 .df-deliv-body { padding: 12px 16px; }
@@ -647,7 +666,7 @@ function rejectDelivery(d) {
 .df-deliv-title { display: flex; align-items: center; gap: 8px; }
 .df-deliv-no { font-weight: 600; color: #24242d; font-size: 13px; }
 .df-deliv-ops { display: flex; align-items: center; gap: 8px; }
-.df-deliv-review { font-size: 11.5px; color: #898c95; }
+.df-deliv-review { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .df-deliv-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #f3f4f6; }
 .df-deliv-meta span { font-size: 12px; color: #4a5568; }
 .df-deliv-meta i { font-style: normal; color: #9aa3ad; margin-right: 5px; }

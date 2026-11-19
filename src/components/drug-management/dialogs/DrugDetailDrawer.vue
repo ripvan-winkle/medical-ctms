@@ -1,4 +1,5 @@
 <script setup>
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import { drugLogRemark } from '../../../utils/drugLogDisplay.js'
 import { ref, computed, resolveComponent, watch } from 'vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -7,6 +8,7 @@ const drawerComponent = resolveComponent('el-drawer')
 const props=defineProps({modelValue:Boolean,page:Boolean,drug:{type:Object,default:null}});defineEmits(['update:modelValue'])
 const previewVisible=ref(false);const previewReport=ref(null)
 const codeKeyword = ref(''), codeStatus = ref('')
+const { draft: filterDraft, apply: applyFilters } = useFilterDraft({ codeKeyword, codeStatus })
 const { role } = useRoleManagement()
 watch([() => props.drug?.id, role], () => { codeKeyword.value = ''; codeStatus.value = ''; previewVisible.value = false; previewReport.value = null }, { flush: 'sync' })
 function viewReport(row){previewReport.value=row;previewVisible.value=true}
@@ -25,7 +27,7 @@ const filteredCodes = computed(() => {
 })
 </script>
 <template>
-  <component :is="page ? 'section' : drawerComponent" :model-value="page ? undefined : modelValue" :title="page ? undefined : '药品全流程记录'" :size="page ? undefined : '660px'" :class="{ 'subject-detail-page': page }" @close="$emit('update:modelValue',false)">
+  <component :is="page ? 'section' : drawerComponent" :model-value="page ? undefined : modelValue" :title="page ? undefined : '药品全流程记录'" :size="page ? undefined : '660px'" :class="{ 'drug-detail-content': page }" @close="$emit('update:modelValue',false)">
     <template v-if="drug">
       <div class="detail-grid"><div><span>药品</span><b>{{drug.drug}} {{drug.spec}}</b></div><div><span>批号</span><b>{{drug.batch}}</b></div><div><span>有效期</span><b>{{drug.expireDate}}</b></div><div><span>库存位置</span><b>{{drug.location}}</b></div><div><span>可用库存</span><b>{{drug.availableQty}}</b></div><div><span>隔离数量</span><b>{{drug.isolatedQty}}</b></div></div>
       <div class="drawer-status-row"><span>当前状态</span><div><el-tag v-for="status in drug.statuses||[]" :key="status" :type="statusType(status)" effect="plain" size="small">{{status}}</el-tag></div></div>
@@ -37,12 +39,13 @@ const filteredCodes = computed(() => {
           <el-tag size="small" effect="plain" type="danger">已隔离 {{ codeCounts['已隔离'] }}</el-tag>
           <el-tag size="small" effect="plain">历史已用 {{ codeCounts['历史已用'] }}</el-tag>
         </div>
-        <div class="code-filters">
-          <el-input v-model="codeKeyword" clearable aria-label="搜索药品编号或发放对象" placeholder="搜索编号 / 发放对象" />
-          <el-select v-model="codeStatus" clearable aria-label="药品编号状态" placeholder="全部状态">
+        <div class="code-filters ctms-filter-strip">
+          <el-input v-model="filterDraft.codeKeyword" clearable aria-label="搜索药品编号或发放对象" placeholder="搜索编号 / 发放对象" />
+          <el-select v-model="filterDraft.codeStatus" clearable aria-label="药品编号状态" placeholder="全部状态">
             <el-option v-for="status in codeStatusOptions" :key="status" :label="status" :value="status" />
           </el-select>
           <span>显示 {{ filteredCodes.length }} / {{ drug.codes.length }} 个</span>
+          <el-button type="primary" @click="applyFilters">确定</el-button>
         </div>
         <TableScrollRegion label="药品编号追踪表">
         <el-table data-ctms-table-id="f21b979f-1" :data="filteredCodes" border size="small" max-height="220" :empty-text="drug.codes.length ? '没有符合条件的药品编号' : '无编码'" class="code-table">
@@ -70,11 +73,17 @@ const filteredCodes = computed(() => {
   </el-dialog>
 </template>
 <style scoped>
-.drawer-status-row{display:flex;align-items:center;gap:14px;margin:12px 0 4px;padding:10px 12px;background:#f7f7f8;border-radius:6px}.drawer-status-row>span{font-size:12px;color:#898C95}.drawer-status-row>div{display:flex;gap:5px;flex-wrap:wrap}
+.drug-detail-content { min-width: 0; }
+@media (max-width: 767px) {
+  .drug-detail-content .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .drug-detail-content .detail-grid > div { min-width: 0; grid-template-columns: 88px minmax(0, 1fr); border-right: 0; }
+  .drug-detail-content .detail-grid b { min-width: 0; overflow-wrap: anywhere; }
+}
+.drawer-status-row{display:flex;align-items:center;gap:14px;margin:12px 0 4px;padding:10px 12px;background:#f7f7f8;border-radius:6px}.drawer-status-row>span{font-size:12px;color:var(--ctms-text-2)}.drawer-status-row>div{display:flex;gap:5px;flex-wrap:wrap}
 .code-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .code-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.code-filters :deep(.el-input),.code-filters :deep(.el-select){width:190px;max-width:100%}.code-filters span{font-size:12px;color:var(--ctms-text-2)}
 .code-table{margin-bottom:6px}
 .report-object{display:none}
-@media(max-width:767px){.code-filters :deep(.el-input),.code-filters :deep(.el-select){width:100%}.report-object{display:block;font-size:11px;color:var(--ctms-text-2);overflow-wrap:anywhere}}
+@media(max-width:767px){.code-filters :deep(.el-input),.code-filters :deep(.el-select){width:100%}.report-object{display:block;font-size:var(--ctms-fs-aux);line-height: var(--ctms-lh-aux);color:var(--ctms-text-2);overflow-wrap:anywhere}}
 .detail-report-preview{padding:18px 24px;min-height:230px;border:1px solid #cacdd3;background:#fff;line-height:1.8}.detail-report-preview h3{text-align:center;margin:0 0 20px}.detail-report-preview div{margin-top:20px;padding:14px;background:#f7f7f8;color:#50505b}
 </style>

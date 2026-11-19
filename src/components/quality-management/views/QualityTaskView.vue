@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { computed, reactive, ref, toRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -351,7 +353,8 @@ function exportTasks() {
 
 <template>
   <div class="quality-task-root">
-  <div v-show="!taskEditorOpen && !checklistOpen && !issueOpen" class="management-table-wrap">
+  <PageFrame v-show="!taskEditorOpen && !checklistOpen && !issueOpen" class="management-table-wrap">
+    <PageHeader title="质控任务" />
     <div class="project-table-toolbar quality-toolbar">
       <div class="project-table-toolbar-left">
         <strong>质控任务</strong>
@@ -457,10 +460,13 @@ function exportTasks() {
     <QualityTrackDialog v-model="trackVisible" :record="selected" @save="handleTrackSave" />
     <QualityReturnDialog v-model="returnVisible" :record="selected" :available="taskActionValid('return')" @save="handleReturnSave" />
 
-  </div>
+  </PageFrame>
   <QualityIssueDialog v-if="issueOpen" :key="`${workspaceProjectNo}:${recordKey}`" ref="issueForm" :model-value="true" :available="issueAvailable" :record="sourceTask" :catalog="problemCatalog" :sop-templates="qualitySopTemplates" @update:model-value="closeTaskEditor" @save="handleIssueSave" />
   <QualityChecklistDialog v-if="checklistOpen" :key="`${workspaceProjectNo}:${recordKey}`" ref="checklistForm" :model-value="true" :available="checklistAvailable" :record="sourceTask" :sop-templates="qualitySopTemplates" @update:model-value="closeTaskEditor" @save="saveChecklistPage" />
-  <section v-if="taskEditorOpen && !editorMounted" class="quality-task-editor"><el-button link type="primary" @click="closeTaskEditor">← 返回质控任务</el-button><el-empty description="当前项目或角色无权编辑质控任务" /></section>
+  <PageFrame v-if="taskEditorOpen && !editorMounted" kind="workspace" class="quality-task-editor">
+    <PageHeader title="质控任务不可编辑"><template #actions><el-button link type="primary" @click="closeTaskEditor">← 返回质控任务</el-button></template></PageHeader>
+    <el-empty description="当前项目或角色无权编辑质控任务" />
+  </PageFrame>
   <QualityFormDialog v-if="taskEditorOpen && editorMounted" :key="`${ownerPath}:${recordKey}`" ref="taskForm" :model-value="true" :available="editorAvailable" :record="sourceTask" :project-no="workspaceProjectNo" :plans="projectPlans" :sop-templates="qualitySopTemplates" @update:model-value="closeTaskEditor" @save="handleFormSave" />
   </div>
 </template>
@@ -471,9 +477,9 @@ function exportTasks() {
 .qc-more-icon { margin-left: 2px; }
 .qc-action-item { display: flex; flex-direction: column; gap: 1px; padding: 3px 0; max-width: 300px; }
 .qc-action-item b { font-size: 13px; color: #24242d; }
-.qc-action-item span { font-size: 11.5px; color: #898c95; line-height: 1.5; white-space: normal; }
+.qc-action-item span { font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); white-space: normal; }
 .qc-action-object { display: none; }
 @media (max-width: 767px) {
-  .qc-action-object { display: block; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+  .qc-action-object { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; }
 }
 </style>

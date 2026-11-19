@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, watch } from 'vue'
 import { Delete, UploadFilled } from '@element-plus/icons-vue'
@@ -97,11 +99,10 @@ function removeFile(documentItem) {
 </script>
 
 <template>
-  <section class="application-page">
-    <header class="application-heading">
-      <div><el-button link type="primary" @click="emit('close')">← 返回</el-button><h1>立项申请</h1></div>
-      <div class="application-actions"><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></div>
-    </header>
+  <PageFrame kind="workspace" class="application-page">
+    <PageHeader title="立项申请">
+      <template #actions><el-button link type="primary" @click="emit('close')">返回</el-button><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></template>
+    </PageHeader>
     <el-alert
       title="项目类型会决定研究类型、产品字段和立项资料清单；文件仅在当前 Mock 中记录文件名，不上传服务器。"
       type="info"
@@ -112,7 +113,7 @@ function removeFile(documentItem) {
 
     <div class="project-application-scroll">
       <div class="project-dialog-section-title">基本信息</div>
-      <el-form label-width="116px" class="two-column-form">
+      <el-form label-position="top" class="two-column-form" @submit.prevent>
         <!-- 机构 SOP 要求立项前完成意向洽谈时，必须关联一条已通过的意向 -->
         <el-form-item v-if="requireIntention || form.intentionId" label="关联意向" class="span-2">
           <el-select
@@ -170,7 +171,7 @@ function removeFile(documentItem) {
       </el-form>
 
       <div class="project-dialog-section-title">审批流程</div>
-      <el-form label-width="116px" class="two-column-form">
+      <el-form label-position="top" class="two-column-form" @submit.prevent>
         <el-form-item label="默认流程" class="span-2">
           <div class="flow-preview">
             <template v-if="matchedDef">
@@ -214,7 +215,7 @@ function removeFile(documentItem) {
         </div>
         <div class="project-document-progress">
           <span>必传 {{ uploadedRequiredCount }}/{{ requiredDocuments.length }}</span>
-          <el-progress :percentage="completion" :stroke-width="7" style="width:150px" />
+          <el-progress :percentage="completion" :stroke-width="7" style="width:150px"><span class="ctms-progress-value">{{ completion }}%</span></el-progress>
         </div>
       </div>
 
@@ -260,28 +261,26 @@ function removeFile(documentItem) {
     </div>
 
     <div class="application-actions application-actions-bottom"><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.application-page { height: 100%; min-width: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.application-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-.application-heading h1 { margin: 8px 0 0; font-size: 24px; color: var(--ctms-text-1); }
+.application-page { height: 100%; min-width: 0; overflow: auto; background: var(--ctms-page-bg); }
 .application-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .application-actions :deep(.el-button + .el-button) { margin-left: 0; }
 .application-actions-bottom { justify-content: flex-end; padding: 16px 0; }
 .application-page .project-application-scroll { max-height: none; overflow: visible; padding: 20px; background: #fff; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); }
-@media (max-width: 767px) { .application-page { padding: 12px; } .application-page .project-application-scroll { padding: 12px; } .application-page :deep(.two-column-form) { grid-template-columns: minmax(0, 1fr); } .application-page :deep(.two-column-form .span-2) { grid-column: auto; } .application-page :deep(.el-form-item) { display: block; } .application-page :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .application-page :deep(.el-form-item__content) { margin-left: 0 !important; } }
+@media (max-width: 767px) { .application-page .project-application-scroll { padding: 12px; } .application-page :deep(.two-column-form) { grid-template-columns: minmax(0, 1fr); } .application-page :deep(.two-column-form .span-2) { grid-column: auto; } }
 @media (max-width: 767px) {
   .project-document-section-header { align-items: flex-start; flex-direction: column; gap: 8px; }
   .project-document-progress { max-width: 100%; }
 }
 
-.intention-empty { margin-top: 4px; font-size: 11.5px; color: #d69e00; }
+.intention-empty { margin-top: 4px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #d69e00; }
 /* 审批流程区块（随「适用项目类型」字典统一一并加入） */
 .flow-preview { display: flex; flex-direction: column; gap: 2px; line-height: 1.5; }
 .flow-preview b { font-weight: 600; }
 .flow-meta { font-size: 12px; color: #50505b; }
-.flow-hint { font-size: 12px; color: #898c95; }
+.flow-hint { font-size: 12px; color: var(--ctms-text-2); }
 .flow-hint.warn { color: #d69e00; }
 </style>

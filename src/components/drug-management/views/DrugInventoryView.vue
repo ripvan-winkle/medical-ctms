@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, toRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useWorkspaceProject } from '../../../composables/useWorkspaceProject.js'
@@ -165,7 +167,8 @@ function applyOp(kind, payload, done) {
 </script>
 
 <template>
-  <div v-show="!issueOpen && !operationType" class="drug-inv-view">
+  <PageFrame v-show="!issueOpen && !operationType" class="drug-inv-view">
+    <PageHeader title="药品库存" />
     <div class="di-kpis">
       <div class="di-kpi"><span>库存批次</span><b>{{ kpis.batches }}<em>个</em></b></div>
       <div class="di-kpi ok"><span>可用总量</span><b>{{ kpis.available }}<em>瓶/支</em></b></div>
@@ -244,11 +247,17 @@ function applyOp(kind, payload, done) {
       </TableScrollRegion>
     </div>
 
-  </div>
+  </PageFrame>
   <DrugIssueDialog v-if="issueOpen && operationContext" :key="String(route.query.record)" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="(p, done) => applyOp('issue', p, done)" />
-  <section v-else-if="issueOpen" class="drug-issue-unavailable"><el-button link type="primary" @click="closeIssue">← 返回库存</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="issueOpen" class="drug-issue-unavailable">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回库存</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
   <component :is="operationComponents[operationType]" v-if="operationType && operationContext" :key="route.fullPath" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="(p, done) => applyOp(operationType, p, done)" />
-  <section v-else-if="operationType" class="drug-issue-unavailable"><el-button link type="primary" @click="closeIssue">← 返回库存</el-button><el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" /></section>
+  <PageFrame kind="workspace" v-else-if="operationType" class="drug-issue-unavailable">
+    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回库存</el-button></template></PageHeader>
+    <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -256,25 +265,25 @@ function applyOp(kind, payload, done) {
 .row-ops :deep(.el-button + .el-button) { margin-left: 0; }
 .di-action-object { display: none; }
 
-.drug-inv-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.drug-inv-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .di-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .di-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
 .di-kpi.ok b { color: var(--ctms-success); }
 .di-kpi.warn b { color: var(--ctms-warning); }
 .di-kpi.danger b { color: var(--ctms-danger); }
-.di-kpi span { font-size: 11.5px; color: #898c95; }
+.di-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .di-kpi b { display: block; margin-top: 6px; font-size: 21px; color: #24242d; }
-.di-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.di-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .di-card { flex-shrink: 0; background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .di-toolbar { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; flex-wrap: wrap; }
 .di-toolbar strong { font-size: 13px; color: #24242d; }
-.di-count { font-size: 11.5px; color: #898c95; }
+.di-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .di-spacer { flex: 1; }
 .di-stock { display: flex; align-items: center; gap: 8px; }
-.di-stock span { font-size: 11px; color: #898c95; white-space: nowrap; }
+.di-stock span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; }
 .di-tag { margin-right: 4px; }
 
 @media (max-width: 1280px) { .di-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .di-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .di-action-object { display: block; font-size: 11px; color: var(--ctms-text-2); overflow-wrap: anywhere; } .row-ops { flex-wrap: wrap; white-space: normal; } }
+@media (max-width: 767px) { .di-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .di-action-object { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); overflow-wrap: anywhere; } .row-ops { flex-wrap: wrap; white-space: normal; } }
 </style>

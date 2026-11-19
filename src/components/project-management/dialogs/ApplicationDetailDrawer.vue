@@ -63,7 +63,7 @@ const canEdit = computed(() => ['草稿', '待受理', '已退回'].includes(pro
 
       <div class="ad-prog">
         <span class="k">资料完整度</span>
-        <el-progress :percentage="row.completeness ?? 0" :stroke-width="8" style="width:220px" />
+        <el-progress :percentage="row.completeness ?? 0" :stroke-width="8" style="width:220px"><span class="ctms-progress-value">{{ row.completeness ?? 0 }}%</span></el-progress>
         <span class="ad-prog-hint">
           必备 {{ requiredCount }} 项 · 已上传 {{ attachmentStatusKnown ? uploadedRequired : '未知' }} 项
           <b v-if="missingRequired.length" class="warn">缺 {{ missingRequired.length }} 项</b>
@@ -187,34 +187,34 @@ const canEdit = computed(() => ['草稿', '待受理', '已退回'].includes(pro
 @media (max-width: 767px) { .application-detail-panel { padding: 12px; } .ad-prog, .ad-head, .ad-block-title { flex-wrap: wrap; } .ad-kv { grid-template-columns: 92px minmax(0, 1fr) !important; } }
 
 .ad-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; }
-.ad-head-main strong { font-size: 15px; color: #24242d; display: block; }
-.ad-head-main span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.ad-head-main strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; display: block; }
+.ad-head-main span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .ad-head .el-tag { margin-left: auto; }
 
-.ad-prog { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 12.5px; }
-.ad-prog .k { color: #898C95; }
+.ad-prog { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.ad-prog .k { color: var(--ctms-text-2); }
 .ad-prog-hint { color: #50505b; }
 .ad-prog-hint .warn { color: #d75d5d; margin-left: 4px; }
 
 .ad-block-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #24242d; margin: 16px 0 10px; }
 .ad-block-title .el-icon { color: #0066f2; }
-.ad-block-title em { font-style: normal; font-size: 11.5px; color: #898C95; font-weight: 400; }
+.ad-block-title em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); font-weight: 400; }
 
-.ad-kv { display: grid; grid-template-columns: 92px 1fr 92px 1fr; gap: 8px 12px; font-size: 12.5px; }
-.ad-kv .k { color: #898C95; }
+.ad-kv { display: grid; grid-template-columns: 92px 1fr 92px 1fr; gap: 8px 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.ad-kv .k { color: var(--ctms-text-2); }
 .ad-kv .v { color: #24242d; }
 
 .required-mark { color: #a01838; }
 .ad-dash { color: #b4b7be; }
 
-.ad-warn { display: flex; gap: 9px; margin-top: 12px; padding: 11px 13px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 12.5px; line-height: 1.7; }
+.ad-warn { display: flex; gap: 9px; margin-top: 12px; padding: 11px 13px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .ad-warn .el-icon { margin-top: 3px; flex: 0 0 auto; }
 .ad-warn strong { display: block; margin-bottom: 3px; }
-.ad-ok { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 11px 13px; border-radius: 6px; background: #f2faf5; color: #2f7d52; font-size: 12.5px; }
+.ad-ok { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 11px 13px; border-radius: 6px; background: #f2faf5; color: #2f7d52; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 
 .ad-log { display: flex; flex-direction: column; gap: 10px; }
-.ad-log-item { display: flex; gap: 10px; font-size: 12.5px; }
+.ad-log-item { display: flex; gap: 10px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .ad-log-item .dot { width: 7px; height: 7px; border-radius: 50%; background: #0066f2; margin-top: 6px; flex: 0 0 7px; }
 .ad-log-item b { display: block; color: #24242d; font-weight: 500; }
-.ad-log-item em { font-style: normal; font-size: 11.5px; color: #898C95; }
+.ad-log-item em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 </style>

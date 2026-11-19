@@ -1,4 +1,5 @@
 <script setup>
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, shallowRef, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -436,12 +437,14 @@ function addAccessLog(doc) {
 
       </div>
       <section v-if="findingDetailVisible" ref="findingDetailEl" class="remote-finding-detail">
-        <el-button link type="primary" @click="closeFindingDetail">← 返回发现项列表</el-button>
+        <PageHeader :title="selectedFinding ? `发现项 ${selectedFinding.no}` : '发现项详情'">
+          <template v-if="selectedFinding" #description>{{ working.visitNo }} · {{ working.siteName }}</template>
+          <template #actions>
+            <el-tag v-if="selectedFinding" :type="statusType(selectedFinding.status)" effect="plain">{{ selectedFinding.status }}</el-tag>
+            <el-button link type="primary" @click="closeFindingDetail">← 返回发现项列表</el-button>
+          </template>
+        </PageHeader>
         <template v-if="selectedFinding">
-          <header class="finding-detail-head">
-            <div><h1>发现项 {{ selectedFinding.no }}</h1><p>{{ working.visitNo }} · {{ working.siteName }}</p></div>
-            <el-tag :type="statusType(selectedFinding.status)" effect="plain">{{ selectedFinding.status }}</el-tag>
-          </header>
           <section class="finding-detail-section">
             <h2>发现项信息</h2>
             <dl class="finding-detail-grid">
@@ -466,9 +469,6 @@ function addAccessLog(doc) {
 
 <style scoped>
 .remote-finding-detail { max-width: 1440px; margin: 0 auto; }
-.finding-detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 16px 0 20px; }
-.finding-detail-head h1 { margin: 0 0 6px; font-size: 24px; }
-.finding-detail-head p { margin: 0; color: var(--ctms-text-2, #64748b); }
 .finding-detail-section { padding: 20px 24px; background: #fff; border: 1px solid var(--ctms-border, #e6edf5); border-radius: 12px; }
 .finding-detail-section h2 { margin: 0 0 16px; font-size: 16px; }
 .finding-detail-section h3 { margin: 20px 0 6px; font-size: 14px; }

@@ -173,11 +173,11 @@ function onSigned() {
 .subject-file-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 @media (max-width: 767px) { .sf-form-grid { grid-template-columns: 1fr !important; } .subject-file-form :deep(.el-form-item) { display: block; } .subject-file-form :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .subject-file-form :deep(.el-form-item__content) { margin-left: 0 !important; } }
 .sf-form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-.sf-icf-hint { margin: 0 0 8px; padding: 8px 10px; font-size: 11.5px; line-height: 1.8; border: 1px solid #e6e6e7; background: #f7f7f8; color: #50505b; }
+.sf-icf-hint { margin: 0 0 8px; padding: 8px 10px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); border: 1px solid #e6e6e7; background: #f7f7f8; color: #50505b; }
 .sf-icf-hint.ok { border-color: #cfe6d8; background: #f2faf5; color: #2f7d52; }
 .sf-icf-hint.warn { border-color: #e6d5a8; background: #fdf8ec; color: #8a6d1f; }
 .sf-icf-hint.error { border-color: #f0c4c4; background: #fdf1f1; color: #a01838; }
 .sf-error { margin-bottom: 8px; padding: 8px 10px; border: 1px solid #f0c4c4; background: #fdf1f1; color: #a01838; font-size: 12px; }
-.sf-control-tip { padding: 8px 10px; border: 1px solid #d9e6f5; background: #f0f6ff; color: #50505b; font-size: 11.5px; line-height: 1.8; }
+.sf-control-tip { padding: 8px 10px; border: 1px solid #d9e6f5; background: #f0f6ff; color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .sf-control-tip b { color: #1a5fb4; }
 </style>

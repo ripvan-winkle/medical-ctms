@@ -1,4 +1,5 @@
 <script setup>
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
@@ -899,6 +900,8 @@ watch([projectNo, projectFolderNode], () => {
     enterDefaultFolder()
   })
 }, { flush: 'sync' })
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
@@ -912,7 +915,7 @@ watch([projectNo, projectFolderNode], () => {
         <el-button :icon="Refresh" aria-label="刷新文档列表" @click="refresh" />
         <div class="document-breadcrumb">
           <template v-for="(item, index) in breadcrumb" :key="item.id || 'root'">
-            <button @click="goBreadcrumb(item)">{{ item.name }}</button>
+            <el-button link :aria-current="index === breadcrumb.length - 1 ? 'location' : undefined" @click="goBreadcrumb(item)">{{ item.name }}</el-button>
             <span v-if="index < breadcrumb.length - 1">›</span>
           </template>
         </div>
@@ -920,8 +923,9 @@ watch([projectNo, projectFolderNode], () => {
           <el-icon><Lock /></el-icon>{{ lockReason }}
         </span>
       </div>
-      <div class="document-toolbar-right">
-        <el-input v-model="keyword" clearable :prefix-icon="Search" placeholder="搜索当前文件夹" class="document-search" />
+      <div class="document-toolbar-right ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable :prefix-icon="Search" placeholder="搜索当前文件夹" class="document-search" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button :icon="FolderAdd" :disabled="!batchAllowed || !currentFolder || Boolean(lockReason)" @click="openNewFolder">新建文件夹</el-button>
         <el-button :icon="UploadFilled" :disabled="!batchAllowed || Boolean(uploadLockReason)" @click="openBatch">批量上传</el-button>
         <el-button type="primary" :icon="Upload" :disabled="!batchAllowed || !currentFolder || Boolean(uploadLockReason)" @click="openUpload">上传文档</el-button>
@@ -1063,6 +1067,8 @@ watch([projectNo, projectFolderNode], () => {
 </template>
 
 <style scoped>
+.document-breadcrumb :deep(.el-button) { margin: 0; min-width: 0; }
+.document-breadcrumb :deep(.el-button > span) { overflow: hidden; text-overflow: ellipsis; padding: 0; color: inherit; }
 .document-manager-root { height: 100%; min-height: 0; }
 .document-list-frame { gap: var(--space-3); }
 .document-folder-tree:focus-visible, .document-list-scroll:focus-visible { outline: 2px solid var(--ctms-primary); outline-offset: -2px; }

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 表单设计（业务表单维护）
  *
@@ -128,30 +130,31 @@ async function resetAll() {
 </script>
 
 <template>
-  <div class="management-table-wrap form-design-section">
-    <div class="fds-toolbar">
-      <strong>业务表单设计</strong>
-      <span>流程节点绑定的表单在这里维护（字段 / 必填 / 布局），保存后审批面板按此渲染</span>
-      <div class="fds-spacer" />
-      <el-button :icon="Delete" :disabled="!canModify || isNew || !selectedKey" @click="removeForm">删除当前</el-button>
-      <el-button :icon="RefreshLeft" :disabled="!canModify" @click="resetAll">恢复默认</el-button>
-      <el-button type="primary" :icon="Plus" :disabled="!canModify" @click="addForm">新增表单</el-button>
-    </div>
+  <PageFrame kind="workspace" class="form-design-section">
+    <PageHeader title="业务表单设计">
+      <template #description>维护流程节点绑定的表单字段、必填项和布局。保存后审批面板按此渲染。</template>
+      <template #actions>
+        <el-button :icon="Delete" :disabled="!canModify || isNew || !selectedKey" @click="removeForm">删除当前</el-button>
+        <el-button :icon="RefreshLeft" :disabled="!canModify" @click="resetAll">恢复默认</el-button>
+        <el-button type="primary" :icon="Plus" :disabled="!canModify" @click="addForm">新增表单</el-button>
+      </template>
+    </PageHeader>
 
     <div class="fds-body">
       <aside class="fds-list">
-        <button
+        <el-button
           v-for="f in formSchemas"
           :key="f.key"
-          type="button"
+          text
           class="fds-item"
           :class="{ active: !isNew && f.key === selectedKey }"
+          :aria-pressed="!isNew && f.key === selectedKey"
           @click="selectForm(f.key)"
         >
           <b>{{ f.name }}</b>
           <span>{{ f.key }}</span>
           <em>{{ f.fields.length }} 个字段 · v{{ f.version }}</em>
-        </button>
+        </el-button>
         <div v-if="!formSchemas.length" class="fds-empty">还没有表单，点「新增表单」</div>
       </aside>
 
@@ -161,23 +164,20 @@ async function resetAll() {
         <FormDesigner v-show="canModify" :key="designerKey" ref="designer" :schema="selectedSchema" @save="handleSave" />
       </div>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .form-design-section { display: flex; flex-direction: column; height: 100%; min-height: 0; background: #fff; }
-.fds-toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--ctms-border-light); flex-wrap: wrap; }
-.fds-toolbar strong { font-size: 13px; color: var(--ctms-text-1); }
-.fds-toolbar span { font-size: 11.5px; color: var(--ctms-text-3); }
-.fds-spacer { flex: 1; }
 .fds-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
 .fds-list { border-right: 1px solid var(--ctms-border-light); padding: 8px; overflow: auto; }
-.fds-item { display: block; width: 100%; text-align: left; background: #fff; padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--ctms-border-light); border-radius: 6px; cursor: pointer; }
+.fds-item { width: 100%; height: auto; white-space: normal; text-align: left; padding: var(--space-2); margin: 0 0 var(--space-2); border: 1px solid var(--ctms-border); justify-content: flex-start; }
+.fds-item :deep(> span) { display: grid; gap: var(--space-1); min-width: 0; }
 .fds-item:hover { border-color: var(--ctms-primary-light); background: var(--ctms-primary-lighter); }
 .fds-item.active { border-color: var(--ctms-primary); background: var(--ctms-primary-lighter); }
-.fds-item b { display: block; font-size: 12.5px; color: var(--ctms-text-1); }
-.fds-item span { display: block; margin-top: 2px; font-size: 11px; color: var(--ctms-text-3); word-break: break-all; }
-.fds-item em { display: block; margin-top: 3px; font-style: normal; font-size: 11px; color: var(--ctms-text-4); }
+.fds-item b { display: block; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--ctms-text-1); }
+.fds-item span { display: block; margin-top: 2px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); word-break: break-all; }
+.fds-item em { display: block; margin-top: 3px; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-4); }
 .fds-empty { padding: 20px 8px; text-align: center; font-size: 12px; color: var(--ctms-text-3); }
 .fds-designer { min-width: 0; min-height: 0; }
 @media (max-width: 1100px) {

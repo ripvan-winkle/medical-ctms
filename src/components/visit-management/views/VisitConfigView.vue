@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -408,7 +410,8 @@ function applyUpdates(payload) {
 
 <template>
   <div class="visit-config-root">
-  <div v-show="!versionOpen && !importOpen" class="management-table-wrap visit-config-view">
+  <PageFrame v-show="!versionOpen && !importOpen" class="management-table-wrap visit-config-view">
+    <PageHeader title="访视配置" />
     <el-alert v-if="editVisible && !editorCurrent" title="项目、角色、版本或配置已变化，草稿已保留；恢复原上下文后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="closeEdit()">放弃草稿</el-button></el-alert>
     <el-alert v-if="copyVisible && !copyCurrent" title="项目、角色、版本或配置已变化，拷贝选择已保留；恢复原上下文后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="closeCopy()">放弃选择</el-button></el-alert>
     <div class="vcfg-note">
@@ -613,7 +616,7 @@ function applyUpdates(payload) {
     </el-dialog>
 
     <!-- EDC 方案骨架 + HIS 院内内容 → 在 CTMS 组装 -->
-  </div>
+  </PageFrame>
   <VisitPlanImportDialog v-if="importOpen && importEditorMounted" v-show="importCurrent" :inert="!importCurrent || undefined" @close="closeVersion" />
   <section v-if="importOpen && !importCurrent" class="subject-detail-container"><el-button link type="primary" @click="closeVersion">← 返回访视配置</el-button><el-empty :description="importEditorMounted ? '项目或角色已变化，导入选择已保留；恢复原上下文后可继续。' : '当前项目无法确认或当前角色无权导入访视方案'" /></section>
   <VisitVersionDialog v-if="versionOpen && versionEditorMounted" v-show="versionCurrent" :allowed="versionCurrent" :versions="versions" :groups="groups" :schedules="schedules" :activities="activities" :project="currentProject" @close="closeVersion" @publish="applyUpdates" />
@@ -627,7 +630,7 @@ function applyUpdates(payload) {
 .vcfg-note {
   padding: 11px 13px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 /* 左右布局：左侧版本列表（窄、可滚动），右侧配置树（宽、主工作区） */
 .vcfg-split { display: grid; grid-template-columns: 274px 1fr; gap: 12px; flex: 1; min-height: 0; }
@@ -642,48 +645,48 @@ function applyUpdates(payload) {
 }
 .vcfg-version-item.on { background: #f0f6ff; border-color: #b8cdf5; }
 .vcfg-version-head { display: flex; align-items: center; gap: 8px; }
-.vcfg-version-head b { font-size: 13.5px; color: #24242d; }
-.vcfg-version-meta { margin-top: 4px; font-size: 11.5px; color: #898c95; }
-.vcfg-version-stat { display: flex; gap: 10px; margin-top: 5px; font-size: 11.5px; color: #6b7785; }
-.vcfg-version-remark { margin-top: 5px; font-size: 11.5px; color: #898c95; line-height: 1.5; }
+.vcfg-version-head b { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.vcfg-version-meta { margin-top: 4px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.vcfg-version-stat { display: flex; gap: 10px; margin-top: 5px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #6b7785; }
+.vcfg-version-remark { margin-top: 5px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .vcfg-panel-head {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .vcfg-panel-head strong { font-size: 13px; }
-.vcfg-panel-head span { font-size: 11.5px; color: #898c95; }
+.vcfg-panel-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vcfg-head-actions { margin-left: auto; display: flex; gap: 8px; }
-.vcfg-mini { font-size: 11.5px; color: #6b7785; }
+.vcfg-mini { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #6b7785; }
 
 /* ---------- 配置树 ---------- */
 .vcfg-tree-wrap { padding: 8px 12px 12px; min-height: 0; flex: 1; overflow: auto; }
 .vcfg-tree-wrap :deep(.el-tree), .vcfg-tree-wrap :deep(.el-tree-node__content) { min-width: max-content; }
 .vcfg-tree-wrap :deep(.el-tree-node__content) { height: 32px; }
-.vcfg-node { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.vcfg-node { display: inline-flex; align-items: center; gap: 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .vcfg-node b { font-weight: 500; color: #24242d; }
-.vcfg-node em { font-style: normal; font-size: 11.5px; color: #898c95; }
-.vcfg-node.is-version b { font-size: 13.5px; color: #185FA5; }
+.vcfg-node em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.vcfg-node.is-version b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #185FA5; }
 .vcfg-node-idx {
   display: inline-flex; align-items: center; justify-content: center;
   width: 17px; height: 17px; border-radius: 50%;
-  background: #f0f6ff; color: #378ADD; font-size: 10.5px; font-weight: 500;
+  background: #f0f6ff; color: #378ADD; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 500;
 }
 .vcfg-code {
   display: inline-block; min-width: 38px; text-align: center;
-  padding: 1px 5px; border-radius: 3px; font-size: 10.5px;
+  padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
   background: #f1efe8; color: #5f5e5a;
 }
-.vcfg-tag { padding: 1px 6px; border-radius: 3px; font-size: 10.5px; line-height: 1.6; }
+.vcfg-tag { padding: 1px 6px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .vcfg-tag.day { background: #f0f6ff; color: #185FA5; }
 .vcfg-tag.win { background: #f1efe8; color: #5f5e5a; }
 .vcfg-tag.req { background: #fcebeb; color: #a01838; }
 .vcfg-ops { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; opacity: 1; transition: opacity .15s; }
 .vcfg-node:hover .vcfg-ops,
 .el-tree-node__content:hover .vcfg-ops { opacity: 1; }
-.vcfg-tip { margin-top: 3px; font-size: 11.5px; color: #898c95; line-height: 1.5; }
+.vcfg-tip { margin-top: 3px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .vcfg-window { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .vcfg-window-part { display: inline-flex; align-items: center; gap: 6px; }
-.vcfg-window span { font-size: 12px; color: #898c95; }
+.vcfg-window span { font-size: 12px; color: var(--ctms-text-2); }
 .vcfg-window :deep(.el-input-number) { width: 120px; }
 @media (max-width: 1024px) {
   .visit-config-view { overflow: auto; }

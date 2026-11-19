@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -35,6 +38,7 @@ const rawTasks = ref([])
 const tasks = computed(() => rawTasks.value.map(task => ({ ...task, projectNo: approvalProjectNo(task, props.applications) })))
 const keyword = ref('')
 const status = ref('')
+const { draft: filterDraft, apply: applyFilters } = useFilterDraft({ keyword, status })
 const { role } = useRoleManagement()
 useRoleListState(role, JSON.stringify([currentAccount, 'hospital', 'project', 'approval']), { keyword, status })
 const route = useRoute()
@@ -147,7 +151,7 @@ function onSigned() {
 </script>
 
 <template>
-  <section v-show="!detailOpen" id="approval" class="pm-content pm-block">
+  <PageFrame v-show="!detailOpen" id="approval" class="pm-block">
     <el-alert v-if="focusNo" type="info" :closable="false" show-icon class="ap-focus-tip">
       <template #title>已定位到项目 {{ focusNo }} 的待办任务</template>
       <span v-if="focusedTasks.length > 1">该项目有 {{ focusedTasks.length }} 项待办，请在高亮行中选择具体任务。</span>
@@ -168,13 +172,14 @@ function onSigned() {
           <span class="panel-note">{{ pendingCount }} 项待处理 · 共 {{ tasks.length }} 条</span>
         </div>
 
-        <div class="approval-filters">
-          <el-input v-model="keyword" clearable size="small" placeholder="项目编号 / 项目名称 / 任务名称" :prefix-icon="Search" style="width: 240px" />
-          <el-select v-model="status" clearable size="small" placeholder="任务状态" style="width: 120px">
+        <div class="approval-filters ctms-filter-strip">
+          <el-input v-model="filterDraft.keyword" clearable size="small" placeholder="项目编号 / 项目名称 / 任务名称" :prefix-icon="Search" style="width: 240px" />
+          <el-select v-model="filterDraft.status" clearable size="small" placeholder="任务状态" style="width: 120px">
             <el-option label="待认领" value="待认领" />
             <el-option label="已认领" value="已认领" />
             <el-option label="已完成" value="已完成" />
           </el-select>
+          <el-button type="primary" @click="applyFilters">确定</el-button>
         </div>
 
         <TableScrollRegion label="立项审批任务">
@@ -260,13 +265,15 @@ function onSigned() {
       </div>
     </div>
 
-  </section>
-  <section v-if="detailOpen" class="approval-detail-page">
-    <header><el-button link type="primary" @click="closeApproval">← 返回审批列表</el-button><h1>在线立项审批</h1></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="detailOpen" class="approval-detail-page">
+    <PageHeader title="在线立项审批">
+      <template #actions><el-button link type="primary" @click="closeApproval">返回审批列表</el-button></template>
+    </PageHeader>
     <el-skeleton v-if="loading && !activeTask" :rows="6" animated />
     <ApprovalDrawer v-else-if="activeTask" :key="activeTask.id" page :model-value="true" :task="activeTask" :can-edit="canEditProjectApproval(role)" @update:model-value="closeApproval" @processed="onProcessed" />
     <el-empty v-else description="审批任务不存在、编号不唯一、已处理或当前页面不可访问" />
-  </section>
+  </PageFrame>
       <!-- 立项批准电子签名 -->
     <SignatureDialog
       v-model="sigVisible"
@@ -281,23 +288,21 @@ function onSigned() {
 </template>
 
 <style scoped>
-.approval-detail-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.approval-detail-page header { margin-bottom: 18px; }
-.approval-detail-page h1 { margin: 8px 0 0; font-size: 24px; color: var(--ctms-text-1); }
+.approval-detail-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 @media (max-width: 767px) { .approval-detail-page { padding: 12px; } .approval-filters { flex-wrap: wrap; } }
 
 .approval-filters { display: flex; gap: 8px; padding: 0 0 10px; }
-.ap-sub { font-size: 10.5px; color: #898c95; margin-top: 2px; }
+.ap-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 2px; }
 .ap-node-name { cursor: help; }
-.ap-mono { font-family: Menlo, Consolas, monospace; color: #5b3fd0; font-size: 10.5px; }
+.ap-mono { font-family: Menlo, Consolas, monospace; color: #5b3fd0; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .ap-assignee { font-size: 12px; color: #24242d; }
 .ap-group { margin: 1px 4px 1px 0; }
 .panel-head.sub { margin-top: 14px; }
 .ap-api { display: flex; flex-direction: column; gap: 6px; }
 .ap-api > div { display: flex; align-items: center; gap: 8px; }
-.ap-api code { font-family: Menlo, Consolas, monospace; font-size: 11px; color: #5b3fd0; }
+.ap-api code { font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
 .ap-dev { margin-top: 14px; border-top: 1px solid #e6e6e7; }
-.ap-dev-title { font-size: 12px; color: #898c95; }
+.ap-dev-title { font-size: 12px; color: var(--ctms-text-2); }
 .ap-dev-body { padding-top: 4px; }
 .ap-focus-row { background: #fff8e6 !important; }
 .ap-focus-row td { background: transparent !important; }

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -733,8 +735,11 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
 </script>
 
 <template>
-  <div class="screening-view">
-    <div class="screening-demo-entry"><el-button @click="emit('open-evidence')">预筛证据演示</el-button></div>
+  <PageFrame class="screening-view">
+    <PageHeader title="患者筛选工作台" />
+    <div class="screening-demo-entry">
+      <el-button @click="emit('open-evidence')">预筛证据演示</el-button>
+    </div>
     <!-- 项目外：先选方案，再用该方案当前启用的纳排标准筛 -->
     <div v-if="standalone" class="screening-proto-bar">
       <span class="screening-proto-label">筛选方案</span>
@@ -775,14 +780,14 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
           </span>
         </div>
         <div class="screening-queue-tabs">
-          <button :class="{ on: queueFilter === 'screening' }" @click="setQueue('screening')">待筛 {{ queueCounts.screening }}</button>
-          <button :class="{ on: queueFilter === 'transferred' }" @click="setQueue('transferred')">已转出 {{ queueCounts.transferred }}</button>
+          <el-button size="small" :type="queueFilter === 'screening' ? 'primary' : 'default'" :aria-pressed="queueFilter === 'screening'" @click="setQueue('screening')">待筛 {{ queueCounts.screening }}</el-button>
+          <el-button size="small" :type="queueFilter === 'transferred' ? 'primary' : 'default'" :aria-pressed="queueFilter === 'transferred'" @click="setQueue('transferred')">已转出 {{ queueCounts.transferred }}</el-button>
         </div>
         <!-- 就诊类型筛选：待筛 / 已转出 两个队列都支持 -->
         <div class="screening-source-filter">
-          <button :class="{ on: sourceFilter === '' }" @click="setSourceFilter('')">全部 {{ sourceCounts.all }}</button>
-          <button :class="{ on: sourceFilter === '住院' }" @click="setSourceFilter('住院')">住院 {{ sourceCounts.inpatient }}</button>
-          <button :class="{ on: sourceFilter === '门诊' }" @click="setSourceFilter('门诊')">门诊 {{ sourceCounts.outpatient }}</button>
+          <el-button size="small" :type="sourceFilter === '' ? 'primary' : 'default'" :aria-pressed="sourceFilter === ''" @click="setSourceFilter('')">全部 {{ sourceCounts.all }}</el-button>
+          <el-button size="small" :type="sourceFilter === '住院' ? 'primary' : 'default'" :aria-pressed="sourceFilter === '住院'" @click="setSourceFilter('住院')">住院 {{ sourceCounts.inpatient }}</el-button>
+          <el-button size="small" :type="sourceFilter === '门诊' ? 'primary' : 'default'" :aria-pressed="sourceFilter === '门诊'" @click="setSourceFilter('门诊')">门诊 {{ sourceCounts.outpatient }}</el-button>
         </div>
 
         <!-- 时间段查询：待筛按抽取时间，已转出按推送时间；默认当日 -->
@@ -813,7 +818,7 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
           <b v-if="outsideCounts.auto">高于 {{ threshold.high }}% 且无需人工处理的 {{ outsideCounts.auto }} 人已自动进入「待我审核」</b>
         </div>
         <div class="screening-patient-list">
-          <button
+          <el-button text :aria-pressed="p.patientId === currentId"
             v-for="p in pagedListRows"
             :key="p.patientId"
             class="screening-patient-item"
@@ -834,7 +839,7 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
               <el-tag v-else-if="p.conclusion" size="small" effect="plain" :type="CONCLUSION_META[p.conclusion].type">{{ CONCLUSION_META[p.conclusion].short }}</el-tag>
               <el-tag v-else size="small" effect="plain" type="info">未判定</el-tag>
             </span>
-          </button>
+          </el-button>
         </div>
         <div v-if="!visiblePatients.length && queueBase.length" class="screening-empty-filter">
           <span>当前筛选条件下没有患者。</span>
@@ -946,10 +951,10 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
         <div class="screening-table-card">
           <div class="screening-table-head">
             <div class="screening-filter">
-              <button :class="{ on: verdictFilter === '' }" @click="verdictFilter = ''">全部</button>
-              <button :class="{ on: verdictFilter === 'ok' }" @click="verdictFilter = 'ok'">命中</button>
-              <button :class="{ on: verdictFilter === 'no' }" @click="verdictFilter = 'no'">未命中</button>
-              <button :class="{ on: verdictFilter === 'na' }" @click="verdictFilter = 'na'">待确认</button>
+              <el-button size="small" :type="verdictFilter === '' ? 'primary' : 'default'" :aria-pressed="verdictFilter === ''" @click="verdictFilter = ''">全部</el-button>
+              <el-button size="small" :type="verdictFilter === 'ok' ? 'primary' : 'default'" :aria-pressed="verdictFilter === 'ok'" @click="verdictFilter = 'ok'">命中</el-button>
+              <el-button size="small" :type="verdictFilter === 'no' ? 'primary' : 'default'" :aria-pressed="verdictFilter === 'no'" @click="verdictFilter = 'no'">未命中</el-button>
+              <el-button size="small" :type="verdictFilter === 'na' ? 'primary' : 'default'" :aria-pressed="verdictFilter === 'na'" @click="verdictFilter = 'na'">待确认</el-button>
             </div>
             <el-tag size="small" effect="plain">逐条判定 · {{ activeGroup?.name || '未启用标准' }}</el-tag>
           </div>
@@ -1024,7 +1029,7 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
         </div>
       </div>
     </div>
-  </div>
+  </PageFrame>
   <!-- 排除待筛患者 -->
   <el-dialog :model-value="excludeVisible" :before-close="closeExclude" @update:model-value="excludeVisible = $event" title="排除待筛患者" width="620px" append-to-body>
     <el-alert v-if="!excludeAllowed" title="患者、判定、项目或角色已变化，请关闭后重新打开" type="warning" :closable="false" />
@@ -1087,16 +1092,17 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
 </template>
 
 <style scoped>
-.screening-demo-entry { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.screening-demo-entry { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+.screening-demo-entry :deep(.el-button) { margin-left: 0; }
 .screening-proto-bar {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 14px; margin-bottom: 10px;
   background: #fff; border: 1px solid #e6e6e7; border-radius: 6px;
 }
-.screening-proto-label { font-size: 12.5px; color: #50505b; white-space: nowrap; }
-.screening-proto-criteria { font-size: 12.5px; color: #50505b; margin-left: auto; }
+.screening-proto-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; white-space: nowrap; }
+.screening-proto-criteria { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; margin-left: auto; }
 .screening-blocked { margin-bottom: 10px; }
-.screening-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; }
+.screening-view { height: 100%; min-height: 0; overflow: auto; }
 .screening-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; align-items: start; }
 
 .screening-side { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
@@ -1106,42 +1112,34 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
   padding: 10px 12px; border-bottom: 1px solid #e6e6e7;
 }
 .screening-side-head strong { font-size: 13px; color: #24242d; }
-.screening-side-head span { font-size: 11px; color: #898c95; }
+.screening-side-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .screening-date-filter { padding: 6px 10px 2px; }
 .screening-threshold-note {
   margin: 4px 10px 8px; padding: 6px 9px; border-radius: 4px;
   background: #f4f7fb; border: 1px solid #d9e3f0;
-  font-size: 11.5px; line-height: 1.7; color: #4a5a6b;
+  font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #4a5a6b;
 }
 .screening-threshold-note b { color: #1c66ad; font-weight: 600; }
 .screening-pager { padding: 8px 10px; border-top: 1px solid var(--ctms-border); overflow-x: auto; justify-content: flex-start; }
 .screening-pager :deep(.el-pagination) { flex: 0 0 auto; }
 .screening-source-filter { display: flex; gap: 6px; padding: 9px 11px; border-bottom: 1px solid #f1f1f2; }
-.screening-source-filter button {
-  flex: 1; padding: 5px 0; border-radius: 6px; border: 1px solid #e6e6e7;
-  background: #fff; font-size: 11.5px; color: #50505b; cursor: pointer;
-}
-.screening-source-filter button.on { background: #0066f2; border-color: #0066f2; color: #fff; font-weight: 600; }
+.screening-source-filter > .el-button { margin-left: 0; min-width: 0; }
 .screening-patient-list { max-height: calc(100vh - 250px); overflow: auto; }
 .screening-verdict-table :deep(.el-table__row) { cursor: default; }
 .screening-op-none { color: #b4b7be; }
 .screening-action-context { display: none; }
 .screening-verdict-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.waive-target { display: flex; flex-direction: column; gap: 7px; padding: 11px 13px; background: #f7f7f8; border-radius: 6px; font-size: 12.5px; }
+.waive-target { display: flex; flex-direction: column; gap: 7px; padding: 11px 13px; background: #f7f7f8; border-radius: 6px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .waive-target > div { display: flex; gap: 10px; }
-.waive-target span { flex: 0 0 62px; color: #898c95; }
+.waive-target span { flex: 0 0 62px; color: var(--ctms-text-2); }
 .waive-target b { color: #24242d; font-weight: 600; }
 .waive-note { margin: 12px 0; }
 
 .screening-queue-tabs { display: flex; gap: 6px; padding: 9px 11px; border-bottom: 1px solid #f1f1f2; }
-.screening-queue-tabs button {
-  flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid #e6e6e7;
-  background: #fff; font-size: 12px; color: #50505b; cursor: pointer;
-}
-.screening-queue-tabs button.on { background: #0066f2; border-color: #0066f2; color: #fff; font-weight: 600; }
+.screening-queue-tabs > .el-button { margin-left: 0; min-width: 0; }
 .screening-disposition {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  margin-bottom: 10px; padding: 10px 13px; border-radius: 6px; font-size: 12.5px;
+  margin-bottom: 10px; padding: 10px 13px; border-radius: 6px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .screening-disposition b { font-weight: 600; }
 .screening-disposition span { color: inherit; opacity: .8; }
@@ -1157,18 +1155,20 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
 .screening-patient-item:hover { background: #f7f7f8; }
 .screening-patient-item.active { background: #f0f6ff; box-shadow: inset 3px 0 0 #0066f2; }
 /* 判定结论：左侧色条 + 淡背景，列表里一眼可辨 */
-.screening-patient-item.is-pass { box-shadow: inset 3px 0 0 #2a8018; }
+.screening-patient-item.is-pass { box-shadow: inset 3px 0 0 var(--el-color-success); }
 .screening-patient-item.is-pending { box-shadow: inset 3px 0 0 #d69e00; }
+.screening-patient-item.el-button { height: auto; margin-left: 0; }
+.screening-patient-item :deep(> span) { display: flex; width: 100%; min-width: 0; align-items: center; gap: var(--space-2); }
 .screening-patient-item.is-disq { box-shadow: inset 3px 0 0 #a01838; }
 .screening-patient-item.is-pass:hover { background: #f4fbf6; }
 .screening-patient-item.is-pending:hover { background: #fffaf0; }
 .screening-patient-item.is-disq:hover { background: #fef6f6; }
-.screening-patient-item.is-pass.active { background: #f0faf3; box-shadow: inset 3px 0 0 #2a8018; }
+.screening-patient-item.is-pass.active { background: #f0faf3; box-shadow: inset 3px 0 0 var(--el-color-success); }
 .screening-patient-item.is-pending.active { background: #fff8ec; box-shadow: inset 3px 0 0 #d69e00; }
 .screening-patient-item.is-disq.active { background: #fef3f3; box-shadow: inset 3px 0 0 #a01838; }
 .screening-patient-side { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: 0 0 auto; }
 .screening-side-counts { display: flex; gap: 7px; }
-.screening-side-counts i { font-style: normal; font-size: 11px; }
+.screening-side-counts i { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .screening-side-counts .c-pass { color: #4e9a6a; }
 .screening-side-counts .c-pending { color: #b8801f; }
 .screening-side-counts .c-disq { color: #d75d5d; }
@@ -1178,33 +1178,33 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
   display: flex; align-items: center; justify-content: center;
 }
 .screening-patient-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.screening-patient-info b { font-size: 12.5px; color: #24242d; }
-.screening-patient-info b em { font-style: normal; font-weight: 400; color: #898c95; font-size: 11px; }
-.screening-patient-info i { font-style: normal; font-size: 11px; color: #898c95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.screening-patient-time { font-size: 11px; color: #b3b8bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.screening-date-hint { display: block; margin-top: 4px; font-size: 11px; color: #b3b8bf; }
+.screening-patient-info b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.screening-patient-info b em { font-style: normal; font-weight: 400; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.screening-patient-info i { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screening-patient-time { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #b3b8bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screening-date-hint { display: block; margin-top: 4px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #b3b8bf; }
 
 .screening-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .screening-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: linear-gradient(135deg, #f7f9ff, #f2fbf9);
+  background: var(--ctms-fill);
   border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px;
 }
 .screening-banner-lead { display: flex; align-items: center; gap: 11px; }
 .screening-banner-avatar {
   width: 42px; height: 42px; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 700;
-  background: linear-gradient(135deg, #0066f2, #0fb5a4);
+  background: var(--ctms-primary);
   display: flex; align-items: center; justify-content: center;
 }
 .screening-banner-lead > div { display: flex; flex-direction: column; gap: 2px; }
-.screening-banner-lead b { font-size: 15px; color: #24242d; }
-.screening-banner-lead span { font-size: 11.5px; color: #898c95; }
+.screening-banner-lead b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.screening-banner-lead span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .screening-banner-actions { display: flex; gap: 8px; }
 
 .ai-panel { background: linear-gradient(180deg, #faf8ff, #fdfdff); border: 1px solid #e4e0fb; border-radius: 6px; }
 .ai-panel-head { display: flex; align-items: center; gap: 7px; padding: 10px 13px; border-bottom: 1px solid #ece7fb; }
 .ai-panel-head strong { font-size: 13px; color: #24242d; }
-.ai-panel-head span { font-size: 11px; color: #898c95; }
+.ai-panel-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .ai-panel-icon { color: #7c5cf0; }
 .ai-panel-conf { margin-left: auto; }
 .ai-panel-body { padding: 12px 13px; }
@@ -1215,11 +1215,11 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
   background: #0066f2; color: #fff;
 }
 .ai-field-chip.low { background: #fdf2df; color: #a5680a; border: 1px solid #f0dcb4; }
-.ai-field-chip em { font-style: normal; font-size: 11px; opacity: 0.85; }
+.ai-field-chip em { font-style: normal; font-size: var(--ctms-fs-aux); opacity: 0.85; }
 .ai-summary {
   display: flex; gap: 8px; margin-top: 11px; padding: 10px 12px;
   border-radius: 6px; background: rgba(124, 92, 240, 0.07); color: #4a3f7a;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .ai-summary .el-icon { margin-top: 3px; color: #7c5cf0; }
 
@@ -1231,15 +1231,15 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
 .ai-conclusion.is-pending { background: #fbf4e2; border-color: #f0e3bd; }
 .ai-conclusion.is-disq { background: #f4e4e8; border-color: #e8ccd4; }
 .ai-conclusion-icon { font-size: 26px; display: flex; }
-.ai-conclusion.is-pass .ai-conclusion-icon { color: #2a8018; }
+.ai-conclusion.is-pass .ai-conclusion-icon { color: var(--el-color-success); }
 .ai-conclusion.is-pending .ai-conclusion-icon { color: #d69e00; }
 .ai-conclusion.is-disq .ai-conclusion-icon { color: #a01838; }
 .ai-conclusion-main { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .ai-conclusion-main strong { font-size: 14px; color: #24242d; }
-.ai-conclusion-main span { font-size: 12px; color: #898c95; line-height: 1.5; }
+.ai-conclusion-main span { font-size: 12px; color: var(--ctms-text-2); line-height: 1.5; }
 .ai-conclusion-fails { color: #a01838 !important; }
 .ai-conclusion-score { text-align: right; }
-.ai-conclusion-score span { display: block; font-size: 11px; color: #898c95; }
+.ai-conclusion-score span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .ai-conclusion-score b { font-size: 24px; color: #24242d; }
 
 .screening-table-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
@@ -1248,11 +1248,7 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
   padding: 9px 12px; border-bottom: 1px solid #e6e6e7;
 }
 .screening-filter { display: flex; gap: 6px; }
-.screening-filter button {
-  padding: 4px 11px; border-radius: 20px; border: 1px solid #e6e6e7;
-  background: #fff; font-size: 12px; color: #50505b; cursor: pointer;
-}
-.screening-filter button.on { background: #0066f2; border-color: #0066f2; color: #fff; font-weight: 600; }
+.screening-filter > .el-button { margin-left: 0; min-width: 0; }
 @media (min-width: 1025px) and (max-width: 1440px) {
   .screening-layout { grid-template-columns: 240px minmax(0, 1fr); }
 }
@@ -1263,8 +1259,7 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
   .screening-banner-actions, .screening-filter { flex-wrap: wrap; }
 }
 @media (max-width: 767px) {
-  .screening-view { padding: 10px; }
-  .screening-action-context { display: block; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+  .screening-action-context { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); white-space: normal; overflow-wrap: anywhere; }
   .screening-proto-bar > .el-select { max-width: 100%; }
   .screening-proto-criteria { margin-left: 0; }
   .screening-pager { overflow-x: auto; }

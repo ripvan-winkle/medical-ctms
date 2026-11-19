@@ -109,14 +109,14 @@ function copyPath(row) {
 
 <style scoped>
 .wfa { display: flex; flex-direction: column; gap: 10px; }
-.wfa-count-bar { font-size: 11.5px; color: #898c95; padding: 2px 2px 0; }
-.wfa-path { font-family: Menlo, Consolas, monospace; font-size: 11px; color: #5b3fd0; }
+.wfa-count-bar { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); padding: 2px 2px 0; }
+.wfa-path { font-family: Menlo, Consolas, monospace; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
 .wfa-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
-  background: #f7f7f8; color: #50505b; font-size: 11.5px; line-height: 1.75;
+  background: #f7f7f8; color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .wfa-note .el-icon { margin-top: 3px; flex: 0 0 auto; color: #0066f2; }
 .wfa-note b { color: #24242d; font-size: 12px; }
 .wfa-note p { margin: 5px 0 0; }
-.wfa-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; color: #5b3fd0; }
+.wfa-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
 </style>

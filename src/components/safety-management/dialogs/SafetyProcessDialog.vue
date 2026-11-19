@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import EngineApprovalPanel from '../../common/EngineApprovalPanel.vue'
@@ -43,8 +45,8 @@ function act(type) { if (props.available && props.editable) emit('action', { typ
 </script>
 
 <template>
-  <section class="safety-process-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回安全事件</el-button><h1>{{ isDsur ? 'DSUR 上报流程' : 'SAE / SUSAR 上报流程' }}</h1></header>
+  <PageFrame kind="workspace" class="safety-process-page">
+    <PageHeader :title="isDsur ? 'DSUR 上报流程' : 'SAE / SUSAR 上报流程'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回安全事件</el-button></template></PageHeader>
     <el-empty v-if="!available" description="事件不存在或当前无权访问，恢复原项目和角色后可继续。" />
     <div v-show="available" :inert="!available || undefined">
     <template v-if="record">
@@ -111,12 +113,10 @@ function act(type) { if (props.available && props.editable) emit('action', { typ
       </template>
     </div>
     <el-empty v-if="!available || !record" description="事件不存在、项目无法确认或无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.safety-process-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.safety-process-page h1 { margin: 8px 0 18px; color: var(--ctms-text-1); font-size: 24px; }
+.safety-process-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .safety-process-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .safety-process-page { padding: 12px; } }
 </style>

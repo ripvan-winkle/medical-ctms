@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
 import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
 import { resolveInterviewEvidence } from '../../data/interviewProjectEvidence.js'
 import { financeSessionContracts } from '../../data/financeSessionStore.js'
@@ -156,28 +158,18 @@ function resolveCheckItem(id) {
 </script>
 
 <template>
-  <div class="startup-page">
+  <PageFrame class="startup-page">
     <InterviewEvidencePanel v-if="allowed && workspaceProjectNo === 'CTMS-2026-001'" inline :project-no="workspaceProjectNo" />
     <el-alert v-if="!validScope" title="当前项目无法唯一确认，启动核对暂不可用。" type="warning" :closable="false" show-icon />
     <!-- 页面标题栏 -->
-    <div class="page-header">
-      <div class="header-left">
-        <div class="breadcrumb">
-          <span>项目中心</span>
-          <span class="sep">/</span>
-          <span>{{ currentProject?.shortName || '项目' }}</span>
-          <span class="sep">/</span>
-          <span class="current">启动准备与启动会</span>
-        </div>
-        <h2 class="page-title">启动管理</h2>
-        <p class="page-subtitle">核对项目启动条件；人工标记和启动结果仅保存在本次会话。</p>
-      </div>
-      <div class="header-actions">
+    <PageHeader title="启动管理">
+      <template #description>核对项目启动条件；人工标记和启动结果仅保存在本次会话。</template>
+      <template #actions>
         <el-button :disabled="!allowed" @click="goMeeting">会议管理</el-button>
         <el-button :disabled="!allowed" @click="exportList"><el-icon><Download /></el-icon>导出启动清单</el-button>
         <el-button v-if="writeAllowed" type="primary" @click="updatePlan">项目启动</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <div class="lifecycle-section">
       <div class="lifecycle-label"><strong>项目当前状态</strong><span>{{ currentProject?.phase || '阶段未提供' }} · {{ currentProject?.status || '状态未提供' }}</span></div>
@@ -230,36 +222,18 @@ function resolveCheckItem(id) {
         :summary-fields="['projectNo', 'name', 'sponsor', 'pi', 'phase']"
       />
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .startup-page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
   background: #f7f7f8;
   min-height: 100%;
 }
 
 /* 标题栏 */
-.page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px 24px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-}
-.header-left { display: flex; flex-direction: column; gap: 6px; }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0; color: var(--ctms-text-1); }
-.page-subtitle { font-size: 13px; color: #898C95; margin: 0; }
-.header-actions { display: flex; gap: 10px; align-items: center; }
 
 /* 生命周期进度条 */
 .lifecycle-section {
@@ -273,7 +247,7 @@ function resolveCheckItem(id) {
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: #898C95;
+  color: var(--ctms-text-2);
   margin-bottom: 16px;
 }
 .lifecycle-label strong { color: #24242d; font-size: 14px; }
@@ -305,8 +279,8 @@ function resolveCheckItem(id) {
   transition: all 0.2s;
 }
 .lifecycle-step.done .step-dot {
-  border-color: #2a8018;
-  background: #2a8018;
+  border-color: var(--el-color-success);
+  background: var(--el-color-success);
   color: #fff;
 }
 .lifecycle-step.current .step-dot {
@@ -330,7 +304,7 @@ function resolveCheckItem(id) {
   margin: 0 4px;
   margin-bottom: 20px;
 }
-.lifecycle-connector.done { background: #2a8018; }
+.lifecycle-connector.done { background: var(--el-color-success); }
 
 /* 统计卡片 */
 .stats-grid {
@@ -358,12 +332,12 @@ function resolveCheckItem(id) {
   font-weight: 700;
   flex-shrink: 0;
 }
-.stat-icon.green { background: #e6f1e4; color: #2a8018; }
+.stat-icon.green { background: #e6f1e4; color: var(--el-color-success); }
 .stat-icon.blue  { background: #e2edfe; color: #0066f2; }
 .stat-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.stat-label { font-size: 12px; color: #898C95; }
+.stat-label { font-size: 12px; color: var(--ctms-text-2); }
 .stat-value { font-size: 22px; font-weight: 700; color: #24242d; }
-.stat-note { font-size: 11px; color: #b4b7be; }
+.stat-note { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #b4b7be; }
 
 /* 启动门槛 */
 .threshold-section {
@@ -380,7 +354,8 @@ function resolveCheckItem(id) {
 }
 .launch-approval-section .section-title { margin-bottom: 12px; }
 .section-title {
-  font-size: 15px;
+  font-size: var(--ctms-fs-section-title);
+  line-height: 24px;
   font-weight: 600;
   color: #24242d;
   margin-bottom: 14px;
@@ -405,11 +380,11 @@ function resolveCheckItem(id) {
 .threshold-item:hover { border-color: #0066f2; background: #f5faff; }
 .threshold-item.done { border-color: #e1f3d8; background: #e6f1e4; }
 .threshold-status { flex-shrink: 0; }
-.check-icon { font-size: 18px; color: #2a8018; }
+.check-icon { font-size: 18px; color: var(--el-color-success); }
 .warn-icon { font-size: 18px; color: #d69e00; }
 .threshold-content { flex: 1; min-width: 0; }
 .threshold-label { font-size: 13px; color: #24242d; }
-.threshold-desc { font-size: 12px; color: #898C95; margin-top: 2px; }
+.threshold-desc { font-size: 12px; color: var(--ctms-text-2); margin-top: 2px; }
 @media (max-width: 1024px) { .stats-grid, .threshold-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .startup-page { padding: 12px; } .page-header { flex-wrap: wrap; gap: 12px; padding: 16px; } .header-actions { flex-wrap: wrap; } .stats-grid, .threshold-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .stats-grid, .threshold-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -114,8 +114,39 @@ try {
   const projectApp = renderer.createApp(View, { standalone: false, scopeValid: true, projectNo: 'CTMS-2026-001' })
   projectApp.config.warnHandler = () => {}; projectApp.provide(Symbol.for('v-scx'), {}); projectApp.use(projectRouter); projectApp.mount({ children: [] })
   const projectState = projectApp._instance.setupState
+  const projectWarning = projectState.ElMessage.warning
+  projectState.ElMessage.warning = () => {}
   let stableRuleId, stableRuleText
   try {
+    assert.equal(projectState.thresholdAllowed, false, 'the guard is evaluated before the first click')
+    const thresholdSource = projectState.activeGroup
+    const sourceLow = thresholdSource.criteria.scoreLow
+    projectState.openThreshold()
+    assert.equal(projectState.thresholdVisible, true)
+    assert.equal(projectState.thresholdAllowed, true, 'the first click invalidates the cached guard')
+    assert.equal(projectState.thresholdForm.low, sourceLow)
+    await projectState.closeThreshold()
+    assert.equal(projectState.thresholdVisible, false)
+    projectState.openThreshold()
+    projectState.thresholdForm.low = sourceLow + 1
+    projectApp._instance.props.scopeValid = false
+    assert.equal(projectState.thresholdAllowed, false, 'losing the project scope hides the draft')
+    projectState.saveThreshold()
+    assert.equal(thresholdSource.criteria.scoreLow, sourceLow)
+    projectApp._instance.props.scopeValid = true
+    assert.equal(projectState.thresholdAllowed, true, 'returning to the original scope restores the draft')
+    assert.equal(projectState.thresholdForm.low, sourceLow + 1)
+    thresholdSource.criteria.scoreLow = sourceLow + 2
+    try {
+      assert.equal(projectState.thresholdAllowed, false, 'a changed group snapshot disables the draft')
+      projectState.saveThreshold()
+      assert.equal(thresholdSource.criteria.scoreLow, sourceLow + 2)
+    } finally { thresholdSource.criteria.scoreLow = sourceLow }
+    assert.equal(projectState.thresholdAllowed, true)
+    assert.equal(projectState.thresholdForm.low, sourceLow + 1)
+    projectState.thresholdForm.low = sourceLow
+    await projectState.closeThreshold()
+    assert.equal(projectState.thresholdVisible, false)
     stableRuleId = projectState.rows.inc[1].__ruleId
     stableRuleText = projectState.rows.inc[1].text
     await projectState.openEdit('inc', 0); await nextTick()
@@ -126,7 +157,7 @@ try {
     projectApp._instance.props.scopeValid = true
     assert.equal(projectState.rowAllowed, true, 'restored project scope reopens the same draft')
     assert.equal(projectState.editing.data.text, '项目规则草稿')
-  } finally { projectApp.unmount() }
+  } finally { projectState.ElMessage.warning = projectWarning; projectApp.unmount() }
   const group = initialCriteriaGroups.find(item => item.id === 'CRG-20260901-001')
   const originalCriteria = { ...group.criteria }
   await projectRouter.push({ path: '/workspace/1/recruitment', query: { view: 'criteria', detail: 'recruitment-criteria-rule', criteriaGroup: group.id, criteriaSide: 'inc', criteriaRule: stableRuleId } })

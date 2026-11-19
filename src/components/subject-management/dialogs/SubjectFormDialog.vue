@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -115,8 +117,8 @@ function onSigned() {
 </script>
 
 <template>
-  <section class="subject-edit-page">
-    <header><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回试验参与者档案</el-button><h1>{{ title }}</h1></header>
+  <PageFrame kind="workspace" class="subject-edit-page">
+    <PageHeader :title="title"><template #actions><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回试验参与者档案</el-button></template></PageHeader>
     <el-form v-if="available" label-width="92px" class="management-form">
       <div class="form-grid-2">
         <el-form-item label="姓名" required><el-input v-model="form.name" placeholder="请输入姓名" /></el-form-item>
@@ -173,12 +175,11 @@ function onSigned() {
       :signer-role="signerRole"
       @signed="onSigned"
     />
-  </section>
+  </PageFrame>
 </template>
 <style scoped>
-.subject-edit-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.subject-edit-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.subject-edit-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .subject-edit-actions { display: flex; gap: 8px; margin-top: 20px; }
 .subject-id-note { color: var(--ctms-text-3); font-size: 12px; }
-@media (max-width: 767px) { .subject-edit-page { padding: 12px; } .subject-edit-page :deep(.form-grid-2) { grid-template-columns: 1fr; } .subject-edit-page :deep(.form-grid-2 .span-2) { grid-column: auto; } }
+@media (max-width: 767px) { .subject-edit-page :deep(.form-grid-2) { grid-template-columns: 1fr; } .subject-edit-page :deep(.form-grid-2 .span-2) { grid-column: auto; } }
 </style>

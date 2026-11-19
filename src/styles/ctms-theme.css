@@ -3,9 +3,7 @@
  * --------------------------------------------------------------------------
  * 用途：Vue3 + Element Plus 项目的**通用主题层**，纯 CSS、无预处理器依赖。
  *
- * 引入方式（必须在 element-plus 样式之后）：
- *   import 'element-plus/dist/index.css'
- *   import './styles/ctms-theme.css'
+ * 由 theme-entry.js 在 Element Plus、共享变量及基础样式之后统一加载。
  *
  * 分层：
  *   1. 设计令牌  :root            —— 颜色/字号/圆角/阴影/尺寸，改这里就够了
@@ -80,20 +78,23 @@
   --ctms-fs-page-title: 24px;          /* 页面标题 */
   --ctms-fs-section-title: 16px;       /* 区块标题 */
   --ctms-fs-title: 16px;               /* 弹窗与紧凑标题 */
-  --ctms-fs-card: 15px;                /* 卡片标题 */
+  --ctms-fs-card: var(--ctms-fs-section-title);                /* 卡片标题 */
   --ctms-fs-block: 14px;               /* 区块标题 */
   --ctms-fs-body: 14px;                /* 正文 / 表单 */
   --ctms-fs-table: 13px;               /* 表格文字 */
   --ctms-fs-aux: 12px;                 /* 辅助说明 */
   --ctms-fs-min: 11px;                 /* 下限 */
+  --ctms-lh-body: 22px;
+  --ctms-lh-table: 20px;
+  --ctms-lh-aux: 18px;
 
   /* ---- 尺寸与间距 ---- */
   --ctms-header-h: var(--app-header-height);               /* 顶部导航高度 */
   --ctms-pagehead-h: 60px;             /* 页头高度 */
   --ctms-gap: var(--space-3);                    /* 卡片栅格间距 */
   --ctms-pad: var(--space-5);                    /* 内容区左右留白 */
-  --ctms-control-h: 34px;              /* 默认控件高度 */
-  --ctms-control-h-small: 28px;        /* 小型控件高度 */
+  --ctms-control-h: var(--page-control-height);
+  --ctms-control-h-small: 24px;
 
   /* ---- 兼容旧引用：顶栏为 90° 渐变（左深 #002a9e → 右浅 #005ce6） ---- */
   --ctms-nav-grad: linear-gradient(90deg, #002a9e 0%, #005ce6 100%);
@@ -153,6 +154,7 @@
   --el-font-size-base: var(--ctms-fs-body);
   --el-font-size-small: var(--ctms-fs-aux);
   --el-font-size-extra-small: var(--ctms-fs-min);
+  --el-font-family: var(--font-sans);
 
   --el-box-shadow: var(--ctms-shadow-card);
   --el-box-shadow-light: var(--ctms-shadow-card);
@@ -178,6 +180,7 @@ body {
   color: var(--ctms-text-1);
   background: var(--ctms-page-bg);
   font-size: var(--ctms-fs-body);
+  line-height: var(--ctms-lh-body);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -230,6 +233,10 @@ body {
 .el-button--small:not(.is-link):not(.is-text) {
   --el-button-size: var(--ctms-control-h-small);
   height: var(--el-button-size);
+}
+.el-button:focus-visible {
+  outline: 2px solid var(--color-sky-500);
+  outline-offset: 2px;
 }
 .el-button.is-circle:not(.is-link):not(.is-text) { width: var(--el-button-size); }
 .el-select__wrapper { min-height: var(--ctms-control-h); }
@@ -322,12 +329,10 @@ body {
 }
 
 .el-button.is-link:not(.is-danger) {
-  --el-button-text-color: #13c2c2;
+  --el-button-text-color: var(--ctms-primary);
   --el-button-hover-text-color: var(--ctms-info);
   --el-button-active-text-color: var(--ctms-info);
 }
-
-.el-input { --el-input-height: var(--ctms-control-h); }
 
 /* ---- 4.2 输入类 -------------------------------------------------------- */
 .el-input__wrapper,
@@ -352,13 +357,25 @@ body {
   color: var(--ctms-text-1);
   font-size: var(--ctms-fs-body);
 }
+.el-input:not(.el-date-editor):has(.el-input__inner[readonly]:not(:disabled)),
+.el-textarea:has(.el-textarea__inner[readonly]:not(:disabled)) {
+  --el-input-bg-color: var(--ctms-fill);
+}
+.el-input:not(.el-date-editor) .el-input__wrapper:has(.el-input__inner[readonly]:not(:disabled)),
+.el-textarea__inner[readonly]:not(:disabled) { background: var(--el-input-bg-color); }
+.el-form-item.is-error :is(.el-input__wrapper, .el-textarea__inner, .el-select__wrapper) {
+  box-shadow: 0 0 0 1px var(--ctms-danger) inset;
+}
+.el-form-item.is-error :is(.el-input__wrapper.is-focus, .el-textarea__inner:focus, .el-select__wrapper.is-focused) {
+  box-shadow: 0 0 0 1px var(--ctms-danger) inset, var(--focus-ring);
+}
 .el-input__inner::placeholder,
 .el-textarea__inner::placeholder {
   color: var(--ctms-text-3);
 }
 .el-textarea__inner {
   padding: 6px 10px;
-  line-height: 1.6;
+  line-height: var(--ctms-lh-body);
 }
 
 /* 只读 / 禁用：规范里用**虚线描边 + 透明底**，与可编辑态一眼可辨 */
@@ -369,7 +386,8 @@ body {
 .el-select__wrapper.is-disabled {
   background: transparent;
   box-shadow: none;
-  border: 1px dashed var(--ctms-border);
+  outline: 1px dashed var(--ctms-border);
+  outline-offset: -1px;
   border-radius: var(--ctms-radius);
 }
 .el-input.is-disabled .el-input__inner,
@@ -388,7 +406,7 @@ body {
   color: var(--ctms-text-2);
   font-size: var(--ctms-fs-body);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--ctms-lh-body);
   padding-bottom: 6px;
 }
 /* 必填星号：规范放在标签**后面**（p4「拟延期至 *」），EP 默认在前面（.asterisk-left）。
@@ -414,6 +432,7 @@ body {
 }
 .el-form-item__error {
   font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
   padding-top: 4px;
   color: var(--ctms-danger);
 }
@@ -500,17 +519,17 @@ body {
   padding: 0 8px;
   font-size: var(--ctms-fs-aux);
   font-weight: 400;
-  line-height: 22px;
+  line-height: var(--ctms-lh-aux);
 }
 .el-tag--small {
   height: 20px;
-  line-height: 20px;
+  line-height: var(--ctms-lh-aux);
   padding: 0 6px;
-  font-size: var(--ctms-fs-min);
+  font-size: var(--ctms-fs-aux);
 }
 .el-tag--large {
   height: 26px;
-  line-height: 26px;
+  line-height: var(--ctms-lh-body);
   padding: 0 10px;
   font-size: var(--ctms-fs-body);
 }
@@ -1240,30 +1259,4 @@ body {
   gap: 8px;
   flex: 0 0 auto;
   margin-left: auto;
-}
-.ctms-search-panel__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--ctms-primary);
-  font-size: var(--ctms-fs-body);
-  cursor: pointer;
-}
-.ctms-search-panel__toggle:hover {
-  color: var(--ctms-primary-hover);
-}
-.ctms-search-panel__arrow {
-  width: 0;
-  height: 0;
-  border: 4px solid transparent;
-  border-top-color: currentColor;
-  margin-top: 2px;
-  transition: transform .15s;
-}
-.ctms-search-panel__arrow.is-up {
-  transform: rotate(180deg);
-  margin-top: -2px;
 }

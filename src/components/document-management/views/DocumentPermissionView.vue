@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
@@ -149,7 +151,8 @@ function sourceText(row) {
 
 <template>
   <div class="document-permission-root">
-  <div v-show="!dialogVisible" class="management-table-wrap">
+  <PageFrame v-show="!dialogVisible" class="management-table-wrap">
+    <PageHeader title="文档权限" />
     <el-alert v-if="!allowed" title="当前项目无法确认或无权访问" type="warning" :closable="false" show-icon />
     <div v-show="allowed" class="qc-note">
       文档权限按<b>文件 / 目录</b>逐个配置，分三类：<b>数据权限</b>（看元数据与摘要）、
@@ -214,7 +217,7 @@ function sourceText(row) {
       <el-pagination v-model:current-page="currentPage" v-model:page-size="pageSize" :page-sizes="[10, 20, 50, 100]" :total="rows.length" layout="total, sizes, prev, pager, next, jumper" small background />
     </PaginationScrollRegion>
 
-  </div>
+  </PageFrame>
     <DocumentPermissionDialog v-if="dialogVisible" :key="`${projectId}:${recordKey}`" ref="formRef" :model-value="true" :available="!!editing" :editable="formEditable" :node="editing" :own="ownPerm" :inherited="inheritedPerm" @update:model-value="closeConfig" @save="handleSave" />
   </div>
 </template>
@@ -225,7 +228,7 @@ function sourceText(row) {
 .qc-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .qc-level-summary { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .qc-level-chip {
@@ -233,9 +236,9 @@ function sourceText(row) {
   background: #f7f7f8; color: #50505b;
 }
 .qc-level-chip b { margin-left: 4px; font-size: 13px; }
-.qc-level-total { margin-left: auto; font-size: 12px; color: #898c95; }
+.qc-level-total { margin-left: auto; font-size: 12px; color: var(--ctms-text-2); }
 .dp-cell { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; cursor: default; }
 .dp-cell b { font-size: 13px; color: #1a5fb4; }
-.dp-cell span { font-size: 10.5px; color: #898c95; }
+.dp-cell span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .dp-cell.empty b { color: #c0c4cc; }
 </style>

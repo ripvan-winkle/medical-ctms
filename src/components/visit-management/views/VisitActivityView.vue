@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -240,22 +243,25 @@ function saveEdit() {
   ElMessage.success('活动项已更新')
   editVisible.value = false
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, groupFilter })
 </script>
 
 <template>
   <div class="management-table-wrap visit-activity-view">
-    <div v-show="!importVisible" class="visit-activity-list">
+    <PageFrame v-show="!importVisible" class="visit-activity-list">
+    <PageHeader title="访视活动项" />
     <div class="project-table-toolbar visit-toolbar">
       <div class="project-table-toolbar-left">
-        <strong>访视活动项</strong>
         <span>版本 {{ currentVersion || '—' }} · 筛选结果 {{ byVisit.length }} 个访视 / {{ byVisit.reduce((total, visit) => total + visit.items.length, 0) }} 项活动 · 当前版本共 {{ currentActivities.length }} 项活动</span>
         <span v-if="allowed" class="va-hint">{{ canEdit ? '已有活动项可逐项编辑；导入模板仅追加新项，不更新已有项' : '当前角色可查看并导出活动项' }}</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-input v-model="keyword" clearable placeholder="访视 / 活动名称 / 代码" class="management-search" :prefix-icon="Search" />
-        <el-select v-model="groupFilter" clearable placeholder="访视组" class="management-select">
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="访视 / 活动名称 / 代码" class="management-search" :prefix-icon="Search" />
+        <el-select v-model="tableFilterDraft.groupFilter" clearable placeholder="访视组" class="management-select">
           <el-option v-for="g in groupOptions" :key="g" :label="g" :value="g" />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button :icon="Download" @click="exportTemplate">导出模板</el-button>
         <el-button v-if="canEdit" :icon="Upload" @click="openImport">导入模板</el-button>
       </div>
@@ -290,7 +296,7 @@ function saveEdit() {
       </div>
     </div>
 
-    </div>
+    </PageFrame>
 
     <!-- 编辑活动项 -->
     <el-dialog v-model="editVisible" :before-close="closeEdit" title="编辑活动项" width="520px" destroy-on-close>
@@ -323,8 +329,8 @@ function saveEdit() {
     </el-dialog>
 
     <!-- 导入模板 -->
-    <section v-if="importVisible" class="va-import-page">
-      <header><el-button link type="primary" @click="closeImport">← 返回访视活动项</el-button><h1>导入访视活动项</h1></header>
+    <PageFrame kind="workspace" v-if="importVisible" class="va-import-page">
+      <PageHeader title="导入访视活动项"><template #actions><el-button link type="primary" @click="closeImport">← 返回访视活动项</el-button></template></PageHeader>
       <el-alert v-if="!importAllowed" :title="importContext ? '项目、版本或角色不可用，导入草稿已保留' : '当前项目或角色无权导入访视活动项'" type="warning" :closable="false" />
       <div v-show="importAllowed">
       <el-alert
@@ -366,7 +372,7 @@ function saveEdit() {
         <el-button type="primary" :loading="importReading" :disabled="importReading || !importRows.length" @click="confirmImport">开始导入</el-button>
       </footer>
       </div>
-    </section>
+    </PageFrame>
   </div>
 </template>
 
@@ -374,13 +380,12 @@ function saveEdit() {
 .visit-activity-view .visit-toolbar { height: auto; flex: 0 0 auto; flex-wrap: wrap; align-items: flex-start; }
 .visit-activity-view .project-table-toolbar-left { min-width: 0; height: auto; flex: 1 1 560px; flex-wrap: wrap; white-space: normal; }
 .visit-activity-view .project-table-toolbar-right { flex: 1 1 480px; flex-wrap: wrap; }
-.va-hint { flex-basis: 100%; margin-left: 0; color: #898c95; }
+.va-hint { flex-basis: 100%; margin-left: 0; color: var(--ctms-text-2); }
 .visit-activity-view { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
 .visit-activity-list { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
-.va-import-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.va-import-page h1 { margin: 8px 0 20px; font-size: 24px; }
+.va-import-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .va-import-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .va-import-page { padding: 12px; } .va-import-preview { overflow-x: auto; } }
+@media (max-width: 767px) { .va-import-preview { overflow-x: auto; } }
 .va-scroll { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 12px; align-content: start; }
 .va-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .va-card-head {
@@ -388,21 +393,21 @@ function saveEdit() {
   padding: 9px 12px; border-bottom: 1px solid #e6e6e7; background: #f7f7f8;
 }
 .va-card-head b { font-size: 13px; color: #24242d; }
-.va-count { margin-left: auto; font-size: 11.5px; color: #898c95; }
+.va-count { margin-left: auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .va-items { padding: 8px 12px 11px; display: flex; flex-direction: column; gap: 6px; }
 .va-item {
   display: flex; align-items: center; gap: 9px;
-  padding: 5px 8px; border-radius: 4px; background: #f7fafd; font-size: 12.5px;
+  padding: 5px 8px; border-radius: 4px; background: #f7fafd; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .va-item.optional { background: #f7f7f8; }
 .va-code {
   flex: none; min-width: 56px; padding: 1px 6px; border-radius: 3px;
-  background: #e8f1fb; color: #3a6fa8; font-size: 11px; font-weight: 600; text-align: center;
+  background: #e8f1fb; color: #3a6fa8; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 600; text-align: center;
 }
 .va-name { flex: 1; color: #3c4450; }
 .va-edit-btn { opacity: .5; }
 .va-item:hover .va-edit-btn { opacity: 1; }
-.va-empty { grid-column: 1 / -1; padding: 40px; text-align: center; color: #898c95; font-size: 13px; }
+.va-empty { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--ctms-text-2); font-size: 13px; }
 
 .va-upload-box { margin-top: 10px; }
 .va-upload-main { padding: 10px 0; color: #6b7785; font-size: 13px; }
@@ -410,8 +415,8 @@ function saveEdit() {
 .va-import-preview { margin-top: 12px; }
 .va-import-stat { font-size: 12px; color: #6b7785; margin-bottom: 6px; }
 .va-import-table { margin-bottom: 6px; }
-.va-import-more { font-size: 11.5px; color: #898c95; }
-.va-import-errors { margin-top: 6px; padding: 7px 10px; border-radius: 4px; background: #fef6f6; color: #a01838; font-size: 11.5px; line-height: 1.7; }
+.va-import-more { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.va-import-errors { margin-top: 6px; padding: 7px 10px; border-radius: 4px; background: #fef6f6; color: #a01838; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 @media (max-width: 768px) {
   .va-scroll { grid-template-columns: minmax(0, 1fr); }
   .va-card-head, .va-item { flex-wrap: wrap; }

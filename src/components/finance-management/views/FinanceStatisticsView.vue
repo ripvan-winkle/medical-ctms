@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed } from 'vue'
 import { DataAnalysis } from '@element-plus/icons-vue'
 import { financeProgress, financeSubjectStats } from '../../../utils/financeStatistics.js'
@@ -63,7 +65,8 @@ const monthMax = computed(() => {
 </script>
 
 <template>
-  <div class="management-table-wrap finance-panel-wrap finance-stats-panel">
+  <PageFrame class="management-table-wrap finance-panel-wrap finance-stats-panel">
+    <PageHeader title="财务统计" />
     <!-- KPI 概览 -->
     <div class="finance-overview-cards">
       <div class="finance-overview-card">
@@ -124,8 +127,7 @@ const monthMax = computed(() => {
                   :percentage="scope.row.barRate"
                   :stroke-width="12"
                   :color="scope.row.rate >= 90 ? '#d64545' : scope.row.rate >= 70 ? '#d99a29' : '#2e7d52'"
-                  :format="() => `${scope.row.rate}%`"
-                />
+                ><span class="ctms-progress-value">{{ scope.row.rate }}%</span></el-progress>
                 <span v-else>—</span>
               </template>
             </el-table-column>
@@ -167,7 +169,7 @@ const monthMax = computed(() => {
         </div>
       </div>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -208,7 +210,7 @@ const monthMax = computed(() => {
 .finance-month-label { font-weight: 600; color: #4a4f5a; font-size: 13px; }
 .finance-month-bars { display: flex; flex-direction: column; gap: 5px; }
 .finance-month-bar-wrap { display: flex; align-items: center; gap: 8px; }
-.finance-month-bar-tag { font-size: 11.5px; width: 96px; color: #6b7280; flex: 0 0 auto; }
+.finance-month-bar-tag { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); width: 96px; color: #6b7280; flex: 0 0 auto; }
 .finance-month-bar-track { flex: 1 1 auto; background: #f3f5f8; border-radius: 4px; height: 14px; overflow: hidden; }
 .finance-month-bar { height: 100%; border-radius: 4px; transition: width .3s; }
 .finance-month-bar.income { background: linear-gradient(90deg, #4caf8f, #2e7d52); }

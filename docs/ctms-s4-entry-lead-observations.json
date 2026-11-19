@@ -1,0 +1,18 @@
+{
+  "asset": "app-kH_j_kzQ.js",
+  "role": "系统管理员",
+  "widths": [1440, 390],
+  "scope": "同一 5311 固定候选按实际动作复走。正常入口根宽等于视口。只打开表面，不创建会议、保存阈值或提交监查记录。",
+  "normal": [
+    {"id":"workspace-meeting.local.990057f1e055","source":"#/workspace/1/meeting?view=list","actions":["新建会议"],"hash":"#/workspace/1/meeting?view=list&detail=meeting-create","observed":"新建会议表单 11 项，返回会议列表"},
+    {"id":"workspace-meeting.local.f6cbc2898999","source":"#/workspace/1/meeting?view=list","actions":["MT-2026-003 详情 / 审批"],"hash":"#/workspace/1/meeting?view=list&detail=meeting&record=3","observed":"方案 V3.2 修订讨论会详情和已批准状态"},
+    {"id":"workspace-quality.tab.4e870399a318","source":"#/workspace/1/quality?view=monitoring","actions":["MON-2609-01 执行监查","计划与概览"],"hash":"#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01","observed":"页签选中，显示监查类型、范围及历史"},
+    {"id":"workspace-quality.tab.f596b99e815d","source":"#/workspace/1/quality?view=monitoring","actions":["MON-2609-01 执行监查","SDV 源数据核查（0/36）"],"hash":"#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01","observed":"页签选中，显示 SDV 计划和 36 条待核对项"},
+    {"id":"workspace-quality.tab.d635f907724d","source":"#/workspace/1/quality?view=monitoring","actions":["MON-2609-01 执行监查","监查访视（0）"],"hash":"#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01","observed":"页签选中，显示登记访视入口与现有空台账"},
+    {"id":"workspace-quality.tab.3b30b8b39015","source":"#/workspace/1/quality?view=monitoring","actions":["MON-2609-01 执行监查","发现项（0）"],"hash":"#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01","observed":"页签选中，显示与质控问题台账同源的说明及列表"}
+  ],
+  "failures": [
+    {"id":"hospital-recruitment.overlay.91196b2e286f","source":"#/recruitment?view=criteria","actions":["纳排标准维护","匹配阈值 40 ~ 80"],"observed":"第一次点击即提示项目、角色或条件组已变化，草稿已保留，未打开阈值对话框。"},
+    {"id":"workspace-recruitment.overlay.91196b2e286f","source":"#/workspace/1/recruitment?view=criteria","actions":["纳排标准维护","匹配阈值 40 ~ 80"],"observed":"第一次点击即提示项目、角色或条件组已变化，草稿已保留，未打开阈值对话框。"}
+  ]
+}

@@ -22,13 +22,13 @@ try {
   const valid = await render('A-1')
   assert.match(valid, /certificate-archive-page/)
   assert.match(valid, /测试项目/)
-  assert.match(valid, /id="certificate"[^>]*style="display:none/)
+  assert.match(valid, /<section(?=[^>]*\bid="certificate")(?=[^>]*\bstyle="display:none)/)
   const unavailable = /批件或项目不存在、编号不唯一或当前角色无权访问/
   assert.match(await render('missing'), unavailable)
   assert.match(await render('A-1', [...rows, { ...rows[0] }]), unavailable)
   const pkg = await render('A-1', rows, 'certificate-package')
   assert.match(pkg, /立项批件 · 资料包/)
-  assert.match(pkg, /id="certificate"[^>]*style="display:none/)
+  assert.match(pkg, /<section(?=[^>]*\bid="certificate")(?=[^>]*\bstyle="display:none)/)
   for (const html of [await render('missing', rows, 'certificate-package'), await render('A-1', [...rows, { ...rows[0] }], 'certificate-package'), await render('A-1', rows, 'certificate-package', false), await render('A-1', rows, 'certificate-package', true, [])]) assert.match(html, unavailable)
   console.log('Certificate archive routes resolve a unique record and retain the list')
 } finally { await server.close() }

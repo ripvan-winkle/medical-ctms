@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { interviewFinanceReturn } from '../../utils/interviewFinanceReturn.js'
@@ -405,6 +408,9 @@ function exportStats() {
   downloadCsv('项目财务统计.csv', header, body)
   ElMessage.success('项目财务统计已导出')
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ contractKeyword, contractStatus })
+const { draft: tableFilterDraft2, apply: confirmTableFilters2 } = useFilterDraft({ fundKeyword, fundType, fundStatus })
 </script>
 
 <template>
@@ -414,7 +420,8 @@ function exportStats() {
     <section v-show="validScope" class="project-secondary-content finance-secondary-content">
       <el-empty v-if="!menuAccessible && !contractDetailOpen && !budgetVisible && !entryMode" description="当前角色无权访问此页面" />
       <div v-if="openedMenu === activeKey" v-show="menuAccessible && !contractDetailOpen && !budgetVisible && !entryMode" :inert="!menuAccessible || undefined" class="finance-view-underlay">
-      <div v-if="activeKey === 'contract'" class="management-table-wrap finance-panel-wrap">
+      <PageFrame v-if="activeKey === 'contract'" class="management-table-wrap finance-panel-wrap">
+    <PageHeader title="合同管理" />
         <!-- 合同概览（合同页签） -->
         <div class="finance-overview-cards">
           <div class="finance-overview-card">
@@ -449,17 +456,18 @@ function exportStats() {
             <strong>合同管理</strong>
             <span>共 {{ contractRows.length }} 份</span>
           </div>
-          <div class="project-table-toolbar-right wrap-actions">
+          <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
             <el-input
-              v-model="contractKeyword"
+              v-model="tableFilterDraft.contractKeyword"
               clearable
               placeholder="合同编号 / 名称 / 发起方"
               class="management-search"
               :prefix-icon="Search"
             />
-            <el-select v-model="contractStatus" clearable placeholder="合同状态" class="management-select">
+            <el-select v-model="tableFilterDraft.contractStatus" clearable placeholder="合同状态" class="management-select">
               <el-option v-for="item in contractStatusOptions" :key="item" :label="item" :value="item" />
             </el-select>
+            <el-button type="primary" @click="confirmTableFilters">确定</el-button>
             <el-button :icon="Money" @click="openBudget">经费预算与税费</el-button>
             <el-button v-if="financeEditAllowed('contract')" :icon="Plus" @click="openContract">合同登记</el-button>
           </div>
@@ -512,9 +520,10 @@ function exportStats() {
             background
           />
     </PaginationScrollRegion>
-      </div>
+      </PageFrame>
 
-      <div v-else-if="activeKey === 'fund'" class="management-table-wrap finance-panel-wrap finance-fund-panel">
+      <PageFrame v-else-if="activeKey === 'fund'" class="management-table-wrap finance-panel-wrap finance-fund-panel">
+    <PageHeader title="资金管理" />
         <el-alert v-if="fundScopeRequested" :title="fundContract ? `当前合同：${fundContract.contractNo} · ${fundContract.contractName}` : '合同不存在、编号不唯一或不属于当前项目'" :type="fundContract ? 'info' : 'warning'" :closable="false" show-icon>
           <el-button link type="primary" @click="clearFundScope">查看全部项目流水</el-button>
         </el-alert>
@@ -523,21 +532,22 @@ function exportStats() {
             <strong>经费管理</strong>
             <span>共 {{ fundRows.length }} 条</span>
           </div>
-          <div class="project-table-toolbar-right wrap-actions">
+          <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
             <el-input
-              v-model="fundKeyword"
+              v-model="tableFilterDraft2.fundKeyword"
               clearable
               placeholder="流水号 / 科目 / 往来方"
               class="management-search"
               :prefix-icon="Search"
             />
-            <el-select v-model="fundType" clearable placeholder="收支类型" class="management-select finance-small-select">
+            <el-select v-model="tableFilterDraft2.fundType" clearable placeholder="收支类型" class="management-select finance-small-select">
               <el-option label="入账" value="入账" />
               <el-option label="支出" value="支出" />
             </el-select>
-            <el-select v-model="fundStatus" clearable placeholder="状态" class="management-select finance-small-select">
+            <el-select v-model="tableFilterDraft2.fundStatus" clearable placeholder="状态" class="management-select finance-small-select">
               <el-option v-for="item in fundStatusOptions" :key="item" :label="item" :value="item" />
             </el-select>
+            <el-button type="primary" @click="confirmTableFilters2">确定</el-button>
             <el-button v-if="financeEditAllowed('fund') && fundScopeValid" @click="openIncome">经费入账</el-button>
             <el-button v-if="financeEditAllowed('fund') && fundScopeValid" :icon="Plus" @click="openExpense">经费支出</el-button>
           </div>
@@ -629,7 +639,7 @@ function exportStats() {
             background
           />
     </PaginationScrollRegion>
-      </div>
+      </PageFrame>
       <FinanceContractApprovalView
         v-else-if="activeKey === 'contract-approval'"
         :contracts="currentContracts"
@@ -669,16 +679,21 @@ function exportStats() {
       <FinanceContractDialog v-if="entryMode === 'contract' && entryContext" ref="entryForm" :model-value="true" :available="entryCurrent" :context-lost="!!entryContext" :projects="projects" :contracts="currentContracts" :project-no="entryContext.projectNo" @update:model-value="closeEntry" @save="saveContract" />
       <FinanceIncomeDialog v-if="entryMode === 'income' && entryContext" ref="entryForm" :model-value="true" :available="entryCurrent" :context-lost="!!entryContext" :projects="projects" :contracts="fundContracts" :project-no="entryContext.projectNo" @update:model-value="closeEntry" @save="saveIncome" />
       <FinanceExpenseDialog v-if="entryMode === 'expense' && entryContext" ref="entryForm" :model-value="true" :available="entryCurrent" :context-lost="!!entryContext" :projects="projects" :contracts="fundContracts" :subjects="subjects" :project-no="entryContext.projectNo" @update:model-value="closeEntry" @save="saveExpense" />
-      <section v-if="entryMode && !entryContext" class="finance-detail-page"><el-button link type="primary" @click="closeEntry">← 返回财务台账</el-button><el-empty description="当前项目不存在或无权操作" /></section>
+      <PageFrame kind="workspace" v-if="entryMode && !entryContext" class="finance-detail-page">
+        <PageHeader title="财务记录不可用">
+          <template #actions><el-button link type="primary" @click="closeEntry">← 返回财务台账</el-button></template>
+        </PageHeader>
+        <el-empty description="当前项目不存在或无权操作" />
+      </PageFrame>
       <section v-if="budgetVisible" class="finance-detail-page">
         <FinanceBudgetDialog v-if="budgetContext" v-show="budgetAvailable" :model-value="true" @update:model-value="closeContractDetail" />
         <el-empty v-if="!budgetAvailable" :description="budgetContext ? '项目或角色已变化，试算草稿已保留；恢复原上下文后可继续。' : '当前项目不存在或无权查看预算试算'" />
       </section>
-      <section v-if="contractDetailOpen" class="finance-detail-page">
-        <header><el-button link type="primary" @click="closeContractDetail">← {{ interviewReturn ? '返回证据来源' : '返回合同列表' }}</el-button><h1>合同详情</h1></header>
+      <PageFrame kind="workspace" v-if="contractDetailOpen" class="finance-detail-page">
+        <PageHeader title="合同详情"><template #actions><el-button link type="primary" @click="closeContractDetail">← {{ interviewReturn ? '返回证据来源' : '返回合同列表' }}</el-button></template></PageHeader>
         <FinanceContractDetailDrawer v-if="detailContract" :contract="detailContract" :incomes="detailIncomes" :expenses="detailExpenses" :can-view-fund="visibleMenus.some(item => item.key === 'fund')" @view-fund="openContractFund(detailContract)" />
         <el-empty v-else description="合同不存在、编号不唯一、所属项目不匹配或当前角色无权查看" />
-      </section>
+      </PageFrame>
     </section>
 
     <el-alert v-if="!validScope" title="当前项目不存在或项目编号无法唯一确认，财务数据暂不可用。" type="warning" :closable="false" show-icon />
@@ -690,19 +705,17 @@ function exportStats() {
 .finance-fund-panel > .el-alert { flex: 0 0 auto; }
 .finance-action-object { display: none; }
 @media (max-width: 767px) {
-  .finance-action-object { display: block; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+  .finance-action-object { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; }
 }
-.finance-menu-hint { font-size: 11.5px; color: #898c95; }
+.finance-menu-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 /* 让概览卡片与页签内容纵向排布（.finance-overview-cards 已是 flex: 0 0 96px） */
 .finance-secondary-content {
   display: flex;
   flex-direction: column;
 }
 .finance-view-underlay { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-.finance-detail-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.finance-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.finance-detail-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 @media (max-width: 767px) {
-  .finance-detail-page { padding: 12px; }
   .finance-detail-page :deep(.finance-contract-overview) { grid-template-columns: minmax(0, 1fr); }
   .finance-detail-page :deep(.finance-contract-overview > div) { min-width: 0; grid-template-columns: 88px minmax(0, 1fr); border-right: 0; border-bottom: 1px solid var(--ctms-border-light); }
   .finance-detail-page :deep(.finance-contract-overview > div:last-child) { border-bottom: 0; }

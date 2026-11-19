@@ -234,8 +234,8 @@ function scrollTextRegion(event) {
 }
 .vd-pickers { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .vd-pick { display: flex; align-items: center; gap: 8px; }
-.vd-pick-label { font-size: 12.5px; color: var(--el-text-color-regular); white-space: nowrap; }
-.vd-swap { color: var(--el-text-color-secondary); font-size: 15px; }
+.vd-pick-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--el-text-color-regular); white-space: nowrap; }
+.vd-swap { color: var(--el-text-color-secondary); font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .vd-spacer { flex: 1; }
 .vd-side { display: flex; align-items: center; gap: 8px; }
 .vd-side.is-right { flex-direction: row; }
@@ -255,7 +255,7 @@ function scrollTextRegion(event) {
 .vd-footer-note { margin-right: auto; font-size: 12px; color: var(--el-text-color-secondary); }
 
 .vd-content-note { margin: 10px 0 0; color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.5; }
-.vd-content-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; font-size: 12.5px; color: var(--el-text-color-regular); }
+.vd-content-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--el-text-color-regular); }
 .vd-bar-label { user-select: none; }
 .vd-bar-count { color: var(--el-color-danger); }
 .vd-nodiff { padding: 18px; text-align: center; color: var(--el-text-color-secondary); font-size: 13px; background: var(--el-fill-color-light); border-radius: 6px; }
@@ -270,7 +270,7 @@ function scrollTextRegion(event) {
 .vd-text-line.is-empty { opacity: .35; }
 .vd-ln {
   flex: none; width: 26px; text-align: right;
-  color: var(--el-text-color-placeholder); font-size: 11px;
+  color: var(--el-text-color-placeholder); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .vd-lt { flex: 1; white-space: pre-wrap; word-break: break-all; }
 .vd-lt.is-dirty { background: var(--el-color-danger-light-9); border-radius: 2px; }

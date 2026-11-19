@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import ReturnedEvidenceDemo from '../common/ReturnedEvidenceDemo.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, onMounted, onBeforeUnmount, reactive, ref, toRef } from 'vue'
@@ -150,7 +152,7 @@ async function resubmit(row) {
 
 <template>
   <ReturnedEvidenceDemo :allowed="allowed" :application-allowed="demoApplicationVisible" origin="returned" />
-  <section v-show="!detailVisible && !(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo')))" id="returned" class="pm-content pm-block">
+  <PageFrame v-show="!detailVisible && !(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo')))" id="returned" class="pm-block">
     <PmSectionHeader title="审批退回处理" description="审批退回后流程回到申请人节点；查看意见并修改资料后，可重新提交并按流程继续处理。">
       <template #actions>
         <el-button :icon="Refresh" :loading="loading" @click="load">刷新</el-button>
@@ -196,9 +198,11 @@ async function resubmit(row) {
       </span>
     </div>
 
-  </section>
-  <section v-if="detailVisible" class="returned-detail-page">
-    <header class="returned-heading"><div><el-button link type="primary" @click="closeDetail">← 返回退回列表</el-button><h1>退回详情<template v-if="detailData"> · {{ detailData.applicationId }}</template></h1></div></header>
+  </PageFrame>
+  <PageFrame kind="workspace" v-if="detailVisible" class="returned-detail-page">
+    <PageHeader :title="detailData ? `退回详情 · ${detailData.applicationId}` : '退回详情'">
+      <template #actions><el-button link type="primary" @click="closeDetail">返回退回列表</el-button></template>
+    </PageHeader>
     <el-skeleton v-if="loading && !detailData" :rows="5" animated />
     <article v-else-if="detailData" class="returned-card">
       <h2>{{ detailData.projectName || '未命名项目' }}</h2>
@@ -210,14 +214,13 @@ async function resubmit(row) {
       <div class="returned-actions"><el-button v-if="editableApplication" @click="emit('edit-application', editableApplication)">修改关联申请</el-button><el-button v-if="canEdit" type="primary" :loading="resubmitting" :disabled="!detailData.taskId" @click="resubmit(detailData)">确认已修改并重提</el-button></div>
     </article>
     <el-empty v-else description="退回记录不存在、编号不唯一、已处理或当前页面不可访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.returned-detail-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
+.returned-detail-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .returned-table-region:focus-visible { outline: 2px solid var(--ctms-primary); outline-offset: -2px; }
 .returned-row-name { display: none; }
-.returned-heading h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
 .returned-card { padding: 20px; background: #fff; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); }
 .returned-card h2 { margin: 0 0 12px; font-size: 18px; }
 .returned-card h3 { font-size: 14px; margin-top: 24px; }
@@ -229,11 +232,11 @@ async function resubmit(row) {
 .returned-actions :deep(.el-button + .el-button) { margin-left: 0; }
 @media (max-width: 767px) { .returned-detail-page, .returned-card { padding: 12px; } .returned-fields { grid-template-columns: 110px minmax(0, 1fr); } .returned-row-name { display: block; overflow-wrap: anywhere; line-height: 1.4; color: var(--ctms-text-2); font-size: 12px; } }
 
-.rt-count-bar { font-size: 11.5px; color: #898c95; padding: 8px 2px; }
+.rt-count-bar { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); padding: 8px 2px; }
 .rt-note {
   display: flex; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 6px;
-  background: #f0f6ff; color: #0066f2; font-size: 11.5px; line-height: 1.7;
+  background: #f0f6ff; color: #0066f2; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .rt-note .el-icon { margin-top: 3px; flex: 0 0 auto; }
-.rt-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; font-family: Menlo, Consolas, monospace; }
+.rt-note code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-family: Menlo, Consolas, monospace; }
 </style>

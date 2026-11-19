@@ -1,6 +1,8 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Refresh, Clock, ArrowRight, DataAnalysis, List, Document } from '@element-plus/icons-vue'
 import flowableApi from '../../../api/flowableApi.js'
 import { PROJECT_STAGES } from '../../../data/projectManagement.js'
@@ -46,6 +48,9 @@ async function loadTasks() {
 onMounted(loadTasks)
 
 /** 引擎任务 → 概览待办展示结构 */
+const draftKeyword = ref(props.keyword)
+watch(() => props.keyword, value => { draftKeyword.value = value })
+
 const todos = computed(() => engineTasks.value
   .filter(t => t.status !== '已完成')
   .slice(0, 3)
@@ -93,13 +98,14 @@ function stageSteps(phase) {
 </script>
 
 <template>
-  <section id="overview" class="pm-content pm-block">
+  <PageFrame kind="overview" id="overview" class="pm-block">
+    <PageHeader title="项目概览" />
     <div class="pm-metrics">
-      <div v-for="item in metrics" :key="item.label" class="metric-box">
+      <el-card v-for="item in metrics" :key="item.label" class="metric-box" shadow="always" :body-style="{ padding: '12px 16px' }">
         <div class="metric-label">{{ item.label }}</div>
         <div class="metric-value">{{ item.value }}</div>
         <div class="metric-note">{{ item.note }}</div>
-      </div>
+      </el-card>
     </div>
 
     <div class="overview-grid">
@@ -112,13 +118,13 @@ function stageSteps(phase) {
           </div>
           <div class="compact-actions">
             <el-input
-              :model-value="keyword"
+              v-model="draftKeyword"
               placeholder="项目名称/编号/申办方"
               clearable
               style="width:240px"
-              @update:model-value="emit('update:keyword', $event)"
             />
-            <el-button :icon="Refresh" @click="emit('reset')">重置</el-button>
+            <el-button type="primary" @click="emit('update:keyword', draftKeyword)">确定</el-button>
+            <el-button :icon="Refresh" @click="draftKeyword = ''; emit('reset')">重置</el-button>
           </div>
         </div>
         <TableScrollRegion class="overview-content" label="项目概览列表">
@@ -147,7 +153,7 @@ function stageSteps(phase) {
             </template>
           </el-table-column>
           <el-table-column label="进度" width="130">
-            <template #default="scope"><el-progress :percentage="scope.row.progress" :stroke-width="8" /></template>
+            <template #default="scope"><el-progress :percentage="scope.row.progress" :stroke-width="8"><span class="ctms-progress-value">{{ scope.row.progress }}%</span></el-progress></template>
           </el-table-column>
           <el-table-column label="操作" width="96" fixed="right">
             <template #default="scope">
@@ -199,10 +205,13 @@ function stageSteps(phase) {
         </TableScrollRegion>
       </div>
     </div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
+#overview { padding-bottom: 20px; }
+.bottom-grid .panel { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.bottom-grid .overview-content { align-self: stretch; }
 .overview-grid .panel { min-width: 0; margin-top: 0; border: 0; background: transparent; }
 .overview-grid.bottom-grid { margin-top: 24px; }
 .overview-grid .panel-head { min-height: 54px; padding: 0 0 12px; border: 0; background: transparent; flex-wrap: wrap; }
@@ -216,6 +225,8 @@ function stageSteps(phase) {
 @media (max-width: 767px) {
   .overview-grid .panel-head { align-items: flex-start; }
   .overview-title { flex-wrap: wrap; }
+  .overview-grid .compact-actions { flex-wrap: wrap; }
+  .overview-grid .compact-actions :deep(.el-input) { max-width: 100%; }
   .overview-grid.bottom-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

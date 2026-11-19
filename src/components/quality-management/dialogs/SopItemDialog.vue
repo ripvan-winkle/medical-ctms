@@ -92,5 +92,5 @@ function submit() {
 </template>
 
 <style scoped>
-.sop-tip { margin-left: 10px; font-size: 12px; color: #898C95; }
+.sop-tip { margin-left: 10px; font-size: 12px; color: var(--ctms-text-2); }
 </style>

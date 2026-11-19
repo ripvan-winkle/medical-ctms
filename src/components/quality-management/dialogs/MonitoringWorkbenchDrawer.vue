@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
  * 监查工作台
@@ -193,7 +195,8 @@ async function copyReport() {
 </script>
 
 <template>
-  <section class="monitoring-workbench">
+  <PageFrame kind="workspace" class="monitoring-workbench">
+    <PageHeader title="监查工作台" />
     <el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查记录</el-button>
     <el-alert v-if="visitVisible && !canMutate" title="角色或权限已变化，访视草稿已保留；恢复原角色后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="closeVisit()">放弃草稿</el-button></el-alert>
     <el-alert v-else-if="editable && openedRole && openedRole !== role" title="角色已变化；恢复原角色或返回列表重新打开工作台后可编辑。" type="warning" :closable="false" show-icon />
@@ -373,7 +376,7 @@ async function copyReport() {
         <el-button v-else-if="canMutate" disabled>已关闭</el-button>
     </div>
     <el-empty v-if="!available || !task" description="监查记录不存在、项目无法确认或无权访问" />
-  </section>
+  </PageFrame>
 
   <el-dialog :model-value="visitVisible && canMutate" :before-close="closeVisit" @update:model-value="visitVisible = $event" title="登记监查访视" width="620px" append-to-body>
     <el-form label-width="90px">
@@ -390,27 +393,27 @@ async function copyReport() {
 </template>
 
 <style scoped>
-.monitoring-workbench { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
+.monitoring-workbench { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .monitoring-workbench > header { margin: 10px 0 18px; }
-@media (max-width: 767px) { .monitoring-workbench { padding: 12px; } .mw-grid { grid-template-columns: 1fr !important; } .mw-grid > .mw-span2 { grid-column: auto; } .mw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .mw-footer, .mw-visit-bar { flex-wrap: wrap; } .mw-form-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 767px) { .mw-grid { grid-template-columns: 1fr !important; } .mw-grid > .mw-span2 { grid-column: auto; } .mw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .mw-footer, .mw-visit-bar { flex-wrap: wrap; } .mw-form-grid { grid-template-columns: 1fr !important; } }
 
 .mw-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.mw-head b { display: block; font-size: 15px; color: #24242d; }
-.mw-head span { display: block; margin-top: 4px; font-size: 12px; color: #898c95; }
+.mw-head b { display: block; font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.mw-head span { display: block; margin-top: 4px; font-size: 12px; color: var(--ctms-text-2); }
 
 .mw-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid #e6e6e7; }
 .mw-grid > div { padding: 9px 12px; border-right: 1px solid #f1f1f2; border-bottom: 1px solid #f1f1f2; min-width: 0; }
 .mw-grid > div:nth-child(3n) { border-right: 0; }
-.mw-grid > div span { display: block; color: #898c95; font-size: 11px; }
-.mw-grid > div b { display: block; margin-top: 3px; color: #323a42; font-size: 12.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.mw-grid > div span { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.mw-grid > div b { display: block; margin-top: 3px; color: #323a42; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
 .mw-grid > .mw-span2 { grid-column: span 2; }
 @media (max-width: 767px) { .mw-grid > .mw-span2 { grid-column: auto; } }
 
 .mw-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
 .mw-kpis > div { padding: 10px 12px; border: 1px solid #e6e6e7; background: #f7f7f8; }
-.mw-kpis span { display: block; color: #898c95; font-size: 11px; }
+.mw-kpis span { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .mw-kpis b { display: inline-block; margin-top: 4px; color: #24242d; font-size: 19px; font-weight: 500; }
-.mw-kpis em { margin-left: 6px; font-style: normal; color: #898c95; font-size: 11px; }
+.mw-kpis em { margin-left: 6px; font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 .mw-section-title { margin: 16px 0 10px; color: #323a42; font-size: 13px; font-weight: 500; }
 
@@ -418,20 +421,20 @@ async function copyReport() {
 .mw-sdv-plan b { margin-right: 6px; color: #1a5fb4; font-weight: 500; }
 .mw-diff { font-style: normal; color: #a01838; }
 .mw-sdv-actions { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
-.mw-bulk { display: inline-flex; align-items: center; gap: 6px; color: #7d8894; font-size: 11.5px; }
+.mw-bulk { display: inline-flex; align-items: center; gap: 6px; color: #7d8894; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .mw-result-radio { flex-wrap: nowrap; }
 .mw-result-radio :deep(.el-radio-button__inner) { padding: 4px 9px; }
-.mw-sdv-tip { color: #7d8894; font-size: 11.5px; }
+.mw-sdv-tip { color: #7d8894; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .mw-sdv-tip b { color: #50505b; }
 .mw-readonly { display: flex; align-items: center; gap: 6px; margin: 10px 0; padding: 8px 10px; border: 1px solid #e6d5a8; background: #fdf8ec; color: #8a6d1f; }
 .mw-sdv-table :deep(.el-table__cell) { padding: 6px 0; }
 .mw-empty { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 14px; border: 1px dashed #d3d9e0; color: #7d8894; font-size: 12px; }
 
 .mw-visit-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.mw-issues-note { margin-bottom: 10px; padding: 8px 10px; border: 1px solid #d9e6f5; background: #f0f6ff; color: #50505b; font-size: 11.5px; line-height: 1.8; }
+.mw-issues-note { margin-bottom: 10px; padding: 8px 10px; border: 1px solid #d9e6f5; background: #f0f6ff; color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .mw-issues-note b { color: #1a5fb4; }
 
 .mw-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-.mw-footer-tip { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; color: #898c95; font-size: 11.5px; }
+.mw-footer-tip { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .mw-form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 </style>

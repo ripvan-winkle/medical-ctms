@@ -2,6 +2,7 @@ export function statusType(value) {
   const text = String(value || '')
   if (/不通过|缺失|已退回|待修改|即将超期|超时/.test(text)) return 'danger'
   if (/已通过|已上传|已归档|进行中|正常|已重新提交|已完成|启用/.test(text)) return 'success'
+  if (/^(待认领|待领取|已认领|待处理)$/.test(text)) return 'primary'
   if (/审批中|待审批|待受理|待机构评估|关注|补充资料/.test(text)) return 'warning'
   return 'info'
 }

@@ -14,7 +14,7 @@
  *    组件不知道哪个字段是「主要的」，交给调用方决定。
  * ⚠️ 草稿/已应用两段式也在调用方：面板改 draft，点查询才写 applied。
  */
-import { Search, RefreshLeft } from '@element-plus/icons-vue'
+import { ArrowDown, ArrowUp, RefreshLeft } from '@element-plus/icons-vue'
 
 defineProps({
   open: { type: Boolean, default: true }
@@ -23,17 +23,16 @@ const emit = defineEmits(['update:open', 'query', 'reset'])
 </script>
 
 <template>
-  <div class="ctms-search-panel" :class="{ 'is-collapsed': !open }">
+  <div class="ctms-search-panel ctms-filter-strip" :class="{ 'is-collapsed': !open }">
     <div class="ctms-search-panel__fields">
       <slot />
     </div>
 
     <div class="ctms-search-panel__ops">
-      <button type="button" class="ctms-search-panel__toggle" @click="emit('update:open', !open)">
+      <el-button type="primary" text :icon="open ? ArrowUp : ArrowDown" :aria-expanded="open" @click="emit('update:open', !open)">
         {{ open ? '收起' : '展开' }}
-        <i class="ctms-search-panel__arrow" :class="{ 'is-up': open }" />
-      </button>
-      <el-button type="primary" :icon="Search" @click="emit('query')">查询</el-button>
+      </el-button>
+      <el-button type="primary" @click="emit('query')">确定</el-button>
       <el-button :icon="RefreshLeft" @click="emit('reset')">重置</el-button>
     </div>
   </div>

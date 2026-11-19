@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import { projectTypeOptions, getProjectTypeConfig } from '../../../data/projectTypeConfig.js'
@@ -44,10 +46,12 @@ markBaseline()
 </script>
 
 <template>
-  <section class="intention-create-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回材料评审</el-button><h1>新建材料评审</h1></header>
+  <PageFrame kind="workspace" class="intention-create-page">
+    <PageHeader title="新建材料评审">
+      <template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">返回材料评审</el-button></template>
+    </PageHeader>
     <template v-if="available">
-    <el-form label-width="108px" class="two-column-form">
+    <el-form label-position="top" class="two-column-form" @submit.prevent>
       <el-form-item label="项目名称" class="span-2"><el-input v-model="form.projectName" /></el-form-item>
       <el-form-item :label="typeConfig.sponsorLabel">
         <el-select
@@ -128,16 +132,14 @@ markBaseline()
     </div>
     </template>
     <el-empty v-else description="当前角色无权新建材料评审" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.intention-create-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.intention-create-page h1 { margin: 10px 0 20px; font-size: 24px; }
+.intention-create-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .intention-create-page .two-column-form { max-width: 1000px; background: #fff; padding: 20px; }
 .intention-create-actions { max-width: 1000px; display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; }
 @media (max-width: 767px) {
-  .intention-create-page { padding: 12px; }
   .intention-create-page .two-column-form { padding: 12px; grid-template-columns: minmax(0, 1fr); }
   .intention-create-page .two-column-form .span-2 { grid-column: auto; }
   .project-type-subtype-row { flex-wrap: wrap; }

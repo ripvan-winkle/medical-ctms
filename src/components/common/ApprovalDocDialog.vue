@@ -176,9 +176,9 @@ function save() {
 .apd-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 0; }
 .apd-tip { margin-bottom: 14px; }
 .apd-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
-.apd-file { margin-left: 10px; font-size: 12px; color: #898c95; }
+.apd-file { margin-left: 10px; font-size: 12px; color: var(--ctms-text-2); }
 .apd-inherit { margin-bottom: 12px; }
-.apd-days { padding: 8px 12px; border-radius: 6px; background: #f7f8fa; font-size: 12.5px; color: #50505b; }
+.apd-days { padding: 8px 12px; border-radius: 6px; background: #f7f8fa; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; }
 .apd-days.warn { background: #fdf6ec; color: #b88230; }
 .apd-days.bad { background: #fdf4f4; color: #c45656; }
 @media (max-width: 767px) { .apd-grid { grid-template-columns: minmax(0, 1fr); } }

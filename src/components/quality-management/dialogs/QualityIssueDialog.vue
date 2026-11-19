@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
 import { qualityLevelOptions, qcOwnerOptions } from '../../../data/qualityManagement.js'
@@ -54,8 +56,8 @@ async function submit() {
 }
 </script>
 <template>
-  <section class="quality-issue-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue',false)">← 返回质控任务</el-button><h1>登记质控问题</h1></header>
+  <PageFrame kind="workspace" class="quality-issue-page">
+    <PageHeader title="登记质控问题"><template #actions><el-button link type="primary" @click="emit('update:modelValue',false)">← 返回质控任务</el-button></template></PageHeader>
     <template v-if="available && record">
     <div v-if="record" class="compact-summary"><div><span>质控编号</span><b>{{record.taskNo}}</b></div><div><span>当前状态</span><b>{{record.status}}</b></div></div>
     <el-form ref="formRef" :model="form" label-width="96px" class="management-form">
@@ -79,13 +81,12 @@ async function submit() {
     <div class="quality-issue-actions"><el-button @click="emit('update:modelValue',false)">取消</el-button><el-button type="primary" @click="submit">保存问题</el-button></div>
     </template>
     <el-empty v-else description="任务不存在、所属项目不匹配或当前角色无权登记问题" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.quality-issue-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.quality-issue-page h1 { margin: 10px 0 20px; font-size: 24px; }
+.quality-issue-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .quality-issue-page .management-form { max-width: 900px; padding: 20px; background: #fff; }
 .quality-issue-actions { display: flex; justify-content: flex-end; max-width: 900px; gap: 8px; padding: 16px 0; }
-@media (max-width: 767px) { .quality-issue-page { padding: 12px; } .quality-issue-page .management-form { padding: 12px; } }
+@media (max-width: 767px) { .quality-issue-page .management-form { padding: 12px; } }
 </style>

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed, onDeactivated, reactive, ref, toRef, watch } from 'vue'
@@ -147,8 +149,9 @@ function exportList() {
 
 <template>
   <div class="safety-events-root">
+  <PageFrame v-show="!formVisible" class="management-table-wrap safety-event-list">
+    <PageHeader title="安全事件台账" />
     <el-alert title="安全事件和流程状态均为前端模拟，不代表实际对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
-  <div v-show="!formVisible" class="management-table-wrap">
     <el-alert class="safety-mock-notice" title="安全事件、上报流程及 EDC 同步均为前端模拟，不会提交至真实系统；会话刷新后重置。" type="info" :closable="false" show-icon />
     <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
       <el-input v-model="draft.keyword" clearable placeholder="事件编号 / 试验参与者 / 事件名称" :prefix-icon="Search" style="width: 240px" />
@@ -232,8 +235,12 @@ function exportList() {
 
 
     <SusarReportDialog v-model="reportVisible" :record="report.valid.value ? selected : null" @export="report.exportCurrent" />
-  </div>
-  <section v-if="formVisible && !editorMounted" class="safety-form-page"><el-button link type="primary" @click="closeForm">← 返回事件台账</el-button><el-empty description="事件不存在、项目无法确认或无权编辑" /></section>
+  </PageFrame>
+  <PageFrame v-if="formVisible && !editorMounted" kind="workspace" class="safety-form-page">
+    <PageHeader title="安全事件不可编辑"><template #actions><el-button link type="primary" @click="closeForm">← 返回事件台账</el-button></template></PageHeader>
+    <el-alert title="安全事件和流程状态均为前端模拟，不代表实际对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
+    <el-empty description="事件不存在、项目无法确认或无权编辑" />
+  </PageFrame>
   <SafetyFormDialog v-if="formVisible && editorMounted" :key="`${ownerProjectId}:${recordKey}`" ref="formRef" :model-value="true" :available="available" :record="source" :project-no="workspaceProjectNo" @update:model-value="closeForm" @save="handleSave" />
   </div>
 
@@ -244,6 +251,6 @@ function exportList() {
 .safety-mock-notice { flex: 0 0 auto; }
 .saf-more-icon { margin-left: 2px; }
 .se-actions { display: flex; align-items: center; gap: 9px; padding: 10px 2px 0; flex-wrap: wrap; }
-.se-count { font-size: 11.5px; color: #898c95; }
+.se-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .se-spacer { flex: 1; }
 </style>

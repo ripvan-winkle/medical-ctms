@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { MagicStick, InfoFilled, Warning } from '@element-plus/icons-vue'
 import { AI_OVERVIEW_KPIS, AI_FUNNEL, AI_SITE_STATS } from '../../../data/recruitmentAi.js'
@@ -20,7 +22,8 @@ function statusType(s) {
 </script>
 
 <template>
-  <div class="ov-view">
+  <PageFrame kind="overview" class="ov-view">
+    <PageHeader title="招募总览" />
     <el-alert title="以下为虚构演示样例，非实时、实测或真实临床统计；未连接真实病历或模型" type="info" :closable="false" show-icon />
     <div class="ov-kpis">
       <div v-for="k in AI_OVERVIEW_KPIS" :key="k.label" class="ov-kpi">
@@ -99,18 +102,18 @@ function statusType(s) {
       </el-table>
       </TableScrollRegion>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.ov-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.ov-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .ov-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .ov-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
-.ov-kpi-label { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #898c95; }
+.ov-kpi-label { display: flex; align-items: center; gap: 6px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .ov-kpi-label .el-icon { color: #7c5cf0; }
 .ov-kpi b { display: block; margin: 7px 0 3px; font-size: 24px; color: #24242d; }
-.ov-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
-.ov-kpi-delta { font-size: 11px; color: #2a8018; }
+.ov-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
+.ov-kpi-delta { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--el-color-success); }
 
 .ov-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; }
 .ov-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
@@ -119,7 +122,7 @@ function statusType(s) {
   padding: 10px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .ov-card-head strong { font-size: 13px; color: #24242d; }
-.ov-card-head span { font-size: 11px; color: #898c95; }
+.ov-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .ov-head-tag { margin-left: auto; }
 .ov-card-body { padding: 13px; }
 
@@ -128,10 +131,10 @@ function statusType(s) {
 .ov-funnel-bar { height: 26px; border-radius: 6px; background: #f1f1f2; overflow: hidden; }
 .ov-funnel-bar i {
   display: flex; align-items: center; height: 100%; padding-left: 9px;
-  border-radius: 6px; color: #fff; font-size: 11.5px; font-weight: 600; font-style: normal;
+  border-radius: 6px; color: #fff; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 600; font-style: normal;
   transition: width 0.8s ease;
 }
-.ov-funnel-conv { font-size: 11px; color: #898c95; }
+.ov-funnel-conv { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 .ov-notes { display: flex; flex-direction: column; gap: 10px; }
 .ov-note { display: flex; gap: 9px; padding: 10px 12px; border-radius: 6px; font-size: 12px; line-height: 1.65; }
@@ -142,7 +145,7 @@ function statusType(s) {
 
 .ov-rate { display: flex; align-items: center; gap: 8px; }
 .ov-rate :deep(.el-progress) { flex: 1; }
-.ov-rate span { font-size: 11.5px; color: #50505b; width: 34px; text-align: right; }
+.ov-rate span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; width: 34px; text-align: right; }
 
 @media (max-width: 1280px) { .ov-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,5 +1,7 @@
 <script setup>
 import AuditTrailView from '../../common/AuditTrailView.vue'
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { subjectAuditStore } from '../../../data/subjectAudit.js'
 
 const METRICS = [
@@ -20,11 +22,23 @@ const NOTE = `
 </script>
 
 <template>
-  <AuditTrailView
-    title="试验参与者审计留痕"
-    :store="subjectAuditStore"
-    :metrics="METRICS"
-    :note="NOTE"
-    export-name="试验参与者审计留痕"
-  />
+  <PageFrame class="subject-audit-page">
+    <PageHeader title="试验参与者审计留痕" />
+    <AuditTrailView
+      title="审计记录"
+      :store="subjectAuditStore"
+      :metrics="METRICS"
+      :note="NOTE"
+      export-name="试验参与者审计留痕"
+    />
+  </PageFrame>
 </template>
+
+<style scoped>
+.subject-audit-page { height: 100%; overflow: auto; }
+.subject-audit-page :deep(.audit-trail-view) { flex: 1; height: auto; overflow: visible; gap: var(--space-3); }
+.subject-audit-page :deep(.audit-kpi) { border-color: var(--ctms-border); border-radius: var(--ctms-radius-card); padding: var(--space-3); }
+.subject-audit-page :deep(.audit-kpi :is(span, em)) { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.subject-audit-page :deep(.audit-kpi b) { font-size: var(--ctms-fs-page-title); line-height: 32px; }
+.subject-audit-page :deep(.list-table-scroll) { flex: 1 0 180px; }
+</style>

@@ -224,7 +224,7 @@ function save() {
 <style scoped>
 .fd { display: flex; flex-direction: column; height: 100%; min-height: 0; background: #fff; }
 .fd-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--ctms-border-light); flex-wrap: wrap; }
-.fd-tip { font-size: 11.5px; color: var(--ctms-text-3); }
+.fd-tip { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .fd-spacer { flex: 1; }
 .fd-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr) 280px; }
 .fd-palette { border-right: 1px solid var(--ctms-border-light); padding: 10px; overflow: auto; }
@@ -232,10 +232,11 @@ function save() {
 .fd-palette-item {
   display: block; width: 100%; margin-bottom: 6px; padding: 7px 10px;
   border: 1px solid var(--ctms-border-light); border-radius: 4px; background: #fff;
-  font-size: 12.5px; color: var(--ctms-text-1); text-align: left; cursor: grab;
+  font-size: var(--ctms-fs-body);
+  line-height: var(--ctms-lh-body); color: var(--ctms-text-1); text-align: left; cursor: grab;
 }
 .fd-palette-item:hover { border-color: var(--ctms-primary); color: var(--ctms-primary); background: var(--ctms-primary-lighter); }
-.fd-palette-hint { margin-top: 10px; font-size: 11px; color: var(--ctms-text-3); line-height: 1.6; }
+.fd-palette-hint { margin-top: 10px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-3); line-height: var(--ctms-lh-aux); }
 .fd-canvas { padding: 12px; overflow: auto; background: var(--ctms-page-bg); }
 .fd-empty { padding: 40px; text-align: center; color: var(--ctms-text-3); font-size: 13px; border: 1px dashed var(--ctms-border); border-radius: 6px; background: #fff; }
 .fd-field { margin-bottom: 10px; border: 1px solid var(--ctms-border-light); border-radius: 6px; background: #fff; cursor: pointer; }
@@ -243,9 +244,9 @@ function save() {
 .fd-field-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--ctms-border-lighter); }
 .fd-field-select { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; border: 0; padding: 2px; background: transparent; text-align: left; cursor: pointer; }
 .fd-field-select:focus-visible { outline: 2px solid var(--ctms-primary); outline-offset: 2px; }
-.fd-field-type { padding: 1px 6px; border-radius: 3px; background: var(--ctms-primary-lighter); color: var(--ctms-primary); font-size: 11px; }
-.fd-field-head b { font-size: 12.5px; color: var(--ctms-text-1); }
-.fd-field-prop { font-size: 11px; color: var(--ctms-text-3); }
+.fd-field-type { padding: 1px 6px; border-radius: 3px; background: var(--ctms-primary-lighter); color: var(--ctms-primary); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.fd-field-head b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: var(--ctms-text-1); }
+.fd-field-prop { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .fd-field-ops { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .fd-field-ops :deep(.el-button + .el-button) { margin-left: 0; }
 .fd-field-preview { padding: 8px 10px 0; }

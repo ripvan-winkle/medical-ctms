@@ -1,0 +1,7598 @@
+[
+  {
+    "width": 1440,
+    "requested": "#/system-home",
+    "expected": "#/system-home",
+    "hash": "#/system-home",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/my",
+    "expected": "#/my",
+    "hash": "#/my",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/audit",
+    "expected": "#/audit",
+    "hash": "#/audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/institution-templates",
+    "expected": "#/institution-templates",
+    "hash": "#/institution-templates",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/archive-completeness",
+    "expected": "#/archive-completeness",
+    "hash": "#/archive-completeness",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/org-overview",
+    "expected": "#/org-overview",
+    "hash": "#/org-overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/access-scope-demo",
+    "expected": "#/access-scope-demo",
+    "hash": "#/access-scope-demo",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/project",
+    "expected": "#/project",
+    "hash": "#/project",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "38%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "64%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "94%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=overview",
+    "expected": "#/project?view=overview",
+    "hash": "#/project?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "38%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "64%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "94%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=intention",
+    "expected": "#/project?view=intention",
+    "hash": "#/project?view=intention",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "评审总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待机构评估",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "补充资料",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "评估通过",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=application",
+    "expected": "#/project?view=application",
+    "hash": "#/project?view=application",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "100%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "96%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "88%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "100%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=documents",
+    "expected": "#/project?view=documents",
+    "hash": "#/project?view=documents",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=approval",
+    "expected": "#/project?view=approval",
+    "hash": "#/project?view=approval",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "ABX-102联合标准治疗随机对照研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "BTK-110复发难治CLL II期研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "多价肺炎疫苗研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "ABX-102联合标准治疗随机对照研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=returned",
+    "expected": "#/project?view=returned",
+    "hash": "#/project?view=returned",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 0 条待处理",
+        "class": "rt-count-bar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "本页显示待修改或待补充资料的申请。重新提交后，申请将返回原审批流程，",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(0, 102, 242)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=project",
+    "expected": "#/project?view=project",
+    "hash": "#/project?view=project",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=checklist",
+    "expected": "#/project?view=checklist",
+    "hash": "#/project?view=checklist",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=certificate",
+    "expected": "#/project?view=certificate",
+    "hash": "#/project?view=certificate",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=workflow",
+    "expected": "#/project?view=workflow",
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "按机构 SOP 配置和维护审批流程，并查看已保存的流程图。",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "控制立项链路上哪些阶段是必经环节",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "开启后，「新建立项申请」必须关联一条已通过的意向洽谈记录（也可到「材",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "已通过",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(214, 158, 0)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=formDesign",
+    "expected": "#/project?view=formDesign",
+    "hash": "#/project?view=formDesign",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "标签宽 120px",
+        "class": "fd-tip",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "单行文本",
+        "class": "fd-palette-item",
+        "size": "12.5px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "多行文本",
+        "class": "fd-palette-item",
+        "size": "12.5px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "数字",
+        "class": "fd-palette-item",
+        "size": "12.5px",
+        "color": "rgb(15, 23, 42)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/project?view=report",
+    "expected": "#/project?view=report",
+    "hash": "#/project?view=report",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "个项目",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      },
+      {
+        "text": "小时",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      },
+      {
+        "text": "工作日",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      },
+      {
+        "text": "近30天",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform",
+    "expected": "#/platform",
+    "hash": "#/platform",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform?view=role",
+    "expected": "#/platform?view=role",
+    "hash": "#/platform?view=role",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform?view=user",
+    "expected": "#/platform?view=user",
+    "hash": "#/platform?view=user",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform?view=company",
+    "expected": "#/platform?view=company",
+    "hash": "#/platform?view=company",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform?view=dictionary",
+    "expected": "#/platform?view=dictionary",
+    "hash": "#/platform?view=dictionary",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform?view=message",
+    "expected": "#/platform?view=message",
+    "hash": "#/platform?view=message",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform?view=log",
+    "expected": "#/platform?view=log",
+    "hash": "#/platform?view=log",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/platform/drug-dictionary",
+    "expected": "#/platform/drug-dictionary",
+    "hash": "#/platform/drug-dictionary",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment",
+    "expected": "#/recruitment",
+    "hash": "#/recruitment",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "筛选方案",
+        "class": "screening-proto-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "纳排标准： 使用中通用 · 实体瘤基础预筛",
+        "class": "screening-proto-criteria",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=screening",
+    "expected": "#/recruitment?view=screening",
+    "hash": "#/recruitment?view=screening",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "筛选方案",
+        "class": "screening-proto-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "纳排标准： 使用中通用 · 实体瘤基础预筛",
+        "class": "screening-proto-criteria",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=review",
+    "expected": "#/recruitment?view=review",
+    "hash": "#/recruitment?view=review",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "推荐待人工复核 —— 下列为模拟候选与本地工作台操作示例，未连接真实",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(74, 63, 122)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=mine",
+    "expected": "#/recruitment?view=mine",
+    "hash": "#/recruitment?view=mine",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "已推荐",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=protocol",
+    "expected": "#/recruitment?view=protocol",
+    "hash": "#/recruitment?view=protocol",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "方案基本信息",
+        "class": "proto-col-title",
+        "size": "12.5px",
+        "color": "rgb(60, 68, 80)"
+      },
+      {
+        "text": "方案号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=criteria",
+    "expected": "#/recruitment?view=criteria",
+    "hash": "#/recruitment?view=criteria",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "2026-09-17 15:20 · 谢某（医学）",
+        "class": "cm-head-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "配置态：本页定义「什么样的患者算合格」。纳排标准以方案原文为准， 按",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(0, 102, 242)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=engine",
+    "expected": "#/recruitment?view=engine",
+    "hash": "#/recruitment?view=engine",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "读取本地合成样本，不连接真实病历系统",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "展示合成样本字段，不调用模型抽取",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=overview",
+    "expected": "#/recruitment?view=overview",
+    "hash": "#/recruitment?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "累计筛查",
+        "class": "ov-kpi-label",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=audit",
+    "expected": "#/recruitment?view=audit",
+    "hash": "#/recruitment?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch",
+    "expected": "#/drug-batch",
+    "hash": "#/drug-batch",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch?view=dispatch",
+    "expected": "#/drug-batch?view=dispatch",
+    "hash": "#/drug-batch?view=dispatch",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch?view=warning",
+    "expected": "#/drug-batch?view=warning",
+    "hash": "#/drug-batch?view=warning",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch?view=receive",
+    "expected": "#/drug-batch?view=receive",
+    "hash": "#/drug-batch?view=receive",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品递送单审核",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记递送单 · 审核通过后方可入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品接收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记试验用药品到货、核对运输温度与质检报告后入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch?view=recover",
+    "expected": "#/drug-batch?view=recover",
+    "hash": "#/drug-batch?view=recover",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品回收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "回收试验参与者剩余药品与空包装，核对依从性",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品回收记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch?view=return",
+    "expected": "#/drug-batch?view=return",
+    "hash": "#/drug-batch?view=return",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品退回",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "剩余/破损药品退回申办方或经书面同意后销毁",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品退回记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/drug-batch?view=isolate",
+    "expected": "#/drug-batch?view=isolate",
+    "hash": "#/drug-batch?view=isolate",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品隔离",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "对异常批次（标签、包装、温度偏差）隔离并等待申办方确认",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品隔离记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/finance-overview",
+    "expected": "#/finance-overview",
+    "hash": "#/finance-overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "81%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "48%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "73%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "0%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/workbench",
+    "expected": "#/workspace/1/workbench",
+    "hash": "#/workspace/1/workbench",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "隐私访问 / 导出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup",
+    "expected": "#/workspace/1/startup",
+    "hash": "#/workspace/1/startup",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=project-archive",
+    "expected": "#/workspace/1/startup?view=project-archive",
+    "hash": "#/workspace/1/startup?view=project-archive",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=protocol-design",
+    "expected": "#/workspace/1/startup?view=protocol-design",
+    "hash": "#/workspace/1/startup?view=protocol-design",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "设计类型",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "单臂剂量爬坡",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "随机化方式",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "非随机（单臂/剂量爬坡）",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=study-team",
+    "expected": "#/workspace/1/startup?view=study-team",
+    "hash": "#/workspace/1/startup?view=study-team",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=institution-review",
+    "expected": "#/workspace/1/startup?view=institution-review",
+    "hash": "#/workspace/1/startup?view=institution-review",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=ethics-review",
+    "expected": "#/workspace/1/startup?view=ethics-review",
+    "hash": "#/workspace/1/startup?view=ethics-review",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=hgrac-approval",
+    "expected": "#/workspace/1/startup?view=hgrac-approval",
+    "hash": "#/workspace/1/startup?view=hgrac-approval",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "依据《人类遗传资源管理条例实施细则》（科学技术部令第 21 号，20",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      },
+      {
+        "text": "第 1 次备案（机构办）",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "备案日期",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "2026-07-20",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=contract-budget",
+    "expected": "#/workspace/1/startup?view=contract-budget",
+    "hash": "#/workspace/1/startup?view=contract-budget",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=startup-prep",
+    "expected": "#/workspace/1/startup?view=startup-prep",
+    "hash": "#/workspace/1/startup?view=startup-prep",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=audit",
+    "expected": "#/workspace/1/startup?view=audit",
+    "hash": "#/workspace/1/startup?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/startup?view=personnel-change",
+    "expected": "#/workspace/1/startup?view=personnel-change",
+    "hash": "#/workspace/1/startup?view=personnel-change",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/meeting",
+    "expected": "#/workspace/1/meeting",
+    "hash": "#/workspace/1/meeting",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/meeting?view=list",
+    "expected": "#/workspace/1/meeting?view=list",
+    "hash": "#/workspace/1/meeting?view=list",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject",
+    "expected": "#/workspace/1/subject",
+    "hash": "#/workspace/1/subject",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入组漏斗",
+        "class": "subj-funnel-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject?view=overview",
+    "expected": "#/workspace/1/subject?view=overview",
+    "hash": "#/workspace/1/subject?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入组漏斗",
+        "class": "subj-funnel-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject?view=subjects",
+    "expected": "#/workspace/1/subject?view=subjects",
+    "hash": "#/workspace/1/subject?view=subjects",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject?view=enrollment",
+    "expected": "#/workspace/1/subject?view=enrollment",
+    "hash": "#/workspace/1/subject?view=enrollment",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "本页登记本项目的计划入组总量与实际入组，不涉及分组 —— 分组与各组",
+        "class": "subj-enroll-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "已入组 13 / 12 例（108%）",
+        "class": "subj-enroll-summary",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案计划总量 30 例 · 登记 12 例，差 18 例",
+        "class": "subj-plan-source",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "共 3 个月 · 计划 12 例 / 实际 13 例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject?view=exit",
+    "expected": "#/workspace/1/subject?view=exit",
+    "hash": "#/workspace/1/subject?view=exit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "退出、脱落与筛败必须记录具体原因，是方案偏离判定与安全性评价的依据；",
+        "class": "subj-exit-note",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject?view=funnel",
+    "expected": "#/workspace/1/subject?view=funnel",
+    "hash": "#/workspace/1/subject?view=funnel",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入组漏斗",
+        "class": "subj-funnel-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "定位流失环节",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "共 16 例 · 按当前状态及记录分类",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "共 3 个中心",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/subject?view=audit",
+    "expected": "#/workspace/1/subject?view=audit",
+    "hash": "#/workspace/1/subject?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "依据 GCP 与 21 CFR Part 11，试验参与者状态变更（",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit",
+    "expected": "#/workspace/1/visit",
+    "hash": "#/workspace/1/visit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "按紧迫度排序 · 共 8 条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "版本 V2.0",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=overview",
+    "expected": "#/workspace/1/visit?view=overview",
+    "hash": "#/workspace/1/visit?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "按紧迫度排序 · 共 8 条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "版本 V2.0",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=schedule",
+    "expected": "#/workspace/1/visit?view=schedule",
+    "hash": "#/workspace/1/visit?view=schedule",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=calendar",
+    "expected": "#/workspace/1/visit?view=calendar",
+    "hash": "#/workspace/1/visit?view=calendar",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部 18",
+        "class": "vc-stage-chip on",
+        "size": "12.5px",
+        "color": "rgb(29, 100, 184)"
+      },
+      {
+        "text": "18",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(29, 100, 184)"
+      },
+      {
+        "text": "筛选/基线 5",
+        "class": "vc-stage-chip",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "5",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=timeline",
+    "expected": "#/workspace/1/visit?view=timeline",
+    "hash": "#/workspace/1/visit?view=timeline",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "1/2 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "0/1 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "0/1 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "1/2 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=compliance",
+    "expected": "#/workspace/1/visit?view=compliance",
+    "hash": "#/workspace/1/visit?view=compliance",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "整体访视依从率",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "需跟进试验参与者",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "人",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=windowRule",
+    "expected": "#/workspace/1/visit?view=windowRule",
+    "hash": "#/workspace/1/visit?view=windowRule",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "时间窗规则决定每条访视的允许执行区间（计划日期 ± 天数），超出即计",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "有 2 个访视未设置时间窗（筛选访视、基线访视）， 这类访视只能在计",
+        "class": "vr-warn",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=activity",
+    "expected": "#/workspace/1/visit?view=activity",
+    "hash": "#/workspace/1/visit?view=activity",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "关联 1 次访视 · 2 项活动",
+        "class": "va-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "知情同意",
+        "class": "va-name",
+        "size": "12.5px",
+        "color": "rgb(60, 68, 80)"
+      },
+      {
+        "text": "纳入/排除标准核对",
+        "class": "va-name",
+        "size": "12.5px",
+        "color": "rgb(60, 68, 80)"
+      },
+      {
+        "text": "关联 4 次访视 · 2 项活动",
+        "class": "va-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=config",
+    "expected": "#/workspace/1/visit?view=config",
+    "hash": "#/workspace/1/visit?view=config",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "访视配置随方案版本管理：每次方案修订（时间窗、访视组、活动项变化）应",
+        "class": "vcfg-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "共 2 个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "2026-07-15 · 来源 V1.0",
+        "class": "vcfg-version-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "组 4",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(107, 119, 133)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=phase1",
+    "expected": "#/workspace/1/visit?view=phase1",
+    "hash": "#/workspace/1/visit?view=phase1",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "临床一期访视与「方案版本与访视组」同一套配置操作（版本 → 访视组 ",
+        "class": "p1c-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "V2.0 · 2 个访视组 · 12 条访视 · 11 个活动项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "当前生效版本 · 小时制",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "1",
+        "class": "p1c-node-idx",
+        "size": "10.5px",
+        "color": "rgb(55, 138, 221)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/visit?view=audit",
+    "expected": "#/workspace/1/visit?view=audit",
+    "hash": "#/workspace/1/visit?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/followup",
+    "expected": "#/workspace/1/followup",
+    "hash": "#/workspace/1/followup",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部任务",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待随访",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/followup?view=planned",
+    "expected": "#/workspace/1/followup?view=planned",
+    "hash": "#/workspace/1/followup?view=planned",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部任务",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待随访",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/followup?view=unplanned",
+    "expected": "#/workspace/1/followup?view=unplanned",
+    "hash": "#/workspace/1/followup?view=unplanned",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部任务",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待随访",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/followup?view=plan",
+    "expected": "#/workspace/1/followup?view=plan",
+    "hash": "#/workspace/1/followup?view=plan",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "随访计划",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "启用中",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "随访节点",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "3 个节点 · 2026-09-01 10:00 · 钱某",
+        "class": "fup-plan-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug",
+    "expected": "#/workspace/1/drug",
+    "hash": "#/workspace/1/drug",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "只读视图 · 点行看详情 · 入库请到「药品接收」",
+        "class": "drug-view-hint",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=overview",
+    "expected": "#/workspace/1/drug?view=overview",
+    "hash": "#/workspace/1/drug?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "只读视图 · 点行看详情 · 入库请到「药品接收」",
+        "class": "drug-view-hint",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=trialdrugs",
+    "expected": "#/workspace/1/drug?view=trialdrugs",
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=receive",
+    "expected": "#/workspace/1/drug?view=receive",
+    "hash": "#/workspace/1/drug?view=receive",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品递送单审核",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记递送单 · 审核通过后方可入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品接收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记试验用药品到货、核对运输温度与质检报告后入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=inventory",
+    "expected": "#/workspace/1/drug?view=inventory",
+    "hash": "#/workspace/1/drug?view=inventory",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "库存批次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "可用总量",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "瓶/支",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=dispense",
+    "expected": "#/workspace/1/drug?view=dispense",
+    "hash": "#/workspace/1/drug?view=dispense",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品发放",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "按随机号与访视计划向试验参与者发放，关联 HIS 处方号",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品发放记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=recover",
+    "expected": "#/workspace/1/drug?view=recover",
+    "hash": "#/workspace/1/drug?view=recover",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品回收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "回收试验参与者剩余药品与空包装，核对依从性",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品回收记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=return",
+    "expected": "#/workspace/1/drug?view=return",
+    "hash": "#/workspace/1/drug?view=return",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品退回",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "剩余/破损药品退回申办方或经书面同意后销毁",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品退回记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=warning",
+    "expected": "#/workspace/1/drug?view=warning",
+    "hash": "#/workspace/1/drug?view=warning",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "预警总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "高风险",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=isolate",
+    "expected": "#/workspace/1/drug?view=isolate",
+    "hash": "#/workspace/1/drug?view=isolate",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品隔离",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "对异常批次（标签、包装、温度偏差）隔离并等待申办方确认",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品隔离记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=report",
+    "expected": "#/workspace/1/drug?view=report",
+    "hash": "#/workspace/1/drug?view=report",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "报告总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "份",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "结论合格",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "份",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=audit",
+    "expected": "#/workspace/1/drug?view=audit",
+    "hash": "#/workspace/1/drug?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=dictionary",
+    "expected": "#/workspace/1/drug?view=overview",
+    "hash": "#/workspace/1/drug?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "只读视图 · 点行看详情 · 入库请到「药品接收」",
+        "class": "drug-view-hint",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=packaging",
+    "expected": "#/workspace/1/drug?view=packaging",
+    "hash": "#/workspace/1/drug?view=packaging",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/drug?view=blinding",
+    "expected": "#/workspace/1/drug?view=blinding",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample",
+    "expected": "#/workspace/1/sample",
+    "hash": "#/workspace/1/sample",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "样本总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "在库",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=overview",
+    "expected": "#/workspace/1/sample?view=overview",
+    "hash": "#/workspace/1/sample?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "样本总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "在库",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=inventory",
+    "expected": "#/workspace/1/sample?view=inventory",
+    "hash": "#/workspace/1/sample?view=inventory",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 10 管",
+        "class": "si-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=chain",
+    "expected": "#/workspace/1/sample?view=chain",
+    "hash": "#/workspace/1/sample?view=chain",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "流转追溯（Chain of Custody）：样本从采集、处理、入库",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(0, 102, 242)"
+      },
+      {
+        "text": "共 17 条流转记录",
+        "class": "sc-count-bar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=disposal",
+    "expected": "#/workspace/1/sample?view=disposal",
+    "hash": "#/workspace/1/sample?view=disposal",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "剩余样本处置：筛选失败、撤回知情同意、超保存期的样本须按方案与法规处",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      },
+      {
+        "text": "2026-09-14 10:20 · 样本库管理员 · 医疗废物处置",
+        "class": "sd-custody",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "2026-09-17 15:00 · 样本库管理员 · 泉城临床中心",
+        "class": "sd-custody",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=compliance",
+    "expected": "#/workspace/1/sample?view=compliance",
+    "hash": "#/workspace/1/sample?view=compliance",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "合规检查项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "已满足 / 不适用",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=export",
+    "expected": "#/workspace/1/sample?view=export",
+    "hash": "#/workspace/1/sample?view=export",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/sample?view=audit",
+    "expected": "#/workspace/1/sample?view=audit",
+    "hash": "#/workspace/1/sample?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "演示日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance",
+    "expected": "#/workspace/1/finance",
+    "hash": "#/workspace/1/finance",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=contract",
+    "expected": "#/workspace/1/finance?view=contract",
+    "hash": "#/workspace/1/finance?view=contract",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=contract-approval",
+    "expected": "#/workspace/1/finance?view=contract-approval",
+    "hash": "#/workspace/1/finance?view=contract-approval",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "待审批合同",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "份",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "待审批金额",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "最大单笔",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=fund",
+    "expected": "#/workspace/1/finance?view=fund",
+    "hash": "#/workspace/1/finance?view=fund",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=subject",
+    "expected": "#/workspace/1/finance?view=subject",
+    "hash": "#/workspace/1/finance?view=subject",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=expense-approval",
+    "expected": "#/workspace/1/finance?view=expense-approval",
+    "hash": "#/workspace/1/finance?view=expense-approval",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "待审批支出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "笔",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "待审批金额",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "最大单笔",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=statistics",
+    "expected": "#/workspace/1/finance?view=statistics",
+    "hash": "#/workspace/1/finance?view=statistics",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入 ¥1,200,000",
+        "class": "finance-month-bar-tag income",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      },
+      {
+        "text": "支 ¥160,000",
+        "class": "finance-month-bar-tag expense",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      },
+      {
+        "text": "入 ¥500,000",
+        "class": "finance-month-bar-tag income",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      },
+      {
+        "text": "支 ¥98,500",
+        "class": "finance-month-bar-tag expense",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/finance?view=audit",
+    "expected": "#/workspace/1/finance?view=audit",
+    "hash": "#/workspace/1/finance?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality",
+    "expected": "#/workspace/1/quality",
+    "hash": "#/workspace/1/quality",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "质控计划",
+        "class": "qc-ov-filter-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "按紧迫度排序 · 共 3 项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "导出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "共 5 类",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=overview",
+    "expected": "#/workspace/1/quality?view=overview",
+    "hash": "#/workspace/1/quality?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "质控计划",
+        "class": "qc-ov-filter-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "按紧迫度排序 · 共 3 项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "导出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "共 5 类",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=tasks",
+    "expected": "#/workspace/1/quality?view=tasks",
+    "hash": "#/workspace/1/quality?view=tasks",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=plans",
+    "expected": "#/workspace/1/quality?view=plans",
+    "hash": "#/workspace/1/quality?view=plans",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "质控计划是任务的来源：计划定义「查什么、多久查一次、由谁负责」， 执",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "临床试验项目例行质控检查表 V3.0",
+        "class": "qc-sop-name",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "临床试验项目例行质控检查表 V3.0",
+        "class": "qc-sop-name",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "首例入组专项质控检查表 V2.1",
+        "class": "qc-sop-name",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=monitoring",
+    "expected": "#/workspace/1/quality?view=monitoring",
+    "hash": "#/workspace/1/quality?view=monitoring",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=auditRecord",
+    "expected": "#/workspace/1/quality?view=auditRecord",
+    "hash": "#/workspace/1/quality?view=auditRecord",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=issues",
+    "expected": "#/workspace/1/quality?view=issues",
+    "hash": "#/workspace/1/quality?view=issues",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "问题总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "重大（未关闭）",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=tracking",
+    "expected": "#/workspace/1/quality?view=tracking",
+    "hash": "#/workspace/1/quality?view=tracking",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "待跟踪问题",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待审批",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待整改",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待回复",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=stats",
+    "expected": "#/workspace/1/quality?view=stats",
+    "hash": "#/workspace/1/quality?view=stats",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "67%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "33%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "50%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "0%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=problemConfig",
+    "expected": "#/workspace/1/quality?view=problemConfig",
+    "hash": "#/workspace/1/quality?view=problemConfig",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "问题目录是质控管理员登记问题时可选的标准条目：统一编码与分级口径， ",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=sop",
+    "expected": "#/workspace/1/quality?view=sop",
+    "hash": "#/workspace/1/quality?view=sop",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "SOP 检查表模板在本页维护：模板可新增 / 编辑 / 复制 / 停",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "SOP-QC-001 · V3.0",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "SOP-QC-002 · V2.1",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "SOP-QC-003 · V1.4",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=auditChecklist",
+    "expected": "#/workspace/1/quality?view=auditChecklist",
+    "hash": "#/workspace/1/quality?view=auditChecklist",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "检查项字典是稽查任务的生成模板：按主题组织，每项带法规 / SOP ",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/quality?view=audit",
+    "expected": "#/workspace/1/quality?view=audit",
+    "hash": "#/workspace/1/quality?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote",
+    "expected": "#/workspace/1/remote",
+    "hash": "#/workspace/1/remote",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=overview",
+    "expected": "#/workspace/1/remote?view=overview",
+    "hash": "#/workspace/1/remote?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=applications",
+    "expected": "#/workspace/1/remote?view=applications",
+    "hash": "#/workspace/1/remote?view=applications",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=visits",
+    "expected": "#/workspace/1/remote?view=visits",
+    "hash": "#/workspace/1/remote?view=visits",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=medical",
+    "expected": "#/workspace/1/remote?view=medical",
+    "hash": "#/workspace/1/remote?view=medical",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=investigator",
+    "expected": "#/workspace/1/remote?view=investigator",
+    "hash": "#/workspace/1/remote?view=investigator",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=subject",
+    "expected": "#/workspace/1/remote?view=subject",
+    "hash": "#/workspace/1/remote?view=subject",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/remote?view=logs",
+    "expected": "#/workspace/1/remote?view=logs",
+    "hash": "#/workspace/1/remote?view=logs",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety",
+    "expected": "#/workspace/1/safety",
+    "hash": "#/workspace/1/safety",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "严重程度分布（危及生命/死亡 1 例）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "（危及生命/死亡 1 例）",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "与试验药物相关性（研究者判断）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "按时限紧迫度排序 · 共 3 例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety?view=overview",
+    "expected": "#/workspace/1/safety?view=overview",
+    "hash": "#/workspace/1/safety?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "严重程度分布（危及生命/死亡 1 例）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "（危及生命/死亡 1 例）",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "与试验药物相关性（研究者判断）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "按时限紧迫度排序 · 共 3 例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety?view=events",
+    "expected": "#/workspace/1/safety?view=events",
+    "hash": "#/workspace/1/safety?view=events",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 5 例",
+        "class": "se-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety?view=sae",
+    "expected": "#/workspace/1/safety?view=sae",
+    "hash": "#/workspace/1/safety?view=sae",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "所属项目：CTMS-2026-001。SAE 报告要求：除方案或研究",
+        "class": "saf-sae-note",
+        "size": "12.5px",
+        "color": "rgb(155, 58, 58)"
+      },
+      {
+        "text": "所属项目：CTMS-2026-001。",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(155, 58, 58)"
+      },
+      {
+        "text": "共 4 例",
+        "class": "se-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety?view=susar",
+    "expected": "#/workspace/1/safety?view=susar",
+    "hash": "#/workspace/1/safety?view=susar",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "SUSAR（可疑且非预期严重不良反应）由申办者持续评估，并按适用要求",
+        "class": "saf-susar-note",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety?view=audit",
+    "expected": "#/workspace/1/safety?view=audit",
+    "hash": "#/workspace/1/safety?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/safety?view=reportTemplate",
+    "expected": "#/workspace/1/safety?view=reportTemplate",
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 3 个",
+        "class": "rt-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/document",
+    "expected": "#/workspace/1/document",
+    "hash": "#/workspace/1/document",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/document?view=files",
+    "expected": "#/workspace/1/document?view=files",
+    "hash": "#/workspace/1/document?view=files",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/document?view=permission",
+    "expected": "#/workspace/1/document?view=permission",
+    "hash": "#/workspace/1/document?view=permission",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "文档权限按文件 / 目录逐个配置，分三类：数据权限（看元数据与摘要）",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "未配置",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "未配置",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "未配置",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/document?view=audit",
+    "expected": "#/workspace/1/document?view=audit",
+    "hash": "#/workspace/1/document?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/closing",
+    "expected": "#/workspace/1/closing",
+    "hash": "#/workspace/1/closing",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目编号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "项目简称",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CT-101实体瘤I期",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/closing?view=stage",
+    "expected": "#/workspace/1/closing?view=stage",
+    "hash": "#/workspace/1/closing?view=stage",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目编号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "项目简称",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CT-101实体瘤I期",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/closing?view=audit",
+    "expected": "#/workspace/1/closing?view=audit",
+    "hash": "#/workspace/1/closing?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment",
+    "expected": "#/workspace/1/recruitment",
+    "hash": "#/workspace/1/recruitment",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "孙",
+        "class": "screening-banner-avatar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "P260****003 · 71 岁 男 · 住院",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "非瓣膜性房颤（I48.91）· ZY26****288",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=screening",
+    "expected": "#/workspace/1/recruitment?view=screening",
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "孙",
+        "class": "screening-banner-avatar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "P260****003 · 71 岁 男 · 住院",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "非瓣膜性房颤（I48.91）· ZY26****288",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=review",
+    "expected": "#/workspace/1/recruitment?view=review",
+    "hash": "#/workspace/1/recruitment?view=review",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "推荐待人工复核 —— 下列为模拟候选与本地工作台操作示例，未连接真实",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(74, 63, 122)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "rq-project",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=mine",
+    "expected": "#/workspace/1/recruitment?view=mine",
+    "hash": "#/workspace/1/recruitment?view=mine",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "已推荐",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待审核",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=protocol",
+    "expected": "#/workspace/1/recruitment?view=protocol",
+    "hash": "#/workspace/1/recruitment?view=protocol",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "项目编号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "项目名称",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=criteria",
+    "expected": "#/workspace/1/recruitment?view=criteria",
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "2026-09-17 15:20 · 谢某（医学）",
+        "class": "cm-head-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "配置态：本页定义「什么样的患者算合格」。纳排标准以方案原文为准， 按",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(0, 102, 242)"
+      },
+      {
+        "text": "规则判定 · 权重 100",
+        "class": "cm-rule-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=engine",
+    "expected": "#/workspace/1/recruitment?view=engine",
+    "hash": "#/workspace/1/recruitment?view=engine",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "读取本地合成样本，不连接真实病历系统",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "展示合成样本字段，不调用模型抽取",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "按条件组逐条判定，输出命中 / 未命中 / 待确认",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=overview",
+    "expected": "#/workspace/1/recruitment?view=overview",
+    "hash": "#/workspace/1/recruitment?view=overview",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/workspace/1/recruitment?view=audit",
+    "expected": "#/workspace/1/recruitment?view=audit",
+    "hash": "#/workspace/1/recruitment?view=audit",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "演示日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "requested": "#/recruitment?view=prescreen-replay",
+    "expected": "#/recruitment?view=screening",
+    "hash": "#/recruitment?view=screening",
+    "root": 1440,
+    "padding": "24px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "筛选方案",
+        "class": "screening-proto-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "纳排标准： 使用中通用 · 实体瘤基础预筛",
+        "class": "screening-proto-criteria",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/system-home",
+    "expected": "#/system-home",
+    "hash": "#/system-home",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/my",
+    "expected": "#/my",
+    "hash": "#/my",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/audit",
+    "expected": "#/audit",
+    "hash": "#/audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/institution-templates",
+    "expected": "#/institution-templates",
+    "hash": "#/institution-templates",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/archive-completeness",
+    "expected": "#/archive-completeness",
+    "hash": "#/archive-completeness",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/org-overview",
+    "expected": "#/org-overview",
+    "hash": "#/org-overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/access-scope-demo",
+    "expected": "#/access-scope-demo",
+    "hash": "#/access-scope-demo",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/project",
+    "expected": "#/project",
+    "hash": "#/project",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "38%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "64%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "94%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=overview",
+    "expected": "#/project?view=overview",
+    "hash": "#/project?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "38%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "64%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "94%",
+        "class": "",
+        "size": "15.2px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=intention",
+    "expected": "#/project?view=intention",
+    "hash": "#/project?view=intention",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "评审总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待机构评估",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "补充资料",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "评估通过",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=application",
+    "expected": "#/project?view=application",
+    "hash": "#/project?view=application",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "100%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "96%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "88%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "100%",
+        "class": "",
+        "size": "14.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=documents",
+    "expected": "#/project?view=documents",
+    "hash": "#/project?view=documents",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=approval",
+    "expected": "#/project?view=approval",
+    "hash": "#/project?view=approval",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "ABX-102联合标准治疗随机对照研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "BTK-110复发难治CLL II期研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "多价肺炎疫苗研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "ABX-102联合标准治疗随机对照研究",
+        "class": "ap-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=returned",
+    "expected": "#/project?view=returned",
+    "hash": "#/project?view=returned",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 0 条待处理",
+        "class": "rt-count-bar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "本页显示待修改或待补充资料的申请。重新提交后，申请将返回原审批流程，",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(0, 102, 242)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=project",
+    "expected": "#/project?view=project",
+    "hash": "#/project?view=project",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=checklist",
+    "expected": "#/project?view=checklist",
+    "hash": "#/project?view=checklist",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=certificate",
+    "expected": "#/project?view=certificate",
+    "hash": "#/project?view=certificate",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=workflow",
+    "expected": "#/project?view=workflow",
+    "hash": "#/project?view=workflow",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "按机构 SOP 配置和维护审批流程，并查看已保存的流程图。",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "控制立项链路上哪些阶段是必经环节",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "开启后，「新建立项申请」必须关联一条已通过的意向洽谈记录（也可到「材",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "已通过",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(214, 158, 0)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=formDesign",
+    "expected": "#/project?view=formDesign",
+    "hash": "#/project?view=formDesign",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "标签宽 120px",
+        "class": "fd-tip",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "单行文本",
+        "class": "fd-palette-item",
+        "size": "12.5px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "多行文本",
+        "class": "fd-palette-item",
+        "size": "12.5px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "数字",
+        "class": "fd-palette-item",
+        "size": "12.5px",
+        "color": "rgb(15, 23, 42)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/project?view=report",
+    "expected": "#/project?view=report",
+    "hash": "#/project?view=report",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "个项目",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      },
+      {
+        "text": "小时",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      },
+      {
+        "text": "工作日",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      },
+      {
+        "text": "近30天",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(146, 153, 161)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/platform",
+    "expected": "#/platform",
+    "hash": "#/platform",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform?view=role",
+    "expected": "#/platform?view=role",
+    "hash": "#/platform?view=role",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform?view=user",
+    "expected": "#/platform?view=user",
+    "hash": "#/platform?view=user",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform?view=company",
+    "expected": "#/platform?view=company",
+    "hash": "#/platform?view=company",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform?view=dictionary",
+    "expected": "#/platform?view=dictionary",
+    "hash": "#/platform?view=dictionary",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform?view=message",
+    "expected": "#/platform?view=message",
+    "hash": "#/platform?view=message",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform?view=log",
+    "expected": "#/platform?view=log",
+    "hash": "#/platform?view=log",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/platform/drug-dictionary",
+    "expected": "#/platform/drug-dictionary",
+    "hash": "#/platform/drug-dictionary",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment",
+    "expected": "#/recruitment",
+    "hash": "#/recruitment",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "筛选方案",
+        "class": "screening-proto-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "纳排标准： 使用中通用 · 实体瘤基础预筛",
+        "class": "screening-proto-criteria",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=screening",
+    "expected": "#/recruitment?view=screening",
+    "hash": "#/recruitment?view=screening",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "筛选方案",
+        "class": "screening-proto-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "纳排标准： 使用中通用 · 实体瘤基础预筛",
+        "class": "screening-proto-criteria",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=review",
+    "expected": "#/recruitment?view=review",
+    "hash": "#/recruitment?view=review",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "推荐待人工复核 —— 下列为模拟候选与本地工作台操作示例，未连接真实",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(74, 63, 122)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=mine",
+    "expected": "#/recruitment?view=mine",
+    "hash": "#/recruitment?view=mine",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "已推荐",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=protocol",
+    "expected": "#/recruitment?view=protocol",
+    "hash": "#/recruitment?view=protocol",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "方案基本信息",
+        "class": "proto-col-title",
+        "size": "12.5px",
+        "color": "rgb(60, 68, 80)"
+      },
+      {
+        "text": "方案号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=criteria",
+    "expected": "#/recruitment?view=criteria",
+    "hash": "#/recruitment?view=criteria",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "2026-09-17 15:20 · 谢某（医学）",
+        "class": "cm-head-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "配置态：本页定义「什么样的患者算合格」。纳排标准以方案原文为准， 按",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(0, 102, 242)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=engine",
+    "expected": "#/recruitment?view=engine",
+    "hash": "#/recruitment?view=engine",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "读取本地合成样本，不连接真实病历系统",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "展示合成样本字段，不调用模型抽取",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=overview",
+    "expected": "#/recruitment?view=overview",
+    "hash": "#/recruitment?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "累计筛查",
+        "class": "ov-kpi-label",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=audit",
+    "expected": "#/recruitment?view=audit",
+    "hash": "#/recruitment?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch",
+    "expected": "#/drug-batch",
+    "hash": "#/drug-batch",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch?view=dispatch",
+    "expected": "#/drug-batch?view=dispatch",
+    "hash": "#/drug-batch?view=dispatch",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch?view=warning",
+    "expected": "#/drug-batch?view=warning",
+    "hash": "#/drug-batch?view=warning",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      },
+      {
+        "text": "批次 · 可与其他状态重叠",
+        "class": "",
+        "size": "11.6667px",
+        "color": "rgb(15, 23, 42)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch?view=receive",
+    "expected": "#/drug-batch?view=receive",
+    "hash": "#/drug-batch?view=receive",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品递送单审核",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记递送单 · 审核通过后方可入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品接收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记试验用药品到货、核对运输温度与质检报告后入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch?view=recover",
+    "expected": "#/drug-batch?view=recover",
+    "hash": "#/drug-batch?view=recover",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品回收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "回收试验参与者剩余药品与空包装，核对依从性",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品回收记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch?view=return",
+    "expected": "#/drug-batch?view=return",
+    "hash": "#/drug-batch?view=return",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品退回",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "剩余/破损药品退回申办方或经书面同意后销毁",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品退回记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/drug-batch?view=isolate",
+    "expected": "#/drug-batch?view=isolate",
+    "hash": "#/drug-batch?view=isolate",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品隔离",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "对异常批次（标签、包装、温度偏差）隔离并等待申办方确认",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品隔离记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/finance-overview",
+    "expected": "#/finance-overview",
+    "hash": "#/finance-overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "81%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "48%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "73%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "0%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/workbench",
+    "expected": "#/workspace/1/workbench",
+    "hash": "#/workspace/1/workbench",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "隐私访问 / 导出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup",
+    "expected": "#/workspace/1/startup",
+    "hash": "#/workspace/1/startup",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=project-archive",
+    "expected": "#/workspace/1/startup?view=project-archive",
+    "hash": "#/workspace/1/startup?view=project-archive",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "72%",
+        "class": "",
+        "size": "16.8px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=protocol-design",
+    "expected": "#/workspace/1/startup?view=protocol-design",
+    "hash": "#/workspace/1/startup?view=protocol-design",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "设计类型",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "单臂剂量爬坡",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "随机化方式",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "非随机（单臂/剂量爬坡）",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=study-team",
+    "expected": "#/workspace/1/startup?view=study-team",
+    "hash": "#/workspace/1/startup?view=study-team",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=institution-review",
+    "expected": "#/workspace/1/startup?view=institution-review",
+    "hash": "#/workspace/1/startup?view=institution-review",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=ethics-review",
+    "expected": "#/workspace/1/startup?view=ethics-review",
+    "hash": "#/workspace/1/startup?view=ethics-review",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=hgrac-approval",
+    "expected": "#/workspace/1/startup?view=hgrac-approval",
+    "hash": "#/workspace/1/startup?view=hgrac-approval",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "依据《人类遗传资源管理条例实施细则》（科学技术部令第 21 号，20",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      },
+      {
+        "text": "第 1 次备案（机构办）",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "备案日期",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "2026-07-20",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=contract-budget",
+    "expected": "#/workspace/1/startup?view=contract-budget",
+    "hash": "#/workspace/1/startup?view=contract-budget",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=startup-prep",
+    "expected": "#/workspace/1/startup?view=startup-prep",
+    "hash": "#/workspace/1/startup?view=startup-prep",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=audit",
+    "expected": "#/workspace/1/startup?view=audit",
+    "hash": "#/workspace/1/startup?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/startup?view=personnel-change",
+    "expected": "#/workspace/1/startup?view=personnel-change",
+    "hash": "#/workspace/1/startup?view=personnel-change",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/meeting",
+    "expected": "#/workspace/1/meeting",
+    "hash": "#/workspace/1/meeting",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/meeting?view=list",
+    "expected": "#/workspace/1/meeting?view=list",
+    "hash": "#/workspace/1/meeting?view=list",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject",
+    "expected": "#/workspace/1/subject",
+    "hash": "#/workspace/1/subject",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入组漏斗",
+        "class": "subj-funnel-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject?view=overview",
+    "expected": "#/workspace/1/subject?view=overview",
+    "hash": "#/workspace/1/subject?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入组漏斗",
+        "class": "subj-funnel-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject?view=subjects",
+    "expected": "#/workspace/1/subject?view=subjects",
+    "hash": "#/workspace/1/subject?view=subjects",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject?view=enrollment",
+    "expected": "#/workspace/1/subject?view=enrollment",
+    "hash": "#/workspace/1/subject?view=enrollment",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "本页登记本项目的计划入组总量与实际入组，不涉及分组 —— 分组与各组",
+        "class": "subj-enroll-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "已入组 13 / 12 例（108%）",
+        "class": "subj-enroll-summary",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案计划总量 30 例 · 登记 12 例，差 18 例",
+        "class": "subj-plan-source",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "共 3 个月 · 计划 12 例 / 实际 13 例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject?view=exit",
+    "expected": "#/workspace/1/subject?view=exit",
+    "hash": "#/workspace/1/subject?view=exit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "退出、脱落与筛败必须记录具体原因，是方案偏离判定与安全性评价的依据；",
+        "class": "subj-exit-note",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject?view=funnel",
+    "expected": "#/workspace/1/subject?view=funnel",
+    "hash": "#/workspace/1/subject?view=funnel",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入组漏斗",
+        "class": "subj-funnel-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "定位流失环节",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "共 16 例 · 按当前状态及记录分类",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "共 3 个中心",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/subject?view=audit",
+    "expected": "#/workspace/1/subject?view=audit",
+    "hash": "#/workspace/1/subject?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "依据 GCP 与 21 CFR Part 11，试验参与者状态变更（",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit",
+    "expected": "#/workspace/1/visit",
+    "hash": "#/workspace/1/visit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "按紧迫度排序 · 共 8 条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "版本 V2.0",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=overview",
+    "expected": "#/workspace/1/visit?view=overview",
+    "hash": "#/workspace/1/visit?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "按紧迫度排序 · 共 8 条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "版本 V2.0",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=schedule",
+    "expected": "#/workspace/1/visit?view=schedule",
+    "hash": "#/workspace/1/visit?view=schedule",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=calendar",
+    "expected": "#/workspace/1/visit?view=calendar",
+    "hash": "#/workspace/1/visit?view=calendar",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部 18",
+        "class": "vc-stage-chip on",
+        "size": "12.5px",
+        "color": "rgb(29, 100, 184)"
+      },
+      {
+        "text": "18",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(29, 100, 184)"
+      },
+      {
+        "text": "筛选/基线 5",
+        "class": "vc-stage-chip",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "5",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=timeline",
+    "expected": "#/workspace/1/visit?view=timeline",
+    "hash": "#/workspace/1/visit?view=timeline",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "1/2 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "0/1 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "0/1 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "1/2 次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=compliance",
+    "expected": "#/workspace/1/visit?view=compliance",
+    "hash": "#/workspace/1/visit?view=compliance",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "整体访视依从率",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "需跟进试验参与者",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "人",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=windowRule",
+    "expected": "#/workspace/1/visit?view=windowRule",
+    "hash": "#/workspace/1/visit?view=windowRule",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "时间窗规则决定每条访视的允许执行区间（计划日期 ± 天数），超出即计",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "有 2 个访视未设置时间窗（筛选访视、基线访视）， 这类访视只能在计",
+        "class": "vr-warn",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=activity",
+    "expected": "#/workspace/1/visit?view=activity",
+    "hash": "#/workspace/1/visit?view=activity",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "关联 1 次访视 · 2 项活动",
+        "class": "va-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "知情同意",
+        "class": "va-name",
+        "size": "12.5px",
+        "color": "rgb(60, 68, 80)"
+      },
+      {
+        "text": "纳入/排除标准核对",
+        "class": "va-name",
+        "size": "12.5px",
+        "color": "rgb(60, 68, 80)"
+      },
+      {
+        "text": "关联 4 次访视 · 2 项活动",
+        "class": "va-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=config",
+    "expected": "#/workspace/1/visit?view=config",
+    "hash": "#/workspace/1/visit?view=config",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "访视配置随方案版本管理：每次方案修订（时间窗、访视组、活动项变化）应",
+        "class": "vcfg-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "共 2 个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "2026-07-15 · 来源 V1.0",
+        "class": "vcfg-version-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "组 4",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(107, 119, 133)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=phase1",
+    "expected": "#/workspace/1/visit?view=phase1",
+    "hash": "#/workspace/1/visit?view=phase1",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "临床一期访视与「方案版本与访视组」同一套配置操作（版本 → 访视组 ",
+        "class": "p1c-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "V2.0 · 2 个访视组 · 12 条访视 · 11 个活动项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "当前生效版本 · 小时制",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "1",
+        "class": "p1c-node-idx",
+        "size": "10.5px",
+        "color": "rgb(55, 138, 221)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/visit?view=audit",
+    "expected": "#/workspace/1/visit?view=audit",
+    "hash": "#/workspace/1/visit?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/followup",
+    "expected": "#/workspace/1/followup",
+    "hash": "#/workspace/1/followup",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部任务",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待随访",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/followup?view=planned",
+    "expected": "#/workspace/1/followup?view=planned",
+    "hash": "#/workspace/1/followup?view=planned",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部任务",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待随访",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/followup?view=unplanned",
+    "expected": "#/workspace/1/followup?view=unplanned",
+    "hash": "#/workspace/1/followup?view=unplanned",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "全部任务",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待随访",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/followup?view=plan",
+    "expected": "#/workspace/1/followup?view=plan",
+    "hash": "#/workspace/1/followup?view=plan",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "随访计划",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "启用中",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "随访节点",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "3 个节点 · 2026-09-01 10:00 · 钱某",
+        "class": "fup-plan-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug",
+    "expected": "#/workspace/1/drug",
+    "hash": "#/workspace/1/drug",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "只读视图 · 点行看详情 · 入库请到「药品接收」",
+        "class": "drug-view-hint",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=overview",
+    "expected": "#/workspace/1/drug?view=overview",
+    "hash": "#/workspace/1/drug?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "只读视图 · 点行看详情 · 入库请到「药品接收」",
+        "class": "drug-view-hint",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=trialdrugs",
+    "expected": "#/workspace/1/drug?view=trialdrugs",
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=receive",
+    "expected": "#/workspace/1/drug?view=receive",
+    "hash": "#/workspace/1/drug?view=receive",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品递送单审核",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记递送单 · 审核通过后方可入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品接收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "登记试验用药品到货、核对运输温度与质检报告后入库",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=inventory",
+    "expected": "#/workspace/1/drug?view=inventory",
+    "hash": "#/workspace/1/drug?view=inventory",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "库存批次",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "可用总量",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "瓶/支",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=dispense",
+    "expected": "#/workspace/1/drug?view=dispense",
+    "hash": "#/workspace/1/drug?view=dispense",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品发放",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "按随机号与访视计划向试验参与者发放，关联 HIS 处方号",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品发放记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=recover",
+    "expected": "#/workspace/1/drug?view=recover",
+    "hash": "#/workspace/1/drug?view=recover",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品回收",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "回收试验参与者剩余药品与空包装，核对依从性",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品回收记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=return",
+    "expected": "#/workspace/1/drug?view=return",
+    "hash": "#/workspace/1/drug?view=return",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品退回",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "剩余/破损药品退回申办方或经书面同意后销毁",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品退回记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=warning",
+    "expected": "#/workspace/1/drug?view=warning",
+    "hash": "#/workspace/1/drug?view=warning",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "预警总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "高风险",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=isolate",
+    "expected": "#/workspace/1/drug?view=isolate",
+    "hash": "#/workspace/1/drug?view=isolate",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "药品隔离",
+        "class": "",
+        "size": "13.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "对异常批次（标签、包装、温度偏差）隔离并等待申办方确认",
+        "class": "df-sh-sub",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "药品隔离记录",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=report",
+    "expected": "#/workspace/1/drug?view=report",
+    "hash": "#/workspace/1/drug?view=report",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "报告总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "份",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "结论合格",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "份",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=audit",
+    "expected": "#/workspace/1/drug?view=audit",
+    "hash": "#/workspace/1/drug?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=dictionary",
+    "expected": "#/workspace/1/drug?view=overview",
+    "hash": "#/workspace/1/drug?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "只读视图 · 点行看详情 · 入库请到「药品接收」",
+        "class": "drug-view-hint",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=packaging",
+    "expected": "#/workspace/1/drug?view=packaging",
+    "hash": "#/workspace/1/drug?view=packaging",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/drug?view=blinding",
+    "expected": "#/workspace/1/drug?view=blinding",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample",
+    "expected": "#/workspace/1/sample",
+    "hash": "#/workspace/1/sample",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "样本总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "在库",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=overview",
+    "expected": "#/workspace/1/sample?view=overview",
+    "hash": "#/workspace/1/sample?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "样本总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "在库",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "管",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=inventory",
+    "expected": "#/workspace/1/sample?view=inventory",
+    "hash": "#/workspace/1/sample?view=inventory",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 10 管",
+        "class": "si-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=chain",
+    "expected": "#/workspace/1/sample?view=chain",
+    "hash": "#/workspace/1/sample?view=chain",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "流转追溯（Chain of Custody）：样本从采集、处理、入库",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(0, 102, 242)"
+      },
+      {
+        "text": "共 17 条流转记录",
+        "class": "sc-count-bar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=disposal",
+    "expected": "#/workspace/1/sample?view=disposal",
+    "hash": "#/workspace/1/sample?view=disposal",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "剩余样本处置：筛选失败、撤回知情同意、超保存期的样本须按方案与法规处",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      },
+      {
+        "text": "2026-09-14 10:20 · 样本库管理员 · 医疗废物处置",
+        "class": "sd-custody",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "2026-09-17 15:00 · 样本库管理员 · 泉城临床中心",
+        "class": "sd-custody",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=compliance",
+    "expected": "#/workspace/1/sample?view=compliance",
+    "hash": "#/workspace/1/sample?view=compliance",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "合规检查项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "已满足 / 不适用",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=export",
+    "expected": "#/workspace/1/sample?view=export",
+    "hash": "#/workspace/1/sample?view=export",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/sample?view=audit",
+    "expected": "#/workspace/1/sample?view=audit",
+    "hash": "#/workspace/1/sample?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "演示日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance",
+    "expected": "#/workspace/1/finance",
+    "hash": "#/workspace/1/finance",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=contract",
+    "expected": "#/workspace/1/finance?view=contract",
+    "hash": "#/workspace/1/finance?view=contract",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=contract-approval",
+    "expected": "#/workspace/1/finance?view=contract-approval",
+    "hash": "#/workspace/1/finance?view=contract-approval",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "待审批合同",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "份",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "待审批金额",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "最大单笔",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=fund",
+    "expected": "#/workspace/1/finance?view=fund",
+    "hash": "#/workspace/1/finance?view=fund",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=subject",
+    "expected": "#/workspace/1/finance?view=subject",
+    "hash": "#/workspace/1/finance?view=subject",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=expense-approval",
+    "expected": "#/workspace/1/finance?view=expense-approval",
+    "hash": "#/workspace/1/finance?view=expense-approval",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "待审批支出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "笔",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "待审批金额",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "最大单笔",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=statistics",
+    "expected": "#/workspace/1/finance?view=statistics",
+    "hash": "#/workspace/1/finance?view=statistics",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "入 ¥1,200,000",
+        "class": "finance-month-bar-tag income",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      },
+      {
+        "text": "支 ¥160,000",
+        "class": "finance-month-bar-tag expense",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      },
+      {
+        "text": "入 ¥500,000",
+        "class": "finance-month-bar-tag income",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      },
+      {
+        "text": "支 ¥98,500",
+        "class": "finance-month-bar-tag expense",
+        "size": "11.5px",
+        "color": "rgb(107, 114, 128)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/finance?view=audit",
+    "expected": "#/workspace/1/finance?view=audit",
+    "hash": "#/workspace/1/finance?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality",
+    "expected": "#/workspace/1/quality",
+    "hash": "#/workspace/1/quality",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "质控计划",
+        "class": "qc-ov-filter-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "按紧迫度排序 · 共 3 项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "导出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "共 5 类",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=overview",
+    "expected": "#/workspace/1/quality?view=overview",
+    "hash": "#/workspace/1/quality?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "质控计划",
+        "class": "qc-ov-filter-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "按紧迫度排序 · 共 3 项",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "导出",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "共 5 类",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=tasks",
+    "expected": "#/workspace/1/quality?view=tasks",
+    "hash": "#/workspace/1/quality?view=tasks",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=plans",
+    "expected": "#/workspace/1/quality?view=plans",
+    "hash": "#/workspace/1/quality?view=plans",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "质控计划是任务的来源：计划定义「查什么、多久查一次、由谁负责」， 执",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "临床试验项目例行质控检查表 V3.0",
+        "class": "qc-sop-name",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "临床试验项目例行质控检查表 V3.0",
+        "class": "qc-sop-name",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "首例入组专项质控检查表 V2.1",
+        "class": "qc-sop-name",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=monitoring",
+    "expected": "#/workspace/1/quality?view=monitoring",
+    "hash": "#/workspace/1/quality?view=monitoring",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=auditRecord",
+    "expected": "#/workspace/1/quality?view=auditRecord",
+    "hash": "#/workspace/1/quality?view=auditRecord",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=issues",
+    "expected": "#/workspace/1/quality?view=issues",
+    "hash": "#/workspace/1/quality?view=issues",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "问题总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "重大（未关闭）",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "个",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=tracking",
+    "expected": "#/workspace/1/quality?view=tracking",
+    "hash": "#/workspace/1/quality?view=tracking",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "待跟踪问题",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待审批",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待整改",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待回复",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=stats",
+    "expected": "#/workspace/1/quality?view=stats",
+    "hash": "#/workspace/1/quality?view=stats",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "67%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "33%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "50%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "0%",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=problemConfig",
+    "expected": "#/workspace/1/quality?view=problemConfig",
+    "hash": "#/workspace/1/quality?view=problemConfig",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "问题目录是质控管理员登记问题时可选的标准条目：统一编码与分级口径， ",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=sop",
+    "expected": "#/workspace/1/quality?view=sop",
+    "hash": "#/workspace/1/quality?view=sop",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "SOP 检查表模板在本页维护：模板可新增 / 编辑 / 复制 / 停",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "SOP-QC-001 · V3.0",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "SOP-QC-002 · V2.1",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "SOP-QC-003 · V1.4",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=auditChecklist",
+    "expected": "#/workspace/1/quality?view=auditChecklist",
+    "hash": "#/workspace/1/quality?view=auditChecklist",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "检查项字典是稽查任务的生成模板：按主题组织，每项带法规 / SOP ",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/quality?view=audit",
+    "expected": "#/workspace/1/quality?view=audit",
+    "hash": "#/workspace/1/quality?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote",
+    "expected": "#/workspace/1/remote",
+    "hash": "#/workspace/1/remote",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=overview",
+    "expected": "#/workspace/1/remote?view=overview",
+    "hash": "#/workspace/1/remote?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=applications",
+    "expected": "#/workspace/1/remote?view=applications",
+    "hash": "#/workspace/1/remote?view=applications",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=visits",
+    "expected": "#/workspace/1/remote?view=visits",
+    "hash": "#/workspace/1/remote?view=visits",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=medical",
+    "expected": "#/workspace/1/remote?view=medical",
+    "hash": "#/workspace/1/remote?view=medical",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=investigator",
+    "expected": "#/workspace/1/remote?view=investigator",
+    "hash": "#/workspace/1/remote?view=investigator",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=subject",
+    "expected": "#/workspace/1/remote?view=subject",
+    "hash": "#/workspace/1/remote?view=subject",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/remote?view=logs",
+    "expected": "#/workspace/1/remote?view=logs",
+    "hash": "#/workspace/1/remote?view=logs",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety",
+    "expected": "#/workspace/1/safety",
+    "hash": "#/workspace/1/safety",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "严重程度分布（危及生命/死亡 1 例）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "（危及生命/死亡 1 例）",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "与试验药物相关性（研究者判断）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "按时限紧迫度排序 · 共 3 例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety?view=overview",
+    "expected": "#/workspace/1/safety?view=overview",
+    "hash": "#/workspace/1/safety?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "严重程度分布（危及生命/死亡 1 例）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "（危及生命/死亡 1 例）",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "与试验药物相关性（研究者判断）",
+        "class": "saf-dist-title",
+        "size": "11.5px",
+        "color": "rgb(100, 116, 139)"
+      },
+      {
+        "text": "按时限紧迫度排序 · 共 3 例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety?view=events",
+    "expected": "#/workspace/1/safety?view=events",
+    "hash": "#/workspace/1/safety?view=events",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 5 例",
+        "class": "se-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety?view=sae",
+    "expected": "#/workspace/1/safety?view=sae",
+    "hash": "#/workspace/1/safety?view=sae",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "所属项目：CTMS-2026-001。SAE 报告要求：除方案或研究",
+        "class": "saf-sae-note",
+        "size": "12.5px",
+        "color": "rgb(155, 58, 58)"
+      },
+      {
+        "text": "所属项目：CTMS-2026-001。",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(155, 58, 58)"
+      },
+      {
+        "text": "共 4 例",
+        "class": "se-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety?view=susar",
+    "expected": "#/workspace/1/safety?view=susar",
+    "hash": "#/workspace/1/safety?view=susar",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "SUSAR（可疑且非预期严重不良反应）由申办者持续评估，并按适用要求",
+        "class": "saf-susar-note",
+        "size": "12.5px",
+        "color": "rgb(138, 106, 0)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety?view=audit",
+    "expected": "#/workspace/1/safety?view=audit",
+    "hash": "#/workspace/1/safety?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/safety?view=reportTemplate",
+    "expected": "#/workspace/1/safety?view=reportTemplate",
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "共 3 个",
+        "class": "rt-count",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/document",
+    "expected": "#/workspace/1/document",
+    "hash": "#/workspace/1/document",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/document?view=files",
+    "expected": "#/workspace/1/document?view=files",
+    "hash": "#/workspace/1/document?view=files",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": []
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/document?view=permission",
+    "expected": "#/workspace/1/document?view=permission",
+    "hash": "#/workspace/1/document?view=permission",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "文档权限按文件 / 目录逐个配置，分三类：数据权限（看元数据与摘要）",
+        "class": "qc-note",
+        "size": "12.5px",
+        "color": "rgb(69, 96, 125)"
+      },
+      {
+        "text": "未配置",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "未配置",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "未配置",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/document?view=audit",
+    "expected": "#/workspace/1/document?view=audit",
+    "hash": "#/workspace/1/document?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/closing",
+    "expected": "#/workspace/1/closing",
+    "hash": "#/workspace/1/closing",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目编号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "项目简称",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CT-101实体瘤I期",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/closing?view=stage",
+    "expected": "#/workspace/1/closing?view=stage",
+    "hash": "#/workspace/1/closing?view=stage",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目编号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "项目简称",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CT-101实体瘤I期",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/closing?view=audit",
+    "expected": "#/workspace/1/closing?view=audit",
+    "hash": "#/workspace/1/closing?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "今日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment",
+    "expected": "#/workspace/1/recruitment",
+    "hash": "#/workspace/1/recruitment",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "孙",
+        "class": "screening-banner-avatar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "P260****003 · 71 岁 男 · 住院",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "非瓣膜性房颤（I48.91）· ZY26****288",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=screening",
+    "expected": "#/workspace/1/recruitment?view=screening",
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "孙",
+        "class": "screening-banner-avatar",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "P260****003 · 71 岁 男 · 住院",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "非瓣膜性房颤（I48.91）· ZY26****288",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=review",
+    "expected": "#/workspace/1/recruitment?view=review",
+    "hash": "#/workspace/1/recruitment?view=review",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "推荐待人工复核 —— 下列为模拟候选与本地工作台操作示例，未连接真实",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(74, 63, 122)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "rq-project",
+        "size": "11.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=mine",
+    "expected": "#/workspace/1/recruitment?view=mine",
+    "hash": "#/workspace/1/recruitment?view=mine",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "已推荐",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "例",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "待审核",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=protocol",
+    "expected": "#/workspace/1/recruitment?view=protocol",
+    "hash": "#/workspace/1/recruitment?view=protocol",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "项目编号",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "CTMS-2026-001",
+        "class": "v",
+        "size": "12.5px",
+        "color": "rgb(36, 36, 45)"
+      },
+      {
+        "text": "项目名称",
+        "class": "k",
+        "size": "12.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=criteria",
+    "expected": "#/workspace/1/recruitment?view=criteria",
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "2026-09-17 15:20 · 谢某（医学）",
+        "class": "cm-head-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "配置态：本页定义「什么样的患者算合格」。纳排标准以方案原文为准， 按",
+        "class": "",
+        "size": "12.5px",
+        "color": "rgb(0, 102, 242)"
+      },
+      {
+        "text": "规则判定 · 权重 100",
+        "class": "cm-rule-sub",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=engine",
+    "expected": "#/workspace/1/recruitment?view=engine",
+    "hash": "#/workspace/1/recruitment?view=engine",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "读取本地合成样本，不连接真实病历系统",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "展示合成样本字段，不调用模型抽取",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "按条件组逐条判定，输出命中 / 未命中 / 待确认",
+        "class": "",
+        "size": "10.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=overview",
+    "expected": "#/workspace/1/recruitment?view=overview",
+    "hash": "#/workspace/1/recruitment?view=overview",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/workspace/1/recruitment?view=audit",
+    "expected": "#/workspace/1/recruitment?view=audit",
+    "hash": "#/workspace/1/recruitment?view=audit",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "当前项目",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "审计记录总数",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "条",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "演示日操作",
+        "class": "",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "requested": "#/recruitment?view=prescreen-replay",
+    "expected": "#/recruitment?view=screening",
+    "hash": "#/recruitment?view=screening",
+    "root": 390,
+    "padding": "12px",
+    "hasContent": true,
+    "off": [
+      {
+        "text": "项目外招募",
+        "class": "rm-project-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过",
+        "class": "rm-project-meta",
+        "size": "11.5px",
+        "color": "rgb(137, 140, 149)"
+      },
+      {
+        "text": "筛选方案",
+        "class": "screening-proto-label",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      },
+      {
+        "text": "纳排标准： 使用中通用 · 实体瘤基础预筛",
+        "class": "screening-proto-criteria",
+        "size": "12.5px",
+        "color": "rgb(80, 80, 91)"
+      }
+    ]
+  }
+]

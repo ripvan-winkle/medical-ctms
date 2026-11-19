@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, shallowRef, toRef, watch } from 'vue'
@@ -294,7 +296,8 @@ function handleSaved() { closeDesigner() }
 
 <template>
   <div class="rt-root">
-  <div v-show="!designerOpen && !historyVisible" class="management-table-wrap rt-view">
+  <PageFrame v-show="!designerOpen && !historyVisible" class="management-table-wrap rt-view">
+    <PageHeader title="安全报告模板" />
     <div class="rt-kpis">
       <div class="rt-kpi"><span>模板总数</span><b>{{ kpis.total }}<em>个</em></b></div>
       <div class="rt-kpi ok"><span>已发布</span><b>{{ kpis.published }}<em>个</em></b></div>
@@ -379,9 +382,9 @@ function handleSaved() { closeDesigner() }
 
 
 
-  </div>
-    <section v-if="historyVisible" class="rt-history-page">
-      <header><el-button link type="primary" @click="closeHistory">← 返回模板列表</el-button><h1>版本历史 · {{ historyRow?.name || '报告模板' }}</h1></header>
+  </PageFrame>
+    <PageFrame kind="workspace" v-if="historyVisible" class="rt-history-page">
+      <PageHeader :title="`版本历史 · ${historyRow?.name || '报告模板'}`"><template #actions><el-button link type="primary" @click="closeHistory">← 返回模板列表</el-button></template></PageHeader>
       <template v-if="historyRow">
       <div v-if="historyRow" class="rt-his-head">
         <span>共 <b>{{ historyRow.history.length }}</b> 个版本</span>
@@ -445,10 +448,13 @@ function handleSaved() { closeDesigner() }
         :new-label="diffNewLabel"
         @export="onExport"
       />
-    </section>
+    </PageFrame>
   <template v-if="designerOpen">
     <ReportTemplateDesignerDialog v-if="designerContext" v-show="designerAvailable" :key="designerRecord" :inert="!designerAvailable || undefined" :enabled="designerAvailable" :can-edit="() => designerAvailable" :template="designerContext.template" @close="closeDesigner" @saved="handleSaved" />
-    <section v-if="!designerAvailable" class="subject-detail-container"><el-button link type="primary" @click="closeDesigner">← 返回模板列表</el-button><el-empty description="模板、项目或角色已变化，恢复原上下文后可继续编辑" /></section>
+    <PageFrame v-if="!designerAvailable" kind="workspace" class="rt-history-page">
+    <PageHeader title="报告模板不可编辑"><template #actions><el-button link type="primary" @click="closeDesigner">← 返回模板列表</el-button></template></PageHeader>
+    <el-empty description="模板、项目或角色已变化，恢复原上下文后可继续编辑" />
+  </PageFrame>
   </template>
   </div>
 </template>
@@ -456,14 +462,13 @@ function handleSaved() { closeDesigner() }
 <style scoped>
 .rt-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .rt-root { height: 100%; min-height: 0; }
-.rt-history-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.rt-history-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .rt-history-page { padding: 12px; } .rt-his-head, .rt-his-compare-bar { flex-wrap: wrap; } }
+.rt-history-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
+@media (max-width: 767px) { .rt-his-head, .rt-his-compare-bar { flex-wrap: wrap; } }
 .rt-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
 .rt-kpi { background: #fff; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); padding: 10px 12px; }
 .rt-kpi span { font-size: var(--ctms-fs-aux); color: var(--ctms-text-3); }
 .rt-kpi b { display: block; margin-top: 5px; font-size: 20px; color: var(--ctms-text-1); }
-.rt-kpi b em { font-style: normal; font-size: var(--ctms-fs-min); color: var(--ctms-text-3); margin-left: 3px; font-weight: 400; }
+.rt-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); margin-left: 3px; font-weight: 400; }
 .rt-kpi.ok b { color: var(--ctms-success); }
 .rt-kpi.warn b { color: var(--ctms-warning); }
 
@@ -476,18 +481,18 @@ function handleSaved() { closeDesigner() }
 
 .rt-name { display: flex; align-items: center; gap: 6px; }
 .rt-name b { font-weight: 500; color: var(--ctms-text-1); }
-.rt-id { font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
-.rt-sub { font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
+.rt-id { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
+.rt-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .rt-action-context { display: none; }
 .rt-actions { display: flex; align-items: center; gap: 9px; padding: 10px 2px 0; flex-wrap: wrap; }
-.rt-count { font-size: 11.5px; color: #898c95; }
+.rt-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .se-spacer { flex: 1; }
-.rt-his-note { margin-top: 2px; font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
+.rt-his-note { margin-top: 2px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .rt-his-alert { margin-top: 10px; }
 .rt-his-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-3); flex-wrap: wrap; }
 .rt-his-head b { color: var(--ctms-text-1); }
 .rt-his-cur { background: #f0faf3; color: #2f7d52; padding: 3px 9px; border-radius: 5px; }
-.rt-his-tip { font-size: var(--ctms-fs-min); color: var(--ctms-text-3); }
+.rt-his-tip { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-3); }
 .rt-his-compare-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); }
 
 @media (max-width: 1280px) { .rt-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

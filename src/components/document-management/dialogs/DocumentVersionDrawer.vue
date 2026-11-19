@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -81,8 +83,8 @@ function rollback(v) {
 </script>
 
 <template>
-  <section class="document-version-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档列表</el-button><h1>版本记录</h1></header>
+  <PageFrame kind="workspace" class="document-version-page">
+    <PageHeader title="版本记录"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档列表</el-button></template></PageHeader>
     <el-empty v-if="!available" description="文件不存在、不唯一或项目、角色已变化" />
     <template v-if="available && file">
       <div class="version-file-head"><strong>{{ file.name }}</strong><span>当前版本 {{ file.version }}</span></div>
@@ -143,12 +145,11 @@ function rollback(v) {
       :new-label="diffNewLabel"
       @export="onExport"
     />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
 .version-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.document-version-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.document-version-page h1 { margin: 8px 0 20px; font-size: 24px; }
-@media (max-width: 767px) { .document-version-page { padding: 12px; } .document-version-page :deep(.version-create-box) { flex-wrap: wrap; } }
+.document-version-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
+@media (max-width: 767px) { .document-version-page :deep(.version-create-box) { flex-wrap: wrap; } }
 </style>

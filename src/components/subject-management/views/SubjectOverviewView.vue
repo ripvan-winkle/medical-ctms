@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed } from 'vue'
@@ -33,7 +35,8 @@ function exportRisk() {
 </script>
 
 <template>
-  <div class="management-table-wrap subj-overview-view">
+  <PageFrame kind="overview" class="management-table-wrap subj-overview-view">
+    <PageHeader title="试验参与者总览" />
     <div v-if="blinded" class="subj-blind-banner">
       <el-tag type="warning" effect="plain" size="small">盲态保护</el-tag>
       <span>本项目为<b>{{ blindType || '盲法' }}</b>项目：分组信息已做盲态保护，列表与详情均不展示具体分组；查看盲底须走揭盲流程并留痕。</span>
@@ -139,12 +142,12 @@ function exportRisk() {
       </div>
     </div>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .subj-over-text { color: #a01838; font-weight: 600; }
-.subj-ok-text { color: #2a8018; }
+.subj-ok-text { color: var(--el-color-success); }
 /* 表头工具行：说明 + 导出 + 列配置**同一行**（列配置按钮注入到 .subj-ov-tools 槽位） */
 .subj-ov-head {
   display: flex; align-items: center; gap: 10px;

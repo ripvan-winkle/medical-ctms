@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, toRef } from 'vue'
 import { useRoleListState } from '../../../composables/useRoleListState.js'
@@ -70,7 +72,8 @@ function actionType(a) {
 </script>
 
 <template>
-  <div class="sc-view">
+  <PageFrame class="sc-view">
+    <PageHeader title="样本流转" />
     <el-alert v-if="!validScope" title="当前项目不存在、编号不唯一或无权查看流转记录。" type="warning" :closable="false" show-icon />
     <template v-else>
     <el-alert title="仅展示可通过试验参与者编号唯一归属当前项目的样本流转记录。" type="info" :closable="false" show-icon />
@@ -112,17 +115,17 @@ function actionType(a) {
       </TableScrollRegion>
     </div>
     </template>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.sc-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.sc-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .sc-view > .el-alert, .sc-note, .sc-card { flex-shrink: 0; }
-.sc-note { display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px; background: #f0f6ff; border: 1px solid #dbe6ff; color: #0066f2; font-size: 12.5px; line-height: 1.7; }
+.sc-note { display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px; background: #f0f6ff; border: 1px solid #dbe6ff; color: #0066f2; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .sc-note .el-icon { margin-top: 3px; }
 .sc-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
-.sc-count-bar { font-size: 11.5px; color: #898c95; padding: 8px 13px; border-bottom: 1px solid #e6e6e7; }
-.sc-sub { font-size: 11px; color: #898c95; margin-top: 2px; }
+.sc-count-bar { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); padding: 8px 13px; border-bottom: 1px solid #e6e6e7; }
+.sc-sub { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 2px; }
 @media (max-width: 767px) {
   .sc-view :deep(.el-table__cell.el-table-fixed-column--left),
   .sc-view :deep(.el-table__cell.el-table-fixed-column--right) { position: static !important; }

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed, reactive, ref, toRef } from 'vue'
@@ -73,11 +75,10 @@ function reset() {
 </script>
 
 <template>
-  <div class="audit-view">
-    <header class="audit-header">
-      <h1>样本审计留痕</h1>
-      <p v-if="validScope">{{ projectNo }} · 本会话样本操作记录</p>
-    </header>
+  <PageFrame class="audit-view">
+    <PageHeader title="样本审计留痕">
+      <template v-if="validScope" #description>{{ projectNo }} · 本会话样本操作记录</template>
+    </PageHeader>
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示本会话中明确归属当前项目的样本操作；无法归属的历史演示记录不显示。' : '当前项目不存在、编号不唯一或无权查看审计记录。'" :closable="false" show-icon />
     <template v-if="validScope">
     <div class="audit-kpis">
@@ -138,25 +139,23 @@ function reset() {
       </TableScrollRegion>
     </div>
     </template>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.audit-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.audit-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .audit-view > * { flex: 0 0 auto; min-width: 0; }
-.audit-header h1 { margin: 0; color: var(--ctms-text-1); font-size: var(--ctms-fs-page-title); line-height: 1.4; }
-.audit-header p { margin: 4px 0 0; color: var(--ctms-text-2); font-size: 12px; overflow-wrap: anywhere; }
 .audit-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .audit-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
-.audit-kpi span { font-size: 11.5px; color: #898c95; }
+.audit-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .audit-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.audit-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.audit-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .audit-kpi.danger b { color: #a01838; }
 
 .audit-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .audit-note .el-icon { margin-top: 3px; }
 
@@ -166,10 +165,10 @@ function reset() {
   padding: 10px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .audit-toolbar-spacer { flex: 1; }
-.audit-count { font-size: 11.5px; color: #898c95; }
+.audit-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .audit-actions { display: flex; align-items: center; gap: 9px; padding: 9px 13px; }
 .at-empty { color: #b4b7be; }
-.at-before { color: #898C95; }
+.at-before { color: var(--ctms-text-2); }
 .at-after { color: #0066f2; font-weight: 600; }
 
 @media (max-width: 1280px) { .audit-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

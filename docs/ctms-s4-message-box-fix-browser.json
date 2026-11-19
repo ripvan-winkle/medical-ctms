@@ -1,0 +1,117 @@
+{
+  "preview": "http://127.0.0.1:5313/",
+  "asset": "app-gu6G-RoQ.js",
+  "scope": "从已渲染且启用的正常按钮打开，在确认提交前取消。",
+  "rows": [
+    {
+      "id": "workspace-document.overlay.f8311d6243ae",
+      "source": "#/workspace/1/document?view=files",
+      "width": 1440,
+      "role": "系统管理员",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ],
+      "ok": true,
+      "measure": {
+        "title": "重命名文件夹",
+        "message": "请输入新的名称",
+        "boxWidth": 420,
+        "left": 510,
+        "right": 930,
+        "maxWidth": "420px",
+        "variable": "420px",
+        "root": 1440,
+        "viewport": 1440,
+        "contentWidth": 420,
+        "scrollWidth": 420,
+        "inputs": 1,
+        "hash": "#/workspace/1/document?view=files"
+      },
+      "back": "#/workspace/1/document?view=files"
+    },
+    {
+      "id": "workspace-visit.overlay.5d2fb59bc965",
+      "source": "#/workspace/1/visit?view=schedule",
+      "width": 1440,
+      "role": "系统管理员",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ],
+      "ok": true,
+      "measure": {
+        "title": "批量登记完成",
+        "message": "将把以下 1 条访视登记为已完成：\n\nS001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+        "boxWidth": 420,
+        "left": 510,
+        "right": 930,
+        "maxWidth": "420px",
+        "variable": "420px",
+        "root": 1440,
+        "viewport": 1440,
+        "contentWidth": 420,
+        "scrollWidth": 420,
+        "inputs": 0,
+        "hash": "#/workspace/1/visit?view=schedule"
+      },
+      "back": "#/workspace/1/visit?view=schedule"
+    },
+    {
+      "id": "workspace-document.overlay.f8311d6243ae",
+      "source": "#/workspace/1/document?view=files",
+      "width": 390,
+      "role": "系统管理员",
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ],
+      "ok": true,
+      "measure": {
+        "title": "重命名文件夹",
+        "message": "请输入新的名称",
+        "boxWidth": 358,
+        "left": 16,
+        "right": 374,
+        "maxWidth": "366px",
+        "variable": "420px",
+        "root": 390,
+        "viewport": 390,
+        "contentWidth": 358,
+        "scrollWidth": 358,
+        "inputs": 1,
+        "hash": "#/workspace/1/document?view=files"
+      },
+      "back": "#/workspace/1/document?view=files"
+    },
+    {
+      "id": "workspace-visit.overlay.5d2fb59bc965",
+      "source": "#/workspace/1/visit?view=schedule",
+      "width": 390,
+      "role": "系统管理员",
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ],
+      "ok": true,
+      "measure": {
+        "title": "批量登记完成",
+        "message": "将把以下 1 条访视登记为已完成：\n\nS001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+        "boxWidth": 358,
+        "left": 16,
+        "right": 374,
+        "maxWidth": "366px",
+        "variable": "420px",
+        "root": 390,
+        "viewport": 390,
+        "contentWidth": 358,
+        "scrollWidth": 358,
+        "inputs": 0,
+        "hash": "#/workspace/1/visit?view=schedule"
+      },
+      "back": "#/workspace/1/visit?view=schedule"
+    }
+  ]
+}

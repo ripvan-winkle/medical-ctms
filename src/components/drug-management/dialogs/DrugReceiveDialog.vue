@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { reactive, ref, watch, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Plus, Delete, UploadFilled, Document } from '@element-plus/icons-vue'
@@ -185,8 +187,8 @@ function save() {
 </script>
 
 <template>
-  <section class="recv-page">
-    <header><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回药品接收</el-button><h1>药品递送单（入库登记）</h1></header>
+  <PageFrame kind="workspace" class="recv-page">
+    <PageHeader title="药品递送单（入库登记）"><template #actions><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回药品接收</el-button></template></PageHeader>
     <el-alert v-if="!allowed" title="项目或角色已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="allowed" class="recv-dialog">
       <!-- 递送信息 -->
@@ -338,22 +340,20 @@ function save() {
       <el-button @click="$emit('update:modelValue', false)">取消</el-button>
       <el-button type="primary" @click="save">保存并递交审核</el-button>
     </footer>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.recv-page { min-width: 0; height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.recv-page h1 { margin: 8px 0 20px; font-size: 24px; }
+.recv-page { min-width: 0; height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .recv-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .recv-section { background: #fafafa; border: 1px solid #ececef; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
 .recv-sec-title { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .recv-sec-title > span { font-size: 13px; font-weight: 600; color: #24242d; }
-.recv-sec-title > em { font-size: 11.5px; color: #898c95; font-style: normal; }
+.recv-sec-title > em { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); font-style: normal; }
 .recv-sec-title .el-button { margin-left: auto; }
 
 .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 @media (max-width: 767px) {
-  .recv-page { padding: 12px; }
   .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
   .form-grid-2 :deep(.el-form-item) { display: block; }
   .form-grid-2 :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; }
@@ -365,26 +365,26 @@ function save() {
 
 .recv-item { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
 .recv-item-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.recv-item-head b { font-size: 12.5px; color: #2f6bed; }
+.recv-item-head b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #2f6bed; }
 .recv-spacer { flex: 1; }
 
 .recv-code { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 0 4px; border-top: 1px dashed #ececef; margin-top: 4px; }
-.recv-tilde { color: #898c95; padding: 0 4px; }
+.recv-tilde { color: var(--ctms-text-2); padding: 0 4px; }
 .recv-code-qty { font-size: 12px; color: #50505b; }
 .recv-code-qty b { color: #24242d; font-size: 14px; }
 
 .recv-attach { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
-.recv-attach-hint { font-size: 11.5px; color: #898c95; }
+.recv-attach-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 /* 预警阈值：数值 + 单位后缀 */
 .recv-warn-field { display: flex; align-items: center; gap: 6px; width: 100%; }
 .recv-warn-num { flex: 1; min-width: 0; width: 100%; }
 .recv-warn-num :deep(.el-input) { width: 100%; }
-.recv-warn-unit { font-size: 11.5px; color: #898c95; white-space: nowrap; flex-shrink: 0; }
+.recv-warn-unit { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; flex-shrink: 0; }
 .recv-attach-list { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
 .recv-attach-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; background: #f2f5fb; border: 1px solid #dde5f3; border-radius: 4px; padding: 2px 8px; font-size: 12px; color: #3a4a63; }
 .recv-attach-name { min-width: 0; overflow-wrap: anywhere; }
 
-.recv-total { text-align: right; font-size: 12.5px; color: #50505b; padding: 2px 4px 6px; }
-.recv-total b { color: #24242d; font-size: 15px; }
+.recv-total { text-align: right; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; padding: 2px 4px 6px; }
+.recv-total b { color: #24242d; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 </style>

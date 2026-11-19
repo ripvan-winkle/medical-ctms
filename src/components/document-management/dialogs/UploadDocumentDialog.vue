@@ -77,8 +77,8 @@ function save() {
   border: 1px solid #e6d5a8;
   background: #fdf8ec;
   color: #6b5518;
-  font-size: 11.5px;
-  line-height: 1.8;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux);
 }
 .upload-archive-tip b { color: #4a3c10; }
 </style>

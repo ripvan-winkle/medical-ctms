@@ -147,13 +147,13 @@ function exportBatches() {
   padding-bottom: 12px; border-bottom: 1px solid #e6e6e7; margin-bottom: 14px;
 }
 .arc-head b { display: block; font-size: 14px; color: #24242d; }
-.arc-head span { display: block; margin-top: 4px; font-size: 12px; color: #898c95; }
+.arc-head span { display: block; margin-top: 4px; font-size: 12px; color: var(--ctms-text-2); }
 
 .arc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
 .arc-kpi { background: #fafbfc; border: 1px solid #eceef2; border-radius: 6px; padding: 10px 12px; }
-.arc-kpi span { display: block; font-size: 11.5px; color: #898c95; }
+.arc-kpi span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .arc-kpi b { display: block; margin-top: 4px; font-size: 20px; color: #24242d; line-height: 1.2; }
-.arc-kpi b em { font-style: normal; font-size: 12px; color: #898c95; margin-left: 2px; }
+.arc-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 2px; }
 .arc-kpi.ok b { color: #2e7d32; }
 .arc-kpi .arc-date { font-size: 14px; }
 

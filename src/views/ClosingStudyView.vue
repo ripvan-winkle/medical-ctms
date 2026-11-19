@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { computed } from 'vue'
 import { closingMenuItems as menuItems } from '../data/sidebarMenus.js'
 import { useInitialView } from '../composables/useInitialView.js'
@@ -35,7 +37,7 @@ function changeMenu(key) {
         @change="changeMenu"
       />
       <div class="project-secondary-content">
-        <el-empty v-if="!menuAccessible" description="当前角色无权访问此页面" />
+        <PageFrame v-if="!menuAccessible"><PageHeader title="阶段与关中心" /><el-empty description="当前角色无权访问此页面" /></PageFrame>
         <div v-if="openedMenu === activeMenu" v-show="menuAccessible" :inert="!menuAccessible || undefined" class="ctms-view-content">
         <ProjectStageView v-if="activeMenu === 'stage'" />
         <ClosingAuditView v-else-if="activeMenu === 'audit'" />

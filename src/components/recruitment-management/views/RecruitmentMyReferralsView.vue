@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed } from 'vue'
 import { candidateInScope } from '../../../utils/recruitmentScope.js'
@@ -39,7 +41,8 @@ function nextStep(row) {
 </script>
 
 <template>
-  <div class="mr-view">
+  <PageFrame class="mr-view">
+    <PageHeader title="我的推荐" />
     <div class="mr-kpis">
       <div v-for="k in kpis" :key="k.label" class="mr-kpi">
         <span>{{ k.label }}</span>
@@ -83,20 +86,20 @@ function nextStep(row) {
       </el-table>
       </TableScrollRegion>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.mr-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.mr-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .mr-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .mr-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
-.mr-kpi span { font-size: 11.5px; color: #898c95; }
+.mr-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .mr-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.mr-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.mr-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .mr-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .mr-card-head { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; }
 .mr-card-head strong { font-size: 13px; color: #24242d; }
-.mr-card-head span { font-size: 11px; color: #898c95; }
+.mr-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 
 @media (max-width: 1280px) { .mr-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .mr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

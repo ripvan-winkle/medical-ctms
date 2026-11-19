@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
  * 稽查工作台
@@ -206,7 +208,8 @@ async function copyReport() {
 </script>
 
 <template>
-  <section v-show="!editorMode" class="audit-workbench">
+  <PageFrame kind="workspace" v-show="!editorMode" class="audit-workbench">
+    <PageHeader title="稽查工作台" />
     <el-button link type="primary" @click="emit('update:modelValue', false)">← 返回稽查记录</el-button>
     <el-alert v-if="editable && openedRole && openedRole !== role" title="角色已变化；恢复原角色或返回列表重新打开工作台后可编辑。" type="warning" :closable="false" show-icon />
     <header>
@@ -377,11 +380,11 @@ async function copyReport() {
         <el-button v-else-if="canMutate" disabled>已关闭</el-button>
     </div>
     <el-empty v-if="!available || !task" description="稽查记录不存在、项目无法确认或无权访问" />
-  </section>
+  </PageFrame>
 
   <!-- CAPA 编辑 -->
-  <section v-if="capaVisible" class="audit-workbench aw-editor">
-    <header><el-button link type="primary" @click="closeEditor">← 返回稽查工作台</el-button><h1>编辑 CAPA</h1></header>
+  <PageFrame kind="workspace" v-if="capaVisible" class="audit-workbench aw-editor">
+    <PageHeader title="编辑 CAPA"><template #actions><el-button link type="primary" @click="closeEditor">← 返回稽查工作台</el-button></template></PageHeader>
     <el-empty v-if="!findingAllowed" description="发现项不存在、不唯一或当前项目、角色已变化" />
     <div v-show="findingAllowed" v-if="current" class="aw-capa-dlg">
       <div class="aw-capa-meta">
@@ -401,11 +404,11 @@ async function copyReport() {
       <div class="aw-tip">提交后进入「待验证」，需由<b>非责任人</b>完成有效性验证才算闭环。</div>
     </div>
     <footer v-if="findingAllowed" class="aw-editor-actions"><el-button @click="closeEditor">取消</el-button><el-button type="primary" @click="submitCapa">提交 CAPA</el-button></footer>
-  </section>
+  </PageFrame>
 
   <!-- 有效性验证 -->
-  <section v-if="verifyVisible" class="audit-workbench aw-editor">
-    <header><el-button link type="primary" @click="closeEditor">← 返回稽查工作台</el-button><h1>CAPA 有效性验证</h1></header>
+  <PageFrame kind="workspace" v-if="verifyVisible" class="audit-workbench aw-editor">
+    <PageHeader title="CAPA 有效性验证"><template #actions><el-button link type="primary" @click="closeEditor">← 返回稽查工作台</el-button></template></PageHeader>
     <el-empty v-if="!findingAllowed" description="发现项不存在、不唯一或当前项目、角色已变化" />
     <div v-show="findingAllowed" v-if="current" class="aw-capa-dlg">
       <div class="aw-capa-meta">
@@ -420,64 +423,64 @@ async function copyReport() {
       <div class="aw-tip">验证通过后该发现项关闭；全部发现项闭环时稽查状态自动收口为「已关闭」。</div>
     </div>
     <footer v-if="findingAllowed" class="aw-editor-actions"><el-button @click="closeEditor">取消</el-button><el-button type="primary" @click="submitVerify">验证通过并关闭</el-button></footer>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.audit-workbench { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
+.audit-workbench { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .audit-workbench > header { margin: 10px 0 18px; }
 .aw-editor h1 { margin: 8px 0 20px; font-size: 24px; }
 .aw-editor-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .audit-workbench { padding: 12px; } .aw-grid { grid-template-columns: 1fr !important; } .aw-grid > .aw-span2 { grid-column: auto; } .aw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .aw-footer { flex-wrap: wrap; } .aw-form-grid { grid-template-columns: 1fr !important; } .aw-editor :deep(.el-form-item) { display: block; } .aw-editor :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .aw-editor :deep(.el-form-item__content) { margin-left: 0 !important; } }
+@media (max-width: 767px) { .aw-grid { grid-template-columns: 1fr !important; } .aw-grid > .aw-span2 { grid-column: auto; } .aw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .aw-footer { flex-wrap: wrap; } .aw-form-grid { grid-template-columns: 1fr !important; } .aw-editor :deep(.el-form-item) { display: block; } .aw-editor :deep(.el-form-item__label) { width: auto !important; justify-content: flex-start; } .aw-editor :deep(.el-form-item__content) { margin-left: 0 !important; } }
 
 .aw-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.aw-head b { display: block; font-size: 15px; color: #24242d; }
-.aw-head span { display: block; margin-top: 4px; font-size: 12px; color: #898c95; }
+.aw-head b { display: block; font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.aw-head span { display: block; margin-top: 4px; font-size: 12px; color: var(--ctms-text-2); }
 
 .aw-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid #e6e6e7; }
 .aw-grid > div { padding: 9px 12px; border-right: 1px solid #f1f1f2; border-bottom: 1px solid #f1f1f2; min-width: 0; }
 .aw-grid > div:nth-child(3n) { border-right: 0; }
-.aw-grid > div span { display: block; color: #898c95; font-size: 11px; }
-.aw-grid > div b { display: block; margin-top: 3px; color: #323a42; font-size: 12.5px; font-weight: 500; }
+.aw-grid > div span { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.aw-grid > div b { display: block; margin-top: 3px; color: #323a42; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); font-weight: 500; }
 .aw-grid > .aw-span2 { grid-column: span 2; }
 @media (max-width: 767px) { .aw-grid > .aw-span2 { grid-column: auto; } }
 
 .aw-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
 .aw-kpis > div { padding: 10px 12px; border: 1px solid #e6e6e7; background: #f7f7f8; }
-.aw-kpis span { display: block; color: #898c95; font-size: 11px; }
+.aw-kpis span { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .aw-kpis b { display: inline-block; margin-top: 4px; color: #24242d; font-size: 19px; font-weight: 500; }
-.aw-kpis em { display: block; margin-top: 2px; font-style: normal; color: #898c95; font-size: 11px; }
+.aw-kpis em { display: block; margin-top: 2px; font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 .aw-level-defs { margin-top: 12px; padding: 10px 12px; border: 1px solid #e6e6e7; background: #f7f7f8; }
-.aw-level-defs > b { display: block; margin-bottom: 8px; color: #323a42; font-size: 12.5px; }
+.aw-level-defs > b { display: block; margin-bottom: 8px; color: #323a42; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .aw-level-defs > div { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
-.aw-level-defs span { color: #6d7680; font-size: 11.5px; }
+.aw-level-defs span { color: #6d7680; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 
 .aw-section-title { margin: 16px 0 10px; color: #323a42; font-size: 13px; font-weight: 500; }
 .aw-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border: 1px solid #d9e6f5; background: #f0f6ff; font-size: 12px; color: #50505b; flex-wrap: wrap; }
 .aw-bad { font-style: normal; color: #a01838; }
-.aw-tip { color: #7d8894; font-size: 11.5px; }
+.aw-tip { color: #7d8894; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .aw-tip b { color: #50505b; }
 .aw-actions { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
-.aw-readonly { display: flex; align-items: center; gap: 6px; margin: 10px 0; padding: 8px 10px; border: 1px solid #e6d5a8; background: #fdf8ec; color: #8a6d1f; font-size: 11.5px; }
+.aw-readonly { display: flex; align-items: center; gap: 6px; margin: 10px 0; padding: 8px 10px; border: 1px solid #e6d5a8; background: #fdf8ec; color: #8a6d1f; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .aw-table :deep(.el-table__cell) { padding: 6px 0; }
-.aw-note { margin-bottom: 10px; padding: 8px 10px; border: 1px solid #d9e6f5; background: #f0f6ff; color: #50505b; font-size: 11.5px; line-height: 1.8; }
+.aw-note { margin-bottom: 10px; padding: 8px 10px; border: 1px solid #d9e6f5; background: #f0f6ff; color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .aw-note b { color: #1a5fb4; }
 
 .aw-capa-cards { margin-top: 14px; }
 .aw-capa-card { margin-bottom: 10px; padding: 10px 12px; border: 1px solid #e6e6e7; background: #f7f7f8; }
 .aw-capa-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.aw-capa-head b { color: #24242d; font-size: 12.5px; font-weight: 500; }
-.aw-capa-head span { margin-left: auto; color: #898c95; font-size: 11px; }
-.aw-capa-row { display: flex; gap: 10px; margin-top: 4px; font-size: 11.5px; line-height: 1.7; }
-.aw-capa-row label { flex: 0 0 40px; color: #898c95; }
+.aw-capa-head b { color: #24242d; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); font-weight: 500; }
+.aw-capa-head span { margin-left: auto; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.aw-capa-row { display: flex; gap: 10px; margin-top: 4px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.aw-capa-row label { flex: 0 0 40px; color: var(--ctms-text-2); }
 .aw-capa-row span { color: #50505b; min-width: 0; }
 .aw-ok { color: #2f7d52; }
 .aw-capa-meta { margin-bottom: 12px; padding: 8px 10px; border: 1px solid #e6e6e7; background: #f7f7f8; font-size: 12px; color: #50505b; }
-.aw-capa-meta em { display: block; margin-top: 4px; font-style: normal; color: #898c95; font-size: 11.5px; }
+.aw-capa-meta em { display: block; margin-top: 4px; font-style: normal; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .aw-capa-dlg .aw-tip { margin-top: 4px; }
 .aw-form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 
 .aw-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-.aw-footer-tip { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; color: #898c95; font-size: 11.5px; }
+.aw-footer-tip { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

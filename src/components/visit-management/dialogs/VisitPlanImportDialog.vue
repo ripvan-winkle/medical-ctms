@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -179,8 +181,8 @@ function importHis() {
 </script>
 
 <template>
-  <section class="vpi-page">
-    <header><el-button link type="primary" @click="emit('close')">← 返回访视配置</el-button><h1>方案导入 · 在 CTMS 组装</h1></header>
+  <PageFrame kind="workspace" class="vpi-page">
+    <PageHeader title="方案导入 · 在 CTMS 组装"><template #actions><el-button link type="primary" @click="emit('close')">← 返回访视配置</el-button></template></PageHeader>
     <el-alert type="info" :closable="false" show-icon class="vpi-note">
       <template #title>
         <b>EDC</b> 提供方案骨架（访视组 / 访视 / 时间窗），<b>HIS</b> 提供院内执行内容（活动项）；
@@ -281,20 +283,19 @@ function importHis() {
       </span>
       <el-button type="primary" @click="emit('close')">完成</el-button>
     </footer>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.vpi-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.vpi-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.vpi-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .vpi-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-@media (max-width: 767px) { .vpi-page { padding: 12px; } .vpi-bar { flex-wrap: wrap; } .vpi-bar :deep(.el-select) { max-width: 100%; } }
+@media (max-width: 767px) { .vpi-bar { flex-wrap: wrap; } .vpi-bar :deep(.el-select) { max-width: 100%; } }
 .vpi-note { margin-bottom: 8px; }
 .vpi-note b { color: #185fa5; }
 .vpi-warn { display: block; margin-top: 4px; color: #b26a00; }
 .vpi-tabs :deep(.el-tabs__header) { margin-bottom: 10px; }
 .vpi-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.vpi-label { font-size: 12.5px; color: #50505b; }
+.vpi-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
 .vpi-table { margin-bottom: 4px; }
 .vpi-assembled { margin-right: auto; font-size: 12px; color: #6b7785; }
 </style>

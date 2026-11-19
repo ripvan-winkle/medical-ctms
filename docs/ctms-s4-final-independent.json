@@ -1,0 +1,1304 @@
+{
+  "date": "2026-11-19",
+  "scope": "Ego Lite 的独立合成会话，使用系统管理员内置演示身份。在最终生产候选打开已通过项目的复验样本与第三项下钻，等弹层定位后测量，取消并返回原入口。",
+  "assets": {
+    "preview": "http://127.0.0.1:5313",
+    "files": [
+      {
+        "type": "FormRenderer.js",
+        "file": "FormRenderer-BcAmA4eB.js",
+        "sha256": "5dbddf7c20aa34321a18583b79b54fb68a869dcf0a32f8e61cab48725e8ead38",
+        "difference": "only referenced asset hashes or unchanged"
+      },
+      {
+        "type": "FormRenderer.css",
+        "file": "FormRenderer-bAGyKflg.css",
+        "sha256": "9832eaaa8ffaef1d93a204d7f879da7909cea0eb48acafbcc654ab26eefbf34c",
+        "difference": "only message box width rule"
+      },
+      {
+        "type": "app.css",
+        "file": "app-DETWPmmw.css",
+        "sha256": "64534266b174c54f6a5c757f983668eb3b9b03f47e3f6771e11fdd463454f67f",
+        "difference": "only referenced asset hashes or unchanged"
+      },
+      {
+        "type": "app.js",
+        "file": "app-gu6G-RoQ.js",
+        "sha256": "4c602fca183f7910f6b0aa4cf321b7251f7c330f01f522aa2c8f3a62704412cb",
+        "difference": "only referenced asset hashes or unchanged"
+      }
+    ]
+  },
+  "thresholds": [
+    {
+      "scope": "001",
+      "width": 1440,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 115,
+        "bottom": 604,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 115,
+        "bottom": 604,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    },
+    {
+      "scope": "全院",
+      "width": 1440,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 115,
+        "bottom": 604,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 560,
+        "left": 440,
+        "right": 1000,
+        "top": 115,
+        "bottom": 604,
+        "height": 900,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    },
+    {
+      "scope": "001",
+      "width": 390,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 107,
+        "bottom": 602,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 107,
+        "bottom": 602,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    },
+    {
+      "scope": "全院",
+      "width": 390,
+      "trigger": "匹配阈值 40 ~ 80",
+      "first": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 107,
+        "bottom": 602,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "again": {
+        "title": "匹配阈值范围",
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 107,
+        "bottom": 602,
+        "height": 844,
+        "text": [
+          "匹配阈值范围",
+          "阈值决定患者如何分流",
+          "",
+          "符合度 低于下界：默认不进入筛选工作台；",
+          "符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；",
+          "符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；",
+          "其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。",
+          "",
+          "阈值下界（%）",
+          "阈值上界（%）",
+          "取消",
+          "保存阈值"
+        ],
+        "values": [
+          40,
+          80
+        ]
+      },
+      "back": {
+        "hash": "#/recruitment?view=criteria",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80",
+        "关闭此对话框"
+      ]
+    }
+  ],
+  "thresholdGuard": {
+    "width": 390,
+    "path": "#/workspace/1/recruitment?view=criteria",
+    "warning": {
+      "title": "尚未保存",
+      "hash": "#/workspace/3/recruitment?view=criteria",
+      "viewport": 390,
+      "root": 390,
+      "width": 358,
+      "left": 16,
+      "right": 374,
+      "top": 332,
+      "bottom": 472,
+      "height": 844,
+      "text": [
+        "确认离开",
+        "",
+        "填写的内容尚未保存，离开后将丢失。",
+        "",
+        "继续填写",
+        "离开"
+      ],
+      "values": []
+    },
+    "kept": [
+      41,
+      80
+    ],
+    "firstGroup": "晚期实体瘤基础预筛组",
+    "secondGroup": "肺癌候选患者实时组\n使用中",
+    "unavailable": true,
+    "restored": [
+      40,
+      80
+    ],
+    "controlledGroupSwitch": true
+  },
+  "messages": [
+    {
+      "kind": "重命名文件夹",
+      "width": 1440,
+      "modal": {
+        "title": "重命名文件夹",
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 420,
+        "left": 510,
+        "right": 930,
+        "top": 339,
+        "bottom": 521,
+        "height": 900,
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ]
+    },
+    {
+      "kind": "批量登记完成",
+      "width": 1440,
+      "modal": {
+        "title": "批量登记完成",
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 420,
+        "left": 510,
+        "right": 930,
+        "top": 331,
+        "bottom": 529,
+        "height": 900,
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ]
+    },
+    {
+      "kind": "重命名文件夹",
+      "width": 390,
+      "modal": {
+        "title": "重命名文件夹",
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 390,
+        "root": 390,
+        "width": 358,
+        "left": 16,
+        "right": 374,
+        "top": 311,
+        "bottom": 493,
+        "height": 844,
+        "text": [
+          "重命名文件夹",
+          "请输入新的名称",
+          "取消",
+          "保存"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "重命名文件夹 01 试验方案与研究资料",
+        "取消"
+      ]
+    },
+    {
+      "kind": "批量登记完成",
+      "width": 390,
+      "modal": {
+        "title": "批量登记完成",
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 390,
+        "root": 390,
+        "width": 358,
+        "left": 16,
+        "right": 374,
+        "top": 292,
+        "bottom": 512,
+        "height": 844,
+        "text": [
+          "批量登记完成",
+          "",
+          "将把以下 1 条访视登记为已完成：",
+          "",
+          "S001-018 / 治疗期 / C2D1 / 原计划 2026-09-03",
+          "取消",
+          "确认登记"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=schedule",
+        "viewport": 390,
+        "root": 390
+      },
+      "actions": [
+        "选择访视 S001-018 治疗期 C2D1 2026-09-03",
+        "批量登记完成",
+        "取消"
+      ]
+    }
+  ],
+  "entryFlows": [
+    {
+      "label": "参与者详情、文件册、上传编辑与两级返回",
+      "width": 1440,
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "上传文件",
+        "← 返回试验参与者文件",
+        "← 返回"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "S001-018 张**",
+          "CT-101 50mg · C2D1",
+          "给药中",
+          "详情",
+          "试验参与者文件（7）",
+          "筛选号",
+          "S001-018",
+          "姓名",
+          "张**",
+          "住院号",
+          "ZY2****0817021",
+          "身份证号",
+          "CTMS-DEMO-ID-***018",
+          "分组",
+          "CT-101 50mg",
+          "状态",
+          "给药中",
+          "知情同意日期"
+        ]
+      },
+      "editor": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files&mode=subject-file-new&fileTarget=SF-S001-018-1",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "← 返回试验参与者文件",
+          "上传试验参与者文件",
+          "上传到",
+          "文件名",
+          "文件类别",
+          "选择类别",
+          "版本号",
+          "版本日期",
+          "版本说明",
+          "上传即置为受控状态：源文件不可删除，只能「作废」（记录与版本全部保留）；每次操作写入文件历史。",
+          "取消",
+          "上传"
+        ]
+      },
+      "fileBack": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "back": {
+        "hash": "#/workspace/1/subject?view=subjects",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "访视配置表单弹窗取消",
+      "width": 1440,
+      "actions": [
+        "新增访视组",
+        "取消"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 520,
+        "left": 460,
+        "right": 980,
+        "top": 115,
+        "bottom": 485,
+        "height": 900,
+        "text": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "values": [
+          5
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "会议详情下钻",
+      "width": 1440,
+      "actions": [
+        "详情与审批 MT-2026-003",
+        "返回会议列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting&record=3",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "会议详情",
+          "返回会议台账",
+          "CT-101 方案 V3.2 修订讨论会",
+          "MT-2026-003",
+          "方案讨论会",
+          "混合",
+          "已批准",
+          "所属项目\tCT-101实体瘤I期\t会议类型\t方案讨论会",
+          "计划时间\t2026-11-05 10:00-12:00\t实际召开\t—",
+          "会议地点\t腾讯会议（线上）+ 肿瘤科会议室\t会议形式\t混合",
+          "主持人\t钱某\t组织者\t机构办",
+          "参会人员\t钱某、申办方医学部、统计师（约 3 人，按填写项估算）",
+          "会议议题\t讨论方案 V3.2 剂量爬坡调整与知情同意书修订",
+          "会议记录",
+          "支持一次选择多份（会议纪要、签到表、照片等）",
+          "将文件拖到此处，或 点击选择",
+          "上传后可在下方列表查看与移除（原型仅登记文件信息，不真实上传）",
+          "暂无会议记录",
+          "会议纪要 / 会议情况",
+          "保存纪要"
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "会议新建内页",
+      "width": 1440,
+      "actions": [
+        "新建会议",
+        "← 返回列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting-create",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "新建会议",
+          "← 返回列表",
+          "会议创建后为「草稿」；在详情中发起审批，审批通过后可标记已召开、上传会议记录并归档。",
+          "会议名称",
+          "会议类型",
+          "请选择会议类型",
+          "会议形式",
+          "现场",
+          "计划日期",
+          "计划时间",
+          "会议地点",
+          "主持人",
+          "组织者",
+          "参会人员",
+          "会议议题",
+          "会前材料",
+          "将文件拖到此处，或 点击选择",
+          "可选：会议通知 / 会前材料，支持一次选多份",
+          "取消",
+          "创建会议"
+        ]
+      },
+      "fields": 11,
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "全院 BPMN XML 抽屉与返回",
+      "width": 1440,
+      "actions": [
+        "BPMN XML",
+        "关闭"
+      ],
+      "drawer": {
+        "title": "BPMN 2.0 XML",
+        "hash": "#/project?view=workflow",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 720,
+        "left": 720,
+        "right": 1440,
+        "top": 0,
+        "bottom": 900,
+        "height": 900,
+        "text": [
+          "BPMN 2.0 XML · CTMS_ProjectApproval v3",
+          "以下 XML 为已保存节点配置的模拟预览；实际部署前需由流程引擎验证并补全相关配置。",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"",
+          "             xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"",
+          "             xmlns:flowable=\"http://flowable.org/bpmn\"",
+          "             xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+          "             targetNamespace=\"http://ctms/workflow\">",
+          "",
+          "  <process id=\"CTMS_ProjectApproval\" name=\"注册类药物临床试验标准立项流程\" isExecutable=\"true\">",
+          "    <documentation>依据机构 SOP-CTMS-01：申请人提交 → 机构办形式审查 → 专业组与药品管理员并行审核 → 机构主任审批 → 自动生成立项批件</documentation>",
+          "",
+          "    <startEvent id=\"startEvent\" name=\"开始\" />",
+          "",
+          "    <userTask id=\"submitApplication\"",
+          "              name=\"申请人提交\"",
+          "              flowable:assignee=\"${initiator}\"",
+          "              flowable:formKey=\"form://project-application\" />"
+        ],
+        "values": []
+      },
+      "code": {
+        "length": 3056,
+        "hasDefinition": true,
+        "viewport": 675,
+        "scroll": 996
+      },
+      "back": {
+        "hash": "#/project?view=workflow",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "文档版本下钻、两个版本对比及返回原目录",
+      "width": 1440,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "选择版本 V3.2（2026-08-28）进行对比",
+        "选择版本 V3.1（2026-07-16）进行对比",
+        "对比所选",
+        "关闭此对话框",
+        "← 返回文档列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 1440,
+        "root": 1440,
+        "main": [
+          "版本记录",
+          "← 返回文档列表",
+          "临床试验方案_KX301_V3.2.pdf",
+          "当前版本 V3.2",
+          "上传新版本",
+          "版本",
+          "\t",
+          "对比",
+          "\t",
+          "版本日期",
+          "\t",
+          "维护人",
+          "\t",
+          "版本说明",
+          "\t",
+          "状态",
+          "\t",
+          "操作",
+          "V3.2",
+          "\t"
+        ]
+      },
+      "diff": {
+        "title": "版本对比",
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 980,
+        "left": 230,
+        "right": 1210,
+        "top": 34,
+        "bottom": 411,
+        "height": 900,
+        "text": [
+          "版本对比 · 临床试验方案_KX301_V3.2.pdf",
+          "旧",
+          "V3.1（2026-07-16）",
+          "共 4 项 · 3 项有变化",
+          "V3.2（2026-08-28）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V3.1",
+          "\t",
+          "V3.2",
+          "",
+          ""
+        ],
+        "values": []
+      },
+      "versionBack": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 1440,
+        "root": 1440
+      },
+      "directoryRetained": true
+    },
+    {
+      "label": "SUSAR 个例报告弹窗与原列表",
+      "width": 1440,
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告",
+        "关闭此对话框"
+      ],
+      "report": {
+        "title": "个例安全性报告",
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 1440,
+        "root": 1440,
+        "width": 920,
+        "left": 260,
+        "right": 1180,
+        "top": 12,
+        "bottom": 888,
+        "height": 900,
+        "text": [
+          "个例安全性报告",
+          "报告模板：CIOMS-I 格式 SUSAR 报告 · V2.1 · 共 43 个字段",
+          "SAE / SUSAR 个例安全性报告",
+          "医药**附属医院",
+          "依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制",
+          "已填 42 / 43 项 · 法规必填 25 项",
+          "A",
+          "报告信息",
+          "报告类型、编号、报告对象",
+          "事件编号*",
+          "SUSAR-260830-02",
+          "报告类型*",
+          "首次报告",
+          "报告编号",
+          "SUSAR-260830-02-R1",
+          "报告对象*",
+          "申办方 / 机构 / 伦理 / 药监",
+          "来源"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 1440,
+        "root": 1440
+      }
+    },
+    {
+      "label": "参与者详情、文件册、上传编辑与两级返回",
+      "width": 390,
+      "actions": [
+        "查看试验参与者 S001-018",
+        "试验参与者文件（7）",
+        "01 知情同意",
+        "上传文件",
+        "← 返回试验参与者文件",
+        "← 返回"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "S001-018 张**",
+          "CT-101 50mg · C2D1",
+          "给药中",
+          "详情",
+          "试验参与者文件（7）",
+          "筛选号",
+          "S001-018",
+          "姓名",
+          "张**",
+          "住院号",
+          "ZY2****0817021",
+          "身份证号",
+          "CTMS-DEMO-ID-***018",
+          "分组",
+          "CT-101 50mg",
+          "状态",
+          "给药中",
+          "知情同意日期"
+        ]
+      },
+      "editor": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files&mode=subject-file-new&fileTarget=SF-S001-018-1",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "试验参与者详情",
+          "← 返回",
+          "← 返回试验参与者文件",
+          "上传试验参与者文件",
+          "上传到",
+          "文件名",
+          "文件类别",
+          "选择类别",
+          "版本号",
+          "版本日期",
+          "版本说明",
+          "上传即置为受控状态：源文件不可删除，只能「作废」（记录与版本全部保留）；每次操作写入文件历史。",
+          "取消",
+          "上传"
+        ]
+      },
+      "fileBack": {
+        "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+        "viewport": 390,
+        "root": 390
+      },
+      "back": {
+        "hash": "#/workspace/1/subject?view=subjects",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "访视配置表单弹窗取消",
+      "width": 390,
+      "actions": [
+        "新增访视组",
+        "取消"
+      ],
+      "detail": {
+        "title": "新增访视组",
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 107,
+        "bottom": 461,
+        "height": 844,
+        "text": [
+          "新增访视组",
+          "访视组名称",
+          "顺序",
+          "说明",
+          "取消",
+          "保存"
+        ],
+        "values": [
+          5
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/visit?view=config",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "会议详情下钻",
+      "width": 390,
+      "actions": [
+        "详情与审批 MT-2026-003",
+        "返回会议列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting&record=3",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "会议详情",
+          "返回会议台账",
+          "CT-101 方案 V3.2 修订讨论会",
+          "MT-2026-003",
+          "方案讨论会",
+          "混合",
+          "已批准",
+          "所属项目",
+          "CT-101实体瘤I期",
+          "会议类型",
+          "方案讨论会",
+          "计划时间",
+          "2026-11-05 10:00-12:00",
+          "实际召开",
+          "—",
+          "会议地点",
+          "腾讯会议（线上）+ 肿瘤科会议室",
+          "会议形式",
+          "混合",
+          "主持人"
+        ]
+      },
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "会议新建内页",
+      "width": 390,
+      "actions": [
+        "新建会议",
+        "← 返回列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/meeting?view=list&detail=meeting-create",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "新建会议",
+          "← 返回列表",
+          "会议创建后为「草稿」；在详情中发起审批，审批通过后可标记已召开、上传会议记录并归档。",
+          "会议名称",
+          "会议类型",
+          "请选择会议类型",
+          "会议形式",
+          "现场",
+          "计划日期",
+          "计划时间",
+          "会议地点",
+          "主持人",
+          "组织者",
+          "参会人员",
+          "会议议题",
+          "会前材料",
+          "将文件拖到此处，或 点击选择",
+          "可选：会议通知 / 会前材料，支持一次选多份",
+          "取消",
+          "创建会议"
+        ]
+      },
+      "fields": 11,
+      "back": {
+        "hash": "#/workspace/1/meeting?view=list",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "全院 BPMN XML 抽屉与返回",
+      "width": 390,
+      "actions": [
+        "BPMN XML",
+        "关闭"
+      ],
+      "drawer": {
+        "title": "BPMN 2.0 XML",
+        "hash": "#/project?view=workflow",
+        "viewport": 390,
+        "root": 390,
+        "width": 390,
+        "left": 0,
+        "right": 390,
+        "top": 0,
+        "bottom": 844,
+        "height": 844,
+        "text": [
+          "BPMN 2.0 XML · CTMS_ProjectApproval v3",
+          "以下 XML 为已保存节点配置的模拟预览；实际部署前需由流程引擎验证并补全相关配置。",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"",
+          "             xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"",
+          "             xmlns:flowable=\"http://flowable.org/bpmn\"",
+          "             xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+          "             targetNamespace=\"http://ctms/workflow\">",
+          "",
+          "  <process id=\"CTMS_ProjectApproval\" name=\"注册类药物临床试验标准立项流程\" isExecutable=\"true\">",
+          "    <documentation>依据机构 SOP-CTMS-01：申请人提交 → 机构办形式审查 → 专业组与药品管理员并行审核 → 机构主任审批 → 自动生成立项批件</documentation>",
+          "",
+          "    <startEvent id=\"startEvent\" name=\"开始\" />",
+          "",
+          "    <userTask id=\"submitApplication\"",
+          "              name=\"申请人提交\"",
+          "              flowable:assignee=\"${initiator}\"",
+          "              flowable:formKey=\"form://project-application\" />"
+        ],
+        "values": []
+      },
+      "code": {
+        "length": 3056,
+        "hasDefinition": true,
+        "viewport": 345,
+        "scroll": 996
+      },
+      "back": {
+        "hash": "#/project?view=workflow",
+        "viewport": 390,
+        "root": 390
+      }
+    },
+    {
+      "label": "文档版本下钻、两个版本对比及返回原目录",
+      "width": 390,
+      "actions": [
+        "打开文件夹 01 试验方案与研究资料",
+        "查看文件 临床试验方案_KX301_V3.2.pdf 的版本",
+        "选择版本 V3.2（2026-08-28）进行对比",
+        "选择版本 V3.1（2026-07-16）进行对比",
+        "对比所选",
+        "关闭此对话框",
+        "← 返回文档列表"
+      ],
+      "detail": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 390,
+        "root": 390,
+        "main": [
+          "版本记录",
+          "← 返回文档列表",
+          "临床试验方案_KX301_V3.2.pdf",
+          "当前版本 V3.2",
+          "上传新版本",
+          "版本",
+          "\t",
+          "对比",
+          "\t",
+          "版本日期",
+          "\t",
+          "维护人",
+          "\t",
+          "版本说明",
+          "\t",
+          "状态",
+          "\t",
+          "操作",
+          "V3.2",
+          "\t"
+        ]
+      },
+      "diff": {
+        "title": "版本对比",
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 31,
+        "bottom": 494,
+        "height": 844,
+        "text": [
+          "版本对比 · 临床试验方案_KX301_V3.2.pdf",
+          "旧",
+          "V3.1（2026-07-16）",
+          "共 4 项 · 3 项有变化",
+          "V3.2（2026-08-28）",
+          "新",
+          "字段",
+          "\t",
+          "旧值",
+          "\t",
+          "新值",
+          "版本",
+          "\t",
+          "V3.1",
+          "\t",
+          "V3.2",
+          "",
+          ""
+        ],
+        "values": []
+      },
+      "versionBack": {
+        "hash": "#/workspace/1/document?view=files&detail=document-versions&record=file-kx-protocol",
+        "viewport": 390,
+        "root": 390
+      },
+      "back": {
+        "hash": "#/workspace/1/document?view=files",
+        "viewport": 390,
+        "root": 390
+      },
+      "directoryRetained": true
+    },
+    {
+      "label": "SUSAR 个例报告弹窗与原列表",
+      "width": 390,
+      "actions": [
+        "查看事件 SUSAR-260830-02 的报告",
+        "关闭此对话框"
+      ],
+      "report": {
+        "title": "个例安全性报告",
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 390,
+        "root": 390,
+        "width": 366,
+        "left": 12,
+        "right": 378,
+        "top": 12,
+        "bottom": 832,
+        "height": 844,
+        "text": [
+          "个例安全性报告",
+          "报告模板：CIOMS-I 格式 SUSAR 报告 · V2.1 · 共 43 个字段",
+          "SAE / SUSAR 个例安全性报告",
+          "医药**附属医院",
+          "依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制",
+          "已填 42 / 43 项 · 法规必填 25 项",
+          "A",
+          "报告信息",
+          "报告类型、编号、报告对象",
+          "事件编号*",
+          "SUSAR-260830-02",
+          "报告类型*",
+          "首次报告",
+          "报告编号",
+          "SUSAR-260830-02-R1",
+          "报告对象*",
+          "申办方 / 机构 / 伦理 / 药监",
+          "来源"
+        ],
+        "values": []
+      },
+      "back": {
+        "hash": "#/workspace/1/safety?view=susar",
+        "viewport": 390,
+        "root": 390
+      }
+    }
+  ],
+  "typography": [
+    {
+      "width": 1440,
+      "hash": "#/project?view=documents",
+      "root": 1440,
+      "label": "当前项目",
+      "size": "12px",
+      "line": "18px",
+      "color": "rgb(100, 116, 139)"
+    },
+    {
+      "width": 390,
+      "hash": "#/project?view=documents",
+      "root": 390,
+      "label": "当前项目",
+      "size": "12px",
+      "line": "18px",
+      "color": "rgb(100, 116, 139)"
+    }
+  ],
+  "tables": [
+    {
+      "width": 1440,
+      "count": 90,
+      "pairs": [
+        "13px/20px"
+      ],
+      "hash": "#/project?view=project",
+      "root": 1440
+    },
+    {
+      "width": 390,
+      "count": 90,
+      "pairs": [
+        "13px/20px"
+      ],
+      "hash": "#/project?view=project",
+      "root": 390
+    }
+  ],
+  "automated": {
+    "checks": 232,
+    "tableIds": 179,
+    "permissionChecksum": true
+  },
+  "coverage": {
+    "sourceRows": 572,
+    "observedSurfaces": 466,
+    "unverifiedIndependentCandidates": 0
+  }
+}

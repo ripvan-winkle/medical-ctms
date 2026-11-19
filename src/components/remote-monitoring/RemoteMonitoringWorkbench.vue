@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { downloadCsv } from '../../utils/csvExport.js'
@@ -149,20 +152,18 @@ function exportVisits() {
   const header = ['访视编号', '项目编号', '中心', 'CRA', '计划日期', '状态', '报告状态']
   downloadCsv(`远程访视_${workspaceProjectNo.value}.csv`, header, data.map(row => [row.visitNo, row.projectNo, row.siteName, row.cra, row.plannedDate, row.status, row.reportStatus]))
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, status, risk })
 </script>
 
 <template>
   <div class="remote-monitoring-page">
     <div v-show="!detailOpen && !createVisible" class="ctms-view-content remote-visit-list">
     <el-alert v-if="!validScope" title="当前项目不存在或编号不唯一，远程访视已暂停。" type="warning" :closable="false" show-icon />
-    <div class="remote-workbench-head">
-      <div>
-        <div class="breadcrumb">药物临床试验管理系统 / 远程监查 / 监查工作台</div>
-        <h1>远程监查工作台</h1>
-        <p>基于风险发起 RMV，统一管理远程访问授权、Monitoring Scope、Finding、Follow-up、MVR 与操作留痕。</p>
-      </div>
-      <div class="remote-head-actions"><el-button :icon="Document" @click="exportVisits">导出监查台账</el-button><el-button v-if="canEdit" type="primary" :icon="Plus" @click="openCreate">新建 RMV</el-button></div>
-    </div>
+    <PageHeader title="远程监查工作台">
+      <template #description>基于风险发起 RMV，统一管理远程访问授权、Monitoring Scope、Finding、Follow-up、MVR 与操作留痕。</template>
+      <template #actions><el-button :icon="Document" @click="exportVisits">导出监查台账</el-button><el-button v-if="canEdit" type="primary" :icon="Plus" @click="openCreate">新建 RMV</el-button></template>
+    </PageHeader>
 
     <div class="remote-stats-row">
       <div v-for="item in stats" :key="item.label" class="remote-stat-card">
@@ -180,10 +181,11 @@ function exportVisits() {
     <div class="management-table-wrap remote-table-wrap">
       <div class="project-table-toolbar remote-toolbar">
         <div class="project-table-toolbar-left"><strong>Remote Monitoring Visit</strong><span>共 {{ rows.length }} 条</span></div>
-        <div class="project-table-toolbar-right wrap-actions">
-          <el-input v-model="keyword" clearable placeholder="RMV编号 / 中心 / CRA" class="management-search remote-search" :prefix-icon="Search" />
-          <el-select v-model="status" clearable placeholder="RMV状态" class="management-select"><el-option v-for="item in ['待执行','执行中','待跟进','报告审核','已完成']" :key="item" :label="item" :value="item" /></el-select>
-          <el-select v-model="risk" clearable placeholder="风险等级" class="management-select"><el-option v-for="item in ['高','中','低']" :key="item" :label="`${item}风险`" :value="item" /></el-select>
+        <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+          <el-input v-model="tableFilterDraft.keyword" clearable placeholder="RMV编号 / 中心 / CRA" class="management-search remote-search" :prefix-icon="Search" />
+          <el-select v-model="tableFilterDraft.status" clearable placeholder="RMV状态" class="management-select"><el-option v-for="item in ['待执行','执行中','待跟进','报告审核','已完成']" :key="item" :label="item" :value="item" /></el-select>
+          <el-select v-model="tableFilterDraft.risk" clearable placeholder="风险等级" class="management-select"><el-option v-for="item in ['高','中','低']" :key="item" :label="`${item}风险`" :value="item" /></el-select>
+          <el-button type="primary" @click="confirmTableFilters">确定</el-button>
           <el-button v-if="!showRiskSignals" :icon="Warning" @click="showRiskSignals = true">风险信号</el-button>
           <el-button type="primary" :icon="Plus" @click="openCreate">新建 RMV</el-button>
         </div>
@@ -219,12 +221,19 @@ function exportVisits() {
     </div>
 
     </div>
-    <section v-if="detailOpen" class="remote-visit-detail">
-      <el-button link type="primary" @click="closeDetail">← 返回远程访视列表</el-button>
+    <PageFrame v-if="detailOpen" kind="workspace" class="remote-visit-detail">
+      <PageHeader title="远程访视详情">
+        <template #actions><el-button link type="primary" @click="closeDetail">← 返回远程访视列表</el-button></template>
+      </PageHeader>
       <RemoteVisitDetailDrawer v-if="selectedVisit" v-show="visitCurrent" :inert="!visitCurrent || undefined" :visit="selectedVisit" :access-logs="logs" :active-role="activeRole" :global-role="role" :editable="canEdit && visitCurrent" :applications="applications" @close="closeDetail" @update-visit="updateVisit" @add-access-log="addAccessLog" />
       <el-empty v-if="!visitCurrent" description="远程访视不存在、项目不唯一或不属于当前项目；已有草稿会保留" />
-    </section>
+    </PageFrame>
     <NewRemoteVisitDialog v-if="createVisible && createContext" v-show="createCurrent" :inert="!createCurrent || undefined" ref="createForm" :model-value="true" :project="currentProject" @update:model-value="closeCreate" @save="createVisit" />
-    <section v-if="createVisible && !createCurrent" class="remote-visit-detail"><el-button link type="primary" @click="closeCreate">← 返回远程访视列表</el-button><el-empty :description="createContext ? '项目或角色已变化，草稿会保留；恢复原上下文后可继续' : '当前项目或角色无权新建远程访视'" /></section>
+    <PageFrame v-if="createVisible && !createCurrent" kind="workspace" class="remote-visit-detail">
+      <PageHeader title="远程访视不可用">
+        <template #actions><el-button link type="primary" @click="closeCreate">← 返回远程访视列表</el-button></template>
+      </PageHeader>
+      <el-empty :description="createContext ? '项目或角色已变化，草稿会保留；恢复原上下文后可继续' : '当前项目或角色无权新建远程访视'" />
+    </PageFrame>
   </div>
 </template>

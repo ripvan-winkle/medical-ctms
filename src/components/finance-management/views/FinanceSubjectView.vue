@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
@@ -80,7 +82,8 @@ function save() {
 </script>
 
 <template>
-  <div class="management-table-wrap finance-subject-view">
+  <PageFrame class="management-table-wrap finance-subject-view">
+    <PageHeader title="试验参与者费用" />
     <div class="project-table-toolbar finance-toolbar">
       <div class="project-table-toolbar-left">
         <strong>经费科目</strong>
@@ -120,7 +123,7 @@ function save() {
       </el-table>
       </TableScrollRegion>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>

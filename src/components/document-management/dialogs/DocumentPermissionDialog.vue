@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 文档权限配置 —— 单个文件/目录
  *
@@ -69,8 +71,8 @@ function submit() {
 </script>
 
 <template>
-  <section class="document-permission-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档权限</el-button><h1>文档权限配置</h1></header>
+  <PageFrame kind="workspace" class="document-permission-page">
+    <PageHeader title="文档权限配置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档权限</el-button></template></PageHeader>
     <template v-if="available && node">
     <el-alert v-if="!editable" title="当前为只读状态或上下文已变化，不能保存修改。" type="info" :closable="false" show-icon />
     <div v-if="node" class="dp-node">
@@ -116,26 +118,25 @@ function submit() {
     </template>
     <div class="document-permission-actions"><el-button @click="emit('update:modelValue', false)">返回</el-button><el-button v-if="available && editable && node" type="primary" @click="submit">保存</el-button></div>
     <el-empty v-if="!available || !node" description="节点不存在、标识不唯一或当前角色无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.document-permission-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.document-permission-page h1 { margin: 8px 0 18px; color: var(--ctms-text-1); font-size: 24px; }
+.document-permission-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .document-permission-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .document-permission-page { padding: 12px; } .dp-inherit { flex-wrap: wrap; } }
+@media (max-width: 767px) { .dp-inherit { flex-wrap: wrap; } }
 
 .dp-node { padding: 10px 12px; border: 1px solid #e6e6e7; background: #f7f7f8; border-radius: 6px; }
 .dp-node-name { display: flex; align-items: center; gap: 8px; }
 .dp-node-name b { font-size: 14px; color: #24242d; }
-.dp-node-path { margin-top: 4px; font-size: 11.5px; color: #898c95; }
-.dp-inherit { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 12.5px; color: #50505b; }
+.dp-node-path { margin-top: 4px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.dp-inherit { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; }
 .dp-blocks { display: flex; flex-direction: column; gap: 12px; }
 .dp-block { border: 1px solid #e6e6e7; border-radius: 6px; padding: 10px 12px; }
 .dp-block-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .dp-block-head b { font-size: 13px; color: #1a5fb4; font-weight: 600; }
-.dp-block-head span { font-size: 11.5px; color: #898c95; }
-.dp-block-head em { margin-left: auto; font-style: normal; font-size: 11.5px; color: #a0a3ab; }
+.dp-block-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.dp-block-head em { margin-left: auto; font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #a0a3ab; }
 .dp-form :deep(.el-form-item) { margin-bottom: 8px; }
 .dp-form :deep(.el-form-item:last-child) { margin-bottom: 0; }
 </style>

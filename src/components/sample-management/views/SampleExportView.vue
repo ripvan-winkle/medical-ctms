@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, toRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -140,7 +142,8 @@ function submitBackup(row) {
 
 <template>
   <div class="sx-view">
-    <div v-show="!pageMode" class="sx-list">
+    <PageFrame v-show="!pageMode" class="sx-list">
+    <PageHeader title="样本导出" />
     <el-alert v-if="!validScope" title="当前项目不存在、编号不唯一或无权查看对外提供记录。" type="warning" :closable="false" show-icon />
     <template v-else>
       <el-alert v-if="!canEditExport" title="当前角色仅可查看记录，不能修改。" type="info" :closable="false" show-icon />
@@ -178,7 +181,7 @@ function submitBackup(row) {
       </TableScrollRegion>
       </div>
     </template>
-    </div>
+    </PageFrame>
     <CreateRecordPage v-if="pageMode && pageContext" :key="`${pageMode}:${recordKey}`" ref="pageForm" :model-value="true" :available="pageCurrent" unavailable-text="项目、角色或记录已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。" :title="pageMode === 'request' ? '新增对外提供记录' : pageMode === 'review' ? '更新人工评估' : '新增备份记录'" :fields="pageMode === 'request' ? requestFields : pageMode === 'review' ? reviewFields : backupFields" :defaults="pageMode === 'request' ? { outbound: '待核实', review: '待核实', count: 0 } : pageMode === 'review' ? reviewDefaults : {}" @update:model-value="closePage" @save="pageMode === 'request' ? addRequest($event) : pageMode === 'review' ? saveReview($event) : addBackup($event)" />
     <section v-else-if="pageMode" class="create-record-page"><el-button link type="primary" @click="closePage">← 返回列表</el-button><el-empty description="当前项目或记录不存在，或无权操作" /></section>
   </div>
@@ -191,5 +194,5 @@ function submitBackup(row) {
 .sx-card-head { display: flex; align-items: center; gap: 10px; padding: 12px; border-bottom: 1px solid var(--ctms-border); flex-wrap: wrap; }
 .sx-card-head span { color: var(--ctms-text-2); margin-left: auto; font-size: 12px; }
 .sx-action-object { display: none; }
-@media (max-width: 767px) { .sx-action-object { display: block; color: var(--ctms-text-2); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; } }
+@media (max-width: 767px) { .sx-action-object { display: block; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; } }
 </style>

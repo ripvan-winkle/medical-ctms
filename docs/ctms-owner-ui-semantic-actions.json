@@ -1,0 +1,4505 @@
+[
+  {
+    "id": "workspace-startup.overlay.5f37fb0c2b21",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/startup?view=archive",
+    "actions": [
+      "预览档案 临床试验方案_KX301_V3.2.pdf，V3.2，已归档"
+    ],
+    "expected": "文档预览",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=project-archive",
+    "root": 1440,
+    "panelWidth": 1440,
+    "sample": "文档预览\n临床试验方案_KX301_V3.2.pdf\n以下为当前记录中的文档元信息\n所属目录\t01 试验方案与研究资料\n责任人\t赵某\n文档日期\t—\n更新时间\t2026-08-28 14:33\n归档状态\t已归档\n原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。\n下载原文件\n关闭",
+    "selectedFile": null,
+    "screenshot": "docs/ui-screenshots/ep-s4-round2-archive-preview-1440.png",
+    "closed": true
+  },
+  {
+    "id": "workspace-drug.overlay.5f37fb0c2b21",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/drug?view=report",
+    "actions": [
+      "预览"
+    ],
+    "expected": "文档预览",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=report",
+    "root": 1440,
+    "panelWidth": 1440,
+    "sample": "文档预览\nKX260210_isolation_note.pdf\n以下为当前记录中的文档元信息\n报告类型\t偏差说明\t上传人\t药品管理员\n上传时间\t2026-08-31\t说明\t—\n原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。\n下载原文件\n关闭",
+    "selectedFile": null,
+    "closed": true
+  },
+  {
+    "id": "hospital-project.tab.f659ae165b25",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:节点配置"
+    ],
+    "expected": "保存配置",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "panelWidth": 803,
+    "sample": "节点类型\n开始事件\n已存在\n用户任务\n由人审批 / 处理\n会签任务\n多人并行或串行\n会议任务\n等某类会议召开\n服务任务\n系统自动执行\n结束事件\n已存在\n点击添加，或拖到右侧画布；\n节点可拖动调整顺序。\n流程编排 · 共 8 个节点\n配置完整 ✓\n泳道\n流程预览\n保存配置\n发起\n开始\n开始\n+\n申请人\n申\n申请人提交\n审批\n+\n申请人\n申\n材料上传\n审批\n+\n机构办秘书\n机\n机构办公室形式审查\n审批\n+\n专业组长 等 2 方\n专\n专业组审核\n审批\n并行\n+\n机构主任\n机\n机构主任审批\n审批\n+\n系统\n生成立项批件\n服务\n+\n结束\n结束\n结束\n节点属性\n开始\n第 1 个\n节点名称\n高级选项\n节点 ID / 审批人 / 并行分组 / 备注\n前移\n后移\n删除该节点\n左栏节点可点击添加或拖到中间画布；节点可上下拖动调整顺序，点节点在右侧配属性。 配置直接映射 BPMN 的 userTask 属性：flowable:assignee / f",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.tab.d2c1bb5a6fe7",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:运行实例"
+    ],
+    "expected": "实例ID",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "panelWidth": 803,
+    "sample": "3 运行中\n1 已完成\n1 已挂起\n状态\n数据状态\n实例ID\n\t\n项目 / 业务编号\n\t\n流程定义\n\t\n当前节点\n\t\n发起人\n\t\n开始时间\n\t\n耗时\n\t\n状态\n\t\n操作\n8125\n\t\nABX-102联合标准治疗随机对照研究\nCTMS-2026-002\n\t\nCTMS_ProjectApproval\nv3\n\t\n专业组审核\nprofessionalReview\n\t\n曹某\n\t\n2026-08-27 09:18:42\n\t\n进行中\n\t\n运行中\n\t\n挂起\n\n\n8118\n\t\nBTK-110复发难治CLL II期研究\nCTMS-2026-008\n\t\nCTMS_ProjectApproval\nv3\n\t\n机构办公室形式审查\nformalReview\n\t\n孙某\n\t\n2026-09-02 16:12:08\n\t\n进行中\n\t\n运行中\n\t\n挂起\n\n\n8102\n\t\n疫苗 A 免疫原性与安全性临床试验\nCTMS-2026-005\n\t\nCTMS_ProjectApp",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.tab.7eced3b0b234",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:待办任务"
+    ],
+    "expected": "任务ID",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "panelWidth": 803,
+    "sample": "4 任务总数\n2 待认领\n1 已认领\n1 已完成\n数据状态\n任务ID\n\t\n任务节点\n\t\n项目 / 业务编号\n\t\n处理人 / 候选角色\n\t\n创建时间\n\t\n处理时限\n\t\n状态\n\t\n操作\n9001\n\t\n专业组审核\nprofessionalReview\n\t\nABX-102联合标准治疗随机对照研究\nCTMS-2026-002\n\t\n专业组长\n药品管理员\n会签\n\t\n2026-08-28 10:26:15\n\t\n09-16 10:26\n已超期 3 天\n\t\n待认领\n\t\n认领\n完成\n\n\n9002\n\t\n机构办公室形式审查\nformalReview\n\t\nBTK-110复发难治CLL II期研究\nCTMS-2026-008\n\t\n机构办秘书\n\t\n2026-09-02 16:12:40\n\t\n09-19 16:12\n剩余 2 天\n\t\n待认领\n\t\n认领\n完成\n\n\n9003\n\t\n机构主任审批\ndirectorApproval\n\t\n多价肺炎疫苗研究\nCTMS-2026",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.tab.45abb75a4592",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:接口契约"
+    ],
+    "expected": "GET",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "panelWidth": 803,
+    "sample": "模块\n收起\n确定\n重置\n共 16 个接口\n模块\n\t\n方法\n\t\n路径\n\t\n说明\n\t\n用于\n\t\n操作\n流程定义\n\t\nGET\n\t\n/flowable-service/repository/process-definitions\n\t\n分页查询流程定义（支持 key/name/category/latestVersion 过滤）\n\t\n流程定义列表\n\t\n复制\n\n\n流程定义\n\t\nGET\n\t\n/flowable-service/repository/process-definitions/{id}/resourcedata\n\t\n获取流程定义的 BPMN 2.0 XML 资源\n\t\nBPMN XML 预览\n\t\n复制\n\n\n流程定义\n\t\nGET\n\t\n/flowable-service/repository/process-definitions/{id}/diagram\n\t\n获取流程定义流程图（PNG）\n\t\n流程图展示\n\t\n复制\n\n\n流程定义\n\t\nPU",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.detail.finance-contract",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/project?view=application",
+    "actions": [
+      "查看 DEMO-APP-001 立项与启动证据",
+      "财务主合同"
+    ],
+    "expected": "合同详情",
+    "ok": true,
+    "hash": "#/workspace/1/finance?view=contract&detail=finance-contract&record=101&interviewFrom=application",
+    "root": 1440,
+    "panelWidth": 80,
+    "sample": "合同详情",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-startup.detail.finance-contract",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/startup?view=contract",
+    "actions": [
+      "财务主合同"
+    ],
+    "expected": "合同详情",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/startup?view=project-archive\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/startup?view=project-archive"
+  },
+  {
+    "id": "workspace-document.detail.document-upload",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "上传文档"
+    ],
+    "expected": "上传文档",
+    "ok": true,
+    "hash": "#/workspace/1/document?view=files&detail=document-upload&record=project-kx301",
+    "root": 1440,
+    "panelWidth": 80,
+    "sample": "上传文档",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.overlay.de0b17b91220",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "审批设置"
+    ],
+    "expected": "发布审批设置",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "panelWidth": 1440,
+    "sample": "发布审批设置\n审批人\n质控管理员-周某\n业务管理员-赵某\n流程配置发布需经这些审批人通过后才生效；配置多位时会签。清空则无法提交发布。\n取消\n保存",
+    "selectedFile": null,
+    "closed": true
+  },
+  {
+    "id": "workspace-document.overlay.1c95e2bdbaf0",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "打开文件夹 01 试验方案与研究资料",
+      "预览文件 临床试验方案_KX301_V3.2.pdf"
+    ],
+    "expected": "临床试验方案_KX301_V3.2.pdf",
+    "ok": true,
+    "hash": "#/workspace/1/document?view=files",
+    "root": 1440,
+    "panelWidth": 1440,
+    "sample": "临床试验方案_KX301_V3.2.pdf\nPDF\n临床试验方案_KX301_V3.2.pdf\n\n当前为前端 Mock 文档预览区域。\n\n版本：V3.2\n版本日期：2026-08-28\n维护人：赵某\n状态：已归档\n关闭",
+    "selectedFile": null,
+    "screenshot": "docs/ui-screenshots/ep-s4-round2-document-preview-1440.png",
+    "closed": true
+  },
+  {
+    "id": "hospital-org-overview.detail.project",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/org-overview",
+    "actions": [
+      "查看 立项资料待复核",
+      "查看项目详情"
+    ],
+    "expected": "项目详情",
+    "ok": true,
+    "hash": "#/project?view=project&detail=project&record=2",
+    "root": 1440,
+    "panelWidth": 255,
+    "sample": "项目详情 · CTMS-2026-002",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-document.detail.document-batch-upload",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "批量上传"
+    ],
+    "expected": "批量上传文档",
+    "ok": true,
+    "hash": "#/workspace/1/document?view=files&detail=document-batch-upload",
+    "root": 1440,
+    "panelWidth": 120,
+    "sample": "批量上传文档",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-startup.overlay.5f37fb0c2b21",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/startup?view=archive",
+    "actions": [
+      "预览档案 临床试验方案_KX301_V3.2.pdf，V3.2，已归档"
+    ],
+    "expected": "文档预览",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=project-archive",
+    "root": 390,
+    "panelWidth": 390,
+    "sample": "文档预览\n临床试验方案_KX301_V3.2.pdf\n以下为当前记录中的文档元信息\n所属目录\t01 试验方案与研究资料\n责任人\t赵某\n文档日期\t—\n更新时间\t2026-08-28 14:33\n归档状态\t已归档\n原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。\n下载原文件\n关闭",
+    "selectedFile": null,
+    "screenshot": "docs/ui-screenshots/ep-s4-round2-archive-preview-390.png",
+    "closed": true
+  },
+  {
+    "id": "workspace-drug.overlay.5f37fb0c2b21",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/drug?view=report",
+    "actions": [
+      "预览"
+    ],
+    "expected": "文档预览",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=report",
+    "root": 390,
+    "panelWidth": 390,
+    "sample": "文档预览\nKX260210_isolation_note.pdf\n以下为当前记录中的文档元信息\n报告类型\t偏差说明\t上传人\t药品管理员\n上传时间\t2026-08-31\t说明\t—\n原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。\n下载原文件\n关闭",
+    "selectedFile": null,
+    "closed": true
+  },
+  {
+    "id": "hospital-project.tab.f659ae165b25",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:节点配置"
+    ],
+    "expected": "保存配置",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 390,
+    "panelWidth": 327,
+    "sample": "节点类型\n开始事件\n已存在\n用户任务\n由人审批 / 处理\n会签任务\n多人并行或串行\n会议任务\n等某类会议召开\n服务任务\n系统自动执行\n结束事件\n已存在\n点击添加，或拖到右侧画布；\n节点可拖动调整顺序。\n流程编排 · 共 8 个节点\n配置完整 ✓\n泳道\n流程预览\n保存配置\n发起\n开始\n开始\n+\n申请人\n申\n申请人提交\n审批\n+\n申请人\n申\n材料上传\n审批\n+\n机构办秘书\n机\n机构办公室形式审查\n审批\n+\n专业组长 等 2 方\n专\n专业组审核\n审批\n并行\n+\n机构主任\n机\n机构主任审批\n审批\n+\n系统\n生成立项批件\n服务\n+\n结束\n结束\n结束\n节点属性\n开始\n第 1 个\n节点名称\n高级选项\n节点 ID / 审批人 / 并行分组 / 备注\n前移\n后移\n删除该节点\n左栏节点可点击添加或拖到中间画布；节点可上下拖动调整顺序，点节点在右侧配属性。 配置直接映射 BPMN 的 userTask 属性：flowable:assignee / f",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.tab.d2c1bb5a6fe7",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:运行实例"
+    ],
+    "expected": "实例ID",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 390,
+    "panelWidth": 327,
+    "sample": "3 运行中\n1 已完成\n1 已挂起\n状态\n数据状态\n实例ID\n\t\n项目 / 业务编号\n\t\n流程定义\n\t\n当前节点\n\t\n发起人\n\t\n开始时间\n\t\n耗时\n\t\n状态\n\t\n操作\n8125\n\t\nABX-102联合标准治疗随机对照研究\nCTMS-2026-002\n\t\nCTMS_ProjectApproval\nv3\n\t\n专业组审核\nprofessionalReview\n\t\n曹某\n\t\n2026-08-27 09:18:42\n\t\n进行中\n\t\n运行中\n\t\n挂起\n\n\n8118\n\t\nBTK-110复发难治CLL II期研究\nCTMS-2026-008\n\t\nCTMS_ProjectApproval\nv3\n\t\n机构办公室形式审查\nformalReview\n\t\n孙某\n\t\n2026-09-02 16:12:08\n\t\n进行中\n\t\n运行中\n\t\n挂起\n\n\n8102\n\t\n疫苗 A 免疫原性与安全性临床试验\nCTMS-2026-005\n\t\nCTMS_ProjectApp",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.tab.7eced3b0b234",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:待办任务"
+    ],
+    "expected": "任务ID",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 390,
+    "panelWidth": 327,
+    "sample": "4 任务总数\n2 待认领\n1 已认领\n1 已完成\n数据状态\n任务ID\n\t\n任务节点\n\t\n项目 / 业务编号\n\t\n处理人 / 候选角色\n\t\n创建时间\n\t\n处理时限\n\t\n状态\n\t\n操作\n9001\n\t\n专业组审核\nprofessionalReview\n\t\nABX-102联合标准治疗随机对照研究\nCTMS-2026-002\n\t\n专业组长\n药品管理员\n会签\n\t\n2026-08-28 10:26:15\n\t\n09-16 10:26\n已超期 3 天\n\t\n待认领\n\t\n认领\n完成\n\n\n9002\n\t\n机构办公室形式审查\nformalReview\n\t\nBTK-110复发难治CLL II期研究\nCTMS-2026-008\n\t\n机构办秘书\n\t\n2026-09-02 16:12:40\n\t\n09-19 16:12\n剩余 2 天\n\t\n待认领\n\t\n认领\n完成\n\n\n9003\n\t\n机构主任审批\ndirectorApproval\n\t\n多价肺炎疫苗研究\nCTMS-2026",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.tab.45abb75a4592",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "tab:接口契约"
+    ],
+    "expected": "GET",
+    "ok": false,
+    "error": "page.click timed out after 3000ms: Locator loc=role:tab[name=\"接口契约\"] matched 1 elements, but none can receive input; <span> intercepts pointer events",
+    "hash": "http://127.0.0.1:5311/#/project?view=workflow"
+  },
+  {
+    "id": "hospital-project.detail.finance-contract",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/project?view=application",
+    "actions": [
+      "查看 DEMO-APP-001 立项与启动证据",
+      "财务主合同"
+    ],
+    "expected": "合同详情",
+    "ok": true,
+    "hash": "#/workspace/1/finance?view=contract&detail=finance-contract&record=101&interviewFrom=application",
+    "root": 390,
+    "panelWidth": 80,
+    "sample": "合同详情",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-startup.detail.finance-contract",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/startup?view=contract",
+    "actions": [
+      "财务主合同"
+    ],
+    "expected": "合同详情",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/startup?view=project-archive\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/startup?view=project-archive"
+  },
+  {
+    "id": "workspace-document.detail.document-upload",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "上传文档"
+    ],
+    "expected": "上传文档",
+    "ok": true,
+    "hash": "#/workspace/1/document?view=files&detail=document-upload&record=project-kx301",
+    "root": 390,
+    "panelWidth": 80,
+    "sample": "上传文档",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.overlay.de0b17b91220",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/project?view=workflow",
+    "actions": [
+      "审批设置"
+    ],
+    "expected": "发布审批设置",
+    "ok": true,
+    "hash": "#/project?view=workflow",
+    "root": 390,
+    "panelWidth": 390,
+    "sample": "发布审批设置\n审批人\n质控管理员-周某\n业务管理员-赵某\n流程配置发布需经这些审批人通过后才生效；配置多位时会签。清空则无法提交发布。\n取消\n保存",
+    "selectedFile": null,
+    "closed": true
+  },
+  {
+    "id": "workspace-document.overlay.1c95e2bdbaf0",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "打开文件夹 01 试验方案与研究资料",
+      "预览文件 临床试验方案_KX301_V3.2.pdf"
+    ],
+    "expected": "临床试验方案_KX301_V3.2.pdf",
+    "ok": true,
+    "hash": "#/workspace/1/document?view=files",
+    "root": 390,
+    "panelWidth": 390,
+    "sample": "临床试验方案_KX301_V3.2.pdf\nPDF\n临床试验方案_KX301_V3.2.pdf\n\n当前为前端 Mock 文档预览区域。\n\n版本：V3.2\n版本日期：2026-08-28\n维护人：赵某\n状态：已归档\n关闭",
+    "selectedFile": null,
+    "screenshot": "docs/ui-screenshots/ep-s4-round2-document-preview-390.png",
+    "closed": true
+  },
+  {
+    "id": "hospital-org-overview.detail.project",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/org-overview",
+    "actions": [
+      "查看 立项资料待复核",
+      "查看项目详情"
+    ],
+    "expected": "项目详情",
+    "ok": true,
+    "hash": "#/project?view=project&detail=project&record=2",
+    "root": 390,
+    "panelWidth": 255,
+    "sample": "项目详情 · CTMS-2026-002",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-document.detail.document-batch-upload",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/document?view=files",
+    "actions": [
+      "批量上传"
+    ],
+    "expected": "批量上传文档",
+    "ok": true,
+    "hash": "#/workspace/1/document?view=files&detail=document-batch-upload",
+    "root": 390,
+    "panelWidth": 120,
+    "sample": "批量上传文档",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-startup.detail.finance-contract",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/startup?view=contract-budget",
+    "actions": [
+      "财务主合同"
+    ],
+    "expected": "合同详情",
+    "ok": true,
+    "hash": "#/workspace/1/finance?view=contract&detail=finance-contract&record=101&interviewFrom=contract-budget",
+    "root": 1440,
+    "panelWidth": 80,
+    "sample": "合同详情",
+    "selectedFile": null
+  },
+  {
+    "id": "workspace-startup.detail.finance-contract",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/startup?view=contract-budget",
+    "actions": [
+      "财务主合同"
+    ],
+    "expected": "合同详情",
+    "ok": true,
+    "hash": "#/workspace/1/finance?view=contract&detail=finance-contract&record=101&interviewFrom=contract-budget",
+    "root": 390,
+    "panelWidth": 80,
+    "sample": "合同详情",
+    "selectedFile": null
+  },
+  {
+    "id": "hospital-project.overlay.5112cc566ba1",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/project?view=workflow",
+    "actions": [
+      "在开始之后添加节点"
+    ],
+    "selector": ".el-dropdown-menu",
+    "expected": "用户任务",
+    "ok": true,
+    "triggerText": "在开始之后添加节点",
+    "hash": "#/project?view=workflow",
+    "root": 1440,
+    "sample": "用户任务\n会签任务\n会议任务\n服务任务"
+  },
+  {
+    "id": "hospital-project.overlay.674afb910dc9",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/project?view=report",
+    "actions": [
+      "设计",
+      "使用"
+    ],
+    "selector": ".el-dropdown-menu",
+    "expected": "展示",
+    "ok": false,
+    "triggerText": "表单设计",
+    "error": "找不到可见按钮 使用 | [\"单行文本\",\"多行文本\",\"数字\",\"下拉选择\",\"单选\",\"多选\",\"日期\",\"开关\",\"附件\",\"分隔标题\",\"选择字段 项目名称，第 1 项\",\"上移字段 项目名称，第 1 项\",\"下移字段 项目名称，第 1 项\",\"删除字段 项目名称，第 1 项\",\"选择字段 申办方，第 2 项\",\"上移字段 申办方，第 2 项\",\"下移字段 申办方，第 2 项\",\"删除字段 申办方，第 2 项\",\"选择字段 主要研究者，第 3 项\",\"上移字段 主要研究者，第 3 项\",\"下移字段 主要研究者，第 3 项\",\"删除字段 主要研究者，第 3 项\",\"选择字段 研究类型，第 4 项\",\"上移字段 研究类型，第 4 项\",\"下移字段 研究类型，第 4 项\",\"删除字段 研究类型，第 4 项\",\"选择字段 预算金额（元），第 5 项\",\"上移字段 预算金额（元），第 5 项\",\"下移字段 预算金额（元），第 5 项\",\"删除字段 预算金额（元），第 5 项\",\"选择字段 项目简介，第 6 项\",\"上移字段 项目简介，第 6 项\",\"下移字段 项目简介，第 6 项\",\"删除字段 项目简介，第 6 项\"]"
+  },
+  {
+    "id": "workspace-quality.overlay.3bc52608f823",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/quality?view=qc-task",
+    "actions": [
+      "更多"
+    ],
+    "selector": ".qc-action-menu",
+    "expected": "",
+    "ok": false,
+    "error": "找不到可见按钮 更多 | [\"导出\",\"查看\"]"
+  },
+  {
+    "id": "workspace-safety.overlay.f6372756a6dd",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/safety?view=ae",
+    "actions": [
+      "的更多操作"
+    ],
+    "selector": ".saf-action-menu",
+    "expected": "",
+    "ok": false,
+    "error": "找不到可见按钮 的更多操作 | [\"导出\",\"查看安全事件 SAE-260903-001\",\"查看安全事件 SAE-260910-002\",\"查看安全事件 SAE-260903-006\"]"
+  },
+  {
+    "id": "workspace-document.overlay.2a1fb553279e",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/document?view=files",
+    "actions": [
+      "打开文件夹 01 试验方案与研究资料",
+      "文件 临床试验方案_KX301_V3.2.pdf 的更多操作"
+    ],
+    "selector": ".document-action-menu",
+    "expected": "归档",
+    "ok": true,
+    "triggerText": "文件 临床试验方案_KX301_V3.2.pdf 的更多操作",
+    "hash": "#/workspace/1/document?view=files",
+    "root": 1440,
+    "sample": "解除归档\n撤销受控状态（仅系统管理员 / 业务管理员）\n重命名\n修改名称，版本历史保留\n移动\n移动到本项目其他目录\n删除\n已归档文件受控，需先解除归档"
+  },
+  {
+    "id": "styleguide.overlay.03f98715cf21",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/styleguide.html",
+    "actions": [
+      "打开说明浮层"
+    ],
+    "selector": ".el-popover",
+    "expected": "核对版本和归档日期",
+    "ok": true,
+    "triggerText": "打开说明浮层",
+    "hash": "",
+    "root": 1440,
+    "sample": "核对版本和归档日期。"
+  },
+  {
+    "id": "hospital-project.overlay.674afb910dc9",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/project?view=report",
+    "actions": [
+      "设计报表",
+      "使用"
+    ],
+    "selector": ".el-dropdown-menu",
+    "expected": "展示",
+    "ok": true,
+    "triggerText": "使用立项申请按科室新建图表",
+    "hash": "#/project?view=report&detail=report-designer&mode=edit",
+    "root": 1440,
+    "sample": "用「柱状图」展示\n用「条形图」展示\n用「折线图」展示\n用「面积图」展示\n用「饼图」展示\n用「环形图」展示\n用「雷达图」展示\n用「漏斗图」展示\n用「指标卡」展示"
+  },
+  {
+    "id": "workspace-quality.overlay.3bc52608f823",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/quality?view=tasks",
+    "actions": [
+      "更多"
+    ],
+    "selector": ".qc-action-menu",
+    "expected": "",
+    "ok": true,
+    "triggerText": "更多",
+    "hash": "#/workspace/1/quality?view=tasks",
+    "root": 1440,
+    "sample": "退回任务\n质控任务存在范围不清、责任人未落实等问题时退回，退回后不可再修改\n执行 Checklist\n按绑定的 SOP 模板逐项记录核查结果（符合 / 不符合 / 不适用）\n登记问题\n登记本次质控发现的问题，指定等级与整改责任人并发出整改通知\n审批重大问题\n重大问题须审批通过才进入整改；退回则补充材料后重新提交\n无问题完成\n核查未发现问题：关闭任务并自动生成质控报告\n回复问题\n整改责任人（PI / CRA / CRC）提交整改回复与佐证材料，只作用于这一条问题\n问题跟踪\n质控管理员复核整改结果：确认完成则关闭该问题，未完成则退回继续整改（关闭权限收紧在质控侧）\n生成报告\n基于 Checklis"
+  },
+  {
+    "id": "workspace-safety.overlay.f6372756a6dd",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/safety?view=events",
+    "actions": [
+      "的更多操作"
+    ],
+    "selector": ".saf-action-menu",
+    "expected": "",
+    "ok": true,
+    "triggerText": "事件 SUSAR-260830-02 的更多操作",
+    "hash": "#/workspace/1/safety?view=events",
+    "root": 1440,
+    "sample": "修改\n修改事件基本信息、严重程度与相关性判定（变更前后值均留痕）\n流程处理\n打开上报流程：由「流程配置 → SAE / SUSAR 上报流程」驱动，按当前节点审批或退回\nSUSAR 报告\n生成并导出 SUSAR 报告（可疑且非预期严重不良反应）"
+  },
+  {
+    "id": "workspace-remote.overlay.01ee2b5693ea",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/remote?view=investigator",
+    "actions": [
+      "移动研究者文件"
+    ],
+    "selector": ".el-dropdown-menu",
+    "expected": "",
+    "ok": false,
+    "error": "找不到可见按钮 移动研究者文件 | [\"新建子目录\",\"重命名\",\"删除\",\"上一页\",\"下一页\"]"
+  },
+  {
+    "id": "workspace-remote.overlay.74b0bfac4d35",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "/#/workspace/1/remote?view=subject",
+    "actions": [
+      "的文件 "
+    ],
+    "selector": ".el-dropdown-menu",
+    "expected": "",
+    "ok": false,
+    "triggerText": "查看 S001-018 的文件 ICF_V3.0_签署页.pdf（SF-F-001）",
+    "error": "page.waitForFunction timed out after 3000ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/remote?view=subject\"; last title was \"药物临床试验管理系统\"."
+  },
+  {
+    "id": "workspace-meeting.detail.meeting-create",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/meeting",
+    "actions": [
+      "新建会议"
+    ],
+    "expected": "会议主题",
+    "endHash": "detail=meeting-create",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3600ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/meeting?detail=meeting-create\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/meeting?detail=meeting-create"
+  },
+  {
+    "id": "workspace-meeting.detail.meeting",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/meeting",
+    "actions": [],
+    "expected": "会议详情",
+    "endHash": "detail=meeting",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/meeting\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/meeting"
+  },
+  {
+    "id": "hospital-recruitment.overlay.91196b2e286f",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/recruitment?view=criteria",
+    "actions": [
+      "匹配阈值 40 ~ 80"
+    ],
+    "expected": "阈值下界",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3600ms on page p1; last URL was \"http://127.0.0.1:5311/#/recruitment?view=criteria\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/recruitment?view=criteria"
+  },
+  {
+    "id": "workspace-recruitment.overlay.91196b2e286f",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "actions": [
+      "匹配阈值 40 ~ 80"
+    ],
+    "expected": "阈值下界",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3600ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/recruitment?view=criteria\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/recruitment?view=criteria"
+  },
+  {
+    "id": "workspace-quality.tab.4e870399a318",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [
+      "执行监查",
+      "页签 计划与概览"
+    ],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "root": 1440,
+    "viewTitle": "监查记录",
+    "sample": "监查类型\n申办方监查\n申办方 / 发起方\n华**医药有限公司\n执行方\n远**临床研究 · 王某\n监查方式\n现场\n计划日期\n2026-09-25\n实际日期\n-\n时长\n2 天\n中心对接人\n赵某 / 钱某\n监查范围\n知情同意、原始数据核对、研究药物管理\n备注\n第 3 次例行监查，需提前准备 3 例试验参与者原始病历\nSDV 完成率\n0%0/36 条\nSDV 差异\n0条\n发现项\n0未关闭 0\n监查访视\n0次\n操作历史\n远**临床研究 · 王某 · 申办方确认来访时间与 SDV 范围（3 例 × 2 访视）\n2026-09-15 14:05\n赵某 · 创建监查计划（申办方监查 · 现场 · 2026-09-25）\n2026-09-10 09:20",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-quality.tab.f596b99e815d",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [
+      "执行监查",
+      "页签 SDV 源数据核查（0/36）"
+    ],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "root": 1440,
+    "viewTitle": "监查记录",
+    "sample": "SDV 计划S001-018、S001-019、S001-020 × 筛选期、C1D1（比例 30%）\n已核对 0/36 · 一致 0 · 差异 0 · 完成率 0%\n未核对项标为一致\n批量设为\n一致\n套到未核对\n套到全部\n保存 SDV\n生成发现项（0）\n「有差异」项生成后进入问题台账，与质控问题同一套整改 / 复核关闭流程\n试验参与者\n\t\n访视\n\t\n核查项\n\t\n源文件值\n\t\n备注 / 差异说明\n\t\n核查结果\nS001-018\n\t\n筛选期\n\t\n知情同意\n\t\n\t\n\t\n未核对\n一致\n有差异\n不适用\n\n\nS001-018\n\t\n筛选期\n\t\n入排标准\n\t\n\t\n\t\n未核对\n一致\n有差异\n不适用\n\n\nS001-018\n\t\n筛选期\n\t\n既往用药\n\t\n\t\n\t\n未核对\n一致\n有差异\n不适用\n\n\nS001-018\n\t\n筛选期\n\t\nAE/SAE\n\t\n\t\n\t\n未核对\n一致\n有差异\n不适用\n\n\nS001-018\n\t\n",
+    "controlCount": 217,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-quality.tab.d635f907724d",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [
+      "执行监查",
+      "页签 监查访视（0）"
+    ],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "root": 1440,
+    "viewTitle": "监查记录",
+    "sample": "登记监查访视\n记录现场 / 远程访视的日期、方式、参与人与结论（监查报告的依据）\n日期\n\t\n方式\n\t\n时长\n\t\n参与人\n\t\n访视结论\n暂无监查访视记录",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-quality.tab.3b30b8b39015",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [
+      "执行监查",
+      "页签 发现项（0）"
+    ],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "root": 1440,
+    "viewTitle": "监查记录",
+    "sample": "发现项写入的是质控问题台账的同一份数据（`issueItems`）—— 整改回复、复核关闭、逾期判定、报告与留痕全部复用，不需要在监查里再做一套。\n等级\n\t\n来源\n\t\n分类\n\t\n发现项\n\t\n整改状态\n\t\n整改回复\n本次监查未发现需整改的问题",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-visit.tab.a79039837a51",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "发布",
+      "页签 访视节点与时间窗"
+    ],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": true,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+    "root": 1440,
+    "viewTitle": "访视配置",
+    "sample": "筛选/基线\n允许提前（天）\n允许延后（天）\n新增节点\n访视组\n\t\n访视名称\n\t\n目标日\n\t\n允许时间窗\n\t\n绑定活动项\n\t\n说明\n\t\n操作\n筛选/基线\n\t\n筛选访视\n\t\nD-14~D-1\n\t\n-0 / +0 天\n\t\n知情同意、纳入/排除标准核对\n\t\n知情同意后完成筛选评估\n\t\n删除\n\n\n筛选/基线\n\t\n基线访视\n\t\nD0\n\t\n-0 / +0 天\n\t\n知情同意、人口学资料\n\t\n随机/首次给药前完成\n\t\n删除\n\n\n治疗期\n\t\nC1D1\n\t\nD1\n\t\n-1 / +1 天\n\t\n首次给药、生命体征\n\t\n首次给药\n\t\n删除\n\n\n治疗期\n\t\nC1D8\n\t\nD8\n\t\n-1 / +1 天\n\t\n生命体征、安全性实验室检查\n\t\n第一周期第 8 天\n\t\n删除\n\n\n治疗期\n\t\nC1D15\n\t\nD15\n\t\n-1 / +1 天\n\t\n不良事件评估\n\t\n第一周期第 15 天\n\t\n删除\n\n\n治疗期\n\t\nC2D1\n\t\nD22\n",
+    "controlCount": 6,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-visit.tab.f52e76db4eb7",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "发布",
+      "页签 访视组"
+    ],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": true,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+    "root": 1440,
+    "viewTitle": "访视配置",
+    "sample": "访视组顺序\n新增访视组\n顺序\n\t\n访视组\n\t\n说明\n\t\n操作\n1\n\t\n筛选/基线\n\t\n筛选期与基线活动\n\t\n删除\n\n\n2\n\t\n治疗期\n\t\n按周期配置治疗访视\n\t\n删除\n\n\n3\n\t\n随访期\n\t\n安全性与疗效随访\n\t\n删除\n\n\n4\n\t\n结束期\n\t\n研究结束/提前终止访视\n\t\n删除",
+    "controlCount": 3,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-visit.tab.939f142aa7a0",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "发布",
+      "页签 活动项"
+    ],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": true,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+    "root": 1440,
+    "viewTitle": "访视配置",
+    "sample": "筛选/基线\n访视名称\n必做\n新增活动项\n访视组\n\t\n访视\n\t\n活动项\n\t\n代码\n\t\n必做\n\t\n操作\n筛选/基线\n\t\n筛选访视\n\t\n知情同意\n\t\nICF\n\t\n是\n\t\n删除\n\n\n筛选/基线\n\t\n筛选访视\n\t\n纳入/排除标准核对\n\t\nIE\n\t\n是\n\t\n删除\n\n\n筛选/基线\n\t\n基线访视\n\t\n知情同意\n\t\nICF\n\t\n是\n\t\n删除\n\n\n筛选/基线\n\t\n基线访视\n\t\n人口学资料\n\t\nDM\n\t\n是\n\t\n删除\n\n\n治疗期\n\t\nC1D1\n\t\n首次给药\n\t\nIP\n\t\n是\n\t\n删除\n\n\n治疗期\n\t\nC1D1\n\t\n生命体征\n\t\nVS\n\t\n是\n\t\n删除\n\n\n治疗期\n\t\nC2D1\n\t\n生命体征\n\t\nVS\n\t\n是\n\t\n删除\n\n\n治疗期\n\t\nC2D1\n\t\n实验室检查\n\t\nLB\n\t\n是\n\t\n删除\n\n\n随访期\n\t\n安全随访\n\t\n不良事件随访\n\t\nAE\n\t\n是\n\t\n删除\n\n\n治疗期\n\t\nC1D8\n\t\n生命体征\n\t\nVS\n\t\n",
+    "controlCount": 5,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-visit.tab.b21bf003c75a",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "发布",
+      "页签 版本记录"
+    ],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": true,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-version",
+    "root": 1440,
+    "viewTitle": "访视配置",
+    "sample": "版本\n\t\n源版本\n\t\n发布日期\n\t\n状态\n\t\n修改说明\nV2.0\n\t\nV1.0\n\t\n2026-07-15\n\t\n当前版本\n\t\n同步方案 V3.2：治疗期与安全随访时间窗调整\n\n\nV1.0\n\t\n-\n\t\n2026-03-01\n\t\n历史版本\n\t\n初始发布版本",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-visit.tab.fb87618fca1c",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "方案导入",
+      "页签 从 EDC 导入方案"
+    ],
+    "expected": "EDC",
+    "endHash": "detail=visit-plan-import",
+    "ok": true,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-plan-import",
+    "root": 1440,
+    "viewTitle": "访视配置",
+    "sample": "EDC 方案\nCT-101 方案 V3.2（EDC 同步）\n新增 3 条\n导入方案\n访视组\n\t\n访视名称\n\t\n目标日\n\t\n时间窗\n\t\n说明\n\t\n状态\n筛选/基线\n\t\n筛选访视\n\t\nD-14~D-1\n\t\n0 / 0 天\n\t\n知情同意后完成筛选评估\n\t\n已存在\n\n\n筛选/基线\n\t\n基线访视\n\t\nD0\n\t\n0 / 0 天\n\t\n随机/首次给药前完成\n\t\n已存在\n\n\n治疗期\n\t\nC1D1\n\t\nD1\n\t\n1 / 1 天\n\t\n首次给药\n\t\n已存在\n\n\n治疗期\n\t\nC4D1\n\t\nD64\n\t\n1 / 1 天\n\t\n第四周期首日（EDC 新增）\n\t\n新增\n\n\n治疗期\n\t\nC5D1\n\t\nD85\n\t\n1 / 1 天\n\t\n第五周期首日（EDC 新增）\n\t\n新增\n\n\n随访期\n\t\n生存随访\n\t\nD180\n\t\n7 / 7 天\n\t\n长期生存随访（EDC 新增）\n\t\n新增",
+    "controlCount": 1,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-visit.tab.fcd90bb801e8",
+    "width": 1440,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [
+      "方案导入",
+      "页签 从 HIS 导入内容"
+    ],
+    "expected": "HIS",
+    "endHash": "detail=visit-plan-import",
+    "ok": true,
+    "hash": "#/workspace/1/visit?view=config&detail=visit-plan-import",
+    "root": 1440,
+    "viewTitle": "访视配置",
+    "sample": "HIS 内容\n院内检验 / 检查内容模板（HIS）\n新增 0 项\n导入内容\n访视\n\t\n活动名称\n\t\n代码\n\t\n必做\n\t\n状态\n筛选访视\n\t\n知情同意\n\t\nICF\n\t\n是\n\t\n已存在\n\n\nC1D1\n\t\n首次给药\n\t\nIP\n\t\n是\n\t\n已存在\n\n\nC4D1\n\t\n生命体征\n\t\nVS\n\t\n是\n\t\n访视不存在\n\n\nC4D1\n\t\n实验室检查\n\t\nLB\n\t\n是\n\t\n访视不存在\n\n\nC5D1\n\t\n生命体征\n\t\nVS\n\t\n是\n\t\n访视不存在\n\n\nC5D1\n\t\n影像学检查\n\t\nIMG\n\t\n是\n\t\n访视不存在\n\n\n生存随访\n\t\n生存状态确认\n\t\nSURV\n\t\n是\n\t\n访视不存在\n\n\n生存随访\n\t\n电话随访记录\n\t\nPHONE\n\t\n否\n\t\n访视不存在",
+    "controlCount": 1,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-meeting.detail.meeting-create",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/meeting",
+    "actions": [],
+    "expected": "会议主题",
+    "endHash": "detail=meeting-create",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/meeting\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/meeting"
+  },
+  {
+    "id": "workspace-meeting.detail.meeting",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/meeting",
+    "actions": [],
+    "expected": "会议详情",
+    "endHash": "detail=meeting",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/meeting\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/meeting"
+  },
+  {
+    "id": "hospital-recruitment.overlay.91196b2e286f",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/recruitment?view=criteria",
+    "actions": [],
+    "expected": "阈值下界",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/recruitment?view=criteria\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/recruitment?view=criteria"
+  },
+  {
+    "id": "workspace-recruitment.overlay.91196b2e286f",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "actions": [],
+    "expected": "阈值下界",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/recruitment?view=criteria\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/recruitment?view=criteria"
+  },
+  {
+    "id": "workspace-quality.tab.4e870399a318",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring"
+  },
+  {
+    "id": "workspace-quality.tab.f596b99e815d",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring"
+  },
+  {
+    "id": "workspace-quality.tab.d635f907724d",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring"
+  },
+  {
+    "id": "workspace-quality.tab.3b30b8b39015",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "actions": [],
+    "expected": "",
+    "endHash": "record=MON-2609-01",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/quality?view=monitoring"
+  },
+  {
+    "id": "workspace-visit.tab.a79039837a51",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/visit?view=config\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/visit?view=config"
+  },
+  {
+    "id": "workspace-visit.tab.f52e76db4eb7",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/visit?view=config\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/visit?view=config"
+  },
+  {
+    "id": "workspace-visit.tab.939f142aa7a0",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/visit?view=config\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/visit?view=config"
+  },
+  {
+    "id": "workspace-visit.tab.b21bf003c75a",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [],
+    "expected": "",
+    "endHash": "detail=visit-version",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/visit?view=config\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/visit?view=config"
+  },
+  {
+    "id": "workspace-visit.tab.fb87618fca1c",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [],
+    "expected": "EDC",
+    "endHash": "detail=visit-plan-import",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/visit?view=config\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/visit?view=config"
+  },
+  {
+    "id": "workspace-visit.tab.fcd90bb801e8",
+    "width": 390,
+    "role": "系统管理员",
+    "source": "#/workspace/1/visit?view=config",
+    "actions": [],
+    "expected": "HIS",
+    "endHash": "detail=visit-plan-import",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5311/#/workspace/1/visit?view=config\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5311/#/workspace/1/visit?view=config"
+  },
+  {
+    "id": "workspace-subject.tab.04b884bad8d8",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/subject?view=subjects",
+    "actions": [
+      "查看试验参与者 S001-018",
+      "页签 详情"
+    ],
+    "expected": "",
+    "endHash": "record=S001-018",
+    "ok": true,
+    "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018",
+    "root": 1440,
+    "viewTitle": "试验参与者档案",
+    "sample": "筛选号\nS001-018\n姓名\n张**\n住院号\nZY2****0817021\n身份证号\nCTMS-DEMO-ID-***018\n分组\nCT-101 50mg\n状态\n给药中\n知情同意日期\n2026-08-17\n随机号\nRND-0018\n当前访视\nC2D1\n入组日期\n2026-08-17\n试验参与者状态流转\n审批流程\n审批流程已结束\n支持多级串行 / 并行审批\n✓\n签署知情同意\n已通过\nCRC\n串行\n已完成\n2026-08-17 08:12\n›\n✓\n筛选登记\n已通过\n研究者 / CRC\n串行\n已完成\n›\n✓\n随机入组\n已通过\n研究者 / CRC\n系统随机\n已完成\n2026-08-20 14:05\n›\n✓\n给药治疗\n已通过\n研究者\n串行\n已完成\n2026-08-21 10:18\n›\n5\n随访\n待处理\n研究者\n串行\n尚未流转至该节点\n›\n6\n研究结束\n待处理\n研究者\n串行\n尚未流转至该节点\n状态变更",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-subject.tab.6a950cb2fb57",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/subject?view=subjects",
+    "actions": [
+      "查看试验参与者 S001-018",
+      "页签 试验参与者文件（7）"
+    ],
+    "expected": "",
+    "endHash": "record=S001-018",
+    "ok": true,
+    "hash": "#/workspace/1/subject?view=subjects&detail=subject&record=S001-018&tab=files",
+    "root": 1440,
+    "viewTitle": "试验参与者档案",
+    "sample": "S001-018 试验参与者文件册\n5 个目录 · 7 份文件\n源文件唯一维护入口 · 远程监查侧为只读阅览\n上传文件\n新建子目录\n目标目录：01 知情同意新建 / 上传都落在该目录下（一级目录由系统预置，不可新建）\n文件 / 目录\n\t\n类别\n\t\n版本\n\t\n维护人\n\t\n更新时间\n\t\n状态\n\t\n操作\n01 知情同意\n\t\n目录\n\t\n—\n\t\n—\n\t\n—\n\t\n—\n\t\n系统目录\n\n\nICF_V3.0_签署页.pdf\n\t\n知情同意书\n\t\nV1.0\n\t\n赵某\n\t\n2026-08-18 09:41\n\t\n受控\n\t\n新版本\n历史\n作废\n\n\n02 筛选与基线\n\t\n目录\n\t\n—\n\t\n—\n\t\n—\n\t\n—\n\t\n系统目录\n\n\n02-1 实验室检查\n\t\n目录\n\t\n—\n\t\n—\n\t\n—\n\t\n—\n\t\n重命名\n删除\n\n\n筛选期尿常规.pdf\n\t\n检验报告\n\t\nV1.0\n\t\n赵某\n\t\n2026-08-18 11:40\n\t\n受控\n\t",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-quality.tab.b24c20417e98",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=auditRecord",
+    "actions": [
+      "执行稽查",
+      "页签 计划与概览"
+    ],
+    "expected": "",
+    "endHash": "detail=audit-workbench",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=auditRecord&detail=audit-workbench&record=AUD-2609-01",
+    "root": 1440,
+    "viewTitle": "稽查记录",
+    "sample": "稽查类型\n独立第三方稽查\n稽查方\n第三方 · 泰格稽查部\n独立性\n独立于项目组\n稽查方式\n现场\n计划 / 实际\n2026-09-20 / 2026-09-20\n时长\n2 天\n申办方 / 发起方\n华**医药有限公司\n中心对接人\n钱某\n稽查依据\nGCP 2020 / ICH E6(R3) / 机构 SOP 体系\n稽查范围\n本中心 2026 年度独立稽查，覆盖知情同意、数据可溯源与药品管理三条主线\n备注\n稽查员与项目组无关联，独立于项目管理线\n检查表进度\n76%\n16/21 项\n不符合 / 部分符合\n3\n项\n发现项\n2\nCritical 1 · Major 1 · Minor 0\nCAPA\n0/2\n已验证 / 待验证 0 · 未提交 2\n分级口径\nCritical\n影响试验参与者安全、权益或数据完整性，或构成重大法规违反\nMajor\n系统性偏差 / SOP 未执行，但尚未直接影响试验参与者安全或",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-quality.tab.4396a2952d71",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=auditRecord",
+    "actions": [
+      "执行稽查",
+      "页签 稽查检查表（16/21）"
+    ],
+    "expected": "",
+    "endHash": "detail=audit-workbench",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=auditRecord&detail=audit-workbench&record=AUD-2609-01",
+    "root": 1440,
+    "viewTitle": "稽查记录",
+    "sample": "已评估 16/21 · 符合 13 · 不符合/部分符合 3 · 未评估 5\n按主题逐项评估，每项注明依据（法规条款 / SOP 编号）—— 这是稽查区别于质控·监查的关键\n保存检查表\n生成发现项（1）\n生成后进「发现项与 CAPA」页签逐条定级（默认 Minor）\n检查项\n\t\n主题\n\t\n依据\n\t\n证据 / 说明\n\t\n评估结果\n试验取得 NMPA 临床试验许可且在有效期内\n\t\n法规符合性\n\t\nGCP 第十条\n\t\n\t\n符合\n\n\n机构备案的专业组与试验范围匹配\n\t\n法规符合性\n\t\nGCP 第九条 / SOP-ORG-002\n\t\n\t\n符合\n\n\n研究者已签署利益冲突声明并归档\n\t\n法规符合性\n\t\nGCP 第十二条\n\t\n\t\n符合\n\n\nICF 版本经伦理批准且为试验参与者签署的最新版\n\t\n知情同意流程\n\t\nGCP 第二十三条\n\t\n\t\n符合\n\n\nICF 签署日期早于任何试验相关操作\n\t\n知情同意流程\n\t",
+    "controlCount": 42,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-quality.tab.971ecb1f7f06",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=auditRecord",
+    "actions": [
+      "执行稽查",
+      "页签 发现项与 CAPA（2）"
+    ],
+    "expected": "",
+    "endHash": "detail=audit-workbench",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=auditRecord&detail=audit-workbench&record=AUD-2609-01",
+    "root": 1440,
+    "viewTitle": "稽查记录",
+    "sample": "发现项写入的是质控问题台账的同一份数据（`issueItems`）—— 整改跟踪、逾期判定、报告与留痕全部复用。 但稽查的整改是 CAPA：根因分析 → 纠正措施 → 预防措施 → 有效性验证（验证人不得是 CAPA 责任人）。 \n去整改跟踪查看 →\n分级\n\t\n发现项\n\t\n分类\n\t\n状态\n\t\nCAPA\n\t\n操作\nCritical\n\t\nS001-019 ICF 签署时间晚于首次给药，违反 GCP 第二十三条\n\t\n知情同意\n\t\n待整改\n\t\n未提交\n\t\n编辑 CAPA\n有效性验证\n\n\nMajor\n\t\n试验用药品温控记录缺失 2 天且无超温评估\n\t\n研究药物\n\t\n待整改\n\t\n未提交\n\t\n编辑 CAPA\n有效性验证\nCritical\nAUD-IC-001\n待整改\n根因\n未填写\n纠正\n未填写\n预防\n未填写\n验证\n未提交 CAPA\nMajor\nAUD-IP-002\n待整改\n根因\n未填写\n纠正\n未填写\n预",
+    "controlCount": 2,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-remote.tab.464d5c6721ce",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "actions": [
+      "进入工作台",
+      "页签 监查范围"
+    ],
+    "expected": "",
+    "endHash": "detail=remote-visit",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903",
+    "root": 1440,
+    "viewTitle": "远程访视",
+    "sample": "Monitoring Scope\n按风险和 Monitoring Plan 配置，本页只记录审阅结果，不保存患者源文件副本。\n安全阅览\n监察内容\n\t\n#\n\t\n审阅范围\n\t\n数据/文件来源\n\t\n结果\n\t\n状态\n\t\nFinding\n\t\n操作\n知情同意\n\t\n1\n\t\n自上次监查以来新入组试验参与者\n\t\neISF / 源文件\n\t\n符合\n\t\n已完成\n\t\n0\n\t\n复核\n新增 Finding\n\n\n入排标准\n\t\n2\n\t\n自上次监查以来新入组试验参与者\n\t\nEDC / 源文件\n\t\n符合\n\t\n已完成\n\t\n0\n\t\n复核\n新增 Finding\n\n\nAE/SAE\n\t\n3\n\t\n自上次监查以来全部安全事件\n\t\nEDC / 安全系统\n\t\n待确认\n\t\n进行中\n\t\n1\n\t\n审阅\n新增 Finding\n\n\n试验用药\n\t\n4\n\t\n库存、发放、回收及温控记录\n\t\nIRT / 药品管理\n\t\n尚未记录\n\t\n未开始\n\t\n0\n\t\n审阅\n新增",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-remote.tab.b2e4373a6302",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "actions": [
+      "进入工作台",
+      "页签 Finding / Action (1)"
+    ],
+    "expected": "",
+    "endHash": "detail=remote-visit",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&tab=findings",
+    "root": 1440,
+    "viewTitle": "远程访视",
+    "sample": "Finding & Action Item\nOpen → 待中心回复 → 已回复 → 已核实 → 已关闭\n新增 Finding\n编号\n\t\n分类\n\t\n等级\n\t\n试验参与者\n\t\nFinding\n\t\nAction\n\t\n责任人\n\t\nDue Date\n\t\n状态\n\t\n操作\nF-001\n\t\nAE/SAE\n\t\n一般\n\t\nS001-018\n\t\n模拟 SAE 记录超出内部 24 小时提醒阈值，需按获知时间和适用要求核实\n\t\n补充上报延迟说明并归档\n\t\n孙某\n\t\n2026-09-10\n\t\n待整改\n\t\n查看\n推进状态",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-remote.tab.818ac053299b",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "actions": [
+      "进入工作台",
+      "页签 监查报告"
+    ],
+    "expected": "",
+    "endHash": "detail=remote-visit",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&tab=report",
+    "root": 1440,
+    "viewTitle": "远程访视",
+    "sample": "Monitoring Visit Report\n保存后返回列表仍可查看；离开工作台或刷新后恢复初始数据。\n重新生成\n保存草稿\n提交审核\n批准并关闭\n监查报告草稿\n未生成 · 未生成\nFollow-up Letter\n中心整改沟通模板",
+    "controlCount": 2,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-remote.tab.3137c68638c9",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "actions": [
+      "进入工作台",
+      "页签 操作留痕 (0)"
+    ],
+    "expected": "",
+    "endHash": "detail=remote-visit",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&tab=logs",
+    "root": 1440,
+    "viewTitle": "远程访视",
+    "sample": "操作留痕 · 演示\n展示模拟角色的阅览、发现项及报告操作；仅在当前工作台会话保留，时间为演示时间。\n模拟记录\n时间\n\t\n用户\n\t\n角色\n\t\n动作\n\t\n操作对象\n\t\n来源 IP\n\t\n结果\n暂无数据",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-closing.tab.b13db1fba3aa",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/closing?view=stage",
+    "actions": [
+      "页签 阶段与里程碑"
+    ],
+    "expected": "",
+    "endHash": "view=stage",
+    "ok": true,
+    "hash": "#/workspace/1/closing?view=stage",
+    "root": 1440,
+    "viewTitle": "阶段、关中心与归档",
+    "sample": "评价CT-101治疗晚期实体瘤的I期临床试验\n华**医药有限公司 · 药物临床试验 / 注册类药物临床试验 · CRO 远**临床研究\n进行中\n项目编号\nCTMS-2026-001\n项目简称\nCT-101实体瘤I期\n主要研究者\n钱某\n承担科室\n肿瘤科\n项目阶段\n实施阶段\n立项日期\n2026-06-18\n项目进度\n72%\n项目阶段流转\n立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档\n审批流程\n当前节点：入组与在研 （第 5 / 7 级）\n支持多级串行 / 并行审批\n✓\n立项批准\n已通过\n机构办\n串行\n尚未流转至该节点\n›\n✓\n伦理与合同\n已通过\n机构办 / 申办方\n串行\n尚未流转至该节点\n›\n✓\n启动准备\n已通过\n机构办 / 申办方\n串行\n尚未流转至该节点\n›\n✓\n中心启动\n已通过\n项目组\n串行\n尚未流转至该节点\n›\n5\n入组与在研\n审批中\n项目组\n串",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-closing.tab.8a5cd6b8e7ea",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/closing?view=stage",
+    "actions": [
+      "页签 结题关中心"
+    ],
+    "expected": "",
+    "endHash": "view=stage",
+    "ok": true,
+    "hash": "#/workspace/1/closing?view=stage&stageTab=closing",
+    "root": 1440,
+    "viewTitle": "阶段、关中心与归档",
+    "sample": "结题门槛 0/6 项满足后可记录模拟申请；人工确认仅本会话有效\n导出结题清单\n提交结题申请\n试验参与者结题\n3\n/\n16\n已完成研究结束或退出\n遗留问题\n4\n高风险 2\n待处理\n待清点药品\n待核对\n独立合成批次 · 按单位核对\n待结算金额\n¥ 425K\n结题尾款\n药品清点证据 · CTMS-2026-001\n\n独立合成样例；按项目、批次和单位分别核对，发放、参与者回收、退回/处置、库存及隔离为不同流向。\n\nDEMO-CLOSE-01 · 瓶 · 已核对\n\n接收 20（DEMO-RCV-01） · 发放 10（DEMO-DSP-01） · 参与者回收 4（DEMO-REC-01） · 参与者使用 6（DEMO-USE-01）\n\n退回申办方 14（DEMO-RET-01） · 处置 0（DEMO-DIS-01） · 库存 0（DEMO-STK-01） · 隔离 0（DEMO-ISO-01）\n\n",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-closing.tab.45ccff41ce56",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/closing?view=stage",
+    "actions": [
+      "页签 归档管理"
+    ],
+    "expected": "",
+    "endHash": "view=stage",
+    "ok": true,
+    "hash": "#/workspace/1/closing?view=stage&stageTab=archive",
+    "root": 1440,
+    "viewTitle": "阶段、关中心与归档",
+    "sample": "本页归档与交付为模拟记录，不会冻结文件或发起实际交付\n导出归档目录\n发起归档交付\n档\nTMF 完整率\n48\n%\n缺失 11 份\n冻\n待冻结文件\n11\n签署中 6\n交\n待移交\n11\n份\n目标 09-28\n存\n保存期限\n30\n年\n到期 2056\n归档包\n共 3 个\n归档包\n\t\n文件数\n\t\n完整率\n\t\n责任方\n\t\n状态\n机构 TMF\n\t\n92\n\t\n96%\n\t\n院方档案管理员\n\t\n检查中\n\n\n申办方 TMF\n\t\n174\n\t\n94%\n\t\nCRO-PM / CRA\n\t\n待确认\n\n\n系统数据归档\n\t\n8数据集\n\t\n100%\n\t\n系统管理员\n\t\n已完结\n项目文件明细\n共 21 份 · 已归档 10 份\n文件名称\n\t\n版本\n\t\n大小\n\t\n责任人\n\t\n更新时间\n\t\n归档状态\n\t\n操作\n临床试验方案_KX301_V3.2.pdf\n\t\nV3.2\n\t\n4.8 MB\n\t\n赵某\n\t\n2026-08-28 14:33\n\t",
+    "controlCount": 0,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-meeting.overlay.aa514e593c99",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/meeting?view=list",
+    "actions": [],
+    "expected": "确认会议已召开",
+    "endHash": "detail=meeting",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5312/#/workspace/1/meeting?view=list\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5312/#/workspace/1/meeting?view=list"
+  },
+  {
+    "id": "workspace-meeting.overlay.aa514e593c99",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/meeting?view=list",
+    "actions": [
+      "详情与审批 MT-2026-003",
+      "标记已召开"
+    ],
+    "expected": "确认会议已召开",
+    "endHash": "detail=meeting",
+    "ok": true,
+    "hash": "#/workspace/1/meeting?view=list&detail=meeting&record=3",
+    "root": 1440,
+    "viewTitle": "会议管理",
+    "sample": "标记已召开\n\n确认会议已召开？确认后将记录实际召开日期。\n\n取消\n确认已召开",
+    "controlCount": 1,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-meeting.overlay.7bd827565d13",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/meeting?view=list",
+    "actions": [
+      "详情与审批 MT-2026-002",
+      "归档会议"
+    ],
+    "expected": "确认归档",
+    "endHash": "detail=meeting",
+    "ok": true,
+    "hash": "#/workspace/1/meeting?view=list&detail=meeting&record=2",
+    "root": 1440,
+    "viewTitle": "会议管理",
+    "sample": "归档会议\n\n归档后会议记录将留痕保存，确认归档？\n\n取消\n归档",
+    "controlCount": 1,
+    "visibleTag": "DIV"
+  },
+  {
+    "id": "workspace-remote.overlay.01ee2b5693ea",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=investigator",
+    "actions": [],
+    "expected": "",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 4200ms on page p1; last URL was \"http://127.0.0.1:5312/#/workspace/1/remote?view=investigator\"; last title was \"药物临床试验管理系统\".",
+    "hash": "http://127.0.0.1:5312/#/workspace/1/remote?view=investigator"
+  },
+  {
+    "id": "hospital-recruitment.tab.fdedddd135ae",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=protocol",
+    "actions": [
+      "页签 LP-2026-015 · 健康志愿者"
+    ],
+    "ok": true,
+    "hash": "#/recruitment?view=protocol",
+    "root": 1440,
+    "viewTitle": "方案维护",
+    "sample": "项目外招募\n方案信息手动维护 / 外部导入 · 纳排标准与项目无关 · 审核通过时才选择项目\n不绑定项目\n方案维护\nLP-2026-012 · 晚期实体瘤\nLP-2026-015 · 健康志愿者\n新增方案\n某疫苗健康志愿者免疫原性与安全性研究\nLP-2026-015 · I 期 · 拟入组 80 例\n已维护\n执行招募\n编辑\n重新导入\n删除\n方案基本信息\n方案号\nLP-2026-015\n方案名称\n某疫苗健康志愿者免疫原性与安全性研究\n适应症\n健康志愿者\n分期\nI 期\n拟入组\n80 例\n方案文件\nLP-2026-015_方案_V1.0.pdf\n维护人 / 时间\n钱某 · 2026-10-18 09:30\n当前纳排标准\n该方案尚未启用纳排标准\n入组标准\n1. 年龄 18~55 岁\n2. 无重大基础疾病\n3. BMI 18.5~30\n4. 自愿签署知情同意\n排除标准\n1. 妊娠或哺乳期\n2. 对疫",
+    "controlCount": 0,
+    "visibleTag": "MAIN",
+    "selected": "LP-2026-015 · 健康志愿者"
+  },
+  {
+    "id": "workspace-remote.overlay.01ee2b5693ea",
+    "width": 1440,
+    "role": "系统管理员 · 模拟 CRA",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=investigator",
+    "actions": [
+      "研究者文件目录 → PI 资质",
+      "移动研究者文件 PI_简历及GCP证书_钱某.pdf（isf-kx-pi-cv）"
+    ],
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=investigator",
+    "root": 1440,
+    "viewTitle": "研究者文件夹",
+    "sample": "01 研究者资质\n　PI 资质\n　Sub-I 资质\n02 授权与分工\n03 实验室与检查\n　实验室资质\n　仪器检定证书",
+    "controlCount": 0,
+    "visibleTag": "UL"
+  },
+  {
+    "id": "workspace-remote.overlay.74b0bfac4d35",
+    "width": 1440,
+    "role": "系统管理员 · 模拟 CRC",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=subject",
+    "actions": [
+      "模拟当前登录角色 → CRC",
+      "移动 S001-018 的文件 ICF_V3.0_签署页.pdf（SF-F-001）"
+    ],
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=subject",
+    "root": 1440,
+    "viewTitle": "试验参与者文件夹",
+    "sample": "01 知情同意\n02 筛选与基线\n　02-1 实验室检查\n　02-2 影像资料\n03 访视与安全性",
+    "controlCount": 0,
+    "visibleTag": "UL"
+  },
+  {
+    "id": "workspace-startup.overlay.45267070c503",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "actions": [
+      "方案变更"
+    ],
+    "ok": false,
+    "error": "page.click failed: Locator css=.pc-sections label >> nth=0 matched 0 elements. The page has been idle for 539ms with no DOM changes and no network requests in flight, so the target is not about to appear. Check the selector against a fresh snapshot, or use page.waitForSelector() when the element is expected later.",
+    "hash": "http://127.0.0.1:5312/#/workspace/1/startup?view=protocol-design"
+  },
+  {
+    "id": "workspace-meeting.overlay.e3d0cd00f007",
+    "width": 1440,
+    "role": "系统管理员",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/meeting?view=list",
+    "actions": [
+      "详情与审批 MT-2026-003",
+      "修改临时会议纪要",
+      "返回会议台账"
+    ],
+    "ok": true,
+    "hash": "http://127.0.0.1:5312/#/workspace/1/meeting?view=list&detail=meeting&record=3",
+    "root": 1440,
+    "viewTitle": "会议管理",
+    "sample": "确认离开\n\n会议纪要或审批内容尚未保存，离开后修改将丢失。\n\n继续编辑\n离开",
+    "controlCount": 1,
+    "visibleTag": "DIV",
+    "error": "page.click failed: Locator css=.el-message-box button:text-is(\"继续编辑\") matched 0 elements. The page has been idle for 524ms with no DOM changes and no network requests in flight, so the target is not about to appear. Check the selector against a fresh snapshot, or use page.waitForSelector() when the element is expected later."
+  },
+  {
+    "id": "workspace-startup.local.614015bd7521",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "版本历史"
+    ],
+    "expected": "分组与随机化设计 · 版本历史",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-design-versions",
+    "root": 1440,
+    "sample": "分组与随机化设计 · 版本历史"
+  },
+  {
+    "id": "workspace-startup.overlay.cd57ef6f4e7b",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "版本历史",
+      "回滚研究设计至 V1.2"
+    ],
+    "expected": "回滚",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-design-versions",
+    "root": 1440,
+    "sample": "版本回滚\n\n确认回滚到 V1.2（2026-08-30 16:10）？ 回滚前会先把当前版本存入历史，可随时再回滚回来。\n\n取消\n确认回滚",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-startup.overlay.ea30d4021706",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "版本历史",
+      "将研究设计 V1.2 与当前对比"
+    ],
+    "expected": "版本对比",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-design-versions",
+    "root": 1440,
+    "sample": "分组与随机化设计版本对比\n旧\nV1.2（2026-08-30 16:10）\n共 9 项 · 2 项有变化\n当前版本\n新\n字段\n\t\n旧值\n\t\n新值\n设计类型\n\t\n单臂剂量爬坡\n\t\n单臂剂量爬坡\n\n\n随机化方式\n\t\n非随机（单臂/剂量爬坡）\n\t\n非随机（单臂/剂量爬坡）\n\n\n盲态类型\n\t\n开放\n\t\n开放\n\n\n揭盲规则\n\t\n不适用\n\t\n不适用\n\n\n备注\n\t\nⅠ 期剂量爬坡，采用 3+3 设计，开放标签\n\t\nⅠ 期剂量爬坡，采用 3+3 设计，开放标签\n\n\n组别 1\n\t\nCT-101 50mg（剂量组，",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-startup.local.9f24a5dd95fd",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=study-team",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新增成员"
+    ],
+    "expected": "新增团队成员",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=study-team&detail=startup-team-create",
+    "root": 1440,
+    "sample": "新增团队成员"
+  },
+  {
+    "id": "workspace-startup.local.799174942615",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=personnel-change",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "发起变更"
+    ],
+    "expected": "发起人员变更申请",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=personnel-change&detail=startup-personnel-create",
+    "root": 1440,
+    "sample": "发起人员变更申请"
+  },
+  {
+    "id": "workspace-startup.overlay.c4d179db3954",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=hgrac-approval",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看备案文件目录"
+    ],
+    "expected": "备案文件目录",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=hgrac-approval",
+    "root": 1440,
+    "sample": "备案文件目录\n按申报类型准备，电子版以压缩包形式发送至机构办邮箱（不用等回复）。\n采集审批 / 保藏审批 / 国际科学研究合作审批 / 材料出境审批\n《人遗申请书》\n人类遗传资源审批受理单\n《人类遗传资源审批决定书》\n【参与医疗机构备案】审核意见截图（包括伦理批件、承诺书和接收状态）（如适用）\n本中心《合作单位意见》或《承诺书》（已签章）扫描件\n国际合作临床试验备案 / 信息备案及备份\n《备案信息表》\n《合作单位意见》或《承诺书》（已签章）扫描件\n2 张全屏截图：【国合备案完成列表】截图（含申报",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-startup.overlay.7817e5677cb0",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=startup-prep",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "处理"
+    ],
+    "expected": "人工核对",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/startup?view=hgrac-approval",
+    "seen": [
+      "遗传办审批"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.064d21c7cadd",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=institution-review",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "机构审查详情",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=institution-review",
+    "seen": [
+      "机构审查"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.62450958a85c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=ethics-review",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "伦理审查",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=ethics-review",
+    "seen": [
+      "伦理审查"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.d3d0dbb40f2a",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=study-team",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "授权详情",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=study-team",
+    "seen": [
+      "研究团队"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.2231f167958e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=personnel-change",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "人员变更申请",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=personnel-change",
+    "seen": [
+      "人员变更申请"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.1662f84f26fb",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=hgrac-approval",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "遗传办审批流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=hgrac-approval",
+    "seen": [
+      "遗传办审批"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.8f00f3869e17",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=contract-budget",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "合同审批流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=contract-budget",
+    "seen": [
+      "合同与预算"
+    ]
+  },
+  {
+    "id": "workspace-recruitment.overlay.718d1bdde0d1",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=protocol",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看方案文件 CT-101 临床试验方案 V2.0（修订 A1）.pdf，现行"
+    ],
+    "expected": "临床试验方案 V2.0",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=protocol",
+    "root": 1440,
+    "sample": "CT-101 临床试验方案 V2.0（修订 A1）.pdf\n方案正文\nV2.0\n2.4 MB · 86 页 · 谢某（医学） 上传于 2026-08-20\n现行\n第 1 页 / 共 86 页\nCT-101晚期实体瘤I期\n\n方案编号：CTMS-2026-001　版本：V2.0\n\n1. 研究背景\n\n本研究为多中心、开放、剂量递增与扩展的 I/IIa 期临床研究，评价试验药物在晚期实体瘤试验参与者中的安全性、耐受性和初步有效性。适应症：晚期实体瘤。\n\n2. 研究目的\n\n主要目的：评价试验药物的安全性与",
+    "cancelled": false
+  },
+  {
+    "id": "hospital-recruitment.overlay.b4f3dc12a8fd",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=protocol",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除"
+    ],
+    "expected": "删除方案",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/recruitment?view=protocol",
+    "root": 1440,
+    "sample": "删除方案\n\n确认删除方案「LP-2026-012」？该方案下的纳排标准需另行清理。\n\n取消\n确定",
+    "cancelled": false
+  },
+  {
+    "id": "hospital-recruitment.overlay.7d4ca62ba5a3",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=protocol",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "执行招募"
+    ],
+    "expected": "执行招募",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/recruitment?view=protocol",
+    "root": 1440,
+    "sample": "执行招募\n本次结果基于前端模拟患者数据，仅供预览和人工核对；不会创建或推荐候选患者。\n正在读取方案纳排标准…（0%）\n按方案 LP-2026-012 当前启用的纳排标准（通用 · 实体瘤基础预筛）匹配模拟患者数据\n关闭",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-recruitment.overlay.7401176dd85e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=review",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "驳回候选 REC-20260902-001"
+    ],
+    "expected": "驳回候选",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=review",
+    "root": 1440,
+    "sample": "驳回候选\n请输入候选 REC-20260902-001 的驳回原因。\n取消\n确认驳回",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-recruitment.overlay.61007b54c75c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=review",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "通过候选 REC-20260902-001"
+    ],
+    "expected": "选择",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=review",
+    "root": 1440,
+    "sample": "审核通过 · 选择立项项目\n审核通过后，该患者将转入当前项目的试验参与者管理并生成筛选号\n\n项目内候选仅能归入当前项目；当前项目须已立项。\n\n候选编号\nREC-20260902-001\n患者姓名\n赵**\n年龄 / 性别\n58 / 男\n主要诊断\n非小细胞肺癌\n匹配度\n96%\n筛选来源\nCTMS-2026-001\n归属立项项目\nCTMS-2026-001 CT-101实体瘤I期\nPI 钱某 · 肿瘤科 · 实施阶段 · 进行中\n审核意见\n0 / 500\n归属当前项目\n取消\n确认通过并转入",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-recruitment.overlay.e3ae47e3b5c8",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "排除"
+    ],
+    "expected": "排除待筛患者",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "root": 1440,
+    "sample": "排除待筛患者\n患者\n孙** · P260****003\n判定结论\n示例规则发现冲突（综合符合度 37%）\n排除后该患者将移出待筛队列\n\n排除记录会保留在「已转出」中，可随时撤回；请填写排除原因，将写入审计留痕。\n\n排除原因\n0 / 300\n取消\n确认排除",
+    "cancelled": false
+  },
+  {
+    "id": "hospital-recruitment.overlay.6025afe3523c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "预筛证据演示",
+      "查看 INC-01 证据"
+    ],
+    "expected": "原文摘录",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/recruitment?view=screening&detail=recruitment-evidence-demo",
+    "root": 1440,
+    "sample": "合成证据\n对应条款\nDEMO-PROTOCOL V1.0 · INC-01 · 检验项 A ≥ 10 演示单位\n当前判定\n支持该条款 · A = 12 演示单位\n文档编号\nDEMO-LAB-DEMO-01\n来源类型\n合成检验报告\n记录日期\n2026-11-10\n位置\n第 1 页 · 检验结果\n原文摘录\n检验项 A：12 演示单位。\n关闭",
+    "cancelled": false
+  },
+  {
+    "id": "hospital-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/recruitment?view=criteria",
+    "seen": [
+      "纳排标准维护"
+    ]
+  },
+  {
+    "id": "workspace-recruitment.overlay.6025afe3523c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "原文摘录",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "seen": [
+      "纳排标准维护",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "seen": [
+      "纳排标准维护",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.b82609f1966f",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新增模板"
+    ],
+    "expected": "新增检查表模板",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/quality?view=sop",
+    "seen": [
+      "SOP 模板",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.6906addd6880",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新增检查项"
+    ],
+    "expected": "新增检查项",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=sop",
+    "root": 1440,
+    "sample": "新增检查项\n检查项编号\n按现有编号自动递增\n分组\n知情同意\n检查内容\n要求\n必查\n选查\n取消\n保存",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-quality.overlay.1562d0413e9c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除"
+    ],
+    "expected": "删除",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/quality?view=sop",
+    "seen": [
+      "SOP 模板",
+      "「临床试验项目例行质控检查表」已被 10 个计划、6 个任务引用，不能删除；如不再使用请改为「停用」"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.b3bae39c7b4e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=auditChecklist",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新增检查项"
+    ],
+    "expected": "新增检查项",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=auditChecklist",
+    "root": 1440,
+    "sample": "新增检查项\n主题\n法规符合性\n检查项\n依据\n启用\n启\n取消\n保存",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-quality.overlay.2828e3bcdd98",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=auditChecklist",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除"
+    ],
+    "expected": "删除",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=auditChecklist",
+    "root": 1440,
+    "sample": "删除检查项\n\n确认删除检查项「试验取得 NMPA 临床试验许可且在有效期内」？删除后新建稽查任务将不再生成该项（已生成的任务不受影响）。\n\n取消\n删除",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-quality.overlay.259d6f6e6866",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=auditChecklist",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "恢复默认"
+    ],
+    "expected": "恢复默认",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=auditChecklist",
+    "root": 1440,
+    "sample": "恢复默认\n\n恢复默认字典会丢弃当前所有修改（新增 / 编辑 / 停用 / 删除），是否继续？\n\n取消\n恢复默认",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-quality.overlay.18d59c4b8477",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "执行监查",
+      "监查访视（0）"
+    ],
+    "expected": "登记监查访视",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "seen": [
+      "监查工作台"
+    ]
+  },
+  {
+    "id": "workspace-quality.local.531a839848d0",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=tasks",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新建质控"
+    ],
+    "expected": "新建质控",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=tasks&detail=quality-task-edit&record=new",
+    "root": 1440,
+    "sample": "新建质控任务"
+  },
+  {
+    "id": "workspace-quality.local.2efa794202d2",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=issues",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看"
+    ],
+    "expected": "问题详情",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=issues&detail=quality-issue&record=QC-260903-01&finding=qmwn76fwn0",
+    "root": 1440,
+    "sample": "质控问题详情"
+  },
+  {
+    "id": "workspace-remote.overlay.3757fbf26ae7",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=subject",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看 S001-018 的文件 ICF_V3.0_签署页.pdf 的历史（SF-F-001）"
+    ],
+    "expected": "文件历史记录",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=subject",
+    "root": 1440,
+    "sample": "文件历史记录\nS001-018 / 01 知情同意 / ICF_V3.0_签署页.pdf\n2026-08-18 09:41\n赵某 · 上传 V1.0\n2026-08-18 18:00\n质控管理员 · 复核归档完成"
+  },
+  {
+    "id": "workspace-remote.overlay.410af7147d7e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=subject",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看 S001-018 的文件 ICF_V3.0_签署页.pdf（SF-F-001）"
+    ],
+    "expected": "安全文件预览",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=subject",
+    "root": 1440,
+    "sample": "安全文件预览\n孙某 · CRA · RM-20260901-01 · 2026-11-19 15:00:17 · 仅限核查\n孙某 · CRA · RM-20260901-01 · 2026-11-19 15:00:17 · 仅限核查\n孙某 · CRA · RM-20260901-01 · 2026-11-19 15:00:17 · 仅限核查\n孙某 · CRA · RM-20260901-01 · 2026-11-19 15:00:17 · 仅限核查\n孙某 · CRA · RM-20260901-",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-remote.overlay.ef2d8d91972c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=investigator",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新建子目录"
+    ],
+    "expected": "新建",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=investigator",
+    "root": 1440,
+    "sample": "新建子文件夹\n在「01 研究者资质」下新建子文件夹\n取消\n确定",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-remote.overlay.20e564f0475c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "进入工作台",
+      "监查报告",
+      "临时输入 临时验证内容",
+      "重新生成"
+    ],
+    "expected": "确认重新生成",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&tab=report",
+    "root": 1440,
+    "sample": "确认重新生成\n\n重新生成将覆盖已编辑的报告文字。\n\n取消\n重新生成",
+    "cancelled": false
+  },
+  {
+    "id": "workspace-remote.local.b6fde7b083c4",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "新建远程监查访视",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/remote?view=visits",
+    "seen": [
+      "远程访视",
+      "远程访视详情",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-safety.overlay.e0d145d0a06c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "停用模板",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "seen": [
+      "远程访视",
+      "远程访视详情",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-safety.overlay.a6435297ce53",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "删除模板",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "seen": [
+      "远程访视",
+      "远程访视详情",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-safety.overlay.d7ea028ddfc9",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "发布",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "seen": [
+      "远程访视",
+      "远程访视详情",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-safety.overlay.830685d3ed54",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "回滚",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "seen": [
+      "远程访视详情",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-safety.overlay.71970385b023",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=events",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "确认删除",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/safety?view=events",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.overlay.e49ccb7162b0",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=overview",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "查看质检报告",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=overview",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.overlay.f8863864cbfe",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=receive",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "退回递送单",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=receive",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "hospital-drug-batch.overlay.f8863864cbfe",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/drug-batch?view=receive",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "退回递送单",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/drug-batch?view=receive",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.overlay.59b36b8c7072",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "删除确认",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.overlay.1de07ff60f9c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=trialdrugs",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "移除",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.42bb8d910995",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=packaging",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "包装规格",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=packaging",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.f6b2c6f877eb",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "包装",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.d4bec1596a4a",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=trialdrugs",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "试验用药",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.b4fab728a828",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=inventory",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "回收",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=inventory",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "hospital-drug-dictionary.overlay.7af3178d4f56",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/platform/drug-dictionary",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "删除",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/platform/drug-dictionary",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-finance.overlay.3ecdf51d26fd",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/finance?view=contract",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "试算数值不会保存",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/finance?view=contract",
+    "seen": [
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开",
+      "确认离开"
+    ]
+  },
+  {
+    "id": "workspace-startup.overlay.7817e5677cb0",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=startup-prep",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "处理"
+    ],
+    "expected": "人工核对",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/startup?view=hgrac-approval",
+    "seen": [
+      "遗传办审批"
+    ]
+  },
+  {
+    "id": "hospital-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/recruitment?view=criteria",
+    "root": 1440,
+    "sample": "演示版本信息\n此记录仅供演示，未保存规则快照，不能用于版本比对或追溯。\n版本\nv2.1\n状态\n草稿\n修订时间\n2026-09-17 15:20\n修订人\n谢某（医学）\n变更说明\n新增 EGFR 19del 亚组入组要求；排除项补充「未控制的脑转移」\n关闭",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-recruitment.overlay.6025afe3523c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "预筛证据演示",
+      "查看 INC-01 证据"
+    ],
+    "expected": "原文摘录",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=screening&detail=recruitment-evidence-demo",
+    "root": 1440,
+    "sample": "合成证据\n对应条款\nDEMO-PROTOCOL V1.0 · INC-01 · 检验项 A ≥ 10 演示单位\n当前判定\n支持该条款 · A = 12 演示单位\n文档编号\nDEMO-LAB-DEMO-01\n来源类型\n合成检验报告\n记录日期\n2026-11-10\n位置\n第 1 页 · 检验结果\n原文摘录\n检验项 A：12 演示单位。\n关闭",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "seen": [
+      "纳排标准维护"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.b82609f1966f",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新增模板"
+    ],
+    "expected": "新增检查表模板",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=sop",
+    "root": 1440,
+    "sample": "新增检查表模板\n模板编号\n模板名称\n版本号\n改动检查项时自动递增\n适用类型\n例行/阶段质控\n备注\n取消\n保存",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-quality.overlay.18d59c4b8477",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=monitoring",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "执行监查",
+      "监查访视（0）",
+      "登记监查访视"
+    ],
+    "expected": "登记监查访视",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=monitoring&detail=monitoring-workbench&record=MON-2609-01",
+    "root": 1440,
+    "sample": "登记监查访视\n访视日期\n方式\n现场\n时长\n参与人\n访视结论\n取消\n保存",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-remote.local.b6fde7b083c4",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新建 RMV"
+    ],
+    "expected": "新建远程监查访视",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit-create",
+    "root": 1440,
+    "sample": "新建远程监查访视（RMV）"
+  },
+  {
+    "id": "workspace-safety.overlay.e0d145d0a06c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "停用模板 RPT-SUSAR-CIOMS"
+    ],
+    "expected": "停用模板",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "root": 1440,
+    "sample": "停用模板\n\n确认停用「CIOMS-I 格式 SUSAR 报告」？停用后不再用于生成报告。\n\n取消\n确定",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.overlay.a6435297ce53",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除模板 RPT-SUSAR-SPONSOR"
+    ],
+    "expected": "删除模板",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "root": 1440,
+    "sample": "删除模板\n\n确认删除「申办方 PV 报告（附加版）」？\n\n取消\n确定",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.overlay.d7ea028ddfc9",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "发布模板 RPT-SUSAR-SPONSOR"
+    ],
+    "expected": "发布",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "root": 1440,
+    "sample": "发布校验未通过\n\n该模板缺少 2 项法规必填字段，无法发布。请在设计器里补上后再发布。\n\n去设计器补充"
+  },
+  {
+    "id": "workspace-safety.overlay.830685d3ed54",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看模板 RPT-SUSAR-CIOMS 的版本",
+      "回滚到版本 V2.0（2026-07-02 09:05）"
+    ],
+    "expected": "回滚",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template-history&record=RPT-SUSAR-CIOMS",
+    "root": 1440,
+    "sample": "版本回滚\n\n确认回滚到 V2.0（2026-07-02 09:05）？ 模板内容会恢复为该版本；回滚前版本仍保留在历史中。\n\n取消\n确认回滚",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.overlay.71970385b023",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=events",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "事件 SAE-260903-006 的更多操作",
+      "删除草稿\n删除未上报的事件草稿"
+    ],
+    "expected": "确认删除",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=events",
+    "root": 1440,
+    "sample": "提示\n\n确认删除 SAE-260903-006？\n\n取消\n确定",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.e49ccb7162b0",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=overview",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看 CT-101 批号 KX260501",
+      "查看质检报告 KX301_COA_KX260501.pdf"
+    ],
+    "expected": "查看质检报告",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=overview&detail=drug&record=1",
+    "root": 1440,
+    "sample": "查看质检报告\n药检报告\n\n文件：KX301_COA_KX260501.pdf\n\n报告日期：2026-05-08\n\n结论：合格\n\n药品/批次：CT-101 / KX260501\n\n此处为 Mock 只读报告预览区域，实际系统可接 PDF/图片安全预览组件。\n关闭",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.f8863864cbfe",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=receive",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "退回递送单",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=receive",
+    "seen": [
+      "药品流转"
+    ]
+  },
+  {
+    "id": "hospital-drug-batch.overlay.f8863864cbfe",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/drug-batch?view=receive",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "退回"
+    ],
+    "expected": "退回递送单",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/drug-batch?view=receive",
+    "root": 1440,
+    "sample": "退回递送单\n请填写退回原因（如资质不全、温控异常、包装破损等）\n取消\n确认退回",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.59b36b8c7072",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "删除确认",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "seen": [
+      "设盲包装"
+    ]
+  },
+  {
+    "id": "workspace-drug.overlay.1de07ff60f9c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=trialdrugs",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "移除",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "seen": [
+      "试验用药品目录"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.42bb8d910995",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=packaging",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "包装规格",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=packaging",
+    "seen": [
+      "包装规格备案"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.f6b2c6f877eb",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "包装",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "seen": [
+      "设盲包装"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.d4bec1596a4a",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=trialdrugs",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "试验用药",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "seen": [
+      "试验用药品目录"
+    ]
+  },
+  {
+    "id": "workspace-drug.local.b4fab728a828",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=inventory",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [],
+    "expected": "回收",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/workspace/1/drug?view=inventory",
+    "seen": [
+      "药品库存"
+    ]
+  },
+  {
+    "id": "hospital-drug-dictionary.overlay.7af3178d4f56",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/platform/drug-dictionary",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除药品 Abexinib"
+    ],
+    "expected": "删除",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/platform/drug-dictionary",
+    "root": 1440,
+    "sample": "删除药品\n\n确认删除药品「Abexinib」及其 1 个规格？\n\n取消\n删除",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-finance.overlay.3ecdf51d26fd",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/finance?view=contract",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "经费预算与税费",
+      "临时输入 23000",
+      "← 返回合同列表"
+    ],
+    "expected": "试算数值不会保存",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/finance?view=contract&detail=finance-budget",
+    "root": 1440,
+    "sample": "确认离开\n\n试算数值不会保存，离开后将丢失。\n\n继续试算\n离开"
+  },
+  {
+    "id": "workspace-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "seen": [
+      "纳排标准维护"
+    ]
+  },
+  {
+    "id": "workspace-drug.overlay.f8863864cbfe",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=receive",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "退回"
+    ],
+    "expected": "退回递送单",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=receive",
+    "root": 1440,
+    "sample": "退回递送单\n请填写退回原因（如资质不全、温控异常、包装破损等）\n取消\n确认退回",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.59b36b8c7072",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除包装 BP-2026-002"
+    ],
+    "expected": "删除确认",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=blinding",
+    "root": 1440,
+    "sample": "删除确认\n\n确认删除包装「安慰剂 B 组包装」？\n\n取消\n确定",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.1de07ff60f9c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=trialdrugs",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "移除试验用药 Saline PD-002"
+    ],
+    "expected": "移除",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=trialdrugs",
+    "root": 1440,
+    "sample": "移除确认\n\n确认将「Saline」从本项目试验用药目录移除？\n\n取消\n确定",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.local.42bb8d910995",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=packaging",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "新增包装规格"
+    ],
+    "expected": "包装规格",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=packaging&detail=drug-packaging-edit&record=new&packDrug=DD-001",
+    "root": 1440,
+    "sample": "包装规格"
+  },
+  {
+    "id": "workspace-drug.local.f6b2c6f877eb",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "编辑包装 BP-2026-001"
+    ],
+    "expected": "包装",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=blinding&detail=drug-blinding-edit&record=BP-2026-001",
+    "root": 1440,
+    "sample": "设盲包装维护"
+  },
+  {
+    "id": "workspace-drug.local.d4bec1596a4a",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=trialdrugs",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "编辑试验用药 CT-101 PD-001"
+    ],
+    "expected": "试验用药",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=trialdrugs&detail=project-drug-edit&record=PD-001",
+    "root": 1440,
+    "sample": "编辑试验用药品 · CT-101"
+  },
+  {
+    "id": "workspace-drug.local.b4fab728a828",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=inventory",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "回收 CT-101 批号 KX260501"
+    ],
+    "expected": "回收",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=inventory&detail=drug-recover&record=1",
+    "root": 1440,
+    "sample": "药品回收"
+  },
+  {
+    "id": "workspace-quality.overlay.339fed03704f",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=tasks",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "更多",
+      "退回任务\n质控任务存在范围不清、责任人未落实等问题时退回，退回后不可再修改"
+    ],
+    "expected": "退回质控任务",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=tasks",
+    "root": 1440,
+    "sample": "退回质控任务\n质控编号\nQC-261119-17\n当前状态\n待执行\n退回原因\n取消\n确认退回",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-quality.overlay.e3456eedbd40",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=tasks",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "更多",
+      "审批重大问题\n重大问题须审批通过才进入整改；退回则补充材料后重新提交"
+    ],
+    "expected": "重大问题审批",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/quality?view=tasks",
+    "seen": [
+      "质控任务",
+      "系统巡检：自动生成 2 条质控任务（QC-261119-16、QC-261119-17）",
+      "该任务没有待审批的重大问题"
+    ]
+  },
+  {
+    "id": "workspace-safety.local.baae888bc250",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "设计模板 RPT-SUSAR-CIOMS"
+    ],
+    "expected": "",
+    "selector": ".rtd-preview-body",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template&record=RPT-SUSAR-CIOMS",
+    "seen": [
+      "报告模板设计器 · CIOMS-I 格式 SUSAR 报告"
+    ]
+  },
+  {
+    "id": "workspace-startup.overlay.45267070c503",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "登记方案",
+      "临时输入 S4-SYN-协议.pdf",
+      "临时输入 V0.1",
+      "临时输入 S4 合成负责人",
+      "登记方案",
+      "方案变更",
+      "勾选合成变更章节",
+      "登记并生成待办"
+    ],
+    "expected": "电子签名",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-protocol-change&record=1795071830598",
+    "root": 1440,
+    "sample": "电子签名\n签署人\n钱某\n身份\n医学部\n签署含义\n确认方案变更登记\n二次认证\n演示密码\n模拟 CA 扫码\n原型接受演示密码，不验证真实身份\n认证密码\n请输入演示密码，确认签署含义\n签署理由\n原型演示：签署记录仅保存在当前页面会话中，刷新后清除；不具备真实身份认证、电子签名或防篡改能力。内容摘要仅供演示。\n取消\n确认签署",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.local.baae888bc250",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "设计模板 RPT-SUSAR-CIOMS"
+    ],
+    "expected": "",
+    "selector": ".rtd-preview-body .rp-body",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template&record=RPT-SUSAR-CIOMS",
+    "root": 1440,
+    "sample": "A\n报告信息\n报告类型、编号、报告对象\n事件编号*\nSUSAR-260830-02\n报告类型*\n首次报告\n报告编号\nSUSAR-260830-02-R1\n报告对象*\n申办方 / 机构 / 伦理 / 药监\n来源\n院内\n发生时间*\n2026-08-28 22:15\nB\n试验参与者\n人口学与既往史（取自试验参与者主数据）\n试验参与者编号*\nS001-022\n试验参与者*\n陈**\n出生日期*\n1968-09-16\n年龄*\n58 岁\n性别*\n女\n体重\n56 kg\n身高\n160 cm\n既往史\n甲状腺功能减退"
+  },
+  {
+    "id": "workspace-remote.local.05b97894cc9e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "进入工作台",
+      "安全阅览"
+    ],
+    "expected": "安全阅览",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&mode=secure-review&scope=AE/SAE",
+    "root": 1440,
+    "sample": "远程安全阅览"
+  },
+  {
+    "id": "workspace-remote.local.f7640316a069",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "进入工作台",
+      "Finding / Action (1)",
+      "查看"
+    ],
+    "expected": "发现项",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&tab=findings&mode=finding-detail&finding=F-001",
+    "root": 1440,
+    "sample": "发现项 F-001"
+  },
+  {
+    "id": "workspace-remote.overlay.77a2ed8facbe",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=investigator",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "删除"
+    ],
+    "expected": "删除",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=investigator",
+    "root": 1440,
+    "sample": "删除文件夹\n\n确认删除「01 研究者资质」（连同 2 个子文件夹、2 个文件）？\n\n取消\n确认",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.7e6c762b068e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=report",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "上传报告"
+    ],
+    "expected": "质检报告",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/drug?view=report&detail=drug-report-upload&record=1",
+    "seen": [
+      "药品报告",
+      "质检报告管理"
+    ]
+  },
+  {
+    "id": "workspace-recruitment.local.29591083e1f8",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=review",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看候选 REC-20260902-001 的详情"
+    ],
+    "expected": "候选",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "hash": "#/workspace/1/recruitment?view=review&detail=recruitment-review&record=REC-20260902-001",
+    "root": 1440,
+    "sample": "候选判定详情",
+    "error": "预期界面参数未命中 #/workspace/1/recruitment?view=review&detail=recruitment-review&record=REC-20260902-001",
+    "seen": [
+      "候选判定详情"
+    ]
+  },
+  {
+    "id": "hospital-recruitment.overlay.e3ae47e3b5c8",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "孙\n孙** 71/男\n非瓣膜性房颤 · 符合度 37%\n抽取时间 2026-09-22 07:45\n住院\n存在冲突",
+      "排除"
+    ],
+    "expected": "排除待筛患者",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/recruitment?view=screening",
+    "root": 1440,
+    "sample": "排除待筛患者\n患者\n孙** · P260****003\n判定结论\n示例规则发现冲突（综合符合度 37%）\n排除后该患者将移出待筛队列\n\n排除记录会保留在「已转出」中，可随时撤回；请填写排除原因，将写入审计留痕。\n\n排除原因\n0 / 300\n取消\n确认排除",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-startup.overlay.7817e5677cb0",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=startup-prep",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "点击待人工核对门槛项"
+    ],
+    "expected": "人工核对",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=startup-prep",
+    "root": 1440,
+    "sample": "人工核对\n\n确认已人工核对「中心与研究团队」？此标记仅保留在本次会话。\n\n取消\n确定"
+  },
+  {
+    "id": "workspace-recruitment.local.29591083e1f8",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=review",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看候选 REC-20260902-001 的详情"
+    ],
+    "expected": "候选判定详情",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=review&detail=recruitment-review&record=REC-20260902-001",
+    "root": 1440,
+    "sample": "候选判定详情"
+  },
+  {
+    "id": "workspace-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "seen": [
+      "纳排标准维护"
+    ]
+  },
+  {
+    "id": "workspace-remote.overlay.0c044def6140",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/remote?view=visits",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "进入工作台",
+      "监查报告",
+      "临时输入 演示草稿检查",
+      "← 返回远程访视列表"
+    ],
+    "expected": "监查记录或报告文字尚未保存",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/remote?view=visits&detail=remote-visit&record=RMV-001-20260903&tab=report",
+    "root": 1440,
+    "sample": "确认离开\n\n监查记录或报告文字尚未保存，离开后将丢失。\n\n继续编辑\n离开",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.7e6c762b068e",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=report",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "上传报告",
+      "查看"
+    ],
+    "expected": "查看质检报告",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=report&detail=drug-report-upload&record=1",
+    "root": 1440,
+    "sample": "查看质检报告\n报告类型\n药检报告\n报告日期\n2026-05-08\n结论\n合格\nPDF\nKX301_COA_KX260501.pdf\n药品管理员 · 2026-05-08 10:28\n只读预览\n药检报告\n药品：CT-101 50mg/瓶　批号：KX260501\n\n样品外观、鉴别、含量及相关质量指标已完成检验。详细检验项目、方法、结果及审核签字见原始报告附件。\n\n备注：批次放行检验结果符合质量标准\n\n检验/确认结论：合格\n报告文件：KX301_COA_KX260501.pdf\n关闭",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-startup.local.9ca57998e66c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/startup?view=protocol-design",
+    "width": 1440,
+    "role": "系统管理员",
+    "actions": [
+      "登记方案",
+      "临时输入 S4-SYN-协议.pdf",
+      "临时输入 V0.1",
+      "临时输入 S4 合成负责人",
+      "登记方案",
+      "审批流程"
+    ],
+    "expected": "方案文档审批流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=protocol-design&detail=startup-protocol-doc&record=1795071986998",
+    "root": 1440,
+    "sample": "方案文档审批流程"
+  },
+  {
+    "id": "workspace-recruitment.overlay.f046e8334c81",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "查看演示版本 v2.1"
+    ],
+    "expected": "演示版本信息",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=criteria",
+    "root": 1440,
+    "sample": "演示版本信息\n此记录仅供演示，未保存规则快照，不能用于版本比对或追溯。\n版本\nv2.1\n状态\n草稿\n修订时间\n2026-09-17 15:20\n修订人\n谢某（医学）\n变更说明\n新增 EGFR 19del 亚组入组要求；排除项补充「未控制的脑转移」\n关闭",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-recruitment.overlay.e072ec38df26",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "林\n林** 52/女\n滤泡性淋巴瘤 · 符合度 63%\n抽取时间 2026-09-22 09:18\n检验检查\n待确认",
+      "确认患者 P260****009 的标准 不得存在「免疫抑制剂」用药 未触发"
+    ],
+    "expected": "人工复核来源",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "seen": [
+      "患者筛选工作台",
+      "项目、方案或标准上下文不可唯一确认，请核对后复核"
+    ]
+  },
+  {
+    "id": "hospital-recruitment.overlay.e072ec38df26",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "赵\n赵** 58/男\n非小细胞肺癌 · 符合度 63%\n抽取时间 2026-09-22 08:21\n住院\n待确认",
+      "确认患者 P260****001 的标准 不得存在「免疫抑制剂」用药 未触发"
+    ],
+    "expected": "人工复核来源",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/recruitment?view=screening",
+    "root": 1440,
+    "sample": "人工复核来源\n请填写用于本次模拟复核的证据来源或记录编号。\n取消\n确认复核",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-recruitment.overlay.2a27699de294",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "豁免患者 P260****003 的标准 至少有一个可测量病灶（RECIST 1.1）"
+    ],
+    "expected": "豁免入排标准",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "root": 1440,
+    "sample": "豁免入排标准\n患者\n孙** · P260****003\n标准\n至少有一个可测量病灶（RECIST 1.1）\n规则判定\n合成影像记录：未见可测量病灶（2026-08-25 影像评估）\n豁免由研究者负责，且须在方案允许范围内\n\n豁免即视为该条标准不再阻塞入组；请填写具体理由（将写入审计留痕，供监查与核查追溯）。\n\n豁免理由\n0 / 300\n取消\n确认豁免",
+    "cancelled": true
+  },
+  {
+    "id": "hospital-recruitment.overlay.2a27699de294",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "豁免入排标准",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/recruitment?view=screening",
+    "seen": [
+      "患者筛选工作台"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.1562d0413e9c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "关中心前质控/监查检查表\nSOP-QC-003 · V1.4\n监查/稽查\n5 项 · 全项目任务 0 · 计划 0",
+      "删除"
+    ],
+    "expected": "确认删除模板",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/quality?view=sop",
+    "seen": [
+      "SOP 模板",
+      "系统巡检：自动生成 2 条质控任务（QC-261119-16、QC-261119-17）",
+      "「临床试验项目例行质控检查表」已被 10 个计划、6 个任务引用，不能删除；如不再使用请改为「停用」"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.e3456eedbd40",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/3/quality?view=tasks",
+    "width": 1440,
+    "role": "CRA",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "更多"
+    ],
+    "expected": "重大问题审批",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/3/quality?view=tasks",
+    "seen": [
+      "质控任务"
+    ]
+  },
+  {
+    "id": "hospital-drug-batch.local.e6ce6cc92c0c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/drug-batch?view=recover",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "药品回收登记"
+    ],
+    "expected": "药品回收",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/drug-batch?view=recover&detail=drug-recover&record=1",
+    "root": 1440,
+    "sample": "药品回收"
+  },
+  {
+    "id": "workspace-drug.local.e6ce6cc92c0c",
+    "asset": "app-BN6ygLgD.js",
+    "source": "#/workspace/1/drug?view=recover",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "药品回收登记"
+    ],
+    "expected": "药品回收",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=recover&detail=drug-recover&record=1",
+    "root": 1440,
+    "sample": "药品回收"
+  },
+  {
+    "id": "workspace-quality.overlay.1562d0413e9c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "复制",
+      "删除"
+    ],
+    "expected": "确认删除模板",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/quality?view=sop",
+    "seen": [
+      "SOP 模板",
+      "系统巡检：自动生成 2 条质控任务（QC-261119-16、QC-261119-17）",
+      "已复制为「临床试验项目例行质控检查表（副本）」（版本回到 V1.0，共 6 个检查项）",
+      "「临床试验项目例行质控检查表」已被 10 个计划、6 个任务引用，不能删除；如不再使用请改为「停用」"
+    ]
+  },
+  {
+    "id": "workspace-followup.overlay.064f91bb5800",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/followup?view=plan",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "删除"
+    ],
+    "expected": "确认删除计划",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/followup?view=plan",
+    "root": 1440,
+    "sample": "删除计划\n\n确认删除计划「CT-101 安全性随访计划」？已生成的随访任务不受影响。\n\n取消\n确定",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-followup.overlay.8a3a6a1e7053",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/followup?view=scheduled",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "标记为已完成",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1600ms on page p1",
+    "hash": "#/workspace/1/followup?view=planned",
+    "seen": [
+      "随访任务"
+    ]
+  },
+  {
+    "id": "workspace-sample.local.81e415ca8738",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/sample?view=inventory",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "手工录入"
+    ],
+    "expected": "手工登记",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/sample?view=inventory&detail=sample-new",
+    "seen": [
+      "手工录入样本"
+    ]
+  },
+  {
+    "id": "workspace-sample.local.61077c042b0c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/sample?view=inventory",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "Excel 导入"
+    ],
+    "expected": "导入样本",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/sample?view=inventory&detail=sample-import",
+    "root": 1440,
+    "sample": "Excel 批量导入样本"
+  },
+  {
+    "id": "workspace-closing.overlay.3386614a2b2f",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/closing?view=stage&stageTab=archive",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "发起归档交付"
+    ],
+    "expected": "确认",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/closing?view=stage&stageTab=archive",
+    "root": 1440,
+    "sample": "记录模拟归档交付\n\n确认记录「CT-101实体瘤I期」的模拟归档交付？不会发起实际交付。\n\n取消\n确认记录",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-closing.overlay.7b825f877549",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/closing?view=stage&stageTab=archive",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "标记为已归档",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/closing?view=stage&stageTab=archive",
+    "seen": [
+      "阶段、关中心与归档"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.1562d0413e9c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/quality?view=sop",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "复制",
+      "删除临时复制的 临床试验项目例行质控检查表（副本）"
+    ],
+    "expected": "确认删除模板",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=sop",
+    "root": 1440,
+    "sample": "删除确认\n\n确认删除模板「临床试验项目例行质控检查表（副本）」？其 6 个检查项将一并删除。\n\n取消\n删除",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-followup.overlay.8a3a6a1e7053",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/followup?view=planned",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "完成随访 FU-2026-001 S001-019"
+    ],
+    "expected": "标记为已完成",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/followup?view=planned",
+    "root": 1440,
+    "sample": "确认完成随访\n\n确认将任务 FU-2026-001（S001-019）标记为已完成？完成日期使用当天日期，仅在当前会话中模拟保存。\n\n取消\n确认完成",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-sample.local.81e415ca8738",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/sample?view=inventory",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "手工录入"
+    ],
+    "expected": "手工录入样本",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/sample?view=inventory&detail=sample-new",
+    "root": 1440,
+    "sample": "手工录入样本"
+  },
+  {
+    "id": "workspace-quality.overlay.e3456eedbd40",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/3/quality?view=tracking",
+    "width": 1440,
+    "role": "CRA",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "重大问题审批",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/3/quality?view=tracking",
+    "seen": [
+      "质控跟踪"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.0c7ef6d8bfb6",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/3/quality?view=tracking",
+    "width": 1440,
+    "role": "CRA",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "问题跟踪",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/3/quality?view=tracking",
+    "seen": [
+      "质控跟踪"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.5a74ee380fd2",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/3/quality?view=tracking",
+    "width": 1440,
+    "role": "CRA",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "回复问题"
+    ],
+    "expected": "回复质控问题",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/3/quality?view=tracking",
+    "root": 1440,
+    "sample": "回复质控问题\n质控编号\nQC-260902-07\n问题等级\n一般\n问题内容\n知情同意签署日期缺少研究者确认。\n回复人\n问题回复\n0 / 1000\n取消\n提交回复",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.d5669c90491a",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "删除分装规则",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "JavaScript evaluation failed at line 0, column 0: Error: 当前无可选控件 [data-ctms-table-id=\"dc6639f1-2\"] tbody tr input[type=checkbox]\n    at <anonymous>:2:151\n    at __egoPageEvaluate (<anonymous>:2:338)\n    at <ano",
+    "hash": "#/workspace/1/drug?view=blinding",
+    "seen": [
+      "设盲包装"
+    ]
+  },
+  {
+    "id": "workspace-safety.overlay.ea30d4021706",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "查看模板 RPT-SUSAR-CIOMS 的版本"
+    ],
+    "expected": "对比",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "JavaScript evaluation failed at line 0, column 0: Error: 当前无可选控件 .main-area .el-table__body tbody input[type=checkbox]\n    at <anonymous>:2:151\n    at __egoPageEvaluate (<anonymous>:2:338)\n    at <anonymous>:3:",
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template-history&record=RPT-SUSAR-CIOMS",
+    "seen": [
+      "版本历史 · CIOMS-I 格式 SUSAR 报告"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.d3d0dbb40f2a",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=study-team",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "新增成员",
+      "系统账号 → 钱某（user01）· 医药**附属医院",
+      "CRC",
+      "加入团队",
+      "授权详情"
+    ],
+    "expected": "授权详情",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=study-team&detail=startup-team-member&record=1795072893380",
+    "root": 1440,
+    "sample": "授权详情"
+  },
+  {
+    "id": "workspace-startup.local.064d21c7cadd",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=institution-review",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "提交申请",
+      "文件名称 → S4-SYN 机构审查.pdf",
+      "机构立项",
+      "提交日期 → 2026-11-19",
+      "机构办公室",
+      "提交申请",
+      "查看机构审查 S4-SYN 机构审查.pdf（记录 1795072893762）"
+    ],
+    "expected": "机构审查详情",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=institution-review&detail=startup-institution&record=1795072893762",
+    "root": 1440,
+    "sample": "机构审查详情"
+  },
+  {
+    "id": "workspace-startup.local.62450958a85c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=ethics-review",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "提交伦理申请",
+      "初始审查\n会议审查",
+      "伦理委员会 → 初始审查\n会议审查",
+      "申请说明 → S4 合成核对",
+      "提交申请"
+    ],
+    "expected": "伦理审批",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/startup?view=ethics-review&detail=startup-ethics-create",
+    "seen": [
+      "提交伦理申请",
+      "请选择伦理委员会"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.8f00f3869e17",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=contract-budget",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "新建合同",
+      "合同编号 → S4-SYN-CT",
+      "合同名称 → S4 合成合同",
+      "主合同",
+      "合同金额（元） → 10000",
+      "对方单位 → S4 模拟单位",
+      "创建合同",
+      "审批流程"
+    ],
+    "expected": "合同审批流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=contract-budget&detail=startup-contract&record=1795072895895",
+    "root": 1440,
+    "sample": "合同审批流程"
+  },
+  {
+    "id": "workspace-startup.local.1662f84f26fb",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=hgrac-approval",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "新建申报",
+      "国际合作临床试验备案",
+      "申报主体 → S4 模拟申报主体",
+      "提交日期 → 2026-11-19",
+      "创建申报",
+      "查看人遗申报 HGRA-2026-006 的审批流程"
+    ],
+    "expected": "遗传办审批流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=hgrac-approval&detail=startup-hgrac&record=HGRA-2026-006",
+    "root": 1440,
+    "sample": "遗传办审批流程"
+  },
+  {
+    "id": "workspace-quality.overlay.e3456eedbd40",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/3/quality?view=tracking",
+    "width": 1440,
+    "role": "CRA",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "重大问题审批",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/3/quality?view=tracking",
+    "seen": [
+      "质控跟踪"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.0c7ef6d8bfb6",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/3/quality?view=tracking",
+    "width": 1440,
+    "role": "CRA",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "问题跟踪",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/3/quality?view=tracking",
+    "seen": [
+      "质控跟踪"
+    ]
+  },
+  {
+    "id": "workspace-quality.overlay.04520776108b",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/quality?view=plans",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "计划配置",
+      "删除计划 QCP-2607-001"
+    ],
+    "expected": "删除质控计划",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=plans&detail=quality-plan-config",
+    "root": 1440,
+    "sample": "删除质控计划\n\n确认删除质控计划「QCP-2607-001」？已生成的任务不会删除。\n\n取消\n删除",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-drug.overlay.d5669c90491a",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/drug?view=blinding",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "CT-101 · 25mg/瓶50mg/瓶药品信息待核对盒不设盲可留空未使用",
+      "批量删除"
+    ],
+    "expected": "删除分装规则",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/drug?view=blinding",
+    "root": 1440,
+    "sample": "删除分装规则\n\n将删除 1 条未使用的模拟规则：RP-2026-002。确认继续？\n\n取消\n删除",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.overlay.ea30d4021706",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "查看模板 RPT-SUSAR-CIOMS 的版本",
+      "选择版本 V2.1（2026-08-20 10:20）进行对比V2.1发布2026-08-20 10:20机构办-孙老师补充「严重性标准」多选与「盲态情况」当前",
+      "选择版本 V2.0（2026-07-02 09:05）进行对比V2.0发布2026-07-02 09:05机构办-孙老师按 CIOMS-I 重排分组历史回滚到此版本",
+      "对比所选"
+    ],
+    "expected": "对比",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate&detail=safety-template-history&record=RPT-SUSAR-CIOMS",
+    "root": 1440,
+    "sample": "版本对比 · CIOMS-I 格式 SUSAR 报告\n旧\nV2.0（2026-07-02 09:05）\n共 14 项 · 2 项有变化\nV2.1（2026-08-20 10:20）\n新\n字段\n\t\n旧值\n\t\n新值\n页眉机构\n\t\n医药**附属医院\n\t\n医药**附属医院\n\n\n页眉标题\n\t\nSAE / SUSAR 个例安全性报告\n\t\nSAE / SUSAR 个例安全性报告\n\n\n页眉副标题\n\t\n依据 CIOMS-I 格式与 NMPA 个例安全性报告要求编制\n\t\n依据 CIOMS-I 格式与 NMPA 个例",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-followup.overlay.a0e4d853725a",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/followup?view=plan",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "编辑计划",
+      "填临时草稿"
+    ],
+    "expected": "影响已生成的随访任务",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/followup?view=plan&detail=followup-plan-edit&record=FUP-001",
+    "seen": [
+      "编辑随访计划"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.62450958a85c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=ethics-review",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "提交伦理申请",
+      "初始审查\n会议审查",
+      "肿瘤专科伦理委员会",
+      "申请说明 → S4 合成核对",
+      "提交申请",
+      "查看伦理审查 临床试验方案_KX301_V3.2.pdf 等 21 份（记录 1795073011422）的流程"
+    ],
+    "expected": "审查流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1500ms on page p1",
+    "hash": "#/workspace/1/startup?view=ethics-review&detail=startup-ethics&record=1795073011422",
+    "seen": [
+      "伦理审查审批流程",
+      "伦理申请已提交（21 份材料），状态为「审查中」"
+    ]
+  },
+  {
+    "id": "workspace-startup.local.2231f167958e",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=personnel-change",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "发起变更",
+      "新增人员",
+      "钱某（user01）· 医药**附属医院",
+      "CRC",
+      "申办方/CRO",
+      "组织名称 → S4 模拟组织",
+      "项目管理",
+      "申请原因 → S4 合成调整，请勿用作正式记录",
+      "提交机构审核",
+      "详情"
+    ],
+    "expected": "人员变更申请",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=personnel-change&detail=startup-personnel-change&record=1795073013376",
+    "root": 1440,
+    "sample": "人员变更申请"
+  },
+  {
+    "id": "workspace-startup.overlay.744284a0611c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=contract-budget",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "新建合同",
+      "合同编号 → S4-SYN-DIRTY",
+      "合同名称 → S4 合成草稿合同",
+      "主合同",
+      "合同金额（元） → 10000",
+      "对方单位 → S4 模拟单位",
+      "创建合同",
+      "审批流程",
+      "发起审批流程",
+      "填临时草稿",
+      "← 返回合同列表"
+    ],
+    "expected": "审批内容尚未保存",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=contract-budget&detail=startup-contract&record=1795073013732",
+    "root": 1440,
+    "sample": "确认离开\n\n审批内容尚未保存，离开后将丢失。\n\n继续编辑\n离开",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-recruitment.overlay.e072ec38df26",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/recruitment?view=criteria",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "停用",
+      "同一合成会话切换页面",
+      "确认患者 P260****003 的标准 诊断包含「癌」 命中"
+    ],
+    "expected": "人工复核来源",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/recruitment?view=screening",
+    "root": 1440,
+    "sample": "人工复核来源\n请填写用于本次模拟复核的证据来源或记录编号。\n取消\n确认复核",
+    "cancelled": true
+  },
+  {
+    "id": "hospital-recruitment.overlay.2a27699de294",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/recruitment?view=screening",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "孙\n孙** 71/男\n非瓣膜性房颤 · 符合度 37%\n抽取时间 2026-09-22 07:45\n住院\n存在冲突",
+      "豁免患者 P260****003 的标准 至少有一个可测量病灶（RECIST 1.1）"
+    ],
+    "expected": "豁免入排标准",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/recruitment?view=screening",
+    "root": 1440,
+    "sample": "豁免入排标准\n患者\n孙** · P260****003\n标准\n至少有一个可测量病灶（RECIST 1.1）\n规则判定\n合成影像记录：未见可测量病灶（2026-08-25 影像评估）\n豁免由研究者负责，且须在方案允许范围内\n\n豁免即视为该条标准不再阻塞入组；请填写具体理由（将写入审计留痕，供监查与核查追溯）。\n\n豁免理由\n0 / 300\n取消\n确认豁免",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-quality.overlay.0c7ef6d8bfb6",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/quality?view=tracking",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "问题跟踪"
+    ],
+    "expected": "问题跟踪 / 整改回复",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=tracking",
+    "root": 1440,
+    "sample": "问题跟踪 / 整改回复\n质控编号\nQC-260903-01\n问题等级\n重大\n问题内容\n原始病历与CRF中既往用药日期不一致\n整改回复\n处理结果\n整改中\n已关闭\n取消\n保存",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-followup.overlay.a0e4d853725a",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/followup?view=plan",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "编辑计划",
+      "填临时草稿",
+      "保存计划"
+    ],
+    "expected": "影响已生成的随访任务",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/followup?view=plan&detail=followup-plan-edit&record=FUP-001",
+    "root": 1440,
+    "sample": "本次修改影响已生成的随访任务\n按随访类别找到 4 条可能相关的待随访任务。由于缺少计划节点与锚点关联，保存时不会自动重排，请人工核对。\n任务编号\n\t\n筛选号\n\t\n试验参与者\n\t\n随访类别\n\t\n原计划日期\n\t\n执行人\nFU-2026-001\n\t\nS001-019\n\t\n李**\n\t\n安全性随访\n\t\n2026-09-04\n\t\n赵某\n\n\nFU-2026-002\n\t\nS001-028\n\t\n何**\n\t\n安全性随访\n\t\n2026-08-29\n\t\n杨某\n\n\nFU-2026-005\n\t\nS001-018\n\t\n张**",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-startup.local.62450958a85c",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=ethics-review",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "提交伦理申请",
+      "初始审查\n会议审查",
+      "肿瘤专科伦理委员会",
+      "申请说明 → S4 合成核对",
+      "提交申请",
+      "查看伦理审查 临床试验方案_KX301_V3.2.pdf 等 21 份（记录 1795073122452）的流程"
+    ],
+    "expected": "伦理审查审批流程",
+    "selector": ".main-area h1,.main-area h2",
+    "ok": true,
+    "hash": "#/workspace/1/startup?view=ethics-review&detail=startup-ethics&record=1795073122452",
+    "root": 1440,
+    "sample": "伦理审查审批流程"
+  },
+  {
+    "id": "workspace-quality.overlay.e3456eedbd40",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/quality?view=tasks",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "更多",
+      "登记问题\n登记本次质控发现的问题，指定等级与整改责任人并发出整改通知",
+      "重大",
+      "问题内容 → S4-SYN 重大质控问题测试",
+      "钱某（PI）",
+      "整改期限 → 2026-11-30"
+    ],
+    "expected": "重大问题审批",
+    "selector": "[role=dialog]",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 1400ms on page p1",
+    "hash": "#/workspace/1/quality?view=tasks&detail=quality-issue-create&record=QC-261119-17",
+    "seen": [
+      "登记质控问题",
+      "系统巡检：自动生成 2 条质控任务（QC-261119-16、QC-261119-17）"
+    ]
+  },
+  {
+    "id": "hospital-project.overlay.4aa773382f0a",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/project?view=workflow",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "认领任务",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/project?view=workflow",
+    "seen": []
+  },
+  {
+    "id": "hospital-project.overlay.a12d6e3222cc",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/project?view=workflow",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [],
+    "expected": "完成任务",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 3000ms on page p1",
+    "hash": "#/project?view=workflow",
+    "seen": []
+  },
+  {
+    "id": "workspace-quality.overlay.e3456eedbd40",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/quality?view=tasks",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "更多",
+      "登记问题\n登记本次质控发现的问题，指定等级与整改责任人并发出整改通知",
+      "重大",
+      "问题内容 → S4-SYN 重大质控问题测试",
+      "钱某（PI）",
+      "整改期限 → 2026-11-30",
+      "保存问题",
+      "同一合成会话切换页面",
+      "审批通过 / 退回"
+    ],
+    "expected": "重大问题审批",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/workspace/1/quality?view=tracking",
+    "root": 1440,
+    "sample": "重大问题审批\n质控编号\nQC-261119-17\n问题等级\n重大\n问题内容\nS4-SYN 重大质控问题测试\n审批结论\n审批通过\n退回重报\n审批意见\n取消\n提交审批",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.overlay.34398fa1da5b",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/safety?view=events",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "事件 SAE-260815-008 的更多操作",
+      "流程处理\n打开上报流程：由「流程配置 → SAE / SUSAR 上报流程」驱动，按当前节点审批或退回",
+      "填临时草稿",
+      "升级为 SUSAR"
+    ],
+    "expected": "当前有未保存的随访或审批内容",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=events&detail=safety-process&record=SAE-260815-008",
+    "root": 1440,
+    "sample": "确认继续\n\n当前有未保存的随访或审批内容，继续将丢弃这些内容。\n\n返回\n继续",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-safety.overlay.5e0f527f3a56",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/safety?view=reportTemplate",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "停用模板 RPT-SUSAR-CIOMS",
+      "确定",
+      "复制模板 RPT-SUSAR-CIOMS",
+      "发布模板 RPT-1795073186726"
+    ],
+    "expected": "发布报告模板",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/workspace/1/safety?view=reportTemplate",
+    "root": 1440,
+    "sample": "发布报告模板\n\n确认发布「CIOMS-I 格式 SUSAR 报告（副本）」V0.1？ 同一事件类型（SUSAR）当前的生效模板会自动停用。\n\n取消\n确认发布",
+    "cancelled": true
+  },
+  {
+    "id": "workspace-startup.overlay.6a1e8732a0d9",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=hgrac-approval",
+    "width": 1440,
+    "role": "系统管理员",
+    "activation": "对当前可见且启用的实际按钮触发 click",
+    "actions": [
+      "新建申报",
+      "国际合作临床试验备案",
+      "申报主体 → S4 模拟申报主体",
+      "提交日期 → 2026-11-19",
+      "创建申报",
+      "登记人遗申报 HGRA-2026-006 的批件",
+      "批件名称 → S4 合成备案记录",
+      "批件号 → S4-SYN-APPROVAL",
+      "批准日期 → 2026-11-19",
+      "保存批件",
+      "同一合成会话切换页面"
+    ],
+    "expected": "项目启动确认",
+    "selector": ".el-message-box",
+    "ok": false,
+    "error": "page.waitForFunction timed out after 10000ms on page p1",
+    "hash": "#/workspace/1/startup?view=startup-prep",
+    "seen": [
+      "启动管理",
+      "人工核对"
+    ]
+  },
+  {
+    "id": "workspace-startup.overlay.6a1e8732a0d9",
+    "asset": "app-gu6G-RoQ.js",
+    "source": "#/workspace/1/startup?view=hgrac-approval",
+    "width": 1440,
+    "role": "系统管理员",
+    "sessionSeeded": true,
+    "actions": [
+      "新建申报",
+      "国际合作临床试验备案",
+      "申报主体 → S4 模拟申报主体",
+      "提交日期 → 2026-11-19",
+      "创建申报",
+      "登记人遗申报 HGRA-2026-006 的批件",
+      "批件名称 → S4 合成备案记录",
+      "批件号 → S4-SYN-APPROVAL",
+      "批准日期 → 2026-11-19",
+      "保存批件",
+      "同一合成会话切换页面",
+      "人工核对中心与研究团队、方案与访视、药品与物资",
+      "项目启动",
+      "取消并重载"
+    ],
+    "capture": [
+      {
+        "text": "机构审查批件 · 合成证据：DEMO-INST-001 · 已批准",
+        "done": true
+      },
+      {
+        "text": "伦理审查批件 · 合成证据：DEMO-EC-001 · 已批准",
+        "done": true
+      },
+      {
+        "text": "遗传办批件 / 备案 · 批件 S4-SYN-APPROVAL",
+        "done": true
+      },
+      {
+        "text": "合同与预算 · 共享财务主合同 HT-KX301-2026-01 · 已生效",
+        "done": true
+      },
+      {
+        "text": "中心与研究团队 · 已人工核对（本会话）",
+        "done": true
+      },
+      {
+        "text": "方案与访视 · 尚未人工核对 · 处理",
+        "done": false
+      },
+      {
+        "text": "药品与物资 · 尚未人工核对 · 处理",
+        "done": false
+      },
+      {
+        "text": "启动会 · 会议管理：CT-101 项目启动会（SIV）（MT-2026-001 · 已归档）",
+        "done": true
+      }
+    ],
+    "ready": [
+      {
+        "text": "机构审查批件 · 合成证据：DEMO-INST-001 · 已批准",
+        "done": true
+      },
+      {
+        "text": "伦理审查批件 · 合成证据：DEMO-EC-001 · 已批准",
+        "done": true
+      },
+      {
+        "text": "遗传办批件 / 备案 · 批件 S4-SYN-APPROVAL",
+        "done": true
+      },
+      {
+        "text": "合同与预算 · 共享财务主合同 HT-KX301-2026-01 · 已生效",
+        "done": true
+      },
+      {
+        "text": "中心与研究团队 · 已人工核对（本会话）",
+        "done": true
+      },
+      {
+        "text": "方案与访视 · 已人工核对（本会话）",
+        "done": true
+      },
+      {
+        "text": "药品与物资 · 已人工核对（本会话）",
+        "done": true
+      },
+      {
+        "text": "启动会 · 会议管理：CT-101 项目启动会（SIV）（MT-2026-001 · 已归档）",
+        "done": true
+      }
+    ],
+    "reset": [
+      {
+        "text": "机构审查批件 · 合成证据：DEMO-INST-001 · 已批准",
+        "done": true
+      },
+      {
+        "text": "伦理审查批件 · 合成证据：DEMO-EC-001 · 已批准",
+        "done": true
+      },
+      {
+        "text": "遗传办批件 / 备案 · 尚未登记批件 · 处理",
+        "done": false
+      },
+      {
+        "text": "合同与预算 · 共享财务主合同 HT-KX301-2026-01 · 已生效",
+        "done": true
+      },
+      {
+        "text": "中心与研究团队 · 尚未人工核对 · 处理",
+        "done": false
+      },
+      {
+        "text": "方案与访视 · 尚未人工核对 · 处理",
+        "done": false
+      },
+      {
+        "text": "药品与物资 · 尚未人工核对 · 处理",
+        "done": false
+      },
+      {
+        "text": "启动会 · 会议管理：CT-101 项目启动会（SIV）（MT-2026-001 · 已归档）",
+        "done": true
+      }
+    ],
+    "back": "#/workspace/1/startup?view=startup-prep",
+    "ok": true,
+    "sample": "项目启动确认\n\n确认在本会话中模拟标记项目启动？此操作不会向外部系统提交或实际开放入组。\n\n取消\n确认启动",
+    "hash": "#/workspace/1/startup?view=startup-prep",
+    "root": 1437
+  },
+  {
+    "id": "hospital-project.overlay.5f37fb0c2b21",
+    "source": "#/project?view=intention",
+    "asset": "app-gu6G-RoQ.js",
+    "width": 1440,
+    "role": "系统管理员",
+    "sessionSeeded": true,
+    "actions": [
+      "材料与详情",
+      "上传材料",
+      "在模拟材料行选择 S4 临时文本版本 1",
+      "在模拟材料行选择 S4 临时文本版本 2",
+      "返回评审详情",
+      "在线查看"
+    ],
+    "expected": "ctms-s4-synthetic-material-v2.txt",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+    "root": 1440,
+    "sample": "文档预览\nctms-s4-synthetic-material-v2.txt\n以下为当前记录中的文档元信息\n所在目录\t研究方案\t文件大小\t45 B\n上传人\t曹某\t上传时间\t—\n来源\t材料评审阶段上传 · 立项后自动带入项目立项资料\n原型阶段展示文件元信息。真实系统此处内嵌 PDF / DOCX 阅读器（pdf.js、OnlyOffice 等）或提供原文件下载；预览行为应写入操作留痕。\n下载原文件\n关闭",
+    "cancelled": true,
+    "fixtureReset": true
+  },
+  {
+    "id": "hospital-project.overlay.3817eb07361a",
+    "source": "#/project?view=intention",
+    "asset": "app-gu6G-RoQ.js",
+    "width": 1440,
+    "role": "系统管理员",
+    "sessionSeeded": true,
+    "actions": [
+      "材料与详情",
+      "上传材料",
+      "在模拟材料行选择 S4 临时文本版本 1",
+      "在模拟材料行选择 S4 临时文本版本 2",
+      "返回评审详情",
+      "在线查看",
+      "关闭",
+      "移除"
+    ],
+    "expected": "确认移除",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01",
+    "root": 1440,
+    "sample": "移除材料\n\n确认移除「临床试验/临床研究方案」及其版本记录？\n\n取消\n移除",
+    "cancelled": true,
+    "fixtureReset": true
+  },
+  {
+    "id": "hospital-project.overlay.c3ae21322589",
+    "source": "#/project?view=intention",
+    "asset": "app-gu6G-RoQ.js",
+    "width": 1440,
+    "role": "系统管理员",
+    "sessionSeeded": true,
+    "actions": [
+      "材料与详情",
+      "上传材料",
+      "在模拟材料行选择 S4 临时文本版本 1",
+      "在模拟材料行选择 S4 临时文本版本 2",
+      "返回评审详情",
+      "在线查看",
+      "关闭",
+      "移除",
+      "取消",
+      "版本\n2",
+      "回滚到此版本"
+    ],
+    "expected": "确认回滚",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+    "root": 1440,
+    "sample": "版本回滚\n\n确认回滚到 V1.0（2026-11-19 16:30）？ 回滚前版本仍保留在历史中，可随时再回滚回来。\n\n取消\n确认回滚",
+    "cancelled": true,
+    "fixtureReset": true
+  },
+  {
+    "id": "hospital-project.overlay.ea30d4021706",
+    "source": "#/project?view=intention",
+    "asset": "app-gu6G-RoQ.js",
+    "width": 1440,
+    "role": "系统管理员",
+    "sessionSeeded": true,
+    "actions": [
+      "材料与详情",
+      "上传材料",
+      "在模拟材料行选择 S4 临时文本版本 1",
+      "在模拟材料行选择 S4 临时文本版本 2",
+      "返回评审详情",
+      "在线查看",
+      "关闭",
+      "移除",
+      "取消",
+      "版本\n2",
+      "回滚到此版本",
+      "取消",
+      "选中两个合成材料版本",
+      "对比所选"
+    ],
+    "expected": "版本对比",
+    "selector": "[role=dialog]",
+    "ok": true,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=material-history&tab=history-detail&fileTarget=protocol",
+    "root": 1440,
+    "sample": "版本对比 · 研究方案 · 临床试验/临床研究方案\n旧\nV1.0（2026-11-19 16:30）\n共 6 项 · 2 项有变化\nV2.0（2026-11-19 16:30）\n新\n字段\n\t\n旧值\n\t\n新值\n版本\n\t\nV1.0\n\t\nV2.0\n\n\n文件名\n\t\nctms-s4-synthetic-material-v1.txt\n\t\nctms-s4-synthetic-material-v2.txt\n\n\n大小\n\t\n45 B\n\t\n45 B\n\n\n上传人\n\t\n曹某\n\t\n曹某\n\n\n上传时间\n\t\n2026-11-19 16:30\n\t\n2026-11-19 16:30\n\n\n说明\n\t\n—\n\t\n—\n对比仅本页有效；导出对比可与归档一并送审。\n导出对比\n关闭",
+    "cancelled": true,
+    "fixtureReset": true
+  },
+  {
+    "id": "hospital-project.overlay.ba61e52982c6",
+    "source": "#/project?view=intention",
+    "asset": "app-gu6G-RoQ.js",
+    "width": 1440,
+    "role": "系统管理员",
+    "sessionSeeded": true,
+    "actions": [
+      "材料与详情",
+      "上传材料",
+      "在模拟材料行选择 S4 临时文本版本 1",
+      "在模拟材料行选择 S4 临时文本版本 2",
+      "返回评审详情",
+      "在线查看",
+      "关闭",
+      "移除",
+      "取消",
+      "版本\n2",
+      "回滚到此版本",
+      "取消",
+      "选中两个合成材料版本",
+      "对比所选",
+      "关闭",
+      "返回评审材料",
+      "进入评审",
+      "填写未保存合成评估意见",
+      "返回评审详情"
+    ],
+    "expected": "评估意见尚未提交",
+    "selector": ".el-message-box",
+    "ok": true,
+    "hash": "#/project?view=intention&detail=intention-review&record=INT-260901-01&mode=evaluate",
+    "root": 1440,
+    "sample": "确认离开\n\n评估意见尚未提交，离开后修改将丢失。\n\n继续评估\n离开",
+    "cancelled": true,
+    "fixtureReset": true
+  }
+]

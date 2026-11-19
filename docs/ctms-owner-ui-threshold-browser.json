@@ -1,0 +1,117 @@
+{
+  "preview": "http://127.0.0.1:5312/",
+  "assets": {
+    "js": "app-BN6ygLgD.js",
+    "jsSha256": "6807a94bc37a40e4795a4857dc805050dbd80581791aa3bf878f3fc77bbfc39a",
+    "css": "app-DETWPmmw.css",
+    "cssSha256": "64534266b174c54f6a5c757f983668eb3b9b03f47e3f6771e11fdd463454f67f"
+  },
+  "entries": [
+    {
+      "id": "workspace-recruitment.overlay.91196b2e286f",
+      "width": 1440,
+      "role": "系统管理员",
+      "source": "#/workspace/1/recruitment?view=criteria",
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80"
+      ],
+      "ok": true,
+      "first": [
+        40,
+        80
+      ],
+      "reopened": [
+        40,
+        80
+      ],
+      "hash": "#/workspace/1/recruitment?view=criteria",
+      "root": 1440,
+      "sample": "匹配阈值范围\n阈值决定患者如何分流\n\n符合度 低于下界：默认不进入筛选工作台；\n符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；\n符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；\n其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。\n\n阈值下界（%）\n阈值上界（%）\n取消\n保存阈值",
+      "dirtyNavigation": "尝试去 003，显示未保存确认",
+      "dirtyDraft": [
+        41,
+        80
+      ],
+      "closed": true
+    },
+    {
+      "id": "workspace-recruitment.overlay.91196b2e286f",
+      "width": 390,
+      "role": "系统管理员",
+      "source": "#/workspace/1/recruitment?view=criteria",
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80"
+      ],
+      "ok": true,
+      "first": [
+        40,
+        80
+      ],
+      "reopened": [
+        40,
+        80
+      ],
+      "hash": "#/workspace/1/recruitment?view=criteria",
+      "root": 390,
+      "sample": "",
+      "dirtyNavigation": "尝试去 003，显示未保存确认",
+      "dirtyDraft": [
+        41,
+        80
+      ],
+      "closed": true
+    },
+    {
+      "id": "hospital-recruitment.overlay.91196b2e286f",
+      "width": 1440,
+      "role": "系统管理员",
+      "source": "#/recruitment?view=criteria",
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80"
+      ],
+      "ok": true,
+      "first": [
+        40,
+        80
+      ],
+      "reopened": [
+        40,
+        80
+      ],
+      "hash": "#/recruitment?view=criteria",
+      "root": 1440,
+      "sample": "匹配阈值范围\n阈值决定患者如何分流\n\n符合度 低于下界：默认不进入筛选工作台；\n符合度 达到下界但存在硬性未满足（年龄、ICD-10 等不可豁免项）：自动排除；\n符合度 高于上界且无未命中、无待确认项：默认直接进入「待我审核」；\n其余：进入筛选工作台，由人工确认「待确认」项或豁免可豁免项后再决定。\n\n阈值下界（%）\n阈值上界（%）\n取消\n保存阈值",
+      "closed": true
+    },
+    {
+      "id": "hospital-recruitment.overlay.91196b2e286f",
+      "width": 390,
+      "role": "系统管理员",
+      "source": "#/recruitment?view=criteria",
+      "actions": [
+        "匹配阈值 40 ~ 80",
+        "取消",
+        "匹配阈值 40 ~ 80"
+      ],
+      "ok": true,
+      "first": [
+        40,
+        80
+      ],
+      "reopened": [
+        40,
+        80
+      ],
+      "hash": "#/recruitment?view=criteria",
+      "root": 390,
+      "sample": "",
+      "closed": true
+    }
+  ]
+}

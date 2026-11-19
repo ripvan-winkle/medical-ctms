@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 新建 / 编辑稽查计划
  *
@@ -110,8 +112,8 @@ function save() {
 </script>
 
 <template>
-  <section class="audit-plan-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回稽查记录</el-button><h1>{{ isEdit ? '编辑稽查计划' : '新建稽查计划' }}</h1></header>
+  <PageFrame kind="workspace" class="audit-plan-page">
+    <PageHeader :title="isEdit ? '编辑稽查计划' : '新建稽查计划'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回稽查记录</el-button></template></PageHeader>
     <template v-if="available">
     <el-form label-width="112px">
       <div class="ap-grid">
@@ -163,19 +165,18 @@ function save() {
     </template>
     <div class="audit-plan-actions"><el-button @click="emit('update:modelValue', false)">返回</el-button><el-button v-if="available" type="primary" @click="save">{{ isEdit ? '保存' : '创建稽查计划' }}</el-button></div>
     <el-empty v-if="!available" description="稽查记录不存在、项目无法确认或无权访问" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.audit-plan-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.audit-plan-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.audit-plan-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .audit-plan-actions { display: flex; gap: 8px; margin-top: 20px; }
-@media (max-width: 767px) { .audit-plan-page { padding: 12px; } .ap-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 767px) { .ap-grid { grid-template-columns: 1fr !important; } }
 
 .ap-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 .ap-checklist { margin-top: 6px; padding: 12px; border: 1px solid #d9e6f5; background: #f0f6ff; }
 .ap-checklist-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
 .ap-checklist-title b { color: #1a5fb4; font-size: 13px; font-weight: 500; }
-.ap-checklist-title span { color: #50505b; font-size: 11.5px; }
-.ap-topics { color: #50505b; font-size: 11.5px; line-height: 1.8; }
+.ap-checklist-title span { color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.ap-topics { color: #50505b; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 </style>

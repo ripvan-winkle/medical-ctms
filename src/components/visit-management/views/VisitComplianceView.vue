@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
@@ -46,10 +49,13 @@ function exportCompliance() {
   )
   ElMessage.success(`已导出 ${rows.value.length} 条依从性记录（CSV）`)
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, onlyRisk })
 </script>
 
 <template>
-  <div class="management-table-wrap visit-compliance-view">
+  <PageFrame class="management-table-wrap visit-compliance-view">
+    <PageHeader title="访视依从性" />
     <div class="vc-summary">
       <div class="vc-sum-card">
         <span>整体访视依从率</span>
@@ -72,9 +78,10 @@ function exportCompliance() {
         <strong>依从性明细</strong>
         <span>共 {{ rows.length }} 位试验参与者</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-input v-model="keyword" clearable placeholder="筛选号 / 试验参与者" class="management-search" :prefix-icon="Search" />
-        <el-checkbox v-model="onlyRisk" label="只看需跟进" />
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="筛选号 / 试验参与者" class="management-search" :prefix-icon="Search" />
+        <el-checkbox v-model="tableFilterDraft.onlyRisk" label="只看需跟进" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
         <el-button type="primary" :icon="Download" @click="exportCompliance">导出</el-button>
       </div>
     </div>
@@ -118,7 +125,7 @@ function exportCompliance() {
         background
       />
     </PaginationScrollRegion>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -128,14 +135,14 @@ function exportCompliance() {
   background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 11px 14px;
 }
 .vc-sum-card.danger { border-color: #fbc4c4; background: #fef8f8; }
-.vc-sum-card span { font-size: 11.5px; color: #898c95; }
+.vc-sum-card span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vc-sum-card b { display: block; margin: 4px 0 2px; font-size: 22px; color: #24242d; }
-.vc-sum-card b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
-.vc-sum-card i { font-style: normal; font-size: 11.5px; color: #898c95; }
+.vc-sum-card b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
+.vc-sum-card i { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .vc-note {
   padding: 11px 13px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 @media (max-width: 1100px) {
   .vc-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,4 +1,5 @@
 <script setup>
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
@@ -60,6 +61,8 @@ function latestReceiver(row){
   const receives=(row.logs||[]).filter(l=>l.type==='接收'&&l.receiver)
   return receives.length?receives[receives.length-1].receiver:'—'
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, stockStatus })
 </script>
 
 <template>
@@ -70,11 +73,12 @@ function latestReceiver(row){
         <span>共 {{ rows.length }} 条</span>
         <span class="drug-view-hint">只读视图 · 点行看详情 · 入库请到「药品接收」</span>
       </div>
-      <div class="project-table-toolbar-right">
-        <el-input v-model="keyword" clearable placeholder="药品 / 批号 / 随机编码 / 位置" class="management-search" :prefix-icon="Search"/>
-        <el-select v-model="stockStatus" clearable placeholder="药品状态" class="management-select">
+      <div class="project-table-toolbar-right ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="药品 / 批号 / 随机编码 / 位置" class="management-search" :prefix-icon="Search"/>
+        <el-select v-model="tableFilterDraft.stockStatus" clearable placeholder="药品状态" class="management-select">
           <el-option v-for="item in ['正常','低库存','近效期','已隔离']" :key="item" :label="item" :value="item"/>
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
     </div>
     <div v-if="lowCount || expiryCount" class="prominent-warning-panel drug-warning-panel">
@@ -153,7 +157,7 @@ function latestReceiver(row){
 <style scoped>
 .drug-status-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap;line-height:1}
 .drug-overview-table :deep(.el-table__row){cursor:pointer}
-.drug-view-hint{font-size:11.5px;color:#898c95}
+.drug-view-hint{font-size:var(--ctms-fs-aux);line-height:var(--ctms-lh-aux);color:var(--ctms-text-2)}
 @media (max-width: 767px) {
   .drug-overview-toolbar { align-items: stretch; flex-direction: column; gap: 8px; }
   .drug-overview-toolbar .project-table-toolbar-left { width: 100%; height: auto; flex-wrap: wrap; white-space: normal; }
@@ -161,7 +165,7 @@ function latestReceiver(row){
   .drug-overview-toolbar .project-table-toolbar-right { flex: 0 0 auto; width: 100%; justify-content: flex-start; }
   .drug-overview-toolbar :deep(.management-search) { width: 100%; }
 }
-.drug-empty { display: flex; flex-direction: column; gap: 6px; padding: 26px 12px; color: #898c95; }
-.drug-empty b { font-size: 13.5px; color: #50505b; font-weight: 600; }
-.drug-empty span { font-size: 12.5px; line-height: 1.7; }
+.drug-empty { display: flex; flex-direction: column; gap: 6px; padding: 26px 12px; color: var(--ctms-text-2); }
+.drug-empty b { font-size: var(--ctms-fs-body); line-height:var(--ctms-lh-body); color: #50505b; font-weight: 600; }
+.drug-empty span { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 </style>

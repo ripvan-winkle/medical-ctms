@@ -1,4 +1,5 @@
 <script setup>
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PageHeader from '../../components/common/PageHeader.vue'
 import PageFrame from '../../components/common/PageFrame.vue'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
@@ -165,6 +166,8 @@ function tagType(value) {
   if (value === false || value === '停用') return 'info'
   return 'info'
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword, filterValue })
 </script>
 
 <template>
@@ -174,15 +177,16 @@ function tagType(value) {
     </PageHeader>
     <div class="ctms-surface ctms-managed-list">
     <div class="project-table-toolbar platform-list-toolbar">
-      <div class="project-table-toolbar-right platform-list-actions">
+      <div class="project-table-toolbar-right platform-list-actions ctms-filter-strip">
         <el-input
-          v-model="keyword"
+          v-model="tableFilterDraft.keyword"
           clearable
           :placeholder="config.keyword"
+          aria-label="搜索当前设置"
           class="platform-list-search"
           :prefix-icon="Search"
         />
-        <el-select v-model="filterValue" clearable :placeholder="config.filterLabel" class="platform-list-filter">
+        <el-select v-model="tableFilterDraft.filterValue" clearable :placeholder="config.filterLabel" :aria-label="config.filterLabel" class="platform-list-filter">
           <el-option
             v-for="item in config.filterOptions"
             :key="typeof item === 'object' ? String(item.value) : item"
@@ -190,6 +194,7 @@ function tagType(value) {
             :value="typeof item === 'object' ? item.value : item"
           />
         </el-select>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
       <el-button v-if="menuKey !== 'log'" type="primary" :icon="Plus" @click="emit('create')">新建</el-button>
     </div>

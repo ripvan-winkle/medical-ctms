@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -119,8 +121,8 @@ function publish() {
 </script>
 
 <template>
-  <section class="visit-version-page">
-    <header><el-button link type="primary" @click="emit('close')">← 返回访视配置</el-button><h1>访视版本配置</h1></header>
+  <PageFrame kind="workspace" class="visit-version-page">
+    <PageHeader title="访视版本配置"><template #actions><el-button link type="primary" @click="emit('close')">← 返回访视配置</el-button></template></PageHeader>
     <el-alert title="版本配置采用快照机制：发布新版本时复制源版本的访视组、访视节点/时间窗和活动项，历史版本保持不变。" type="info" :closable="false" show-icon class="dialog-info-alert" />
     <div class="version-publish-row version-publish-row-v2">
       <el-select :model-value="sourceVersion" aria-label="源版本" placeholder="源版本" @change="changeSource"><el-option v-for="item in projectVersions" :key="item.version" :label="`${item.version} · ${item.status}`" :value="item.version" /></el-select>
@@ -210,14 +212,13 @@ function publish() {
         </TableScrollRegion>
       </el-tab-pane>
     </el-tabs>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.visit-version-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.visit-version-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.visit-version-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .version-number-field { display: flex; flex-direction: column; min-width: 0; gap: 3px; color: var(--ctms-text-2); font-size: 12px; }
 .version-number-field :deep(.el-input-number) { width: 100%; }
 @media (max-width: 1199px) { .version-publish-row, .version-config-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .visit-version-page { padding: 12px; } .version-publish-row, .version-config-editor { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .version-publish-row, .version-config-editor { grid-template-columns: minmax(0, 1fr); } }
 </style>

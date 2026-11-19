@@ -362,32 +362,32 @@ async function process(outcome) {
 .apd-load-alert :deep(.el-alert__title) { overflow-wrap: anywhere; }
 .apd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
 .apd-form { margin-bottom: 12px; padding: 12px; border: 1px solid var(--ctms-border-light); border-radius: 6px; background: #fafbfc; }
-.apd-head h3 { margin: 0; font-size: 15px; color: #24242d; }
-.apd-head span { display: block; font-size: 12px; color: #898c95; margin-top: 4px; }
+.apd-head h3 { margin: 0; font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.apd-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 4px; }
 .apd-group { margin: 1px 4px 1px 0; }
 .apd-instance {
   display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px 12px;
   border-radius: 6px; background: #f0f6ff; color: #0066f2; font-size: 12px; line-height: 1.7;
 }
-.apd-instance code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+.apd-instance code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .drawer-section-title { display: flex; align-items: center; gap: 8px; margin: 16px 0 10px; font-size: 13px; font-weight: 600; color: #24242d; }
-.apd-hint { font-size: 11px; font-weight: 400; color: #898c95; }
+.apd-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 400; color: var(--ctms-text-2); }
 .apd-toggle { margin-left: auto; }
-.apd-diagram-api { margin-top: 8px; font-size: 11px; color: #898c95; line-height: 1.7; }
-.apd-diagram-api code { background: #f4f6fa; padding: 1px 5px; border-radius: 3px; font-size: 10.5px; color: #5b3fd0; font-family: Menlo, Consolas, monospace; }
-.apd-his { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #24242d; }
-.apd-his-user { margin-left: auto; font-size: 11.5px; color: #898c95; }
+.apd-diagram-api { margin-top: 8px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
+.apd-diagram-api code { background: #f4f6fa; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; font-family: Menlo, Consolas, monospace; }
+.apd-his { display: flex; align-items: center; gap: 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; }
+.apd-his-user { margin-left: auto; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .apd-his-comment { margin-top: 4px; font-size: 12px; color: #50505b; background: #f7f7f8; padding: 6px 9px; border-radius: 4px; border-left: 2px solid #cacdd3; }
 .apd-assignee { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: #50505b; }
 .apd-tech { border-bottom: 1px dashed #c8cdd6; cursor: help; }
 .apd-due { font-style: normal; margin-left: 6px; color: #d69e00; }
 .apd-dev { margin-top: 14px; border-top: 1px solid #e6e6e7; }
-.apd-dev-title { font-size: 12px; color: #898c95; }
+.apd-dev-title { font-size: 12px; color: var(--ctms-text-2); }
 .apd-dev-body { font-size: 12px; color: #50505b; line-height: 1.9; }
 .apd-dev-body p { margin: 0 0 6px; }
-.apd-dev-body code { background: #f4f6fa; padding: 1px 5px; border-radius: 3px; font-size: 11px; color: #5b3fd0; }
+.apd-dev-body code { background: #f4f6fa; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
 .apd-api { margin-top: 14px; }
 .apd-api span { font-size: 12px; line-height: 1.7; }
-.apd-api code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: 11px; color: #5b3fd0; }
+.apd-api code { background: #fff; padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #5b3fd0; }
 .apd-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 </style>

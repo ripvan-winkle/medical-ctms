@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { projectRows } from '../../../data/projectManagement.js'
@@ -50,7 +52,8 @@ const activeTab = computed({
 </script>
 
 <template>
-  <div class="stage-view">
+  <PageFrame class="stage-view">
+    <PageHeader title="阶段、关中心与归档" />
     <div class="stage-body">
       <template v-if="current">
         <el-tabs v-model="activeTab" class="stage-tabs">
@@ -67,11 +70,11 @@ const activeTab = computed({
       </template>
       <el-empty v-else description="当前项目不存在、编号不唯一或暂无阶段数据" />
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.stage-view { height: 100%; min-height: 0; display: flex; flex-direction: column; padding: 12px; }
+.stage-view { height: 100%; min-height: 0; display: flex; flex-direction: column; }
 .stage-body {
   flex: 1; min-height: 0; overflow: auto;
   background: #fff; border: 1px solid var(--ctms-border); border-radius: 6px;

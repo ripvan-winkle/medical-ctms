@@ -1,10 +1,13 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { qualityMenuItems as MENU_GROUPS, qualityMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
 import { computed, onMounted, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 import QualityDetailDrawer from '../components/quality-management/dialogs/QualityDetailDrawer.vue'
 import QualityIssueDetail from '../components/quality-management/QualityIssueDetail.vue'
+import { personalTasks } from '../data/personalTasks.js'
 import { qualitySopTemplates } from '../data/qualityManagement.js'
 import QualitySecondaryMenu from '../components/quality-management/QualitySecondaryMenu.vue'
 import QualityOverviewView from '../components/quality-management/views/QualityOverviewView.vue'
@@ -138,7 +141,23 @@ function showIssue(row) {
   if (!hit || hit.task !== row.task || (activeMenu.value === 'tracking' && row.status === '已关闭')) return
   router.push({ query: { ...route.query, detail: 'quality-issue', record: row.taskNo, finding: String(row.uid) } })
 }
-function closeDetail() { const { detail, record, finding, tab, mode, ...query } = route.query; router.replace({ query }) }
+const returnsToPersonalTask = computed(() => {
+  if (route.query.view !== 'tasks' || !detailTask.value) return false
+  const previous = typeof window === 'undefined' ? null : window.history.state?.back
+  if (typeof previous !== 'string') return false
+  const target = router.resolve(previous)
+  return target.path === '/my' && personalTasks.some(task =>
+    task.id === target.query.task && String(task.projectId) === String(projectId.value) &&
+    task.qualityTask === detailRecord.value)
+})
+function closeDetail() {
+  if (returnsToPersonalTask.value) {
+    router.back()
+    return
+  }
+  const { detail, record, finding, tab, mode, ...query } = route.query
+  router.replace({ query })
+}
 
 </script>
 
@@ -147,7 +166,7 @@ function closeDetail() { const { detail, record, finding, tab, mode, ...query } 
     <div class="platform-settings-shell project-management-shell">
       <QualitySecondaryMenu :groups="visibleGroups" :active-key="activeMenu" @change="changeMenu" />
       <div class="project-secondary-content">
-        <el-empty v-if="!menuAccessible" description="当前角色无权访问此页面" />
+        <PageFrame v-if="!menuAccessible"><PageHeader title="质控管理" /><el-empty description="当前角色无权访问此页面" /></PageFrame>
         <div v-if="openedMenu === activeMenu" v-show="menuAccessible" :inert="!menuAccessible || undefined" class="ctms-view-content">
         <div v-show="!detailOpen" class="ctms-view-content">
         <KeepAlive :max="1"><QualityTaskView v-if="activeMenu === 'tasks'" :key="String(route.params.projectId)" @view-detail="showDetail" /></KeepAlive>
@@ -164,8 +183,10 @@ function closeDetail() { const { detail, record, finding, tab, mode, ...query } 
         <QualityAuditChecklistView v-else-if="activeMenu === 'auditChecklist'" />
         <QualityAuditView v-else-if="activeMenu === 'audit'" />
         </div>
-        <section v-if="detailOpen" class="subject-detail-container">
-          <el-button link type="primary" @click="closeDetail">← 返回</el-button>
+        <PageFrame v-if="detailOpen" kind="workspace" class="oversight-detail-frame">
+          <PageHeader :title="issueDetailOpen ? '质控问题详情' : '质控任务详情'">
+            <template #actions><el-button link type="primary" @click="closeDetail">← {{ returnsToPersonalTask ? '返回我的任务' : '返回' }}</el-button></template>
+          </PageHeader>
           <template v-if="issueDetailOpen">
             <QualityIssueDetail v-if="detailIssue" :issue="detailIssue" @view-task="showDetail(detailIssue.task)" />
             <el-empty v-else description="质控问题不存在、所属项目不匹配或当前页面不可访问" />
@@ -174,7 +195,7 @@ function closeDetail() { const { detail, record, finding, tab, mode, ...query } 
             <QualityDetailDrawer v-if="detailTask" page :record="detailTask" :sop-templates="qualitySopTemplates" />
             <el-empty v-else description="质控任务不存在、编号不唯一或当前页面不可访问" />
           </template>
-        </section>
+        </PageFrame>
         </div>
       </div>
     </div>
@@ -182,5 +203,6 @@ function closeDetail() { const { detail, record, finding, tab, mode, ...query } 
 </template>
 
 <style scoped>
+.oversight-detail-frame { height: 100%; overflow: auto; }
 .quality-management-page { height: 100%; min-height: 0; overflow: hidden; }
 </style>

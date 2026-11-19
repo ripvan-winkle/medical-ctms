@@ -1,4 +1,5 @@
 <script setup>
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -108,7 +109,10 @@ function finishScope() {
 
 <template>
   <section class="secure-review-page">
-    <header><el-button link type="primary" @click="visible=false">← 返回监查工作台</el-button><div class="secure-review-title"><el-icon><Lock /></el-icon><div><b>远程安全阅览</b><span>{{ visit.visitNo }} · {{ visit.siteNo }} {{ visit.siteName }}</span></div></div></header>
+    <PageHeader title="远程安全阅览">
+      <template #description>{{ visit.visitNo }} · {{ visit.siteNo }} {{ visit.siteName }}</template>
+      <template #actions><el-button link type="primary" @click="visible=false">← 返回监查工作台</el-button></template>
+    </PageHeader>
 
     <div class="secure-access-banner">
       <el-icon><Warning /></el-icon>

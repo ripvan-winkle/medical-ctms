@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, toRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -83,7 +85,8 @@ function submitDispose() {
 </script>
 
 <template>
-  <div v-show="!disposalOpen" class="sd-view">
+  <PageFrame v-show="!disposalOpen" class="sd-view">
+    <PageHeader title="样本处置" />
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示可唯一归属当前项目的记录；处置数据为前端模拟，刷新后重置。' : '当前项目不存在、编号不唯一或无权查看样本处置。'" :closable="false" show-icon />
     <template v-if="validScope">
     <div class="sd-note">
@@ -144,9 +147,9 @@ function submitDispose() {
     </div>
 
     </template>
-  </div>
-    <section v-if="disposalOpen" class="sample-disposal-page">
-      <header><el-button link type="primary" @click="closeDispose">← 返回样本处置</el-button><h1>样本处置</h1></header>
+  </PageFrame>
+    <PageFrame kind="workspace" v-if="disposalOpen" class="sample-disposal-page">
+      <PageHeader title="样本处置"><template #actions><el-button link type="primary" @click="closeDispose">← 返回样本处置</el-button></template></PageHeader>
       <el-alert v-if="!canDispose" :title="disposalContext ? '项目、角色或样本状态已变化，草稿已保留；请恢复原上下文或返回重新打开。' : '样本不存在、状态已变化或当前项目与角色无法处置'" type="warning" :closable="false" />
       <el-alert v-else title="当前为前端模拟记录，不会实际销毁或返还样本；刷新后重置。" type="info" :closable="false" show-icon />
       <el-form v-if="canDispose" label-position="top">
@@ -168,25 +171,23 @@ function submitDispose() {
         </el-form-item>
       </el-form>
       <footer class="sample-disposal-actions"><el-button @click="closeDispose">取消</el-button><el-button type="primary" :disabled="!canDispose" @click="submitDispose">确认处置并留痕</el-button></footer>
-    </section>
+    </PageFrame>
 </template>
 
 <style scoped>
-.sd-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
-.sample-disposal-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.sample-disposal-page h1 { margin: 8px 0 20px; font-size: 24px; }
+.sd-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.sample-disposal-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .sample-disposal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 @media (max-width: 767px) {
-  .sample-disposal-page { padding: 12px; }
   .sd-view :deep(.el-table__cell.el-table-fixed-column--left),
   .sd-view :deep(.el-table__cell.el-table-fixed-column--right) { position: static !important; }
 }
-.sd-note { display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px; background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00; font-size: 12.5px; line-height: 1.7; }
+.sd-note { display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px; background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .sd-note .el-icon { margin-top: 3px; }
 .sd-card { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .sd-card-head { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid #e6e6e7; }
 .sd-card-head strong { font-size: 13px; color: #24242d; }
-.sd-card-head span { font-size: 11px; color: #898c95; margin-left: auto; }
-.sd-custody { font-size: 11.5px; color: #50505b; }
-.sd-custody-note { font-size: 11px; color: #898c95; margin-top: 2px; }
+.sd-card-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: auto; }
+.sd-custody { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; }
+.sd-custody-note { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-top: 2px; }
 </style>

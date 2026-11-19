@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
  * 检查项字典（稽查检查表）
@@ -136,7 +138,8 @@ async function restoreDefault() {
 </script>
 
 <template>
-  <div class="management-table-wrap">
+  <PageFrame class="management-table-wrap">
+    <PageHeader title="稽查检查表" />
     <el-alert v-if="!allowed" title="当前项目无法确认或无权访问" type="warning" :closable="false" show-icon />
     <el-alert v-if="dialogVisible && !editorCurrent" title="项目、角色或字典已变化，草稿已保留；恢复原上下文后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="formDialog?.close()">放弃草稿</el-button></el-alert>
     <div v-show="allowed" class="qc-note">
@@ -193,14 +196,14 @@ async function restoreDefault() {
     </TableScrollRegion>
 
     <AuditChecklistItemDialog ref="formDialog" v-model="dialogVisible" :available="editorCurrent" :record="editing" :topics="topics" @save="handleSave" />
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .qc-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 @media (max-width: 767px) { .qc-level-summary { flex-wrap: wrap; } }
 .qc-level-summary { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -209,5 +212,5 @@ async function restoreDefault() {
   background: #f7f7f8; color: #50505b;
 }
 .qc-level-chip b { margin-left: 4px; font-size: 13px; }
-.qc-level-total { margin-left: auto; font-size: 12px; color: #898c95; }
+.qc-level-total { margin-left: auto; font-size: 12px; color: var(--ctms-text-2); }
 </style>

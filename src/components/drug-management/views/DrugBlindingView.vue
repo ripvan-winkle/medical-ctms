@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -165,18 +167,14 @@ async function onBatchDelete() {
 
 <template>
   <div class="blinding-root">
-  <div v-show="!editorOpen" class="startup-page">
-    <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '设盲包装与分装规则为当前共享模拟数据。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb"><span>药品管理</span><span class="sep">/</span><span class="current">设盲包装</span></span>
-        <h2>设盲包装</h2>
-        <p class="page-desc">定义盲态包装中实际放置的药品、规格与数量；包装被使用后不可删除。分装规则用于定义医院重新包装后的新药品编号</p>
-      </div>
-      <div class="page-actions">
+  <PageFrame v-show="!editorOpen" class="startup-page">
+    <PageHeader title="设盲包装">
+      <template #description>定义盲态包装中实际放置的药品、规格与数量；包装被使用后不可删除。分装规则用于定义医院重新包装后的新药品编号</template>
+      <template #actions>
         <el-button type="primary" @click="onCreate"><el-icon><Plus /></el-icon>新增包装</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
+    <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '设盲包装与分装规则为当前共享模拟数据。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
 
     <div class="st-kpis">
       <div v-for="k in kpis" :key="k.label" class="st-kpi" :class="{ warn: k.warn }">
@@ -275,9 +273,9 @@ async function onBatchDelete() {
       </TableScrollRegion>
     </div>
 
-  </div>
-    <section v-if="editorOpen" class="blinding-editor">
-      <header><el-button link type="primary" @click="closeEditor">← 返回设盲包装</el-button><h1>设盲包装维护</h1></header>
+  </PageFrame>
+    <PageFrame kind="workspace" v-if="editorOpen" class="blinding-editor">
+      <PageHeader title="设盲包装维护"><template #actions><el-button link type="primary" @click="closeEditor">← 返回设盲包装</el-button></template></PageHeader>
       <template v-if="editorCurrent && editingPkg">
         <el-form label-position="top">
           <el-form-item label="包装名称" required>
@@ -308,26 +306,18 @@ async function onBatchDelete() {
         <el-button v-if="editorCurrent && editingPkg" type="primary" @click="savePkg">保存</el-button>
       </div>
       <el-empty v-if="!editorCurrent" :description="loadedEditor ? '项目、角色或包装已变化，草稿已保留；恢复原上下文后可继续。' : '包装不存在或编号不唯一，或当前项目无法确认或无权访问'" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .blinding-root { height: 100%; min-height: 0; }
-.blinding-editor { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.blinding-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.blinding-editor { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .blinding-actions { display: flex; gap: 8px; margin-top: 24px; }
 .bp-mismatch { flex-basis: 100%; color: var(--ctms-warning, #a96800); font-size: 12px; }
-@media (max-width: 767px) { .blinding-editor { padding: 12px; } .bp-item, .section-header, .bp-actions { flex-wrap: wrap; } .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .bp-item, .section-header, .bp-actions { flex-wrap: wrap; } .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.startup-page { display: flex; flex-direction: column; gap: 16px; min-height: 100%; }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
@@ -335,9 +325,9 @@ async function onBatchDelete() {
 .st-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .st-kpi { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .st-kpi.warn b { color: var(--ctms-warning); }
-.st-kpi span { font-size: 12px; color: #898C95; }
+.st-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .st-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.st-kpi b em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 3px; font-weight: 400; }
+.st-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .bp-tag { margin: 0 4px 0 0; }
 .bp-none { font-size: 12px; color: #b4b7be; }
@@ -345,7 +335,7 @@ async function onBatchDelete() {
 .bp-note { margin-bottom: 12px; padding: 10px 12px; border-radius: 6px; background: #f4f8ff; color: #33475b; font-size: 12px; line-height: 1.7; }
 .bp-block-title { display: flex; align-items: center; font-size: 13px; font-weight: 600; color: #24242d; margin: 18px 0 10px; }
 .bp-additem { margin-left: auto; }
-.bp-empty { padding: 18px; text-align: center; color: #898C95; font-size: 12.5px; background: #f7f7f8; border-radius: 6px; }
+.bp-empty { padding: 18px; text-align: center; color: var(--ctms-text-2); font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); background: #f7f7f8; border-radius: 6px; }
 .bp-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #f0f2f5; }
 .bp-spec { width: 100px; font-size: 12px; color: #50505b; }
 

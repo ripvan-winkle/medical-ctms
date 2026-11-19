@@ -1,4 +1,5 @@
 <script setup>
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import PageFrame from '../../../components/common/PageFrame.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
@@ -134,6 +135,8 @@ function exportList() {
   downloadCsv(`试验参与者档案_${workspaceProjectNo.value || '项目'}.csv`, header, data)
   ElMessage.success(`已导出 ${rows.value.length} 条试验参与者记录（CSV）`)
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters, sync: syncTableFilters } = useFilterDraft({ keyword, statusFilter })
 </script>
 
 <template>
@@ -147,12 +150,13 @@ function exportList() {
     </PageHeader>
     <div class="ctms-surface ctms-managed-list">
     <div class="project-table-toolbar">
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-input v-model="keyword" clearable placeholder="筛选号 / 姓名 / 住院号" class="management-search" :prefix-icon="Search" />
-        <el-select v-model="statusFilter" clearable placeholder="状态" class="management-select">
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="筛选号 / 姓名 / 住院号" class="management-search" :prefix-icon="Search" />
+        <el-select v-model="tableFilterDraft.statusFilter" clearable placeholder="状态" class="management-select">
           <el-option v-for="i in subjectStatusOptions" :key="i" :label="i" :value="i" />
         </el-select>
-        <el-button @click="reset">重置</el-button>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
+        <el-button @click="reset(); syncTableFilters()">重置</el-button>
         <el-button @click="openConsent">知情同意版本查验</el-button>
         <el-button @click="openEvidence">关联证据概览</el-button>
         <el-button :icon="Download" @click="exportList">导出</el-button>

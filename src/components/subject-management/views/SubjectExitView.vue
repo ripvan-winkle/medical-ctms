@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -24,6 +27,7 @@ const {
 const keyword = ref('')
 const statusFilter = ref('')
 const reasonFilter = ref('')
+const { draft: filterDraft, apply: applyFilters, sync: syncFilters } = useFilterDraft({ keyword, statusFilter, reasonFilter })
 const { role } = useRoleManagement()
 const { projectId } = useWorkspaceProject()
 const listScope = computed(() => JSON.stringify([currentAccount, projectId.value, 'subject', 'exit']))
@@ -52,7 +56,7 @@ const reasonStats = computed(() => {
     .sort((a, b) => b.count - a.count)
 })
 
-function reset() { keyword.value = ''; statusFilter.value = ''; reasonFilter.value = '' }
+function reset() { keyword.value = ''; statusFilter.value = ''; reasonFilter.value = ''; syncFilters() }
 
 function viewDetail(row) { emit('view-detail', row) }
 const centerNameOf = row => subjectCenterName(row, centerRows)
@@ -65,7 +69,8 @@ function exportExit() {
 </script>
 
 <template>
-  <div class="management-table-wrap subj-exit-view">
+  <PageFrame class="management-table-wrap subj-exit-view">
+    <PageHeader title="终止试验管理" />
     <div class="subj-exit-kpis">
       <div class="subj-kpi danger"><span>脱落/退出</span><b>{{ kpis.dropOut }}<em>例</em></b></div>
       <div class="subj-kpi danger"><span>筛选失败</span><b>{{ kpis.screenFail }}<em>例</em></b></div>
@@ -102,17 +107,18 @@ function exportExit() {
           <strong>退出、筛败与结束明细</strong>
           <span>共 {{ rows.length }} 条</span>
         </div>
-        <div class="subj-exit-filters">
-          <el-input v-model="keyword" clearable placeholder="筛选号 / 姓名 / 原因" class="management-search" :prefix-icon="Search" />
-          <el-select v-model="statusFilter" clearable placeholder="状态" class="management-select">
+        <div class="subj-exit-filters ctms-filter-strip">
+          <el-input v-model="filterDraft.keyword" clearable placeholder="筛选号 / 姓名 / 原因" class="management-search" :prefix-icon="Search" />
+          <el-select v-model="filterDraft.statusFilter" clearable placeholder="状态" class="management-select">
             <el-option label="退出" value="退出" />
             <el-option label="筛选失败" value="筛选失败" />
             <el-option label="结束" value="结束" />
           </el-select>
-          <el-select v-model="reasonFilter" clearable placeholder="原因" class="management-select">
+          <el-select v-model="filterDraft.reasonFilter" clearable placeholder="原因" class="management-select">
             <el-option v-for="r in reasonOptions" :key="r" :label="r" :value="r" />
           </el-select>
           <el-button @click="reset">重置</el-button>
+          <el-button type="primary" @click="applyFilters">确定</el-button>
           <el-button :icon="Download" @click="exportExit">导出</el-button>
         </div>
         <div class="subj-exit-table">
@@ -142,7 +148,7 @@ function exportExit() {
       </div>
     </div>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -150,7 +156,7 @@ function exportExit() {
 .subj-exit-note {
   padding: 11px 13px; margin-bottom: 10px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
 }
 .subj-exit-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 12px; }
 .subj-exit-grid > .panel { min-width: 0; }

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { visitMenuItems as MENU_GROUPS, visitMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -141,15 +143,17 @@ function saveVisit(payload) {
         </div>
         <VisitActivityView v-if="openedMenu === activeMenu && activeMenu === 'activity'" v-show="viewAvailable" :inert="!viewAvailable || undefined" />
         </div>
-        <section v-if="detailOpen" class="visit-record-page">
-          <header><el-button link type="primary" @click="closeVisit">← 返回访视列表</el-button><h1>{{ detailMode === 'edit' ? '修改访视' : '访视详情' }}</h1></header>
+        <PageFrame v-if="detailOpen" kind="workspace" class="visit-record-page">
+          <PageHeader :title="detailMode === 'edit' ? '修改访视' : '访视详情'">
+            <template #actions><el-button link type="primary" @click="closeVisit">返回访视列表</el-button></template>
+          </PageHeader>
           <VisitRecordDialog v-if="detailMounted" v-show="detailCurrent" :inert="!detailCurrent || undefined" :key="`${recordKey}-${detailMode}`" ref="recordEditor" :visit="openedVisit" :mode="detailMode" :can-edit="canEditVisit" :group-options="groupOptions" :version-options="versionOptions" @close="closeVisit" @edit="editVisit" @save="saveVisit" />
           <el-empty v-if="!detailCurrent" :description="detailMounted && detailMode === 'edit' ? '项目、角色或访视已变化，草稿已保留；恢复原上下文后可继续。' : '访视不存在、编号不唯一或当前角色无权访问'" />
           <div v-if="detailCurrent && detailMode === 'view' && activeMenu === 'calendar'" class="visit-context-actions">
             <el-button v-if="canOpenMenu('timeline')" @click="goVisitContext('timeline')">查看试验参与者轨迹</el-button>
             <el-button v-if="canOpenMenu('schedule')" @click="goVisitContext('schedule')">在访视计划中筛选</el-button>
           </div>
-        </section>
+        </PageFrame>
       </div>
     </div>
   </div>
@@ -158,9 +162,7 @@ function saveVisit(payload) {
 <style scoped>
 .visit-management-page { height: 100%; min-height: 0; overflow: hidden; }
 .visit-view-underlay { height: 100%; min-height: 0; }
-.visit-record-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
+.visit-record-page { height: 100%; min-height: 0; overflow: auto; }
 .visit-context-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .visit-context-actions :deep(.el-button + .el-button) { margin-left: 0; }
-.visit-record-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .visit-record-page { padding: 12px; } }
 </style>

@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useFormLeaveGuard } from '../../../composables/useFormLeaveGuard.js'
@@ -19,7 +21,7 @@ function save(){
 }
 </script>
 <template>
-  <section class="finance-entry-page"><header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回财务台账</el-button><h1>新增合同 / 补充协议</h1></header>
+  <PageFrame kind="workspace" class="finance-entry-page"><PageHeader title="新增合同 / 补充协议"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回财务台账</el-button></template></PageHeader>
     <template v-if="available">
     <el-form label-width="100px" class="management-form"><div class="form-grid-2">
       <el-form-item label="合同类型"><el-select v-model="form.contractType" style="width:100%"><el-option label="主合同" value="主合同"/><el-option label="补充协议" value="补充协议"/></el-select></el-form-item>
@@ -35,5 +37,5 @@ function save(){
     <div class="dialog-tip">合同审批通过后形成预算基线；补充协议会关联到主合同，并作为预算增量进入经费管理。</div>
     <div class="finance-entry-actions"><el-button @click="emit('update:modelValue', false)">取消</el-button><el-button type="primary" @click="save">提交审批</el-button></div>
     </template><el-empty v-else :description="contextLost ? '项目、角色或相关数据已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" />
-  </section>
+  </PageFrame>
 </template>

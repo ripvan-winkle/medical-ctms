@@ -170,19 +170,21 @@ function doExport() {
 
 <style scoped>
 .audit-trail-view { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
+.audit-workspace-body.audit-trail-view { height: auto; flex: 1; gap: var(--space-3); }
+.audit-workspace-body .list-table-scroll { flex: 1 0 180px; }
 .audit-trail-view > :not(.list-table-scroll) { flex-shrink: 0; }
 .audit-kpis { display: grid; grid-template-columns: repeat(var(--audit-columns), minmax(0, 1fr)); gap: 12px; }
 .audit-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 11px 14px; }
-.audit-kpi span { font-size: 11.5px; color: #898c95; }
+.audit-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .audit-kpi b { display: block; margin-top: 5px; font-size: 21px; color: #24242d; }
-.audit-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.audit-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .audit-kpi.warn b { color: #d69e00; }
 .audit-kpi.danger b { color: #a01838; }
-.audit-kpi.ok b { color: #2a8018; }
+.audit-kpi.ok b { color: var(--el-color-success); }
 .audit-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .audit-note .el-icon { margin-top: 3px; flex: none; }
 .audit-role-tip {
@@ -190,7 +192,7 @@ function doExport() {
   background: #f5f7fa; border: 1px solid #e8ebf0; color: #50505b;
   font-size: 12px; line-height: 1.7;
 }
-.audit-role-tip .el-icon { margin-top: 3px; flex: none; color: #898c95; }
+.audit-role-tip .el-icon { margin-top: 3px; flex: none; color: var(--ctms-text-2); }
 .at-empty { color: #b4b7be; }
 :deep(.el-table__body) .cell .at-empty { font-style: normal; }
 @media (max-width: 1280px) { .audit-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

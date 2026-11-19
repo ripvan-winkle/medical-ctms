@@ -1,4 +1,5 @@
 <script setup>
+import PageHeader from '../../common/PageHeader.vue'
 defineProps({
   title: { type: String, required: true },
   description: { type: String, default: '' }
@@ -6,13 +7,8 @@ defineProps({
 </script>
 
 <template>
-  <div class="section-head">
-    <div class="section-head-copy">
-      <h2>{{ title }}</h2>
-      <p v-if="description">{{ description }}</p>
-    </div>
-    <div v-if="$slots.actions" class="section-head-actions">
-      <slot name="actions" />
-    </div>
-  </div>
+  <PageHeader :title="title">
+    <template v-if="description" #description>{{ description }}</template>
+    <template v-if="$slots.actions" #actions><slot name="actions" /></template>
+  </PageHeader>
 </template>

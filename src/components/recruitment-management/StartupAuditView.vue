@@ -1,5 +1,7 @@
 <script setup>
 import AuditTrailView from '../common/AuditTrailView.vue'
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
 import { startupAuditStore } from '../../data/startupAudit.js'
 
 const METRICS = [
@@ -20,11 +22,24 @@ const NOTE = `
 </script>
 
 <template>
-  <AuditTrailView
-    title="启动审计留痕"
-    :store="startupAuditStore"
-    :metrics="METRICS"
-    :note="NOTE"
-    export-name="启动审计留痕"
-  />
+  <PageFrame class="startup-audit-page">
+    <PageHeader title="启动审计留痕" />
+    <AuditTrailView
+      title="启动审计留痕"
+      :store="startupAuditStore"
+      :metrics="METRICS"
+      :note="NOTE"
+      export-name="启动审计留痕"
+    />
+  </PageFrame>
 </template>
+
+<style scoped>
+.startup-audit-page { height: 100%; overflow: auto; }
+.startup-audit-page :deep(.audit-trail-view) { flex: 1; height: auto; overflow: visible; gap: var(--space-3); }
+.startup-audit-page :deep(.audit-kpi) { border-color: var(--ctms-border); border-radius: var(--ctms-radius-card); padding: var(--space-3); }
+.startup-audit-page :deep(.audit-kpi :is(span, em)) { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.startup-audit-page :deep(.audit-kpi b) { font-size: var(--ctms-fs-page-title); line-height: 32px; }
+.startup-audit-page :deep(.audit-note), .startup-audit-page :deep(.audit-role-tip) { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.startup-audit-page :deep(.list-table-scroll) { flex: 1 0 180px; }
+</style>

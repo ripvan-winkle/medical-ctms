@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../common/PageFrame.vue'
+import PageHeader from '../common/PageHeader.vue'
+import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
 import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { downloadCsv } from '../../utils/csvExport.js'
@@ -145,33 +148,29 @@ const filtered = computed(() => {
   if (!k) return projectRecords.value
   return projectRecords.value.filter(r => [r.docName, r.type, r.status, r.reviewer, r.remark].some(v => String(v || '').toLowerCase().includes(k)))
 })
+
+const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({ keyword })
 </script>
 
 <template>
   <div class="startup-detail-root">
     <InterviewEvidencePanel v-if="detailAllowed && projectNo === 'CTMS-2026-001'" inline :project-no="projectNo" />
-  <div v-show="!detailOpen && !createVisible && !approvalVisible" class="startup-page">
+  <PageFrame v-show="!detailOpen && !createVisible && !approvalVisible" class="startup-page">
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示明确归属当前项目的审查记录；历史未归属记录不显示。' : '当前项目无法唯一确认。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb">
-          <span>启动管理</span><span class="sep">/</span>
-          <span class="current">机构审查</span>
-        </span>
-        <h2>机构审查</h2>
-        <p class="page-desc">管理机构立项审批、GCP 合规审查及伦理递交进度</p>
-      </div>
-      <div class="page-actions">
+    <PageHeader title="机构审查">
+      <template #description>管理机构立项审批、GCP 合规审查及伦理递交进度</template>
+      <template #actions>
         <el-button @click="exportRows"><el-icon><Download /></el-icon>导出</el-button>
         <el-button type="primary" v-if="writeAllowed" @click="openCreate"><el-icon><Plus /></el-icon>提交申请</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
     <SubmissionMaterialsPanel />
 
     <div class="file-section">
-      <div class="section-header">
+      <div class="section-header ctms-filter-strip">
         <span class="section-title">审查记录</span>
-        <el-input v-model="keyword" clearable placeholder="搜索文档" :prefix-icon="Search" style="width:200px" />
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="搜索文档" :prefix-icon="Search" style="width:200px" />
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
       </div>
       <TableScrollRegion label="机构审查记录">
       <el-table data-ctms-table-id="e9df54e4-1" :data="filtered" border stripe size="small" class="project-display-table">
@@ -213,12 +212,12 @@ const filtered = computed(() => {
 
 
 
-  </div>
+  </PageFrame>
     <ApprovalDocDialog v-if="approvalVisible && approvalRow" ref="approvalForm" page :model-value="true" :available="approvalCurrent" :record="approvalRow" scope="机构" issuer-key="reviewer" @update:model-value="closeApprovalDoc" @save="saveApprovalDoc" />
-    <section v-else-if="approvalVisible" class="startup-detail-page"><el-button link type="primary" @click="closeApprovalDoc">← 返回审查列表</el-button><el-empty description="记录不存在、编号不唯一或当前角色无权操作" /></section>
+    <PageFrame kind="workspace" v-else-if="approvalVisible" class="startup-detail-page"><el-button link type="primary" @click="closeApprovalDoc">← 返回审查列表</el-button><el-empty description="记录不存在、编号不唯一或当前角色无权操作" /></PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="提交审查申请" intro="提交后进入审查中状态，由受理机构出具审查意见。" :fields="createFields" confirm-text="提交申请" @update:model-value="closeCreate" @save="saveInstitution" />
-    <section v-if="detailOpen" class="startup-detail-page">
-      <header><el-button link type="primary" @click="closeDetail">← 返回审查列表</el-button><h1>机构审查详情</h1></header>
+    <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
+      <PageHeader title="机构审查详情"><template #actions><el-button link type="primary" @click="closeDetail">← 返回审查列表</el-button></template></PageHeader>
       <template v-if="activeRow">
       <el-descriptions v-if="activeRow" :column="1" border size="small">
         <el-descriptions-item label="文件名称">{{ activeRow.docName }}</el-descriptions-item>
@@ -242,34 +241,20 @@ const filtered = computed(() => {
       </div>
       </template>
       <el-empty v-else description="审查记录不存在、所属项目不匹配或无权访问" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .startup-detail-root { height: 100%; min-height: 0; }
-.startup-detail-page { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.startup-detail-page h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
-@media (max-width: 767px) { .startup-detail-page { padding: 12px; } }
-.apd-no { font-size: 12.5px; color: #24242d; font-weight: 600; margin-bottom: 2px; }
+.startup-detail-page { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
+.apd-no { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; font-weight: 600; margin-bottom: 2px; }
 .apd-none { font-size: 12px; color: #b4b7be; }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: transparent; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+.startup-page { display: flex; flex-direction: column; background: transparent; min-height: 100%; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 @media (max-width: 767px) {
-  .startup-page { padding: 12px; }
-  .page-header { flex-direction: column; gap: 12px; padding: 16px; }
-  .page-title { min-width: 0; }
-  .page-actions { flex-wrap: wrap; }
-  .page-actions :deep(.el-button + .el-button) { margin-left: 0; }
   .section-header { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 }
 </style>

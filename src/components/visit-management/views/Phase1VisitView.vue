@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
@@ -275,7 +277,8 @@ async function removeActivity(node) {
 </script>
 
 <template>
-  <div class="management-table-wrap phase1-config-view">
+  <PageFrame class="management-table-wrap phase1-config-view">
+    <PageHeader title="I 期密集访视" />
     <el-alert v-if="editVisible && !editorCurrent" title="项目、角色、版本或配置已变化，草稿已保留；恢复原上下文后可继续。" type="warning" :closable="false" show-icon><el-button link type="primary" @click="closeEdit()">放弃草稿</el-button></el-alert>
     <div class="p1c-note">
       临床一期访视与「方案版本与访视组」<b>同一套配置操作</b>（版本 → 访视组 → 访视 → 活动项），
@@ -410,7 +413,7 @@ async function removeActivity(node) {
         <el-button type="primary" @click="submitEdit">保存</el-button>
       </template>
     </el-dialog>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -418,42 +421,42 @@ async function removeActivity(node) {
 .p1c-note {
   padding: 11px 13px; border-radius: 6px;
   background: #f0f6ff; border: 1px solid #d9e8f8; color: #45607d;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .p1c-panel { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .p1c-panel-head { display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #e6e6e7; }
 .p1c-panel-head strong { font-size: 13px; color: #24242d; }
-.p1c-panel-head span { font-size: 11.5px; color: #898c95; }
+.p1c-panel-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .p1c-tree-wrap { padding: 8px 12px 12px; overflow: auto; flex: 1; min-height: 0; }
 .p1c-tree-wrap :deep(.el-tree), .p1c-tree-wrap :deep(.el-tree-node__content) { min-width: max-content; }
 .p1c-tree-wrap :deep(.el-tree-node__content) { height: 32px; }
-.p1c-node { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.p1c-node { display: inline-flex; align-items: center; gap: 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .p1c-node b { font-weight: 500; color: #24242d; }
-.p1c-node em { font-style: normal; font-size: 11.5px; color: #898c95; }
-.p1c-node.is-version b { font-size: 13.5px; color: #185fa5; }
+.p1c-node em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
+.p1c-node.is-version b { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #185fa5; }
 .p1c-node-idx {
   display: inline-flex; align-items: center; justify-content: center;
   width: 17px; height: 17px; border-radius: 50%;
-  background: #f0f6ff; color: #378add; font-size: 10.5px; font-weight: 500;
+  background: #f0f6ff; color: #378add; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 500;
 }
 .p1c-code {
   display: inline-block; min-width: 38px; text-align: center;
-  padding: 1px 5px; border-radius: 3px; font-size: 10.5px;
+  padding: 1px 5px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux);
   background: #f1efe8; color: #5f5e5a;
 }
-.p1c-tag { padding: 1px 6px; border-radius: 3px; font-size: 10.5px; line-height: 1.6; }
+.p1c-tag { padding: 1px 6px; border-radius: 3px; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .p1c-tag.hour { background: #f0f6ff; color: #185fa5; }
 .p1c-tag.win { background: #f1efe8; color: #5f5e5a; }
 .p1c-tag.req { background: #fcebeb; color: #a01838; }
 .p1c-ops { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; opacity: 1; transition: opacity .15s; }
 .p1c-node:hover .p1c-ops,
 .el-tree-node__content:hover .p1c-ops { opacity: 1; }
-.p1c-tip { margin-top: 3px; font-size: 11.5px; color: #898c95; line-height: 1.5; }
+.p1c-tip { margin-top: 3px; font-size: var(--ctms-fs-aux); color: var(--ctms-text-2); line-height: var(--ctms-lh-aux); }
 .p1c-window { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .p1c-window-part { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 1024px) {
   .p1c-panel-head { flex-wrap: wrap; }
 }
-.p1c-window span { font-size: 12px; color: #898c95; }
+.p1c-window span { font-size: 12px; color: var(--ctms-text-2); }
 .p1c-window :deep(.el-input-number) { width: 120px; }
 </style>

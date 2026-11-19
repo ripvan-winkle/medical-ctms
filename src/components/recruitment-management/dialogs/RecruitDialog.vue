@@ -135,9 +135,9 @@ onBeforeUnmount(() => runner.stop())
 <style scoped>
 .rc-table-tools { display: flex; justify-content: flex-end; }
 .rc-stage { font-size: 13px; color: #24242d; margin-bottom: 10px; }
-.rc-tip { margin-top: 12px; font-size: 12px; color: #898c95; line-height: 1.7; }
+.rc-tip { margin-top: 12px; font-size: 12px; color: var(--ctms-text-2); line-height: 1.7; }
 .rc-summary { font-size: 13px; color: #24242d; margin-bottom: 12px; }
 .rc-summary b { color: #0065f2; }
-.rc-disq { color: #898c95; font-size: 12px; }
+.rc-disq { color: var(--ctms-text-2); font-size: 12px; }
 .rc-ok { color: #2e7d32; }
 </style>

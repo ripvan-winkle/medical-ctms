@@ -1,4 +1,7 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
+import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -59,10 +62,13 @@ function exportAudit() {
   )
   ElMessage.success(`已导出 ${rows.value.length} 条审计记录（CSV）`)
 }
+
+const { draft: tableFilterDraft, apply: confirmTableFilters, sync: syncTableFilters } = useFilterDraft({ keyword, actionFilter, roleFilter })
 </script>
 
 <template>
-  <div class="management-table-wrap visit-audit-view">
+  <PageFrame class="management-table-wrap visit-audit-view">
+    <PageHeader title="访视审计留痕" />
     <div class="va-kpis">
       <div class="va-kpi"><span>审计记录总数</span><b>{{ summary.total }}<em>条</em></b></div>
       <div class="va-kpi"><span>今日操作</span><b>{{ summary.today }}<em>条</em></b></div>
@@ -80,18 +86,18 @@ function exportAudit() {
 
     <div class="project-table-toolbar visit-toolbar">
       <div class="project-table-toolbar-left">
-        <strong>访视审计留痕</strong>
         <span>共 {{ rows.length }} 条</span>
       </div>
-      <div class="project-table-toolbar-right wrap-actions">
-        <el-input v-model="keyword" clearable placeholder="记录编号 / 操作人 / 对象 / 详情" class="management-search" :prefix-icon="Search" />
-        <el-select v-model="actionFilter" clearable placeholder="操作类型" class="management-select">
+      <div class="project-table-toolbar-right wrap-actions ctms-filter-strip">
+        <el-input v-model="tableFilterDraft.keyword" clearable placeholder="记录编号 / 操作人 / 对象 / 详情" class="management-search" :prefix-icon="Search" />
+        <el-select v-model="tableFilterDraft.actionFilter" clearable placeholder="操作类型" class="management-select">
           <el-option v-for="a in VISIT_AUDIT_ACTIONS" :key="a" :label="a" :value="a" />
         </el-select>
-        <el-select v-model="roleFilter" clearable placeholder="角色" class="management-select">
+        <el-select v-model="tableFilterDraft.roleFilter" clearable placeholder="角色" class="management-select">
           <el-option v-for="r in roles" :key="r" :label="r" :value="r" />
         </el-select>
-        <el-button @click="reset">重置</el-button>
+        <el-button type="primary" @click="confirmTableFilters">确定</el-button>
+        <el-button @click="reset(); syncTableFilters()">重置</el-button>
         <el-button type="primary" :icon="Download" @click="exportAudit">导出审计</el-button>
       </div>
     </div>
@@ -121,26 +127,26 @@ function exportAudit() {
         <el-table-column prop="ip" label="来源 IP" width="112" />
       </el-table>
     </TableScrollRegion>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
 .visit-audit-view { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
 .va-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .va-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
-.va-kpi span { font-size: 11.5px; color: #898c95; }
+.va-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .va-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.va-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.va-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 .va-kpi.warn b { color: #d69e00; }
 
 .va-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .va-note .el-icon { margin-top: 3px; }
 .at-empty { color: #b4b7be; }
-.at-before { color: #898C95; }
+.at-before { color: var(--ctms-text-2); }
 .at-after { color: #0066f2; font-weight: 600; }
 
 @media (max-width: 1280px) { .va-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

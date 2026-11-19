@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 /**
  * 批量上传立项资料
  *
@@ -95,8 +97,10 @@ function confirm() {
 </script>
 
 <template>
-  <section class="project-upload-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回立项资料</el-button><h1>批量上传立项资料</h1></header>
+  <PageFrame kind="workspace" class="project-upload-page">
+    <PageHeader title="批量上传立项资料">
+      <template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">返回立项资料</el-button></template>
+    </PageHeader>
     <template v-if="available">
     <div class="up-head">
       <span class="up-proj">{{ form.project || '当前项目' }}</span>
@@ -142,25 +146,24 @@ function confirm() {
     </div>
     </template>
     <el-empty v-else description="项目不存在、编号不唯一或当前角色无权操作" />
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.project-upload-page { height: 100%; min-height: 0; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.project-upload-page h1 { margin: 10px 0 20px; font-size: 24px; }
+.project-upload-page { height: 100%; min-height: 0; overflow: auto; background: var(--ctms-page-bg); }
 .up-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; }
-.up-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 12.5px; flex-wrap: wrap; }
+.up-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); flex-wrap: wrap; }
 .up-proj { color: #24242d; font-weight: 600; }
 .up-src { color: #50505b; }
 .up-stat { color: #50505b; background: #f1f1f2; padding: 3px 9px; border-radius: 5px; }
 .up-list { margin-top: 12px; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
-.up-list-head { display: grid; grid-template-columns: minmax(0,1fr) 170px 300px 40px; gap: 8px; padding: 8px 10px; background: #f7f7f8; font-size: 12px; color: #898C95; }
+.up-list-head { display: grid; grid-template-columns: minmax(0,1fr) 170px 300px 40px; gap: 8px; padding: 8px 10px; background: #f7f7f8; font-size: 12px; color: var(--ctms-text-2); }
 .up-row { display: grid; grid-template-columns: minmax(0,1fr) 170px 300px 40px; gap: 8px; align-items: center; padding: 8px 10px; border-top: 1px solid #f1f1f2; }
 .up-row.unmatched { background: #fffaf0; }
-.up-file { font-size: 12.5px; color: #24242d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.up-file em { font-style: normal; font-size: 11px; color: #9aa1a8; margin-left: 4px; }
-.up-warn { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 12.5px; line-height: 1.7; }
+.up-file { font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #24242d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-file em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #9aa1a8; margin-left: 4px; }
+.up-warn { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
 .up-warn strong { display: block; margin-bottom: 3px; }
-.up-ok { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #f2faf5; color: #2f7d52; font-size: 12.5px; }
-@media (max-width: 767px) { .project-upload-page { padding: 12px; } .up-list-head { display: none; } .up-row { grid-template-columns: minmax(0, 1fr); } .up-file { white-space: normal; overflow-wrap: anywhere; } }
+.up-ok { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #f2faf5; color: #2f7d52; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+@media (max-width: 767px) { .up-list-head { display: none; } .up-row { grid-template-columns: minmax(0, 1fr); } .up-file { white-space: normal; overflow-wrap: anywhere; } }
 </style>

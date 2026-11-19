@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import { nowText } from '../../../utils/datetime.js'
 import { ElMessage } from 'element-plus'
@@ -128,8 +130,8 @@ function confirmImport() {
 </script>
 
 <template>
-  <section class="sample-import-page">
-    <header><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回样本台账</el-button><h1>Excel 批量导入样本</h1></header>
+  <PageFrame kind="workspace" class="sample-import-page">
+    <PageHeader title="Excel 批量导入样本"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回样本台账</el-button></template></PageHeader>
     <el-alert v-if="!canImport" title="当前项目或角色无法导入，草稿已保留" type="warning" :closable="false" />
     <div v-show="canImport">
     <el-alert type="info" :closable="false" show-icon class="imp-note">
@@ -209,13 +211,12 @@ function confirmImport() {
       </div>
     </footer>
     </div>
-  </section>
+  </PageFrame>
 </template>
 
 <style scoped>
-.sample-import-page { min-width: 0; height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.sample-import-page h1 { margin: 8px 0 20px; font-size: 24px; }
-@media (max-width: 767px) { .sample-import-page { padding: 12px; } .imp-step-head, .imp-footer { flex-wrap: wrap; } }
+.sample-import-page { min-width: 0; height: 100%; overflow: auto; background: var(--ctms-page-bg); }
+@media (max-width: 767px) { .imp-step-head, .imp-footer { flex-wrap: wrap; } }
 .imp-note { margin-bottom: 14px; }
 .imp-note span { font-size: 12px; line-height: 1.6; }
 .imp-step { margin-bottom: 16px; }
@@ -223,19 +224,20 @@ function confirmImport() {
 .imp-step-head strong { font-size: 13px; color: #24242d; }
 .imp-step-no {
   width: 20px; height: 20px; border-radius: 50%; background: #f0f6ff; color: #0066f2;
-  font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  font-size: var(--ctms-fs-aux);
+  line-height: var(--ctms-lh-aux); font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
 }
-.imp-step-hint { font-size: 11px; color: #898c95; margin-left: auto; }
+.imp-step-hint { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: auto; }
 .imp-upload { display: inline-block; }
 .imp-file { margin-top: 8px; font-size: 12px; color: #50505b; }
 .imp-progress { margin-top: 8px; }
-.imp-summary { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #50505b; margin-bottom: 10px; }
-.imp-ok { color: #2a8018; }
+.imp-summary { display: flex; align-items: center; gap: 8px; font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); color: #50505b; margin-bottom: 10px; }
+.imp-ok { color: var(--el-color-success); }
 .imp-table { margin-bottom: 10px; }
 .imp-error { display: inline-flex; align-items: center; gap: 5px; color: #a01838; font-size: 12px; }
 .imp-error-object { display: none; }
 .imp-footer { width: 100%; display: flex; align-items: center; justify-content: space-between; }
-.imp-footer > span { font-size: 11px; color: #898c95; }
+.imp-footer > span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .imp-footer > div { display: flex; gap: 8px; }
-@media (max-width: 767px) { .imp-error-object { display: block; font-size: 11px; color: var(--ctms-text-2); } }
+@media (max-width: 767px) { .imp-error-object { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); } }
 </style>

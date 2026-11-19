@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -144,18 +146,14 @@ function addUnit() {
 
 <template>
   <div class="packaging-root">
-  <div v-show="!editorOpen" class="startup-page">
-    <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '包装规格和单位为共享字典配置，保存后会影响使用该规格的项目。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
-    <div class="page-header">
-      <div class="page-title">
-        <span class="breadcrumb"><span>药品管理</span><span class="sep">/</span><span class="current">包装规格备案</span></span>
-        <h2>包装规格备案</h2>
-        <p class="page-desc">按「外包装 → 内包装」逐层定义药品包装规格，系统自动生成规格描述；已入库的规格不可修改或删除</p>
-      </div>
-      <div class="page-actions">
+  <PageFrame v-show="!editorOpen" class="startup-page">
+    <PageHeader title="包装规格备案">
+      <template #description>按「外包装 → 内包装」逐层定义药品包装规格，系统自动生成规格描述；已入库的规格不可修改或删除</template>
+      <template #actions>
         <el-button type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新增包装规格</el-button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
+    <el-alert :type="allowed ? 'info' : 'warning'" :title="allowed ? '包装规格和单位为共享字典配置，保存后会影响使用该规格的项目。' : '当前项目无法确认或无权访问。'" :closable="false" show-icon />
 
     <div class="st-kpis">
       <div v-for="k in kpis" :key="k.label" class="st-kpi" :class="{ warn: k.warn }">
@@ -203,9 +201,9 @@ function addUnit() {
       </TableScrollRegion>
     </div>
 
-    </div>
-    <section v-if="editorOpen" class="packaging-editor">
-      <header><el-button link type="primary" @click="closeEditor">← 返回包装规格</el-button><h1>包装规格</h1></header>
+    </PageFrame>
+    <PageFrame kind="workspace" v-if="editorOpen" class="packaging-editor">
+      <PageHeader title="包装规格"><template #actions><el-button link type="primary" @click="closeEditor">← 返回包装规格</el-button></template></PageHeader>
       <template v-if="editorCurrent && editing">
         <div class="pk-head">
           <div>
@@ -255,24 +253,16 @@ function addUnit() {
         <el-button v-if="editorCurrent && editable" type="primary" @click="onSubmit">提交审核</el-button>
       </div>
       <el-empty v-if="!editorCurrent" :description="loadedEditor ? '项目、角色或规格已变化，草稿已保留；恢复原上下文后可继续。' : '规格不存在或编号不唯一，或当前项目无法确认或无权访问'" />
-    </section>
+    </PageFrame>
   </div>
 </template>
 
 <style scoped>
 .packaging-root { height: 100%; min-height: 0; }
-.packaging-editor { height: 100%; overflow: auto; padding: 20px 24px; background: var(--ctms-page-bg); }
-.packaging-editor h1 { margin: 8px 0 18px; font-size: 24px; color: var(--ctms-text-1); }
+.packaging-editor { height: 100%; overflow: auto; background: var(--ctms-page-bg); }
 .packaging-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-@media (max-width: 767px) { .packaging-editor { padding: 12px; } .pk-layer { flex-wrap: wrap; } .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.startup-page { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-height: 100%; }
-.page-header { display: flex; align-items: flex-start; justify-content: space-between; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #898C95; margin-bottom: 6px; }
-.breadcrumb .sep { color: #b4b7be; }
-.breadcrumb .current { color: #0066f2; }
-.page-title h2 { font-size: var(--ctms-fs-page-title); font-weight: 600; margin: 0 0 4px; color: var(--ctms-text-1); }
-.page-desc { font-size: 13px; color: #898C95; margin: 0; }
-.page-actions { display: flex; gap: 10px; }
+@media (max-width: 767px) { .pk-layer { flex-wrap: wrap; } .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.startup-page { display: flex; flex-direction: column; gap: 16px; min-height: 100%; }
 .file-section { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-title { font-size: var(--ctms-fs-section-title); font-weight: 600; color: var(--ctms-text-1); }
@@ -280,26 +270,26 @@ function addUnit() {
 .st-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .st-kpi { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .st-kpi.warn b { color: var(--ctms-warning); }
-.st-kpi span { font-size: 12px; color: #898C95; }
+.st-kpi span { font-size: 12px; color: var(--ctms-text-2); }
 .st-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.st-kpi b em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 3px; font-weight: 400; }
+.st-kpi b em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .pk-spec { color: #0066f2; font-weight: 600; }
 .pk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6e6e7; }
-.pk-head strong { font-size: 15px; color: #24242d; }
-.pk-head strong em { font-style: normal; font-size: 12px; color: #898C95; margin-left: 6px; }
-.pk-head span { display: block; font-size: 12px; color: #898C95; margin-top: 3px; }
+.pk-head strong { font-size: var(--ctms-fs-section-title); line-height: 24px; color: #24242d; }
+.pk-head strong em { font-style: normal; font-size: 12px; color: var(--ctms-text-2); margin-left: 6px; }
+.pk-head span { display: block; font-size: 12px; color: var(--ctms-text-2); margin-top: 3px; }
 .pk-lock { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #fbf4e2; color: #8a6a00; font-size: 12px; }
 .pk-block-title { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #24242d; margin: 18px 0 10px; }
 .pk-addroot { margin-left: auto; }
 .pk-units { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pk-unit { margin: 0; }
-.pk-empty { padding: 18px; text-align: center; color: #898C95; font-size: 12.5px; background: #f7f7f8; border-radius: 6px; }
+.pk-empty { padding: 18px; text-align: center; color: var(--ctms-text-2); font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); background: #f7f7f8; border-radius: 6px; }
 .pk-layer { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed #f0f2f5; }
 .pk-depth { width: 78px; font-size: 12px; color: #8a929c; flex-shrink: 0; }
 .pk-x { color: #b3bac2; }
 .pk-desc { padding: 12px 14px; border-radius: 6px; background: #e8f1fe; color: #002a9e; font-size: 14px; font-weight: 600; }
-.pk-note { margin-top: 8px; font-size: 12px; color: #898C95; }
+.pk-note { margin-top: 8px; font-size: 12px; color: var(--ctms-text-2); }
 
 @media (max-width: 1280px) { .st-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

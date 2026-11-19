@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
 import { computed } from 'vue'
@@ -77,7 +79,8 @@ function exportRisk() {
 </script>
 
 <template>
-  <div class="management-table-wrap saf-overview-view">
+  <PageFrame class="management-table-wrap saf-overview-view">
+    <PageHeader title="安全事件总览" />
     <el-alert title="安全事件、流程与时效统计均为模拟；24 小时仅为模拟提醒阈值，内部审批不是对外报告前置条件。" type="info" :closable="false" show-icon />
     <div class="saf-overview">
       <div class="saf-kpis">
@@ -245,7 +248,7 @@ function exportRisk() {
       </TableScrollRegion>
     </div>
 
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -256,10 +259,10 @@ function exportRisk() {
 .saf-panel { min-width: 0; background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; overflow: hidden; }
 .saf-panel-head { display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #e6e6e7; }
 .saf-panel-head strong { font-size: 13px; }
-.saf-panel-head span { font-size: 11.5px; color: #898c95; }
+.saf-panel-head span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .saf-rate { display: flex; align-items: center; gap: 8px; }
 .saf-rate .el-progress { flex: 1; }
-.saf-rate span { font-size: 11.5px; color: #50505b; white-space: nowrap; }
+.saf-rate span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; white-space: nowrap; }
 @media (max-width: 1100px) { .saf-overview-view .saf-overview { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767px) {
   .saf-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }

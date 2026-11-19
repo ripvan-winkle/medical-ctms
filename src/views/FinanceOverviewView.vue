@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../components/common/PageFrame.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { resolveProjectContracts, resolveProjectContract } from '../data/financeOverviewDrilldown.js'
@@ -65,23 +67,23 @@ function exportOverview() {
 </script>
 
 <template>
-  <div class="platform-settings-shell finance-overview-shell">
+  <PageFrame class="finance-overview-shell">
     <template v-if="projectNo || invalidQuery">
-      <div class="platform-settings-header"><div><h2>{{ contractId ? '合同详情' : '项目合同' }}</h2><p class="platform-settings-sub">会话模拟数据 · 只读 · 合同总额仅计已生效合同；到账与支出沿用财务总览口径。</p></div><el-button @click="goBack">返回{{ contractId && projectNo && !projectResult.error ? '合同列表' : '财务总览' }}</el-button></div>
+      <PageHeader :title="contractId ? '合同详情' : '项目合同'">
+        <template #description>会话模拟数据 · 只读 · 合同总额仅计已生效合同；到账与支出沿用财务总览口径。</template>
+        <template #actions><el-button @click="goBack">返回{{ contractId && projectNo && !projectResult.error ? '合同列表' : '财务总览' }}</el-button></template>
+      </PageHeader>
       <div v-if="invalidQuery" class="ctms-surface drill-panel"><el-empty description="链接参数无效或重复，无法定位合同。" /></div>
       <div v-else-if="contractId && detailResult.error" class="ctms-surface drill-panel"><el-empty :description="detailResult.error" /></div>
       <div v-else-if="projectResult.error" class="ctms-surface drill-panel"><el-empty :description="projectResult.error" /></div>
       <div v-else-if="contractId" class="ctms-surface drill-panel"><h3>{{ detailResult.contract.contractName }}</h3><p>项目：{{ projectResult.project.projectNo }} · {{ projectResult.project.projectName }}</p><p>合同编号：{{ detailResult.contract.contractNo }}</p><p>状态：{{ detailResult.contract.status }}</p><p>合同金额：{{ money(detailResult.contract.amount) }}</p><p>合同类型：{{ detailResult.contract.contractType }}</p><p>发起方：{{ detailResult.contract.initiator }}</p></div>
-      <template v-else><div class="ctms-surface drill-panel"><h3>{{ projectResult.project.projectNo }} · {{ projectResult.project.projectName }}</h3><p>已生效合同总额：{{ money(selectedSummary.contractAmount) }}；待审批等其他状态不计入。</p><label>合同状态 <el-select :model-value="status" aria-label="合同状态" placeholder="全部状态" clearable style="width: 180px" @update:model-value="setStatus"><el-option v-for="item in statuses" :key="item" :label="item" :value="item" /></el-select></label></div><TableScrollRegion class="list-table-scroll" label="项目合同"><el-table data-ctms-table-id="finance-overview-contracts" :data="filteredContracts" border><el-table-column label="项目" min-width="190"><template #default>{{ projectResult.project.projectNo }}</template></el-table-column><el-table-column prop="contractNo" label="合同编号" min-width="190" /><el-table-column prop="contractName" label="合同名称" min-width="220" /><el-table-column prop="status" label="状态" min-width="130" /><el-table-column label="合同金额" min-width="140"><template #default="scope">{{ money(scope.row.amount) }}</template></el-table-column><el-table-column label="操作" width="90" fixed="right"><template #default="scope"><el-button link type="primary" @click="navigate({ project: projectNo, ...(status ? { status } : {}), contract: String(scope.row.id) })">查看</el-button></template></el-table-column><template #empty>当前条件下没有合同</template></el-table></TableScrollRegion></template>
+      <template v-else><div class="ctms-surface drill-panel"><h3>{{ projectResult.project.projectNo }} · {{ projectResult.project.projectName }}</h3><p>已生效合同总额：{{ money(selectedSummary.contractAmount) }}；待审批等其他状态不计入。</p><label>合同状态 <el-select :model-value="status" aria-label="合同状态" placeholder="全部状态" clearable style="width: 180px" @update:model-value="setStatus"><el-option v-for="item in statuses" :key="item" :label="item" :value="item" /></el-select></label></div><TableScrollRegion class="list-table-scroll" label="项目合同"><el-table data-ctms-table-id="finance-overview-contracts" :data="filteredContracts" border><el-table-column label="项目" min-width="190"><template #default>{{ projectResult.project.projectNo }}</template></el-table-column><el-table-column prop="contractNo" label="合同编号" min-width="190" /><el-table-column prop="contractName" label="合同名称" min-width="220" /><el-table-column prop="status" label="状态" min-width="130" /><el-table-column label="合同金额" min-width="140" align="right"><template #default="scope">{{ money(scope.row.amount) }}</template></el-table-column><el-table-column label="操作" width="90" fixed="right"><template #default="scope"><el-button type="primary" text @click="navigate({ project: projectNo, ...(status ? { status } : {}), contract: String(scope.row.id) })">查看</el-button></template></el-table-column><template #empty>当前条件下没有合同</template></el-table></TableScrollRegion></template>
     </template>
     <template v-else>
-    <div class="platform-settings-header">
-      <div>
-        <h2>全院财务总览</h2>
-        <p class="platform-settings-sub">跨项目临床试验经费总貌 · 合同 / 到账 / 支出 / 结余按项目维度归集</p>
-      </div>
-      <el-button :icon="Download" @click="exportOverview">导出总览</el-button>
-    </div>
+    <PageHeader title="全院财务总览">
+      <template #description>按项目查看临床试验合同、到账、支出及结余。</template>
+      <template #actions><el-button :icon="Download" @click="exportOverview">导出总览</el-button></template>
+    </PageHeader>
 
     <div class="finance-overview-cards">
       <div class="finance-overview-card">
@@ -140,14 +142,13 @@ function exportOverview() {
               :percentage="scope.row.progressValue"
               :stroke-width="12"
               :color="scope.row.progressValue >= 90 ? '#2e7d52' : scope.row.progressValue >= 60 ? '#d99a29' : '#185FA5'"
-              :format="() => scope.row.progress"
-            />
+            ><span class="ctms-progress-value">{{ scope.row.progress }}</span></el-progress>
           </template>
         </el-table-column>
       </el-table>
     </TableScrollRegion>
     </template>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
@@ -156,15 +157,13 @@ function exportOverview() {
 .finance-overview-shell .finance-overview-card > b, .finance-overview-shell .finance-overview-card > small { white-space: normal; overflow-wrap: anywhere; }
 .finance-overview-shell .finance-toolbar { flex: 0 0 auto; }
 .finance-overview-shell .list-table-scroll { flex: 1 1 auto; min-height: 0; }
-.drill-panel { padding: 16px; margin-bottom: 12px; }
+.drill-panel { padding: var(--space-4); }
 .drill-panel p { color: var(--ctms-text-2); }
 .balance-positive { color: #2e7d52 !important; }
 .balance-negative { color: #d64545 !important; }
-.platform-settings-header { display: flex; align-items: flex-start; justify-content: space-between; }
 @media (max-width: 767px) {
   .finance-overview-shell { overflow-y: auto; }
   .finance-overview-shell .finance-overview-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .finance-overview-shell .list-table-scroll { flex: 0 0 300px; }
-  .platform-settings-header { flex-wrap: wrap; gap: 10px; }
 }
 </style>

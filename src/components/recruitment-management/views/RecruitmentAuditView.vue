@@ -1,4 +1,6 @@
 <script setup>
+import PageFrame from '../../common/PageFrame.vue'
+import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, toRef } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -63,7 +65,8 @@ function reset() {
 </script>
 
 <template>
-  <div class="audit-view">
+  <PageFrame class="audit-view">
+    <PageHeader title="招募审计留痕" />
     <div class="audit-kpis">
       <div class="audit-kpi"><span>审计记录总数</span><b>{{ summary.total }}<em>条</em></b></div>
       <div class="audit-kpi"><span>演示日操作</span><b>{{ summary.today }}<em>条</em></b></div>
@@ -121,21 +124,21 @@ function reset() {
       </el-table>
       </TableScrollRegion>
     </div>
-  </div>
+  </PageFrame>
 </template>
 
 <style scoped>
-.audit-view { height: 100%; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.audit-view { height: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .audit-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .audit-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 12px 14px; }
-.audit-kpi span { font-size: 11.5px; color: #898c95; }
+.audit-kpi span { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .audit-kpi b { display: block; margin-top: 6px; font-size: 22px; color: #24242d; }
-.audit-kpi b em { font-style: normal; font-size: 11.5px; color: #898c95; margin-left: 3px; font-weight: 400; }
+.audit-kpi b em { font-style: normal; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); margin-left: 3px; font-weight: 400; }
 
 .audit-note {
   display: flex; gap: 9px; padding: 11px 13px; border-radius: 6px;
   background: #fbf4e2; border: 1px solid #f0e3bd; color: #8a6a00;
-  font-size: 12.5px; line-height: 1.7;
+  font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body);
 }
 .audit-note .el-icon { margin-top: 3px; }
 
@@ -145,10 +148,10 @@ function reset() {
   padding: 10px 13px; border-bottom: 1px solid #e6e6e7;
 }
 .audit-toolbar-spacer { flex: 1; }
-.audit-count { font-size: 11.5px; color: #898c95; }
+.audit-count { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }
 .audit-actions { display: flex; align-items: center; gap: 9px; padding: 9px 13px; }
 .at-empty { color: #b4b7be; }
-.at-before { color: #898C95; }
+.at-before { color: var(--ctms-text-2); }
 .at-after { color: #0066f2; font-weight: 600; }
 
 @media (max-width: 1280px) { .audit-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
