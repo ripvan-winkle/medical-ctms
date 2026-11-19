@@ -3,6 +3,7 @@ import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { CircleCheck, Document, FolderOpened, WarningFilled } from '@element-plus/icons-vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import TableScrollRegion from '../components/common/TableScrollRegion.vue'
@@ -17,6 +18,18 @@ const detail = computed(() => Object.hasOwn(route.query, 'task'))
 const keywordProjects = computed(() => orgProjectsForKeyword(keyword.value))
 const visibleProjects = computed(() => keywordProjects.value.filter(p => !stage.value || p.stage === stage.value))
 const visibleTasks = computed(() => orgDemoTasks.filter(t => visibleProjects.value.some(p => p.projectNo === t.projectNo)))
+const metrics = computed(() => {
+  const projects = visibleProjects.value
+  const tasks = visibleTasks.value
+  const closing = projects.filter(p => p.stage === '关中心阶段')
+  const missingSources = tasks.filter(task => !task.source)
+  return [
+    { label: '机构待办', value: tasks.length, note: `${tasks.filter(task => task.status === '待复核').length} 条待复核`, icon: CircleCheck, tone: 'warning' },
+    { label: '项目样本', value: projects.length, note: `${projects.filter(p => p.stage === '实施阶段').length} 个在实施阶段`, icon: FolderOpened, tone: 'success' },
+    { label: '关中心项目', value: closing.length, note: `${tasks.filter(task => closing.some(p => p.projectNo === task.projectNo)).length} 条相关待办`, icon: Document, tone: 'primary' },
+    { label: '待办来源缺失', value: missingSources.length, note: `涉及 ${new Set(missingSources.map(task => task.projectNo)).size} 个项目`, icon: WarningFilled, tone: 'danger' }
+  ]
+})
 const selected = computed(() => orgTaskForVisibleProjects(route.query.task, visibleProjects.value))
 const project = computed(() => selected.value && visibleProjects.value.find(p => p.projectNo === selected.value.projectNo))
 const target = computed(() => orgTargetProject(selected.value, projectRows))
@@ -34,9 +47,21 @@ function openProject() {
 }
 </script>
 <template>
-  <div class="org-scroll ctms-framed-route"><PageFrame>
+  <div class="org-scroll ctms-framed-route"><PageFrame :kind="detail ? 'management' : 'overview'">
     <PageHeader :title="detail ? '机构待办 · 来源详情' : '机构总览'"><template #description><DemoScopeBadge label="固定样本 · 只读" />模拟项目与待办 · 仅展示固定样本，不代表真实机构归属或审批结论。</template><template v-if="detail" #actions><el-button @click="back">返回机构总览</el-button></template></PageHeader>
     <template v-if="!detail">
+      <section class="org-metrics" aria-label="当前筛选概览">
+        <el-card v-for="metric in metrics" :key="metric.label" class="org-metric" :class="`is-${metric.tone}`" shadow="never">
+          <div class="org-metric-summary">
+            <span class="org-metric-icon" aria-hidden="true"><el-icon><component :is="metric.icon" /></el-icon></span>
+            <div>
+              <div class="org-metric-label">{{ metric.label }}</div>
+              <strong class="org-metric-value">{{ metric.value }}</strong>
+            </div>
+          </div>
+          <p class="org-metric-note">{{ metric.note }}</p>
+        </el-card>
+      </section>
       <div class="ctms-surface org-filter"><el-input v-model="keyword" clearable placeholder="搜索项目编号或简称" aria-label="搜索项目编号或简称" /><el-button @click="reset">重置</el-button><span>关键词匹配 {{ keywordProjects.length }} 个项目；阶段数量基于关键词结果。</span></div>
       <div class="org-stages" role="group" aria-label="按项目阶段筛选">
         <el-button v-for="item in orgStages" :key="item" :type="stage === item ? 'primary' : 'default'" :aria-pressed="stage === item" @click="selectStage(item)">
@@ -67,6 +92,32 @@ function openProject() {
 </template>
 <style scoped>
 .org-scroll { height: 100%; min-height: 0; overflow: auto; }
+.org-scroll:has(.org-metrics), .org-scroll > .ctms-page-overview { background: var(--ctms-fill); }
+.org-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.org-metric {
+  --metric-color: var(--ctms-primary);
+  --metric-fill: var(--ctms-primary-light);
+  min-width: 0;
+  border-color: var(--ctms-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ctms-shadow-card);
+}
+.org-metric.is-warning { --metric-color: var(--ctms-warning); --metric-fill: var(--ctms-warning-light); }
+.org-metric.is-success { --metric-color: var(--ctms-success); --metric-fill: var(--ctms-success-light); }
+.org-metric.is-danger { --metric-color: var(--ctms-danger); --metric-fill: var(--ctms-danger-light); }
+.org-metric :deep(.el-card__body) { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.org-metric-summary { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.org-metric-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: var(--radius-md); background: var(--metric-fill); color: var(--metric-color); font-size: 20px; }
+.org-metric-label { color: var(--ctms-text-2); font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); }
+.org-metric-value { display: block; color: var(--ctms-text-1); font-size: 28px; line-height: 32px; font-variant-numeric: tabular-nums; }
+.org-metric-note { margin: 0; text-align: right; color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+@media (max-width: 1100px) { .org-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .org-metrics { gap: var(--space-2); }
+  .org-metric :deep(.el-card__body) { padding: var(--space-3); }
+  .org-metric-summary { gap: var(--space-2); }
+  .org-metric-icon { flex-basis: 32px; height: 32px; font-size: 16px; }
+}
 .org-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4); }
 .org-filter :deep(.el-input) { width: min(100%, 240px); }
 .org-filter span, .org-panel p { color: var(--ctms-text-2); }

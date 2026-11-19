@@ -3,12 +3,13 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Menu, ArrowLeft, ArrowDown, House, List, Files, Reading, OfficeBuilding, UserFilled, HomeFilled, FolderOpened, Calendar, Search, User, Tickets, Clock, FirstAidKit, Collection, Coin, CircleCheck, Monitor, WarningFilled, Document, Finished, Setting, DataAnalysis, Box } from '@element-plus/icons-vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getFilteredModules, getFilteredPlatformNav, platformNavItems, projectWorkspaceModules } from '../data/modules.js'
-import { projectRows, PROJECT_TEAMS } from '../data/projectManagement.js'
-import { financeExpenseRows } from '../data/financeManagement.js'
+import { projectRows } from '../data/projectManagement.js'
+import { isProjectApproved } from '../data/applicationToTmf.js'
 import { useRoleManagement } from '../composables/useRoleManagement.js'
 import { currentAccount, platformMenus } from '../data/platformManagement.js'
 import { sidebarMenuDefinitions } from '../data/sidebarMenus.js'
 import { keepItem } from '../composables/useMenuAccess.js'
+import { statusType } from '../utils/projectManagement.js'
 import ECollectBrand from './layout/ECollectBrand.vue'
 import AppTopBar from './layout/AppTopBar.vue'
 import TableColumnConfigurator from './common/TableColumnConfigurator.vue'
@@ -27,6 +28,13 @@ const moduleIcons = { 'system-home': House, 'access-scope-demo': UserFilled, 'or
   workbench: HomeFilled, startup: Document, meeting: Calendar, recruitment: Search, subject: User, visit: Tickets,
   followup: Clock, drug: FirstAidKit, sample: Collection, finance: Coin, quality: CircleCheck, remote: Monitor,
   safety: WarningFilled, document: FolderOpened, closing: Finished }
+const projectNavGroups = [
+  { label: '项目空间', keys: ['workbench'] },
+  { label: '试验启动', keys: ['startup', 'meeting'] },
+  { label: '研究执行', keys: ['recruitment', 'subject', 'visit', 'followup', 'drug', 'sample'] },
+  { label: '监督与协作', keys: ['finance', 'quality', 'remote', 'safety', 'document'] },
+  { label: '项目收尾', keys: ['closing'] }
+]
 let collapsedAnchor = null
 function toggleSidebar() {
   if (isMobile.value) mobileOpen.value = !mobileOpen.value
@@ -195,7 +203,9 @@ function projectContextById(id) {
     projectName: p.shortName || p.name,
     shortName: p.shortName || p.name,
     name: p.name,
-    phase: p.phase
+    phase: p.phase,
+    status: p.status,
+    approved: isProjectApproved(p)
   }
 }
 
@@ -215,57 +225,12 @@ const currentProject = computed(() => {
 // 模块过滤基于当前角色（响应式）
 const workspaceModules = computed(() => getFilteredModules(role.value))
 
-/**
- * 信息条用的完整项目行
- *
- * 信息条要展示状态 / 计划关闭时间 / 合作方 / 累计支出 / 团队等，
- * 这里取**项目主数据的整行**（字段比 currentProject 全）。
- * 主数据查不到时（深链带了 query 但 id 不在主数据里）退回 currentProject，
- * 至少还能显示「课题名 + 编号」，不出现整条信息条消失。
- */
-const infoBarProject = computed(() => {
-  if (!inProjectWorkspace.value || !projectIdRef.value) return null
-  const p = projectRows.find(x => String(x.id) === String(projectIdRef.value))
-  const base = p || currentProject.value
-  if (!base) return null
-  return {
-    ...base,
-    // 计划关闭时间：项目主数据没有就按「启动日期 + 12 个月」推算
-    closeDate: p?.closeDate || addMonths(p?.startupDate, 12),
-    // 资金支持：有申办方资助即为「有」
-    hasFunding: !!(base.sponsor && base.sponsor !== '自管项目')
-  }
-})
-
-/** 按月加月份（返回 YYYY-MM-DD；入参非法时返回空串） */
-function addMonths(dateStr, months) {
-  if (!dateStr) return ''
-  const d = new Date(String(dateStr).slice(0, 10))
-  if (Number.isNaN(d.getTime())) return ''
-  d.setMonth(d.getMonth() + months)
-  return d.toISOString().slice(0, 10)
-}
-
-/** 项目团队（发起者 / 管理者 / 参与者） */
-const infoBarTeam = computed(() => {
-  const no = infoBarProject.value?.projectNo
-  return (no && PROJECT_TEAMS[no]) || []
-})
-
-/** 累计支出：只算已审批通过 / 已支付的（口径与财务统计页一致） */
-const infoBarExpense = computed(() => {
-  const no = infoBarProject.value?.projectNo
-  if (!no) return 0
-  return financeExpenseRows
-    .filter(x => x.projectNo === no && ['审批通过', '已支付'].includes(x.status))
-    .reduce((s, x) => s + Number(x.amount || 0), 0)
-})
-
 const navigationItems = computed(() => {
   // 项目外（项目管理 / 系统平台）也要按角色过滤 —— 见 modules.js 的 getFilteredPlatformNav
   if (!inProjectWorkspace.value) return getFilteredPlatformNav(role.value)
   return workspaceModules.value.map((item) => ({
     ...item,
+    group: projectNavGroups.find(group => group.keys.includes(item.key))?.label,
     path: `/workspace/${projectIdRef.value}/${item.segment}`
   }))
 })
@@ -330,24 +295,31 @@ function backToWorkspace() {
         <ECollectBrand :compact="!isMobile && !sidebarOpen" />
         <div class="ctms-context" v-if="inProjectWorkspace">
           <button class="ctms-back" @click="backToProjects"><el-icon><ArrowLeft /></el-icon><span>返回项目列表</span></button>
-          <div v-if="currentProject" class="ctms-context-name" :title="`${currentProject.name} ${currentProject.projectNo}`">
-            <strong>{{ currentProject.name }}</strong><small>{{ currentProject.projectNo }}<template v-if="currentProject.phase"> · {{ currentProject.phase }}</template></small>
+          <div v-if="currentProject" class="ctms-context-name ctms-project-context" :class="{ 'is-formal': currentProject.approved }" :title="`${currentProject.name} ${currentProject.projectNo}`">
+            <div class="ctms-project-kind">{{ currentProject.approved ? '正式项目' : '项目记录' }}</div>
+            <strong>{{ currentProject.projectName }}</strong>
+            <div class="ctms-project-meta">
+              <span>{{ currentProject.projectNo }}</span>
+              <el-tag v-if="currentProject.status" :type="statusType(currentProject.status)" effect="light" size="small">{{ currentProject.status }}</el-tag>
+            </div>
+            <div v-if="currentProject.phase" class="ctms-project-phase">{{ currentProject.phase }}</div>
           </div>
           <div v-else class="ctms-context-name">项目不存在或当前会话中不可用</div>
         </div>
-        <nav class="ctms-primary-nav">
+        <nav class="ctms-primary-nav" :class="{ 'ctms-project-nav': inProjectWorkspace }" :aria-label="inProjectWorkspace ? '项目菜单' : '全院菜单'">
           <template v-for="(item, index) in navigationItems" :key="item.key">
-            <div class="ctms-nav-row" :style="{ order: index * 2 }">
+            <div v-if="item.group && item.group !== navigationItems[index - 1]?.group" class="ctms-nav-group" :style="{ order: index * 3 }">{{ item.group }}</div>
+            <div class="ctms-nav-row" :class="{ 'is-current': activeNavIndex === index }" :style="{ order: index * 3 + 1 }">
               <button class="ctms-nav-link" :title="item.label" :aria-label="item.label" :aria-haspopup="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? 'dialog' : undefined" :aria-controls="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? 'ctms-collapsed-popover' : undefined" :aria-expanded="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? (collapsedMenuOpen && collapsedMenuKey === item.key) : undefined" :class="{ active: activeNavIndex === index && (!hasSubmenu(item) || !isExpanded(item) || (!sidebarOpen && !mobileOpen)) }" :aria-current="activeNavIndex === index && !hasSubmenu(item) ? 'page' : undefined" @click="navigate(item.path, $event)">
                 <el-icon><component :is="moduleIcons[item.key] || Menu" /></el-icon><span>{{ item.label }}</span>
               </button>
               <button v-if="hasSubmenu(item)" class="ctms-nav-toggle" :aria-label="`${isExpanded(item) ? '收起' : '展开'}${item.label}菜单`" :aria-expanded="isExpanded(item)" @click="toggleGroup(item)"><el-icon :class="{ 'is-open': isExpanded(item) }"><ArrowDown /></el-icon></button>
             </div>
-            <div v-if="activeNavIndex !== index && hasSubmenu(item) && isExpanded(item)" class="ctms-inactive-submenu" :style="{ order: index * 2 + 1 }">
+            <div v-if="activeNavIndex !== index && hasSubmenu(item) && isExpanded(item)" class="ctms-inactive-submenu" :style="{ order: index * 3 + 2 }">
               <button v-for="sub in submenus(item)" :key="sub.key" @click="navigateSub(item, sub)">{{ sub.label }}</button>
             </div>
           </template>
-          <div id="ctms-submenu-target" :style="{ order: activeNavIndex * 2 + 1 }" :class="{ 'is-hidden': activeNavIndex < 0 || (!sidebarOpen && !mobileOpen) || !hasSubmenu(navigationItems[activeNavIndex]) || !isExpanded(navigationItems[activeNavIndex]) }" @click="mobileOpen = false; collapsedMenuOpen = false"></div>
+          <div id="ctms-submenu-target" :style="{ order: activeNavIndex * 3 + 2 }" :class="{ 'is-hidden': activeNavIndex < 0 || (!sidebarOpen && !mobileOpen) || !hasSubmenu(navigationItems[activeNavIndex]) || !isExpanded(navigationItems[activeNavIndex]) }" @click="mobileOpen = false; collapsedMenuOpen = false"></div>
         </nav>
         <div v-if="collapsedMenuOpen && collapsedMenuItem && !sidebarOpen && !mobileOpen" id="ctms-collapsed-popover" ref="collapsedPopover" role="dialog" class="ctms-collapsed-popover" :style="{ top: `${collapsedMenuTop}px`, maxHeight: `min(70vh, calc(100dvh - ${collapsedMenuTop}px - 12px))` }" :aria-label="`${collapsedMenuItem.label}菜单`">
           <div class="ctms-collapsed-title">{{ collapsedMenuItem.label }}</div>

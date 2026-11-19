@@ -53,9 +53,26 @@
 }
 .ctms-context { padding: var(--space-2) var(--space-4); color: var(--color-slate-900); }
 .ctms-context-name strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
-.ctms-context-name small { display: block; margin-top: var(--space-1); color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; }
+.ctms-project-context {
+  --project-accent: var(--ctms-warning);
+  --project-tint: var(--ctms-warning-light);
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--project-tint);
+  border: 1px solid color-mix(in srgb, var(--project-accent) 21%, var(--project-tint));
+  border-radius: var(--radius-lg);
+}
+.ctms-project-context.is-formal { --project-accent: var(--ctms-success); --project-tint: var(--ctms-success-light); }
+.ctms-project-kind { color: color-mix(in srgb, var(--project-accent) 76%, var(--ctms-text-1)); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); font-weight: 600; }
+.ctms-project-context strong { color: var(--ctms-text-1); font-size: var(--ctms-fs-body); line-height: var(--ctms-lh-body); overflow-wrap: anywhere; }
+.ctms-project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.ctms-project-meta, .ctms-project-phase { color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); overflow-wrap: anywhere; }
+.ctms-project-meta .el-tag { font-weight: 600; }
+.ctms-project-meta .el-tag--success { color: color-mix(in srgb, var(--ctms-success) 76%, var(--ctms-text-1)); }
 .ctms-back, .ctms-collapse { border: 0; background: none; color: #475569; cursor: pointer; }
-.ctms-back { display: flex; align-items: center; gap: var(--space-1); padding: 0 0 var(--space-2); }
+.ctms-back { display: flex; min-height: 32px; align-items: center; gap: var(--space-1); padding: 0 0 var(--space-2); }
 .ctms-primary-nav { flex: 1; overflow-y: auto; padding: var(--space-2); }
 .ctms-primary-nav button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: #475569; font: 14px var(--font-sans); text-align: left; cursor: pointer; }
 .ctms-primary-nav button:hover { color: var(--color-sky-500); background: var(--border-subtle); }
@@ -139,6 +156,17 @@
 .ctms-nav-toggle .el-icon { transform: rotate(-90deg); transition: transform .15s; }
 .ctms-nav-toggle .el-icon.is-open { transform: rotate(0); }
 .ctms-primary-nav .ctms-inactive-submenu button { min-height: 36px; padding: 6px 12px 6px 41px; color: var(--ctms-text-2); font-size: 13px; }
+.ctms-project-nav { padding-inline: var(--space-3); }
+.ctms-nav-group { flex: none; padding: var(--space-3) var(--space-2) var(--space-1); color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
+.ctms-project-nav .ctms-nav-row { flex: none; margin-block: 2px; border-radius: var(--radius-md); }
+.ctms-project-nav .ctms-nav-link { min-height: 42px; gap: var(--space-2); padding-inline: var(--space-2); }
+.ctms-project-nav .ctms-nav-link > .el-icon { flex-basis: 28px; width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--ctms-fill); color: var(--ctms-text-2); }
+.ctms-project-nav .ctms-nav-row.is-current { background: var(--ctms-primary-light); }
+.ctms-project-nav .ctms-nav-row.is-current .ctms-nav-link { color: var(--ctms-primary); font-weight: 600; }
+.ctms-project-nav .ctms-nav-row.is-current .ctms-nav-link > .el-icon { background: color-mix(in srgb, var(--ctms-primary) 10%, var(--ctms-primary-light)); color: var(--ctms-primary); }
+.ctms-project-nav .ctms-inactive-submenu button, .ctms-project-nav #ctms-submenu-target :is(.platform-menu-item, .remote-side-item) { padding-left: 44px; }
+.ctms-sidebar.is-collapsed .ctms-nav-group { display: none; }
+.ctms-sidebar.is-collapsed .ctms-back { margin-inline: auto; }
 .ctms-sidebar.is-collapsed .ctms-nav-toggle { display: none; }
 .ctms-sidebar.is-collapsed .ctms-inactive-submenu { display: none; }
 @media (max-width: 768px) {
