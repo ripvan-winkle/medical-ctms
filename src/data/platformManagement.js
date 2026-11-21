@@ -356,6 +356,18 @@ export const ALL_ROLE_NAMES = roleRows.filter(r => r.enabled).map(r => r.name)
  */
 const CURRENT_ACCOUNT = serverAuth ? serverAccount : globalThis.localStorage?.getItem('ctms_current_account') || 'user01'
 
+const localAdminRoles = new Map([
+  ['superadmin', '系统管理员'],
+  ['adminuser', '业务管理员']
+])
+
+export function resolveLocalDemoLogin(username, password) {
+  if (!username || !password) return null
+  const account = username.toLowerCase()
+  if (!localAdminRoles.has(account)) return username
+  return username === account && password === account ? account : null
+}
+
 export const userRows = [
   { name: '钱某', account: 'user01', email: 'user01@ctms-demo.cn', company: '医药**附属医院', status: '启用', projectRoles: [
     // 注：额外授予「系统管理员」是为了让演示账号能在角色切换器里切到管理侧，
@@ -406,7 +418,11 @@ export const userRows = [
   ]},
 
   /* 已建账号但尚未被授权进任何研究团队 —— 用于演示「研究团队从已有账号中选人」 */
-  { name: '柏某', account: 'user09', email: 'user09@ctms-demo.cn', company: '医药**附属医院', status: '启用', projectRoles: [] }
+  { name: '柏某', account: 'user09', email: 'user09@ctms-demo.cn', company: '医药**附属医院', status: '启用', projectRoles: [] },
+  ...Array.from(localAdminRoles, ([account, role]) => ({
+    name: account, account, email: `${account}@ctms-demo.cn`, company: '医药**附属医院',
+    status: '启用', projectRoles: [], systemRoles: [role]
+  }))
 ]
 
 /**
@@ -442,7 +458,7 @@ export function getUserProjectRoles(account, projectId) {
   // 项目编号（如 'CTMS-2026-001'），两者匹配不上 → 实际**总是走这个兜底**。
   // 新增角色时这里必须同步，否则角色切换器里看不到新角色。
     // 未知账号/未配置项目的兜底：给全部角色（演示友好）。
-  return roles.length > 0 ? roles : ALL_ROLE_NAMES
+  return roles.length > 0 ? roles : user.systemRoles ?? ALL_ROLE_NAMES
 }
 
 /**

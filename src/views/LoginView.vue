@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { User, Lock, View, Hide, TopRight } from '@element-plus/icons-vue'
 import { useRoute } from 'vue-router'
 import { serverAuth, signInPublic } from '../utils/publicAuth.js'
-import { getUserProjectRoles } from '../data/platformManagement.js'
+import { getUserProjectRoles, resolveLocalDemoLogin } from '../data/platformManagement.js'
 import AuthBrandPanel from '../components/auth/AuthBrandPanel.vue'
 
 /** 默认进入的项目：演示账号在 CTMS-2026-001 里角色最全 */
@@ -46,7 +46,7 @@ async function doLogin() {
   if (!form.password) return (errorText.value = '请输入密码')
 
   submitting.value = true
-  let account = username
+  let account
   if (serverAuth) {
     const result = await signInPublic(username, form.password)
     if (result.error) {
@@ -55,8 +55,15 @@ async function doLogin() {
       return
     }
     account = result.account
-    form.password = ''
+  } else {
+    account = resolveLocalDemoLogin(username, form.password)
+    if (!account) {
+      errorText.value = '账号或密码不正确。'
+      submitting.value = false
+      return
+    }
   }
+  form.password = ''
   const roles = getUserProjectRoles(account, DEFAULT_PROJECT_ID)
   localStorage.setItem('ctms_current_account', account)
   localStorage.setItem('ctms_current_role', roles[0] || '系统管理员')
