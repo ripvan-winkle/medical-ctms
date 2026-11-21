@@ -8,6 +8,7 @@ import AuthBrandPanel from '../components/auth/AuthBrandPanel.vue'
 
 /** 默认进入的项目：演示账号在 CTMS-2026-001 里角色最全 */
 const DEFAULT_PROJECT_ID = '1'
+const defaultAccount = serverAuth ? '' : 'adminuser'
 
 const view = ref('login')          // login | forgot
 const activeTab = ref('account')   // account | email | phone
@@ -17,7 +18,7 @@ const route = useRoute()
 const errorText = ref(serverAuth && route.query.reason === 'session' ? '请登录以继续。会话失效后需要重新登录。' : '')
 
 const form = reactive({
-  account: '',
+  account: defaultAccount,
   password: '',
   remember: true
 })
@@ -30,6 +31,8 @@ const LOGIN_TABS = [
 const activeTabMeta = computed(() => LOGIN_TABS.find(t => t.key === activeTab.value) || LOGIN_TABS[0])
 
 function switchTab(key) {
+  if (key !== 'account' && activeTab.value === 'account' && form.account === defaultAccount) form.account = ''
+  if (key === 'account' && !form.account) form.account = defaultAccount
   activeTab.value = key
   errorText.value = ''
 }
