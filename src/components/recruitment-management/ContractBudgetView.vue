@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -157,7 +158,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
 
   </PageFrame>
     <PageFrame kind="workspace" v-if="detailOpen" class="contract-detail-page">
-      <PageHeader title="合同审批流程"><template #actions><el-button link type="primary" @click="closeDetail">← 返回合同列表</el-button></template></PageHeader>
+      <PageHeader title="合同审批流程"><template #back><PageBackButton @click="closeDetail">返回合同列表</PageBackButton></template></PageHeader>
       <template v-if="active">
         <div class="cb-head">
           <el-icon class="cb-ic"><Link /></el-icon>

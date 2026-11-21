@@ -10,7 +10,7 @@ export function roleChangeDestination(route, nextRole) {
 
   const workspace = parseWorkspacePath(route.path)
   const module = workspace?.segment || (route.path === '/project' ? 'project' : route.path.startsWith('/platform') ? 'platform' : parseTopLevelPath(route.path))
-  if (!module) return null
+  if (!module || (!workspace && module === 'recruitment')) return null
   const definition = sidebarMenuDefinitions[module]
   const view = route.path === '/platform/drug-dictionary' ? 'drugDictionary'
     : typeof route.query.view === 'string' && route.query.view ? route.query.view

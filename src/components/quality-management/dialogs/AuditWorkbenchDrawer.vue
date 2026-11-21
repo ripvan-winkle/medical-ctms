@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -384,7 +385,7 @@ async function copyReport() {
 
   <!-- CAPA 编辑 -->
   <PageFrame kind="workspace" v-if="capaVisible" class="audit-workbench aw-editor">
-    <PageHeader title="编辑 CAPA"><template #actions><el-button link type="primary" @click="closeEditor">← 返回稽查工作台</el-button></template></PageHeader>
+    <PageHeader title="编辑 CAPA"><template #back><PageBackButton @click="closeEditor">返回稽查工作台</PageBackButton></template></PageHeader>
     <el-empty v-if="!findingAllowed" description="发现项不存在、不唯一或当前项目、角色已变化" />
     <div v-show="findingAllowed" v-if="current" class="aw-capa-dlg">
       <div class="aw-capa-meta">
@@ -408,7 +409,7 @@ async function copyReport() {
 
   <!-- 有效性验证 -->
   <PageFrame kind="workspace" v-if="verifyVisible" class="audit-workbench aw-editor">
-    <PageHeader title="CAPA 有效性验证"><template #actions><el-button link type="primary" @click="closeEditor">← 返回稽查工作台</el-button></template></PageHeader>
+    <PageHeader title="CAPA 有效性验证"><template #back><PageBackButton @click="closeEditor">返回稽查工作台</PageBackButton></template></PageHeader>
     <el-empty v-if="!findingAllowed" description="发现项不存在、不唯一或当前项目、角色已变化" />
     <div v-show="findingAllowed" v-if="current" class="aw-capa-dlg">
       <div class="aw-capa-meta">

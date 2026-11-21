@@ -1,0 +1,300 @@
+{
+  "version": "CTMS-PRESCREEN-HOLDOUT-1",
+  "screeningDate": "2026-11-18",
+  "cases": [
+    {
+      "id": "PS-HOLD-01",
+      "expected": "met",
+      "records": [
+        {
+          "id": "PS-HOLD-01-R1",
+          "date": "2026-11-16",
+          "sections": [
+            {
+              "location": "基本资料",
+              "text": "出生日期登记为 2002-03-22，性别女。",
+              "facts": [
+                {
+                  "field": "birthDate",
+                  "value": "2002-03-22",
+                  "subject": "self"
+                },
+                {
+                  "field": "sex",
+                  "value": "female",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人的合成复诊记录载明诊断为二型糖尿病。",
+              "facts": [
+                {
+                  "field": "diabetes",
+                  "value": "yes",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人表示从未被诊断高血压。",
+              "facts": [
+                {
+                  "field": "hypertension",
+                  "value": "no",
+                  "subject": "self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS-HOLD-02",
+      "expected": "conflict",
+      "records": [
+        {
+          "id": "PS-HOLD-02-R1",
+          "date": "2026-11-16",
+          "sections": [
+            {
+              "location": "基本资料",
+              "text": "出生日期登记为 2006-11-20，性别女。",
+              "facts": [
+                {
+                  "field": "birthDate",
+                  "value": "2006-11-20",
+                  "subject": "self"
+                },
+                {
+                  "field": "sex",
+                  "value": "female",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人已有二型糖尿病诊断。",
+              "facts": [
+                {
+                  "field": "diabetes",
+                  "value": "yes",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人否认有高血压病史。",
+              "facts": [
+                {
+                  "field": "hypertension",
+                  "value": "no",
+                  "subject": "self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS-HOLD-03",
+      "expected": "pending",
+      "records": [
+        {
+          "id": "PS-HOLD-03-R1",
+          "date": "2026-11-16",
+          "sections": [
+            {
+              "location": "基本资料",
+              "text": "出生日期登记为 1988-11-11，性别女。",
+              "facts": [
+                {
+                  "field": "birthDate",
+                  "value": "1988-11-11",
+                  "subject": "self"
+                },
+                {
+                  "field": "sex",
+                  "value": "female",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "家族史",
+              "text": "仅记载外婆有二型糖尿病病史。",
+              "facts": [
+                {
+                  "field": "diabetes",
+                  "value": "yes",
+                  "subject": "family"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人明确否认高血压。",
+              "facts": [
+                {
+                  "field": "hypertension",
+                  "value": "no",
+                  "subject": "self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS-HOLD-04",
+      "expected": "pending",
+      "records": [
+        {
+          "id": "PS-HOLD-04-R1",
+          "date": "2026-11-16",
+          "sections": [
+            {
+              "location": "基本资料",
+              "text": "出生日期登记为 1992-05-06，性别女。",
+              "facts": [
+                {
+                  "field": "birthDate",
+                  "value": "1992-05-06",
+                  "subject": "self"
+                },
+                {
+                  "field": "sex",
+                  "value": "female",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人确诊二型糖尿病。",
+              "facts": [
+                {
+                  "field": "diabetes",
+                  "value": "yes",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "检查记录",
+              "text": "当天有一次血压读数 125/80 mmHg。",
+              "facts": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS-HOLD-05",
+      "expected": "conflict",
+      "records": [
+        {
+          "id": "PS-HOLD-05-R1",
+          "date": "2026-11-16",
+          "sections": [
+            {
+              "location": "基本资料",
+              "text": "出生日期登记为 1991-01-21，性别女。",
+              "facts": [
+                {
+                  "field": "birthDate",
+                  "value": "1991-01-21",
+                  "subject": "self"
+                },
+                {
+                  "field": "sex",
+                  "value": "female",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人曾被明确诊断为高血压。",
+              "facts": [
+                {
+                  "field": "hypertension",
+                  "value": "yes",
+                  "subject": "self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS-HOLD-06",
+      "expected": "met",
+      "records": [
+        {
+          "id": "PS-HOLD-06-R1",
+          "date": "2026-11-16",
+          "sections": [
+            {
+              "location": "基本资料",
+              "text": "出生日期登记为 1981-11-21，性别女。",
+              "facts": [
+                {
+                  "field": "birthDate",
+                  "value": "1981-11-21",
+                  "subject": "self"
+                },
+                {
+                  "field": "sex",
+                  "value": "female",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "本人病历记录明确的 2 型糖尿病诊断。",
+              "facts": [
+                {
+                  "field": "diabetes",
+                  "value": "yes",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "病史",
+              "text": "其本人明确没有高血压病史。",
+              "facts": [
+                {
+                  "field": "hypertension",
+                  "value": "no",
+                  "subject": "self"
+                }
+              ]
+            },
+            {
+              "location": "家族史",
+              "text": "其父亲确诊高血压。",
+              "facts": [
+                {
+                  "field": "hypertension",
+                  "value": "yes",
+                  "subject": "family"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

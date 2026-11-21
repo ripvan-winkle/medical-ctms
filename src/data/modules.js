@@ -1,4 +1,10 @@
-import { ROLE_LIST, MODULE_ORDER, visibleModulesOf, visibleMenusOfModule } from './roleMenuMatrix.js'
+import { ROLE_LIST, MODULE_ORDER, visibleModulesOf, visibleMenusOfModule, canView } from './roleMenuMatrix.js'
+
+import { recruitmentMenuRoles } from './sidebarMenus.js'
+
+export function canAccessHospitalRecruitment(role) {
+  return ROLE_LIST.includes(role) ? canView('recruitment.screening', role) : recruitmentMenuRoles.screening.includes(role)
+}
 
 export const platformNavItems = [
   { key: 'system-home', label: '系统首页', path: '/system-home' },
@@ -10,12 +16,7 @@ export const platformNavItems = [
   { key: 'institution-templates', label: '机构表单模板', path: '/institution-templates' },
   { key: 'project', label: '项目管理', path: '/project' },
   { key: 'platform', label: '系统平台', path: '/platform' },
-  // 智能患者招募 2026-10-21 移出项目工作区：
-  // 招募是**跨项目**的智能筛选能力（候选池、条件组、推荐记录都按项目维度组织），
-  // 挂在某个项目下会让同一批候选在别的项目里凭空消失。
-  // 移出后模块自带项目上下文选择器（见 composables/useRecruitmentProject.js），
-  // 且**最终审核通过时才落到具体项目**（见 RecruitmentApproveProjectDialog）。
-  { key: 'recruitment', label: '智能患者招募', path: '/recruitment' },
+  { key: 'recruitment', label: '智能招募', path: '/recruitment' },
   // 全院药品批量发放：跨项目药品总览与多项目批量发药，独立于单一项目工作区
   { key: 'drug-batch', label: '全院药品管理', path: '/drug-batch' },
   // 全院财务总览：跨项目经费总貌，独立于单一项目工作区
@@ -98,7 +99,11 @@ export function getFilteredModules(role) {
  *    保留角色（9 个）不限制，维持原行为。
  */
 export function getFilteredPlatformNav(role) {
-  const permitted = platformNavItems.filter(item => item.key !== 'system-home' || role === '系统管理员')
+  const permitted = platformNavItems.filter(item => {
+    if (item.key === 'system-home') return role === '系统管理员'
+    if (item.key === 'recruitment') return canAccessHospitalRecruitment(role)
+    return true
+  })
   if (!role || !ROLE_LIST.includes(role)) return permitted
   return permitted.filter(item => item.key === 'system-home' || ['my', 'audit', 'institution-templates', 'archive-completeness', 'org-overview', 'access-scope-demo'].includes(item.key) || visibleMenusOfModule(item.key, role).length > 0)
 }

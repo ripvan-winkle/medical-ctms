@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
@@ -118,7 +119,7 @@ function onSigned() {
 
 <template>
   <PageFrame kind="workspace" class="subject-edit-page">
-    <PageHeader :title="title"><template #actions><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回试验参与者档案</el-button></template></PageHeader>
+    <PageHeader :title="title"><template #back><PageBackButton @click="$emit('update:modelValue', false)">返回试验参与者档案</PageBackButton></template></PageHeader>
     <el-form v-if="available" label-width="92px" class="management-form">
       <div class="form-grid-2">
         <el-form-item label="姓名" required><el-input v-model="form.name" placeholder="请输入姓名" /></el-form-item>

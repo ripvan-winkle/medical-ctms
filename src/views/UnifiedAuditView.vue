@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -62,7 +63,8 @@ const present = value => value === null || value === undefined || value === '' ?
 <template>
   <div class="unified-audit-scroll ctms-framed-route"><PageFrame>
     <PageHeader :title="detailOpen ? '留痕详情' : '审计留痕'">
-      <template v-if="detailOpen" #actions><el-button @click="closeDetail">返回列表</el-button></template>
+      <template #description><DemoScopeBadge label="固定快照 · 只读" /></template>
+      <template #back v-if="detailOpen"><PageBackButton @click="closeDetail">返回列表</PageBackButton></template>
     </PageHeader>
     <template v-if="!detailOpen">
       <div>
@@ -76,7 +78,6 @@ const present = value => value === null || value === undefined || value === '' ?
         <el-button type="primary" @click="applyFilters">确定</el-button>
         <el-button @click="reset">重置</el-button>
       </div>
-      <div class="audit-list-head"><DemoScopeBadge label="固定快照 · 只读" /><strong>{{ tab === 'business' ? '业务留痕' : '系统操作日志' }}</strong><span>共 {{ matches.length }} 条</span></div>
         <TableScrollRegion class="audit-table" label="统一审计查询表"><el-table data-ctms-table-id="unified-audit-v1" :data="matches" :row-key="recordKey" empty-text="没有符合条件的记录" class="project-display-table">
           <el-table-column prop="time" label="时间" min-width="160" />
           <el-table-column v-if="tab === 'business'" label="所属项目" min-width="220"><template #default="{ row }">{{ projectLabel(row) }}</template></el-table-column>
@@ -106,7 +107,7 @@ const present = value => value === null || value === undefined || value === '' ?
 .unified-audit-scroll { height: 100%; min-height: 0; overflow: auto; }
 .audit-filters { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; align-items: center; }
 .audit-filters :deep(.el-input), .audit-filters :deep(.el-select), .audit-filters :deep(.el-date-editor) { width: 190px; max-width: 100%; }
-.audit-list { min-width: 0; overflow: hidden; }.audit-list-head { display: flex; gap: 10px; padding: 14px 16px; }.audit-list-head span,.audit-note { color: var(--ctms-text-2); font-size: 12px; }
+.audit-list { min-width: 0; overflow: hidden; }.audit-note { color: var(--ctms-text-2); font-size: 12px; }
 .audit-cards { display: none; }.audit-detail { padding: var(--space-4); }.audit-detail h2 { margin: 0 0 var(--space-4); font-size: var(--ctms-fs-section-title); line-height: 24px; }.audit-detail dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 0 0 24px; }.audit-detail dt { color: var(--ctms-text-2); font-size: 12px; }.audit-detail dd { margin: 6px 0 0; overflow-wrap: anywhere; }
 @media (max-width: 767px) { .audit-filters :deep(.el-input), .audit-filters :deep(.el-select), .audit-filters :deep(.el-date-editor) { width: 100%; }.audit-table { display: none; }.audit-cards { display: block; }.audit-card { padding: 14px 16px; border-top: 1px solid var(--ctms-border); }.audit-card strong,.audit-card p { overflow-wrap: anywhere; }.audit-card p { color: var(--ctms-text-2); font-size: 12px; margin: 8px 0; }.audit-detail { padding: 16px; }.audit-detail dl { grid-template-columns: 1fr; } }
 </style>

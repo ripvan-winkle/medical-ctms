@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { projectMenuItems as projectMenus } from '../data/sidebarMenus.js'
@@ -715,7 +716,7 @@ async function submitApplication() {
         <UploadDialog v-if="uploadVisible" :key="String(route.query.record || '')" ref="uploadEditor" :model-value="true" :available="uploadAllowed" :form="uploadForm" @update:model-value="closeUpload" @submit="saveUpload" />
         <PageFrame v-if="applicationDetailOpen" kind="workspace" class="ctms-application-detail">
           <PageHeader :title="applicationDetailRow ? `立项申请详情 · ${applicationDetailRow.id}` : '立项申请详情'">
-            <template #actions><el-button link type="primary" @click="closeApplicationDetail">返回立项申请</el-button></template>
+            <template #back><PageBackButton @click="closeApplicationDetail">返回立项申请</PageBackButton></template>
           </PageHeader>
           <ApplicationDetailDrawer v-if="applicationDetailRow" :row="applicationDetailRow" />
           <el-empty v-else description="申请不存在、编号不唯一或当前页面不可访问" />
@@ -726,7 +727,7 @@ async function submitApplication() {
             @close="closeApplication" @submit="submitApplication" @save-draft="saveDraft" @pick-intention="onPickIntention" />
           <PageFrame v-else kind="workspace">
             <PageHeader title="立项申请">
-              <template #actions><el-button link type="primary" @click="closeApplication">返回</el-button></template>
+              <template #back><PageBackButton @click="closeApplication">返回</PageBackButton></template>
             </PageHeader>
             <el-empty :description="applicationReady ? '角色、权限或原申请已变化，草稿已保留；恢复原上下文后可继续。' : '申请或来源意向不存在、编号不唯一、状态不允许或当前角色无权维护'" />
           </PageFrame>

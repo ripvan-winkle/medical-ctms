@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
@@ -31,7 +32,7 @@ function save() {
 
 <template>
   <PageFrame kind="workspace" class="finding-page">
-    <PageHeader title="新增 Finding"><template #actions><el-button link type="primary" @click="visible = false">← 返回监查工作台</el-button></template></PageHeader>
+    <PageHeader title="新增 Finding"><template #back><PageBackButton @click="visible = false">返回监查工作台</PageBackButton></template></PageHeader>
     <el-alert v-if="!available" title="访视、项目、角色或监查范围已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="available">
     <el-form label-width="96px" class="management-form">

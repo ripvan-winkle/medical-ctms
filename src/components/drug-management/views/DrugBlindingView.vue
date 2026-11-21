@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -275,7 +276,7 @@ async function onBatchDelete() {
 
   </PageFrame>
     <PageFrame kind="workspace" v-if="editorOpen" class="blinding-editor">
-      <PageHeader title="设盲包装维护"><template #actions><el-button link type="primary" @click="closeEditor">← 返回设盲包装</el-button></template></PageHeader>
+      <PageHeader title="设盲包装维护"><template #back><PageBackButton @click="closeEditor">返回设盲包装</PageBackButton></template></PageHeader>
       <template v-if="editorCurrent && editingPkg">
         <el-form label-position="top">
           <el-form-item label="包装名称" required>

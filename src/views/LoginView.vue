@@ -1,6 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { User, Lock, View, Hide, TopRight } from '@element-plus/icons-vue'
+import { useRoute } from 'vue-router'
+import { serverAuth, signInPublic } from '../utils/publicAuth.js'
 import { getUserProjectRoles } from '../data/platformManagement.js'
 import AuthBrandPanel from '../components/auth/AuthBrandPanel.vue'
 
@@ -11,7 +13,8 @@ const view = ref('login')          // login | forgot
 const activeTab = ref('account')   // account | email | phone
 const passwordVisible = ref(false)
 const submitting = ref(false)
-const errorText = ref('')
+const route = useRoute()
+const errorText = ref(serverAuth && route.query.reason === 'session' ? '请登录以继续。会话失效后需要重新登录。' : '')
 
 const form = reactive({
   account: '',
@@ -35,23 +38,32 @@ function togglePassword() {
   passwordVisible.value = !passwordVisible.value
 }
 
-function doLogin() {
+async function doLogin() {
+  if (submitting.value) return
   errorText.value = ''
-  const account = form.account.trim()
-  if (!account) return (errorText.value = `请输入${activeTabMeta.value.field}`)
+  const username = form.account.trim()
+  if (!username) return (errorText.value = `请输入${activeTabMeta.value.field}`)
   if (!form.password) return (errorText.value = '请输入密码')
 
-  // 原型：**不校验账号与密码**，任意非空即可登录。
-  // 已知账号按其项目角色进入；未知账号走 getUserProjectRoles 的兜底（全部角色），
-  // 方便演示任意角色视角。
   submitting.value = true
+  let account = username
+  if (serverAuth) {
+    const result = await signInPublic(username, form.password)
+    if (result.error) {
+      errorText.value = result.error
+      submitting.value = false
+      return
+    }
+    account = result.account
+    form.password = ''
+  }
   const roles = getUserProjectRoles(account, DEFAULT_PROJECT_ID)
   localStorage.setItem('ctms_current_account', account)
   localStorage.setItem('ctms_current_role', roles[0] || '系统管理员')
-  if (!form.remember) sessionStorage.setItem('ctms_no_remember', '1')
-  else sessionStorage.removeItem('ctms_no_remember')
-
-  // 整页刷新：currentAccount 是模块级常量，必须重新求值才能切到新账号
+  if (!serverAuth) {
+    if (!form.remember) sessionStorage.setItem('ctms_no_remember', '1')
+    else sessionStorage.removeItem('ctms_no_remember')
+  }
   window.location.hash = '#/project'
   window.location.reload()
 }
@@ -113,7 +125,7 @@ function onHelp() {
       <div v-show="view === 'login'" class="panel-view">
         <div class="ctms-auth-card">
           <h1 class="login-title">登录系统</h1>
-          <p class="auth-demo-note"><strong>合成演示环境</strong> · 请勿输入真实凭据。</p>
+          <p class="auth-demo-note"><strong>合成演示环境</strong>{{ serverAuth ? " · 请使用获发的演示账号。" : " · 请勿输入真实凭据。" }}</p>
 
           <el-form label-position="top" @submit.prevent="doLogin">
             <el-form-item :label="activeTabMeta.field" for="login-account">
@@ -128,7 +140,7 @@ function onHelp() {
                   </template>
                 </el-input>
               </el-form-item>
-              <el-button class="forgot-link" link type="primary" @click="openForgot">忘记密码？</el-button>
+              <el-button v-if="!serverAuth" class="forgot-link" link type="primary" @click="openForgot">忘记密码？</el-button>
             </div>
 
             <el-alert v-if="errorText" class="form-feedback" :title="errorText" type="error" :closable="false" />
@@ -137,7 +149,7 @@ function onHelp() {
             </el-button>
           </el-form>
 
-          <details class="login-options">
+          <details v-if="!serverAuth" class="login-options">
             <summary>其他登录选项</summary>
             <div class="login-tabs" role="group" aria-label="登录方式">
               <el-button v-for="tab in LOGIN_TABS" :key="tab.key" link :type="activeTab === tab.key ? 'primary' : 'default'" :aria-pressed="activeTab === tab.key" @click="switchTab(tab.key)">

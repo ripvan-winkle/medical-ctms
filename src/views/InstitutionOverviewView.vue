@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -48,7 +49,7 @@ function openProject() {
 </script>
 <template>
   <div class="org-scroll ctms-framed-route"><PageFrame :kind="detail ? 'management' : 'overview'">
-    <PageHeader :title="detail ? '机构待办 · 来源详情' : '机构总览'"><template #description><DemoScopeBadge label="固定样本 · 只读" />模拟项目与待办 · 仅展示固定样本，不代表真实机构归属或审批结论。</template><template v-if="detail" #actions><el-button @click="back">返回机构总览</el-button></template></PageHeader>
+    <PageHeader :title="detail ? '机构待办 · 来源详情' : '机构总览'"><template #description><DemoScopeBadge label="固定样本 · 只读" />模拟项目与待办 · 仅展示固定样本，不代表真实机构归属或审批结论。</template><template #back v-if="detail"><PageBackButton @click="back">返回机构总览</PageBackButton></template></PageHeader>
     <template v-if="!detail">
       <section class="org-metrics" aria-label="当前筛选概览">
         <el-card v-for="metric in metrics" :key="metric.label" class="org-metric" :class="`is-${metric.tone}`" shadow="never">

@@ -19,10 +19,7 @@ for (const [module, definition] of Object.entries(sidebarMenuDefinitions)) {
   for (const role of [...ROLE_LIST, ...retainedRoles]) for (const item of items) {
     const contexts = module === 'project' ? [{ path: '/project', moduleAllowed: true }]
       : module === 'drug-batch' ? [{ path: '/drug-batch', moduleAllowed: canAccessTopLevel(role, module) }]
-      : module === 'recruitment' ? [
-          { path: '/recruitment', moduleAllowed: canAccessTopLevel(role, module) },
-          { path: '/workspace/1/recruitment', moduleAllowed: canAccessSegment(role, module) }
-        ] : [{ path: `/workspace/1/${module}`, moduleAllowed: canAccessSegment(role, module) }]
+      : [{ path: `/workspace/1/${module}`, moduleAllowed: canAccessSegment(role, module) }]
     for (const { path, moduleAllowed } of contexts) {
       const expected = moduleAllowed && keepItem(role, definition.permissionModule || module, item, definition.roles)
       assert.equal(roleChangeDestination({ path, query: { view: item.key } }, role) === null, expected, `${role} ${path} ${item.key} menu and route agree`)

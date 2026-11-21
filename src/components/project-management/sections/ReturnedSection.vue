@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import ReturnedEvidenceDemo from '../common/ReturnedEvidenceDemo.vue'
@@ -41,12 +42,10 @@ const rows = ref([])
 const EMPTY_FILTER = { keyword: '', status: '' }
 const applied = reactive({ ...EMPTY_FILTER })
 const draft = reactive({ ...EMPTY_FILTER })
-const searchOpen = ref(true)
 const { role } = useRoleManagement()
 useRoleListState(role, JSON.stringify([currentAccount, 'hospital', 'project', 'returned']), {
   ...Object.fromEntries(Object.keys(EMPTY_FILTER).map(key => [`applied.${key}`, toRef(applied, key)])),
   ...Object.fromEntries(Object.keys(EMPTY_FILTER).map(key => [`draft.${key}`, toRef(draft, key)])),
-  searchOpen
 })
 
 function applyFilter() { Object.assign(applied, draft) }
@@ -159,9 +158,9 @@ async function resubmit(row) {
       </template>
     </PmSectionHeader>
 
-    <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
+    <SearchPanel :collapsible="false" @query="applyFilter" @reset="resetFilter">
       <el-input v-model="draft.keyword" clearable size="small" placeholder="申请编号 / 项目名称 / 退回意见" :prefix-icon="Search" style="width: 260px" />
-      <el-select v-if="searchOpen" v-model="draft.status" clearable size="small" placeholder="处理状态" style="width: 130px">
+      <el-select v-model="draft.status" clearable size="small" placeholder="处理状态" style="width: 130px">
         <el-option label="待修改" value="待修改" />
         <el-option label="待补充资料" value="待补充资料" />
       </el-select>
@@ -169,7 +168,8 @@ async function resubmit(row) {
     <div class="rt-count-bar">共 {{ filtered.length }} 条待处理</div>
 
     <TableScrollRegion class="panel no-top-margin returned-table-region" label="退回申请列表">
-      <el-table data-ctms-table-id="8d2f4aaf-1" v-loading="loading" :data="filtered" border size="small" class="project-display-table" empty-text="暂无退回待处理的申请">
+      <el-table data-ctms-table-id="8d2f4aaf-1" v-loading="loading" :data="filtered" border size="small" class="project-display-table">
+        <template #empty><el-empty description="暂无退回待处理的申请" :image-size="84" /></template>
         <el-table-column prop="instanceId" label="流程流水号" width="100" />
         <el-table-column prop="applicationId" label="申请编号" width="140" />
         <el-table-column prop="projectName" label="项目名称" min-width="240" show-overflow-tooltip />
@@ -201,7 +201,7 @@ async function resubmit(row) {
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailVisible" class="returned-detail-page">
     <PageHeader :title="detailData ? `退回详情 · ${detailData.applicationId}` : '退回详情'">
-      <template #actions><el-button link type="primary" @click="closeDetail">返回退回列表</el-button></template>
+      <template #back><PageBackButton @click="closeDetail">返回退回列表</PageBackButton></template>
     </PageHeader>
     <el-skeleton v-if="loading && !detailData" :rows="5" animated />
     <article v-else-if="detailData" class="returned-card">

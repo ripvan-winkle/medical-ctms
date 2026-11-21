@@ -1,14 +1,14 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRouter } from 'vue-router'
-import { Message,  ArrowDown, SwitchButton } from '@element-plus/icons-vue'
+import { Bell, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { useRoleManagement } from '../../composables/useRoleManagement.js'
 import { userRows } from '../../data/platformManagement.js'
-import { notificationUnread } from '../../data/notifications.js'
 import NotificationDrawer from './NotificationDrawer.vue'
 import { switchRoleSafely } from '../../utils/roleTransition.js'
 import { isRoleSwitchLocked } from '../../utils/roleSwitchLock.js'
 import { ElMessage } from 'element-plus'
+import { clearDemoLogin, reloadLogin, serverAuth, signOutPublic } from '../../utils/publicAuth.js'
 
 const props = defineProps({
   projectId: { type: [String, Object], default: '' },
@@ -40,20 +40,26 @@ async function onCommand(command) {
     finally { switchingRole.value = false }
     return
   }
-  // 退出：清掉登录态，回登录页并整页刷新（currentAccount 是模块级常量，需重新求值）
+  if (serverAuth) {
+    if (switchingRole.value) return
+    switchingRole.value = true
+    try {
+      if (await signOutPublic()) reloadLogin()
+      else ElMessage.error('退出未完成，请重试。')
+    } finally { switchingRole.value = false }
+    return
+  }
+  // 演示账号变更后，需要重新加载模块级账号状态。
   const failure = await router.push('/login')
   if (failure && !isNavigationFailure(failure, NavigationFailureType.duplicated)) return
-  localStorage.removeItem('ctms_current_account')
-  localStorage.removeItem('ctms_current_role')
+  clearDemoLogin()
   window.location.reload()
 }
 </script>
 
 <template>
   <div class="top-tools">
-    <el-badge :value="notificationUnread" :hidden="notificationUnread === 0" class="tool-badge">
-      <el-button text class="tool-bell" aria-label="提醒信息" :icon="Message" @click="notifVisible = true" />
-    </el-badge>
+    <el-button text class="tool-bell" aria-label="提醒信息" :icon="Bell" @click="notifVisible = true" />
     <el-dropdown trigger="click" max-height="calc(100vh - 96px)" @command="onCommand">
       <el-button text class="el-dropdown-link ctms-account-trigger"
         :aria-label="`${user?.name || account} · ${role || '未选择角色'} · 账户与角色菜单`">

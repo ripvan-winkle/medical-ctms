@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -281,7 +282,7 @@ async function onRemove(row) {
 
     </PageFrame>
     <PageFrame kind="workspace" v-if="editorOpen" class="project-drug-editor">
-      <PageHeader :title="recordKey !== 'new' ? `编辑试验用药品 · ${selectedBase?.genericName || ''}` : '新增试验用药品'"><template #actions><el-button link type="primary" @click="closeEditor">← 返回试验用药</el-button></template></PageHeader>
+      <PageHeader :title="recordKey !== 'new' ? `编辑试验用药品 · ${selectedBase?.genericName || ''}` : '新增试验用药品'"><template #back><PageBackButton @click="closeEditor">返回试验用药</PageBackButton></template></PageHeader>
       <template v-if="editorCurrent">
       <div class="pd-form">
         <div class="pd-row">

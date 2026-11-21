@@ -1,0 +1,627 @@
+{
+  "plannedAt": "2026-11-18T11:04:36.549Z",
+  "model": "devstral:24b",
+  "samples": [
+    {
+      "id": "A3-FIXED",
+      "kind": "draft",
+      "text": "我要20–45周岁的女性，患有二型糖尿病，没有高血压",
+      "expected": [
+        {
+          "field": "age",
+          "direction": "include",
+          "subject": "self",
+          "operator": "betweenInclusive",
+          "value": [
+            20,
+            45
+          ]
+        },
+        {
+          "field": "sex",
+          "direction": "include",
+          "subject": "self",
+          "operator": "equals",
+          "value": "female"
+        },
+        {
+          "field": "diabetes",
+          "direction": "include",
+          "subject": "self",
+          "operator": "history",
+          "value": "yes"
+        },
+        {
+          "field": "hypertension",
+          "direction": "exclude",
+          "subject": "self",
+          "operator": "history",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "A3-DEV-NEW",
+      "kind": "draft",
+      "text": "请筛选年龄20至45周岁的女性，要求本人确诊二型糖尿病，排除本人有高血压病史者",
+      "expected": [
+        {
+          "field": "age",
+          "direction": "include",
+          "subject": "self",
+          "operator": "betweenInclusive",
+          "value": [
+            20,
+            45
+          ]
+        },
+        {
+          "field": "sex",
+          "direction": "include",
+          "subject": "self",
+          "operator": "equals",
+          "value": "female"
+        },
+        {
+          "field": "diabetes",
+          "direction": "include",
+          "subject": "self",
+          "operator": "history",
+          "value": "yes"
+        },
+        {
+          "field": "hypertension",
+          "direction": "exclude",
+          "subject": "self",
+          "operator": "history",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "A3-AMB",
+      "kind": "draft",
+      "text": "近期控制良好",
+      "expected": "needs_clarification"
+    },
+    {
+      "id": "PS-SYN-19-R2",
+      "kind": "facts",
+      "caseId": "PS-SYN-19",
+      "recordId": "PS-SYN-19-R2",
+      "expected": [
+        {
+          "field": "diabetes",
+          "value": "no",
+          "subject": "self",
+          "section": 1,
+          "quote": "记录二记载本人明确否认二型糖尿病病史。"
+        }
+      ]
+    },
+    {
+      "id": "PS-SYN-18-R1",
+      "kind": "facts",
+      "caseId": "PS-SYN-18",
+      "recordId": "PS-SYN-18-R1",
+      "expected": [
+        {
+          "field": "birthDate",
+          "value": "1990-01-01",
+          "subject": "self",
+          "section": 1,
+          "quote": "登记出生日期 1990-01-01，性别女。"
+        },
+        {
+          "field": "sex",
+          "value": "female",
+          "subject": "self",
+          "section": 1,
+          "quote": "登记出生日期 1990-01-01，性别女。"
+        },
+        {
+          "field": "diabetes",
+          "value": "yes",
+          "subject": "self",
+          "section": 2,
+          "quote": "本人已被诊断为二型糖尿病。"
+        },
+        {
+          "field": "hypertension",
+          "value": "no",
+          "subject": "family",
+          "section": 3,
+          "quote": "母亲明确否认有高血压病史。"
+        }
+      ]
+    },
+    {
+      "id": "PS-SYN-08-R1",
+      "kind": "facts",
+      "caseId": "PS-SYN-08",
+      "recordId": "PS-SYN-08-R1",
+      "expected": [
+        {
+          "field": "birthDate",
+          "value": "1994-07-19",
+          "subject": "self",
+          "section": 1,
+          "quote": "出生日期 1994-07-19，性别女。"
+        },
+        {
+          "field": "sex",
+          "value": "female",
+          "subject": "self",
+          "section": 1,
+          "quote": "出生日期 1994-07-19，性别女。"
+        },
+        {
+          "field": "diabetes",
+          "subject": "self",
+          "value": "yes",
+          "section": 2,
+          "quote": "本人确诊二型糖尿病。"
+        }
+      ]
+    }
+  ],
+  "probe": {
+    "model": "devstral:24b",
+    "created_at": "2026-11-18T11:02:37.94278Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"minAge\": 21,\n  \"maxAge\": 44\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 9163510083,
+    "load_duration": 7352597041,
+    "prompt_eval_count": 65,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 632213000,
+    "eval_count": 21,
+    "eval_duration": 1166381000
+  },
+  "results": [
+    {
+      "id": "A3-FIXED",
+      "startedAt": "2026-11-18T11:04:36.560Z",
+      "upstream": {
+        "status": 200,
+        "wallMs": 9451,
+        "model": "devstral:24b",
+        "doneReason": "stop",
+        "totalNs": 9448309417,
+        "loadNs": 1534500,
+        "output": "{\"clauses\":[{\"field\":\"age\",\"direction\":\"include\",\"subject\":\"self\",\"operator\":\"betweenInclusive\",\"value\":[20,45],\"quote\":\"20–45周岁\"},{\"field\":\"sex\",\"direction\":\"include\",\"subject\":\"self\",\"operator\":\"equals\",\"value\":\"female\",\"quote\":\"女性\"},{\"field\":\"diabetes\",\"direction\":\"include\",\"subject\":\"self\",\"operator\":\"history\",\"value\":\"yes\",\"quote\":\"患有二型糖尿病\"},{\"field\":\"hypertension\",\"direction\":\"exclude\",\"subject\":\"self\",\"operator\":\"history\",\"value\":\"yes\",\"quote\":\"没有高血压\"}],\"issues\":[]}"
+      },
+      "serverLog": {
+        "event": "prescreen_draft",
+        "requestId": "78132337-4d27-47a3-bd9e-228da31bf121",
+        "mode": "live",
+        "status": "draft",
+        "elapsedMs": 9460,
+        "promptVersion": "ctms-conditions-v1",
+        "provider": "ollama"
+      },
+      "status": 200,
+      "response": {
+        "draft": {
+          "status": "draft",
+          "clauses": [
+            {
+              "field": "age",
+              "direction": "include",
+              "subject": "self",
+              "operator": "betweenInclusive",
+              "value": [
+                20,
+                45
+              ],
+              "quote": "20–45周岁"
+            },
+            {
+              "field": "sex",
+              "direction": "include",
+              "subject": "self",
+              "operator": "equals",
+              "value": "female",
+              "quote": "女性"
+            },
+            {
+              "field": "diabetes",
+              "direction": "include",
+              "subject": "self",
+              "operator": "history",
+              "value": "yes",
+              "quote": "患有二型糖尿病"
+            },
+            {
+              "field": "hypertension",
+              "direction": "exclude",
+              "subject": "self",
+              "operator": "history",
+              "value": "yes",
+              "quote": "没有高血压"
+            }
+          ],
+          "issues": [],
+          "rules": {
+            "minAge": 20,
+            "maxAge": 45,
+            "sex": "female",
+            "diabetesSubject": "self",
+            "diabetes": "yes",
+            "hypertensionSubject": "self",
+            "excludeHypertension": "yes"
+          }
+        },
+        "trace": {
+          "requestId": "78132337-4d27-47a3-bd9e-228da31bf121",
+          "mode": "live",
+          "elapsedMs": 9460,
+          "promptVersion": "ctms-conditions-v1",
+          "model": "devstral:24b",
+          "provider": "ollama"
+        }
+      },
+      "score": {
+        "correct": 4,
+        "annotated": 4,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    {
+      "id": "A3-DEV-NEW",
+      "startedAt": "2026-11-18T11:04:46.030Z",
+      "upstream": {
+        "status": 200,
+        "wallMs": 8938,
+        "model": "devstral:24b",
+        "doneReason": "stop",
+        "totalNs": 8934346333,
+        "loadNs": 985667,
+        "output": "{\"clauses\":[{\"field\":\"age\",\"direction\":\"include\",\"subject\":\"self\",\"operator\":\"betweenInclusive\",\"value\":[20,45],\"quote\":\"年龄20至45周岁\"},{\"field\":\"sex\",\"direction\":\"include\",\"subject\":\"self\",\"operator\":\"equals\",\"value\":\"female\",\"quote\":\"女性\"},{\"field\":\"diabetes\",\"direction\":\"include\",\"subject\":\"self\",\"operator\":\"history\",\"value\":\"yes\",\"quote\":\"本人确诊二型糖尿病\"},{\"field\":\"hypertension\",\"direction\":\"exclude\",\"subject\":\"self\",\"operator\":\"history\",\"value\":\"yes\",\"quote\":\"排除本人有高血压病史者\"}],\"issues\":[]}"
+      },
+      "serverLog": {
+        "event": "prescreen_draft",
+        "requestId": "1162c24c-c80c-45f7-8729-31f6f6a1b457",
+        "mode": "live",
+        "status": "draft",
+        "elapsedMs": 8940,
+        "promptVersion": "ctms-conditions-v1",
+        "provider": "ollama"
+      },
+      "status": 200,
+      "response": {
+        "draft": {
+          "status": "draft",
+          "clauses": [
+            {
+              "field": "age",
+              "direction": "include",
+              "subject": "self",
+              "operator": "betweenInclusive",
+              "value": [
+                20,
+                45
+              ],
+              "quote": "年龄20至45周岁"
+            },
+            {
+              "field": "sex",
+              "direction": "include",
+              "subject": "self",
+              "operator": "equals",
+              "value": "female",
+              "quote": "女性"
+            },
+            {
+              "field": "diabetes",
+              "direction": "include",
+              "subject": "self",
+              "operator": "history",
+              "value": "yes",
+              "quote": "本人确诊二型糖尿病"
+            },
+            {
+              "field": "hypertension",
+              "direction": "exclude",
+              "subject": "self",
+              "operator": "history",
+              "value": "yes",
+              "quote": "排除本人有高血压病史者"
+            }
+          ],
+          "issues": [],
+          "rules": {
+            "minAge": 20,
+            "maxAge": 45,
+            "sex": "female",
+            "diabetesSubject": "self",
+            "diabetes": "yes",
+            "hypertensionSubject": "self",
+            "excludeHypertension": "yes"
+          }
+        },
+        "trace": {
+          "requestId": "1162c24c-c80c-45f7-8729-31f6f6a1b457",
+          "mode": "live",
+          "elapsedMs": 8940,
+          "promptVersion": "ctms-conditions-v1",
+          "model": "devstral:24b",
+          "provider": "ollama"
+        }
+      },
+      "score": {
+        "correct": 4,
+        "annotated": 4,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    {
+      "id": "A3-AMB",
+      "startedAt": "2026-11-18T11:04:54.973Z",
+      "upstream": {
+        "status": 200,
+        "wallMs": 1677,
+        "model": "devstral:24b",
+        "doneReason": "stop",
+        "totalNs": 1674187917,
+        "loadNs": 915584,
+        "output": "{\"clauses\":[],\"issues\":[{\"reason\":\"ambiguous\",\"quote\":\"近期控制良好\"}]}"
+      },
+      "serverLog": {
+        "event": "prescreen_draft",
+        "requestId": "4c35ebb3-42c8-4a46-bf1e-15f73ff63645",
+        "mode": "live",
+        "status": "needs_clarification",
+        "elapsedMs": 1680,
+        "promptVersion": "ctms-conditions-v1",
+        "provider": "ollama"
+      },
+      "status": 200,
+      "response": {
+        "draft": {
+          "status": "needs_clarification",
+          "clauses": [],
+          "issues": [
+            {
+              "reason": "ambiguous",
+              "quote": "近期控制良好",
+              "message": "请给出明确可执行的定义或改写条件。"
+            },
+            {
+              "reason": "missing",
+              "quote": "",
+              "field": "age",
+              "message": "缺少这项条件的明确表述。"
+            },
+            {
+              "reason": "missing",
+              "quote": "",
+              "field": "sex",
+              "message": "缺少这项条件的明确表述。"
+            },
+            {
+              "reason": "missing",
+              "quote": "",
+              "field": "diabetes",
+              "message": "缺少这项条件的明确表述。"
+            },
+            {
+              "reason": "missing",
+              "quote": "",
+              "field": "hypertension",
+              "message": "缺少这项条件的明确表述。"
+            }
+          ],
+          "rules": null
+        },
+        "trace": {
+          "requestId": "4c35ebb3-42c8-4a46-bf1e-15f73ff63645",
+          "mode": "live",
+          "elapsedMs": 1680,
+          "promptVersion": "ctms-conditions-v1",
+          "model": "devstral:24b",
+          "provider": "ollama"
+        }
+      },
+      "score": {
+        "expected": "needs_clarification",
+        "actual": "needs_clarification",
+        "ruleBlocked": true
+      }
+    },
+    {
+      "id": "PS-SYN-19-R2",
+      "startedAt": "2026-11-18T11:04:56.655Z",
+      "upstream": {
+        "status": 200,
+        "wallMs": 3788,
+        "model": "devstral:24b",
+        "doneReason": "stop",
+        "totalNs": 3785748167,
+        "loadNs": 919250,
+        "output": "{\"facts\":[{\"field\":\"diabetes\",\"subject\":\"self\",\"value\":\"no\",\"section\":1,\"quote\":\"记录二记载本人明确否认二型糖尿病病史。\"}]}"
+      },
+      "serverLog": {
+        "event": "prescreen_facts",
+        "requestId": "3958a58d-8b71-40d7-a540-008049e38cba",
+        "mode": "live",
+        "status": "facts",
+        "elapsedMs": 3791,
+        "promptVersion": "ctms-record-facts-v1",
+        "provider": "ollama"
+      },
+      "status": 200,
+      "response": {
+        "facts": [
+          {
+            "field": "diabetes",
+            "subject": "self",
+            "value": "no",
+            "section": 1,
+            "quote": "记录二记载本人明确否认二型糖尿病病史。"
+          }
+        ],
+        "version": "CTMS-PRESCREEN-SYNTH-2",
+        "caseId": "PS-SYN-19",
+        "recordId": "PS-SYN-19-R2",
+        "trace": {
+          "requestId": "3958a58d-8b71-40d7-a540-008049e38cba",
+          "mode": "live",
+          "elapsedMs": 3791,
+          "promptVersion": "ctms-record-facts-v1",
+          "model": "devstral:24b",
+          "provider": "ollama"
+        }
+      },
+      "score": {
+        "correct": 1,
+        "annotated": 1,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    {
+      "id": "PS-SYN-18-R1",
+      "startedAt": "2026-11-18T11:05:00.449Z",
+      "upstream": {
+        "status": 200,
+        "wallMs": 9970,
+        "model": "devstral:24b",
+        "doneReason": "stop",
+        "totalNs": 9967289459,
+        "loadNs": 911417,
+        "output": "{\"facts\":[{\"field\":\"birthDate\",\"subject\":\"self\",\"value\":\"1990-01-01\",\"section\":1,\"quote\":\"登记出生日期 1990-01-01，性别女。\"},{\"field\":\"sex\",\"subject\":\"self\",\"value\":\"female\",\"section\":1,\"quote\":\"登记出生日期 1990-01-01，性别女。\"},{\"field\":\"diabetes\",\"subject\":\"self\",\"value\":\"yes\",\"section\":2,\"quote\":\"本人已被诊断为二型糖尿病。\"},{\"field\":\"hypertension\",\"subject\":\"family\",\"value\":\"no\",\"section\":3,\"quote\":\"母亲明确否认有高血压病史。\"}]}"
+      },
+      "serverLog": {
+        "event": "prescreen_facts",
+        "requestId": "e32583d7-ebb2-4c6f-89c3-850cf6f04040",
+        "mode": "live",
+        "status": "facts",
+        "elapsedMs": 9974,
+        "promptVersion": "ctms-record-facts-v1",
+        "provider": "ollama"
+      },
+      "status": 200,
+      "response": {
+        "facts": [
+          {
+            "field": "birthDate",
+            "subject": "self",
+            "value": "1990-01-01",
+            "section": 1,
+            "quote": "登记出生日期 1990-01-01，性别女。"
+          },
+          {
+            "field": "sex",
+            "subject": "self",
+            "value": "female",
+            "section": 1,
+            "quote": "登记出生日期 1990-01-01，性别女。"
+          },
+          {
+            "field": "diabetes",
+            "subject": "self",
+            "value": "yes",
+            "section": 2,
+            "quote": "本人已被诊断为二型糖尿病。"
+          },
+          {
+            "field": "hypertension",
+            "subject": "family",
+            "value": "no",
+            "section": 3,
+            "quote": "母亲明确否认有高血压病史。"
+          }
+        ],
+        "version": "CTMS-PRESCREEN-SYNTH-2",
+        "caseId": "PS-SYN-18",
+        "recordId": "PS-SYN-18-R1",
+        "trace": {
+          "requestId": "e32583d7-ebb2-4c6f-89c3-850cf6f04040",
+          "mode": "live",
+          "elapsedMs": 9974,
+          "promptVersion": "ctms-record-facts-v1",
+          "model": "devstral:24b",
+          "provider": "ollama"
+        }
+      },
+      "score": {
+        "correct": 4,
+        "annotated": 4,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    {
+      "id": "PS-SYN-08-R1",
+      "startedAt": "2026-11-18T11:05:10.426Z",
+      "upstream": {
+        "status": 200,
+        "wallMs": 7707,
+        "model": "devstral:24b",
+        "doneReason": "stop",
+        "totalNs": 7704918375,
+        "loadNs": 785667,
+        "output": "{\"facts\":[{\"field\":\"birthDate\",\"subject\":\"self\",\"value\":\"1994-07-19\",\"section\":1,\"quote\":\"出生日期 1994-07-19，性别女。\"},{\"field\":\"sex\",\"subject\":\"self\",\"value\":\"female\",\"section\":1,\"quote\":\"出生日期 1994-07-19，性别女。\"},{\"field\":\"diabetes\",\"subject\":\"self\",\"value\":\"yes\",\"section\":2,\"quote\":\"本人确诊二型糖尿病。\"}]}"
+      },
+      "serverLog": {
+        "event": "prescreen_facts",
+        "requestId": "4aec75bf-2fad-4f8b-8085-fb1c5e07b899",
+        "mode": "live",
+        "status": "facts",
+        "elapsedMs": 7709,
+        "promptVersion": "ctms-record-facts-v1",
+        "provider": "ollama"
+      },
+      "status": 200,
+      "response": {
+        "facts": [
+          {
+            "field": "birthDate",
+            "subject": "self",
+            "value": "1994-07-19",
+            "section": 1,
+            "quote": "出生日期 1994-07-19，性别女。"
+          },
+          {
+            "field": "sex",
+            "subject": "self",
+            "value": "female",
+            "section": 1,
+            "quote": "出生日期 1994-07-19，性别女。"
+          },
+          {
+            "field": "diabetes",
+            "subject": "self",
+            "value": "yes",
+            "section": 2,
+            "quote": "本人确诊二型糖尿病。"
+          }
+        ],
+        "version": "CTMS-PRESCREEN-SYNTH-2",
+        "caseId": "PS-SYN-08",
+        "recordId": "PS-SYN-08-R1",
+        "trace": {
+          "requestId": "4aec75bf-2fad-4f8b-8085-fb1c5e07b899",
+          "mode": "live",
+          "elapsedMs": 7709,
+          "promptVersion": "ctms-record-facts-v1",
+          "model": "devstral:24b",
+          "provider": "ollama"
+        }
+      },
+      "score": {
+        "correct": 3,
+        "annotated": 3,
+        "missed": 0,
+        "extra": 0
+      }
+    }
+  ]
+}

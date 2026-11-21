@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { visitMenuItems as MENU_GROUPS, visitMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
@@ -145,7 +146,7 @@ function saveVisit(payload) {
         </div>
         <PageFrame v-if="detailOpen" kind="workspace" class="visit-record-page">
           <PageHeader :title="detailMode === 'edit' ? '修改访视' : '访视详情'">
-            <template #actions><el-button link type="primary" @click="closeVisit">返回访视列表</el-button></template>
+            <template #back><PageBackButton @click="closeVisit">返回访视列表</PageBackButton></template>
           </PageHeader>
           <VisitRecordDialog v-if="detailMounted" v-show="detailCurrent" :inert="!detailCurrent || undefined" :key="`${recordKey}-${detailMode}`" ref="recordEditor" :visit="openedVisit" :mode="detailMode" :can-edit="canEditVisit" :group-options="groupOptions" :version-options="versionOptions" @close="closeVisit" @edit="editVisit" @save="saveVisit" />
           <el-empty v-if="!detailCurrent" :description="detailMounted && detailMode === 'edit' ? '项目、角色或访视已变化，草稿已保留；恢复原上下文后可继续。' : '访视不存在、编号不唯一或当前角色无权访问'" />

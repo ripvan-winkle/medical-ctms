@@ -178,14 +178,14 @@ async function doCopy() {
       <TableScrollRegion label="资料清单模板">
       <el-table data-ctms-table-id="0e1df2aa-1" :data="items" border stripe size="small" class="project-display-table" max-height="560">
         <el-table-column type="index" label="序号" width="58" align="center" />
-        <el-table-column label="目录" width="180">
+        <el-table-column label="目录" min-width="180">
           <template #default="s">
             <el-select v-model="s.row.category" :disabled="!editable" size="small" filterable allow-create style="width:100%">
               <el-option v-for="d in dirs" :key="d" :label="d" :value="d" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="文件名称" width="320" fixed="left">
+        <el-table-column label="文件名称" min-width="320" fixed="left">
           <template #default="s">
             <el-input v-model="s.row.name" :disabled="!editable" size="small" placeholder="二级文件名称" />
           </template>

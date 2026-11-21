@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { reactive, ref, watch, computed } from 'vue'
@@ -188,7 +189,7 @@ function save() {
 
 <template>
   <PageFrame kind="workspace" class="recv-page">
-    <PageHeader title="药品递送单（入库登记）"><template #actions><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回药品接收</el-button></template></PageHeader>
+    <PageHeader title="药品递送单（入库登记）"><template #back><PageBackButton @click="$emit('update:modelValue', false)">返回药品接收</PageBackButton></template></PageHeader>
     <el-alert v-if="!allowed" title="项目或角色已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="allowed" class="recv-dialog">
       <!-- 递送信息 -->

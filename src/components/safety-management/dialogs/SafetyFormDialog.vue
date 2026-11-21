@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { reactive, ref, watch } from 'vue'
@@ -50,7 +51,7 @@ async function submit() {
 
 <template>
   <PageFrame kind="workspace" class="safety-form-page">
-    <PageHeader :title="record ? '修改安全事件' : '新建安全事件'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回事件台账</el-button></template></PageHeader>
+    <PageHeader :title="record ? '修改安全事件' : '新建安全事件'"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回事件台账</PageBackButton></template></PageHeader>
     <el-alert title="安全事件和流程状态均为前端模拟，不代表实际对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
     <el-form v-if="available" ref="formRef" :model="form" :rules="rules" label-width="100px" class="management-form">
       <div class="form-grid-2">

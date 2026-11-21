@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -50,7 +51,7 @@ function remove(row) { close(() => { if (!canChange()) return; rows.value = rows
 </script>
 <template>
   <PageFrame kind="workspace" class="quality-problem-page">
-    <PageHeader title="质控问题配置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回问题目录</el-button></template></PageHeader>
+    <PageHeader title="质控问题配置"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回问题目录</PageBackButton></template></PageHeader>
     <template v-if="current">
       <el-alert title="问题目录为共享配置，维护后对所有项目生效。" type="info" :closable="false" show-icon class="dialog-info-alert" />
       <div class="quality-problem-editor">

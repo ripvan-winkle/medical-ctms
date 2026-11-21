@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 /**
@@ -99,7 +100,7 @@ function confirm() {
 <template>
   <PageFrame kind="workspace" class="project-upload-page">
     <PageHeader title="批量上传立项资料">
-      <template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">返回立项资料</el-button></template>
+      <template #back><PageBackButton @click="emit('update:modelValue', false)">返回立项资料</PageBackButton></template>
     </PageHeader>
     <template v-if="available">
     <div class="up-head">

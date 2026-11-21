@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
@@ -68,7 +69,7 @@ function save(){
   }
 }
 </script>
-<template><PageFrame kind="workspace" class="drug-operation-page"><PageHeader title="药品回收"><template #actions><el-button link type="primary" @click="close()">← 返回列表</el-button></template></PageHeader><el-alert v-if="!allowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false"/><div v-show="allowed"><div class="drug-pick">
+<template><PageFrame kind="workspace" class="drug-operation-page"><PageHeader title="药品回收"><template #back><PageBackButton @click="close()">返回列表</PageBackButton></template></PageHeader><el-alert v-if="!allowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false"/><div v-show="allowed"><div class="drug-pick">
   <span class="drug-pick-label">操作药品</span>
   <el-select v-model="pickedKey" filterable size="small" style="width:100%" placeholder="选择要操作的药品批次">
     <el-option v-for="o in drugOptions" :key="o.value" :label="o.label" :value="o.value" />

@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref, watch } from 'vue'
@@ -46,7 +47,7 @@ function act(type) { if (props.available && props.editable) emit('action', { typ
 
 <template>
   <PageFrame kind="workspace" class="safety-process-page">
-    <PageHeader :title="isDsur ? 'DSUR 上报流程' : 'SAE / SUSAR 上报流程'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回安全事件</el-button></template></PageHeader>
+    <PageHeader :title="isDsur ? 'DSUR 上报流程' : 'SAE / SUSAR 上报流程'"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回安全事件</PageBackButton></template></PageHeader>
     <el-empty v-if="!available" description="事件不存在或当前无权访问，恢复原项目和角色后可继续。" />
     <div v-show="available" :inert="!available || undefined">
     <template v-if="record">

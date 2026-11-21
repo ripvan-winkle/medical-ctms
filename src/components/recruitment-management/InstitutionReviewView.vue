@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -217,7 +218,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     <PageFrame kind="workspace" v-else-if="approvalVisible" class="startup-detail-page"><el-button link type="primary" @click="closeApprovalDoc">← 返回审查列表</el-button><el-empty description="记录不存在、编号不唯一或当前角色无权操作" /></PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="提交审查申请" intro="提交后进入审查中状态，由受理机构出具审查意见。" :fields="createFields" confirm-text="提交申请" @update:model-value="closeCreate" @save="saveInstitution" />
     <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
-      <PageHeader title="机构审查详情"><template #actions><el-button link type="primary" @click="closeDetail">← 返回审查列表</el-button></template></PageHeader>
+      <PageHeader title="机构审查详情"><template #back><PageBackButton @click="closeDetail">返回审查列表</PageBackButton></template></PageHeader>
       <template v-if="activeRow">
       <el-descriptions v-if="activeRow" :column="1" border size="small">
         <el-descriptions-item label="文件名称">{{ activeRow.docName }}</el-descriptions-item>

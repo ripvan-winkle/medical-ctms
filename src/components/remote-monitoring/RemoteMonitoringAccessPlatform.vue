@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -1228,7 +1229,7 @@ const { draft: tableFilterDraft3, apply: confirmTableFilters3 } = useFilterDraft
         </section>
       </PageFrame>
       <PageFrame kind="workspace" v-if="applicationVisible" class="remote-application-page">
-      <PageHeader title="远程监查 / 稽查申请"><template #actions><el-button link type="primary" @click="closeApplication">← 返回监查申请</el-button></template></PageHeader>
+      <PageHeader title="远程监查 / 稽查申请"><template #back><PageBackButton @click="closeApplication">返回监查申请</PageBackButton></template></PageHeader>
       <template v-if="applicationCurrent">
       <el-alert title="本申请和授权仅在前端会话中模拟，未连接真实授权系统；刷新后重置。模拟流程按角色授予范围，并支持终止。" type="info" :closable="false" show-icon class="remote-form-alert" />
       <el-form label-width="112px" class="remote-create-form">

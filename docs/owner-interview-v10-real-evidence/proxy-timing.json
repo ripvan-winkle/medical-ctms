@@ -1,0 +1,349 @@
+{
+  "unit": "milliseconds",
+  "participantType": "agent workflow trial",
+  "manual": {
+    "start": 1794999973916,
+    "end": 1794999984771,
+    "wallMs": 10855,
+    "order": "manual-first",
+    "corrections": 0,
+    "submitted": [
+      {
+        "id": "PS-SYN-11-R1",
+        "facts": [
+          {
+            "section": 1,
+            "field": "birthDate",
+            "subject": "self",
+            "value": "1989-09-05",
+            "quote": "出生日期 1989-09-05，性别女。"
+          },
+          {
+            "section": 1,
+            "field": "sex",
+            "subject": "self",
+            "value": "female",
+            "quote": "出生日期 1989-09-05，性别女。"
+          },
+          {
+            "section": 2,
+            "field": "diabetes",
+            "subject": "self",
+            "value": "no",
+            "quote": "本人明确否认二型糖尿病病史。"
+          },
+          {
+            "section": 3,
+            "field": "hypertension",
+            "subject": "self",
+            "value": "no",
+            "quote": "本人明确否认高血压病史。"
+          }
+        ]
+      },
+      {
+        "id": "PS-SYN-17-R1",
+        "facts": [
+          {
+            "section": 1,
+            "field": "birthDate",
+            "subject": "self",
+            "value": "1992-09-25",
+            "quote": "登记出生日期 1992-09-25，性别女。"
+          },
+          {
+            "section": 1,
+            "field": "sex",
+            "subject": "self",
+            "value": "female",
+            "quote": "登记出生日期 1992-09-25，性别女。"
+          },
+          {
+            "section": 2,
+            "field": "diabetes",
+            "subject": "self",
+            "value": "yes",
+            "quote": "本人有明确的二型糖尿病诊断。"
+          },
+          {
+            "section": 3,
+            "field": "hypertension",
+            "subject": "self",
+            "value": "no",
+            "quote": "本人明确否认高血压。"
+          },
+          {
+            "section": 4,
+            "field": "hypertension",
+            "subject": "family",
+            "value": "yes",
+            "quote": "母亲有高血压病史。"
+          }
+        ]
+      }
+    ],
+    "scores": [
+      {
+        "id": "PS-SYN-11-R1",
+        "correct": 4,
+        "annotated": 4,
+        "missed": 0,
+        "extra": 0
+      },
+      {
+        "id": "PS-SYN-17-R1",
+        "correct": 5,
+        "annotated": 5,
+        "missed": 0,
+        "extra": 0
+      }
+    ]
+  },
+  "ai": {
+    "start": 1794999997218,
+    "tasks": [
+      {
+        "caseId": "PS-SYN-07",
+        "id": "PS-SYN-07-R1",
+        "date": "2026-11-10",
+        "sections": [
+          {
+            "section": 1,
+            "quote": "出生日期 1993-06-15，性别女。"
+          },
+          {
+            "section": 2,
+            "quote": "本人确诊二型糖尿病。"
+          },
+          {
+            "section": 3,
+            "quote": "本人有明确高血压病史。"
+          }
+        ]
+      },
+      {
+        "caseId": "PS-SYN-16",
+        "id": "PS-SYN-16-R1",
+        "date": "2026-11-12",
+        "sections": [
+          {
+            "section": 1,
+            "quote": "登记出生日期 1994-09-19，性别女。"
+          },
+          {
+            "section": 2,
+            "quote": "本人明确否认二型糖尿病病史。"
+          },
+          {
+            "section": 3,
+            "quote": "其父亲确诊二型糖尿病。"
+          },
+          {
+            "section": 4,
+            "quote": "本人否认高血压病史。"
+          }
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "PS-SYN-07-R1",
+        "httpStatus": 200,
+        "apiWallMs": 9969,
+        "data": {
+          "facts": [
+            {
+              "field": "birthDate",
+              "subject": "self",
+              "value": "1993-06-15",
+              "section": 1,
+              "quote": "出生日期 1993-06-15，性别女。"
+            },
+            {
+              "field": "sex",
+              "subject": "self",
+              "value": "female",
+              "section": 1,
+              "quote": "出生日期 1993-06-15，性别女。"
+            },
+            {
+              "field": "diabetes",
+              "subject": "self",
+              "value": "yes",
+              "section": 2,
+              "quote": "本人确诊二型糖尿病。"
+            },
+            {
+              "field": "hypertension",
+              "subject": "self",
+              "value": "yes",
+              "section": 3,
+              "quote": "本人有明确高血压病史。"
+            }
+          ],
+          "version": "CTMS-PRESCREEN-SYNTH-2",
+          "caseId": "PS-SYN-07",
+          "recordId": "PS-SYN-07-R1",
+          "trace": {
+            "requestId": "c80e34de-8b70-4ff4-8bd7-3f82a4828158",
+            "mode": "live",
+            "elapsedMs": 9950,
+            "promptVersion": "ctms-record-facts-v1",
+            "model": "devstral:24b",
+            "provider": "ollama"
+          }
+        }
+      },
+      {
+        "id": "PS-SYN-16-R1",
+        "httpStatus": 200,
+        "apiWallMs": 12577,
+        "data": {
+          "facts": [
+            {
+              "field": "birthDate",
+              "subject": "self",
+              "value": "1994-09-19",
+              "section": 1,
+              "quote": "登记出生日期 1994-09-19，性别女。"
+            },
+            {
+              "field": "sex",
+              "subject": "self",
+              "value": "female",
+              "section": 1,
+              "quote": "登记出生日期 1994-09-19，性别女。"
+            },
+            {
+              "field": "diabetes",
+              "subject": "self",
+              "value": "no",
+              "section": 2,
+              "quote": "本人明确否认二型糖尿病病史。"
+            },
+            {
+              "field": "diabetes",
+              "subject": "family",
+              "value": "yes",
+              "section": 3,
+              "quote": "其父亲确诊二型糖尿病。"
+            },
+            {
+              "field": "hypertension",
+              "subject": "self",
+              "value": "no",
+              "section": 4,
+              "quote": "本人否认高血压病史。"
+            }
+          ],
+          "version": "CTMS-PRESCREEN-SYNTH-2",
+          "caseId": "PS-SYN-16",
+          "recordId": "PS-SYN-16-R1",
+          "trace": {
+            "requestId": "37d0ebfb-0c5d-4481-896e-74e964f22685",
+            "mode": "live",
+            "elapsedMs": 12574,
+            "promptVersion": "ctms-record-facts-v1",
+            "model": "devstral:24b",
+            "provider": "ollama"
+          }
+        }
+      }
+    ],
+    "end": 1795000035165,
+    "order": "ai-second",
+    "wallMs": 37947,
+    "corrections": 0,
+    "submitted": [
+      {
+        "id": "PS-SYN-07-R1",
+        "facts": [
+          {
+            "field": "birthDate",
+            "subject": "self",
+            "value": "1993-06-15",
+            "section": 1,
+            "quote": "出生日期 1993-06-15，性别女。"
+          },
+          {
+            "field": "sex",
+            "subject": "self",
+            "value": "female",
+            "section": 1,
+            "quote": "出生日期 1993-06-15，性别女。"
+          },
+          {
+            "field": "diabetes",
+            "subject": "self",
+            "value": "yes",
+            "section": 2,
+            "quote": "本人确诊二型糖尿病。"
+          },
+          {
+            "field": "hypertension",
+            "subject": "self",
+            "value": "yes",
+            "section": 3,
+            "quote": "本人有明确高血压病史。"
+          }
+        ]
+      },
+      {
+        "id": "PS-SYN-16-R1",
+        "facts": [
+          {
+            "field": "birthDate",
+            "subject": "self",
+            "value": "1994-09-19",
+            "section": 1,
+            "quote": "登记出生日期 1994-09-19，性别女。"
+          },
+          {
+            "field": "sex",
+            "subject": "self",
+            "value": "female",
+            "section": 1,
+            "quote": "登记出生日期 1994-09-19，性别女。"
+          },
+          {
+            "field": "diabetes",
+            "subject": "self",
+            "value": "no",
+            "section": 2,
+            "quote": "本人明确否认二型糖尿病病史。"
+          },
+          {
+            "field": "diabetes",
+            "subject": "family",
+            "value": "yes",
+            "section": 3,
+            "quote": "其父亲确诊二型糖尿病。"
+          },
+          {
+            "field": "hypertension",
+            "subject": "self",
+            "value": "no",
+            "section": 4,
+            "quote": "本人否认高血压病史。"
+          }
+        ]
+      }
+    ],
+    "scores": [
+      {
+        "id": "PS-SYN-07-R1",
+        "correct": 4,
+        "annotated": 4,
+        "missed": 0,
+        "extra": 0
+      },
+      {
+        "id": "PS-SYN-16-R1",
+        "correct": 5,
+        "annotated": 5,
+        "missed": 0,
+        "extra": 0
+      }
+    ]
+  }
+}

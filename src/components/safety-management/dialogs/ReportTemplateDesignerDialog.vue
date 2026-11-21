@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
@@ -167,7 +168,7 @@ function publish() {
 
 <template>
   <PageFrame kind="workspace" ref="root" class="rtd-page">
-    <PageHeader :title="template ? `报告模板设计器 · ${template.name}` : '新建报告模板'"><template #actions><el-button link type="primary" @click="emit('close')">← 返回模板列表</el-button></template></PageHeader>
+    <PageHeader :title="template ? `报告模板设计器 · ${template.name}` : '新建报告模板'"><template #back><PageBackButton @click="emit('close')">返回模板列表</PageBackButton></template></PageHeader>
     <div class="rtd">
       <!-- 左：字段字典 -->
       <aside class="rtd-pane rtd-dict">

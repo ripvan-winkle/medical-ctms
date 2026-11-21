@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 /**
@@ -113,7 +114,7 @@ function save() {
 
 <template>
   <PageFrame kind="workspace" class="audit-plan-page">
-    <PageHeader :title="isEdit ? '编辑稽查计划' : '新建稽查计划'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回稽查记录</el-button></template></PageHeader>
+    <PageHeader :title="isEdit ? '编辑稽查计划' : '新建稽查计划'"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回稽查记录</PageBackButton></template></PageHeader>
     <template v-if="available">
     <el-form label-width="112px">
       <div class="ap-grid">

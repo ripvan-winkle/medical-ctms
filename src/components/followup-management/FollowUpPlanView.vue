@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -288,7 +289,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     </el-dialog>
 
     <PageFrame kind="workspace" v-if="planVisible" class="followup-plan-editor">
-      <PageHeader :title="planForm.id ? '编辑随访计划' : '新增随访计划'"><template #actions><el-button link type="primary" @click="closePlan">← 返回随访计划</el-button></template></PageHeader>
+      <PageHeader :title="planForm.id ? '编辑随访计划' : '新增随访计划'"><template #back><PageBackButton @click="closePlan">返回随访计划</PageBackButton></template></PageHeader>
       <div v-show="editorAvailable">
       <el-form label-width="88px">
         <div class="fup-form-grid">

@@ -1,4 +1,4 @@
-import { getFilteredModules, getFilteredPlatformNav } from '../data/modules.js'
+import { getFilteredModules, getFilteredPlatformNav, canAccessHospitalRecruitment } from '../data/modules.js'
 import { getUserRoleInProject, currentAccount } from '../data/platformManagement.js'
 
 /**
@@ -68,13 +68,14 @@ const TOP_LEVEL_GUARDS = {
 
 /** 从路径解析出项目外模块的模块 key；不在守卫清单内返回 null */
 export function parseTopLevelPath(path) {
-  const clean = String(path || '').split('?')[0].replace(/\/+$/, '') || '/'
+  const clean = String(path || '').split('?')[0].toLowerCase().replace(/\/+$/, '') || '/'
   return TOP_LEVEL_GUARDS[clean] || null
 }
 
 /** 某角色能否访问该顶级模块（与 `getFilteredPlatformNav` 同口径） */
 export function canAccessTopLevel(role, moduleKey) {
   if (moduleKey === 'system-home') return role === '系统管理员'
+  if (moduleKey === 'recruitment') return canAccessHospitalRecruitment(role)
   if (!role) return true
   return getFilteredPlatformNav(role).some(x => x.key === moduleKey)
 }
@@ -114,7 +115,21 @@ export function normalizePlatformDictionaryRoute(to) {
   return { path: '/platform/drug-dictionary', query: rest, hash: to.hash || '', replace: true }
 }
 
+export function normalizeHospitalRecruitmentRoute(to) {
+  if (parseTopLevelPath(to.path.toLowerCase()) !== 'recruitment') return null
+  const { detail, record } = to.query
+  const query = {}
+  if (detail === 'recruitment-prescreen' || detail === 'recruitment-evidence-demo') query.detail = detail
+  if (detail === 'recruitment-query-case' && typeof record === 'string') Object.assign(query, { detail, record })
+  if (to.path === '/recruitment' && Object.keys(query).length === Object.keys(to.query).length) return null
+  return { path: '/recruitment', query, hash: to.hash, replace: true }
+}
+
 export function installPermissionGuard(router) {
-  router.beforeEach(to => normalizePlatformDictionaryRoute(to) || resolveGuard(to))
+  router.beforeEach(to => {
+    const access = resolveGuard(to)
+    if (access !== true) return access
+    return normalizePlatformDictionaryRoute(to) || normalizeHospitalRecruitmentRoute(to) || true
+  })
   return router
 }

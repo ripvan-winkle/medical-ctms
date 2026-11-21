@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { safetyMenuItems as MENU_GROUPS, safetyMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
@@ -168,7 +169,7 @@ function closeDetail() { const { detail, record, tab, mode, ...query } = route.q
         <SafetyProcessDialog v-if="processOpen" :key="processSessionKey" ref="processForm" :model-value="true" :available="processAvailable" :editable="processEditable" :stale="processStale" :saving="processSaving" :record="processDisplayRecord" :preflight="processPreflight" @update:model-value="closeProcess" @action="handleProcessAction" @processed="handleEngineProcessed" />
         <PageFrame v-if="detailOpen" kind="workspace" class="oversight-detail-frame">
           <PageHeader title="安全事件详情">
-            <template #actions><el-button link type="primary" @click="closeDetail">← 返回</el-button></template>
+            <template #back><PageBackButton @click="closeDetail">返回</PageBackButton></template>
           </PageHeader>
           <SafetyDetailDrawer v-if="detailEvent" page :record="detailEvent" />
           <el-empty v-else description="安全事件不存在或当前页面不可访问" />

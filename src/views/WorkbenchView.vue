@@ -316,6 +316,8 @@ function go(target) {
 
 .wb-todos, .wb-risks { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .wb-todo, .wb-risk { width: 100%; height: auto; min-height: var(--ctms-control-h); padding: var(--space-2); white-space: normal; text-align: left; }
+.wb-todo.el-button { min-height: 62px; padding: var(--space-3) var(--space-4); }
+.wb-todo .wb-action-row { gap: var(--space-3); flex-wrap: nowrap; }
 .wb-todo :deep(> span), .wb-risk :deep(> span) { width: 100%; }
 .wb-action-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; flex-wrap: wrap; }
 .wb-todo-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9c2cc; flex: none; }
@@ -324,7 +326,7 @@ function go(target) {
 .wb-todo.info .wb-todo-dot { background: #0066f2; }
 .wb-todo-body { flex: 1; min-width: 0; }
 .wb-todo-body b { display: block; font-size: 13px; color: #24242d; }
-.wb-todo-body em { display: block; margin-top: 2px; font-style: normal; font-size: var(--ctms-fs-aux); color: var(--color-text-muted); line-height: var(--ctms-lh-aux); }
+.wb-todo-body em { display: block; margin-top: var(--space-1); font-style: normal; font-size: var(--ctms-fs-aux); color: var(--color-text-muted); line-height: var(--ctms-lh-aux); }
 .wb-todo-count {
   flex: none; min-width: 26px; height: 22px; padding: 0 7px;
   border-radius: 11px; background: #eef1f5; color: #50505b;

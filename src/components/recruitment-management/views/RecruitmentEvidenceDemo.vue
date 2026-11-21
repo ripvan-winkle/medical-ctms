@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import DemoScopeBadge from '../../common/DemoScopeBadge.vue'
 import { computed, reactive, ref } from 'vue'
@@ -23,7 +24,8 @@ const tagType = result => result === '待复核' ? 'warning' : result === '不�
 
 <template>
   <PageFrame kind="workspace" class="evidence-demo">
-    <PageHeader title="预筛证据演示"><template #description><DemoScopeBadge label="合成案例 · 会话模拟" />合成案例 · 仅演示辅助预筛。最终入排判断由研究团队按适用方案完成。</template><template #actions><el-button @click="reset">重置演示</el-button><el-button @click="emit('close')">返回筛选工作台</el-button></template></PageHeader>
+    <PageHeader title="预筛证据演示"><template #description><DemoScopeBadge label="合成案例 · 会话模拟" />合成案例 · 仅演示辅助预筛。最终入排判断由研究团队按适用方案完成。</template><template #back><PageBackButton @click="emit('close')">返回筛选工作台</PageBackButton></template>
+  <template #actions><el-button @click="reset">重置演示</el-button></template></PageHeader>
     <el-alert title="本页面所有方案、案例和证据均为虚构，不读取真实病历，也不执行临床判断。" type="info" :closable="false" show-icon />
     <div class="demo-context">虚构项目 {{ demoProtocol.project }} · 方案 {{ demoProtocol.version }}</div>
     <div class="demo-layout">

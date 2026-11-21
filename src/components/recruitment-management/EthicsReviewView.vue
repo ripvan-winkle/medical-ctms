@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -270,7 +271,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     <PageFrame kind="workspace" v-else-if="approvalVisible" class="startup-detail-page"><el-button link type="primary" @click="closeApprovalDoc">← 返回审查列表</el-button><el-empty description="记录不存在、编号不唯一或当前角色无权操作" /></PageFrame>
     <EthicsSubmitDialog v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :context-lost="!!createContext" :committees="committeeOptions" @update:model-value="closeCreate" @save="saveEthics" />
     <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
-      <PageHeader title="伦理审查审批流程"><template #actions><el-button link type="primary" @click="closeDetail">← 返回伦理审查列表</el-button></template></PageHeader>
+      <PageHeader title="伦理审查审批流程"><template #back><PageBackButton @click="closeDetail">返回伦理审查列表</PageBackButton></template></PageHeader>
       <EngineApprovalPanel v-if="active" :actionable="writeAllowed" :validate-action="validateApprovalAction" ref="approvalPanel" process-definition-key="CTMS_EthicsReview" :business-key="`${projectNo}:${active.no || active.id}`" :business-name="active.docName || ''" :record="active" :summary-fields="['type', 'committee', 'submitDate', 'reviewDate', 'status', 'meeting']" />
       <el-empty v-else description="审查记录不存在、所属项目不匹配或无权访问" />
     </PageFrame>

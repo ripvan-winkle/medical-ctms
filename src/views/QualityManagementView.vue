@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { qualityMenuItems as MENU_GROUPS, qualityMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
@@ -185,7 +186,7 @@ function closeDetail() {
         </div>
         <PageFrame v-if="detailOpen" kind="workspace" class="oversight-detail-frame">
           <PageHeader :title="issueDetailOpen ? '质控问题详情' : '质控任务详情'">
-            <template #actions><el-button link type="primary" @click="closeDetail">← {{ returnsToPersonalTask ? '返回我的任务' : '返回' }}</el-button></template>
+            <template #back><PageBackButton @click="closeDetail">{{ returnsToPersonalTask ? '返回我的任务' : '返回' }}</PageBackButton></template>
           </PageHeader>
           <template v-if="issueDetailOpen">
             <QualityIssueDetail v-if="detailIssue" :issue="detailIssue" @view-task="showDetail(detailIssue.task)" />

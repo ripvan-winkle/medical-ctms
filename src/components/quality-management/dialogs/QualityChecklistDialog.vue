@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -31,7 +32,7 @@ function resultType(v){return v==='符合'?'success':v==='不符合'?'danger':v=
 </script>
 <template>
   <PageFrame kind="workspace" class="quality-checklist-page">
-    <PageHeader title="执行 SOP Checklist"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控任务</el-button></template></PageHeader>
+    <PageHeader title="执行 SOP Checklist"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回质控任务</PageBackButton></template></PageHeader>
     <template v-if="available && record">
     <div v-if="record" class="compact-summary"><div><span>质控编号</span><b>{{record.taskNo}}</b></div><div><span>核查阶段</span><b>{{record.checkStage}}</b></div></div>
     <div class="checklist-toolbar">

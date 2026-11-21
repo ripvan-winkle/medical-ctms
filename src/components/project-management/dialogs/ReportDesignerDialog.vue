@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch, nextTick, onMounted, onBeforeUnmount, onActivated, onDeactivated } from 'vue'
@@ -233,8 +234,9 @@ function title() { return previewMode.value ? '预览报表' : '设计报表' }
 <template>
   <PageFrame kind="workspace" class="rd-page">
     <PageHeader :title="title()">
+      <template #back><PageBackButton @click="close">返回统计报表</PageBackButton></template>
       <template #actions>
-        <el-button link type="primary" @click="close">返回统计报表</el-button>
+
         <el-button @click="close">取消</el-button>
         <el-button type="primary" @click="save">保存并应用</el-button>
       </template>

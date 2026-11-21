@@ -1,4 +1,5 @@
 <script setup>
+import TableRowActions from '../../common/TableRowActions.js'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
@@ -268,13 +269,13 @@ function exportRows() {
         </el-table-column>
         <el-table-column label="操作" width="212" fixed="right">
           <template #default="s">
-            <el-button type="primary" text   @click="openWorkbench(s.row)">{{ canEdit ? '执行稽查' : '查看稽查' }}</el-button>
+            <TableRowActions><el-button type="primary" text   @click="openWorkbench(s.row)">{{ canEdit ? '执行稽查' : '查看稽查' }}</el-button>
             <template v-if="canEdit">
               <el-button type="primary" text   @click="openEdit(s.row)">编辑</el-button>
               <el-button type="primary" text v-if="AUDIT_ACTIONS[s.row.status]"   @click="doAdvance(s.row)">{{ AUDIT_ACTIONS[s.row.status] }}</el-button>
               <el-button type="primary" text v-else  disabled>已关闭</el-button>
               <el-button type="primary" text v-if="['待准备', '已确认'].includes(s.row.status)"   @click="doRemove(s.row)">删除</el-button>
-            </template>
+            </template></TableRowActions>
           </template>
         </el-table-column>
       </el-table>

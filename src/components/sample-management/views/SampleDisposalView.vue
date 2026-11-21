@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -149,7 +150,7 @@ function submitDispose() {
     </template>
   </PageFrame>
     <PageFrame kind="workspace" v-if="disposalOpen" class="sample-disposal-page">
-      <PageHeader title="样本处置"><template #actions><el-button link type="primary" @click="closeDispose">← 返回样本处置</el-button></template></PageHeader>
+      <PageHeader title="样本处置"><template #back><PageBackButton @click="closeDispose">返回样本处置</PageBackButton></template></PageHeader>
       <el-alert v-if="!canDispose" :title="disposalContext ? '项目、角色或样本状态已变化，草稿已保留；请恢复原上下文或返回重新打开。' : '样本不存在、状态已变化或当前项目与角色无法处置'" type="warning" :closable="false" />
       <el-alert v-else title="当前为前端模拟记录，不会实际销毁或返还样本；刷新后重置。" type="info" :closable="false" show-icon />
       <el-form v-if="canDispose" label-position="top">

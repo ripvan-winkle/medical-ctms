@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import { subjectMenuItems as MENU_GROUPS, subjectMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
@@ -99,9 +100,7 @@ function closeDetail() { const { detail, record, tab, mode, fileTarget, ...query
         </div>
         <PageFrame v-if="detailOpen && validProject" kind="workspace" class="subject-record-frame">
           <PageHeader title="试验参与者详情">
-            <template #actions>
-              <el-button link type="primary" @click="closeDetail">← 返回</el-button>
-            </template>
+            <template #back><PageBackButton @click="closeDetail">返回</PageBackButton></template>
           </PageHeader>
           <SubjectDetailDrawer v-if="detailSubject" page :subject="detailSubject" />
           <el-empty v-else description="试验参与者不存在或当前页面不可访问" />

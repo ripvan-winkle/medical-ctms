@@ -17,6 +17,7 @@
 import { ArrowDown, ArrowUp, RefreshLeft } from '@element-plus/icons-vue'
 
 defineProps({
+  collapsible: { type: Boolean, default: true },
   open: { type: Boolean, default: true }
 })
 const emit = defineEmits(['update:open', 'query', 'reset'])
@@ -29,7 +30,7 @@ const emit = defineEmits(['update:open', 'query', 'reset'])
     </div>
 
     <div class="ctms-search-panel__ops">
-      <el-button type="primary" text :icon="open ? ArrowUp : ArrowDown" :aria-expanded="open" @click="emit('update:open', !open)">
+      <el-button v-if="collapsible" type="primary" text :icon="open ? ArrowUp : ArrowDown" :aria-expanded="open" @click="emit('update:open', !open)">
         {{ open ? '收起' : '展开' }}
       </el-button>
       <el-button type="primary" @click="emit('query')">确定</el-button>

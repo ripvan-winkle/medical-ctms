@@ -1,4 +1,6 @@
 <script setup>
+import TableRowActions from '../common/TableRowActions.js'
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -659,10 +661,10 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
         </el-table-column>
         <el-table-column label="操作" width="220" fixed="right">
           <template #default="{ row }">
-            <el-button type="primary" text   @click="openPreview(row)">预览</el-button>
+            <TableRowActions><el-button type="primary" text   @click="openPreview(row)">预览</el-button>
             <el-button type="primary" text   @click="downloadFile(row)">下载</el-button>
             <el-button type="primary" text   @click="openDetail(row)">审批流程</el-button>
-            <el-button type="primary" text   @click="openDocVersions(row)">版本历史</el-button>
+            <el-button type="primary" text   @click="openDocVersions(row)">版本历史</el-button></TableRowActions>
           </template>
         </el-table-column>
       </el-table>
@@ -723,7 +725,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
   </PageFrame>
     <!-- ============ 文档版本历史（jack 2026-10-21） ============ -->
     <PageFrame kind="workspace" v-if="docVerVisible" class="design-edit-page">
-      <PageHeader title="文档版本历史"><template #actions><el-button link type="primary" @click="closeVersions">← 返回方案与研究设计</el-button></template></PageHeader>
+      <PageHeader title="文档版本历史"><template #back><PageBackButton @click="closeVersions">返回方案与研究设计</PageBackButton></template></PageHeader>
       <template v-if="docVerDoc">
         <div class="vh-doc-head">
           <div>
@@ -787,7 +789,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
 
     <!-- ============ 分组与随机化设计版本历史（jack 2026-10-21） ============ -->
     <PageFrame kind="workspace" v-if="designVerVisible" class="design-edit-page">
-      <PageHeader title="分组与随机化设计 · 版本历史"><template #actions><el-button link type="primary" @click="closeVersions">← 返回方案与研究设计</el-button></template></PageHeader>
+      <PageHeader title="分组与随机化设计 · 版本历史"><template #back><PageBackButton @click="closeVersions">返回方案与研究设计</PageBackButton></template></PageHeader>
       <template v-if="designAllowed">
       <div class="vh-toolbar">
         <span class="vh-toolbar-tip">勾选两个版本进行对比；「当前设计」会参与对比</span>
@@ -855,10 +857,10 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
 
 
     <ProtocolChangeDialog v-if="changeVisible && changeContext" :key="route.fullPath" ref="changeForm" :model-value="true" :allowed="changeAllowed" :doc="changeTarget" @update:model-value="closeChange" @save="onChangeSaved" />
-    <PageFrame kind="workspace" v-else-if="changeVisible" class="design-edit-page"><PageHeader title="方案变更登记"><template #actions><el-button link type="primary" @click="closeChange">← 返回方案与研究设计</el-button></template></PageHeader><el-empty description="方案不存在、编号不唯一或当前角色无权访问" /></PageFrame>
+    <PageFrame kind="workspace" v-else-if="changeVisible" class="design-edit-page"><PageHeader title="方案变更登记"><template #back><PageBackButton @click="closeChange">返回方案与研究设计</PageBackButton></template></PageHeader><el-empty description="方案不存在、编号不唯一或当前角色无权访问" /></PageFrame>
     <CreateRecordPage v-if="createVisible" :key="wsProjectNo" ref="createForm" :model-value="true" :available="createAllowed" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="登记方案文档" intro="仅登记文档信息，不上传实际文件；登记后进入审核中状态。" :fields="createFields" confirm-text="登记方案" @update:model-value="closeCreate" @save="saveProtocol" />
     <PageFrame kind="workspace" v-if="protocolDetailOpen" class="design-edit-page">
-      <PageHeader title="方案文档审批流程"><template #actions><el-button link type="primary" @click="closeProtocolDetail">← 返回方案列表</el-button></template></PageHeader>
+      <PageHeader title="方案文档审批流程"><template #back><PageBackButton @click="closeProtocolDetail">返回方案列表</PageBackButton></template></PageHeader>
       <template v-if="active">
         <div class="pd-head">
           <el-icon class="pd-ic"><Document /></el-icon>
@@ -890,7 +892,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
       <el-empty v-if="!active" description="文档不存在、所属项目不匹配或无权访问" />
     </PageFrame>
     <PageFrame kind="workspace" v-if="designEditOpen" class="design-edit-page">
-      <PageHeader title="分组与随机化设计"><template #actions><el-button link type="primary" @click="closeDesignEdit">← 返回方案与研究设计</el-button></template></PageHeader>
+      <PageHeader title="分组与随机化设计"><template #back><PageBackButton @click="closeDesignEdit">返回方案与研究设计</PageBackButton></template></PageHeader>
       <div v-if="designEditorMounted" v-show="designCurrent" :inert="!designCurrent || undefined">
       <el-form label-width="110px" class="management-form">
         <el-form-item label="设计类型">

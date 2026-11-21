@@ -100,7 +100,7 @@
     </PageFrame>
     <PageFrame v-if="detailOpen" kind="workspace" class="plv-detail">
       <PageHeader title="操作日志详情">
-        <template #actions><el-button link type="primary" @click="closeDetail">返回日志列表</el-button></template>
+        <template #back><PageBackButton @click="closeDetail">返回日志列表</PageBackButton></template>
       </PageHeader>
       <el-alert title="以下为模拟技术日志，不代表实际接口请求记录。" type="info" :closable="false" show-icon />
       <template v-if="detail">
@@ -137,6 +137,7 @@
 </template>
 
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'

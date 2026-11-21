@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { useFilterDraft } from '../../../composables/useFilterDraft.js'
@@ -609,22 +610,22 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
   </PageFrame>
   <DrugReceiveDialog v-if="receiveOpen && receiveContext" ref="receiveForm" :model-value="true" :project="scopedProject" :allowed="canReceive" @update:model-value="closeReceive" @save="onSave" />
   <PageFrame kind="workspace" v-else-if="receiveOpen" class="drug-receive-unavailable">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeReceive">← 返回药品接收</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeReceive">返回药品接收</PageBackButton></template></PageHeader>
     <el-empty description="当前项目无法确认或当前角色无权登记递送单" />
   </PageFrame>
   <DrugIssueDialog v-if="issueOpen && operationContext" :key="String(route.query.record)" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="onSave" />
   <PageFrame kind="workspace" v-else-if="issueOpen" class="drug-receive-unavailable">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回药品发放</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIssue">返回药品发放</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
   <component :is="operationComponents[flowKey]" v-if="operationOpen && operationContext" :key="route.fullPath" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="onSave" />
   <PageFrame kind="workspace" v-else-if="operationOpen" class="drug-receive-unavailable">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回列表</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIssue">返回列表</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
   <DrugIsolateDisposeDialog v-if="disposeOpen && operationContext" :key="route.fullPath" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="onDispose" />
   <PageFrame kind="workspace" v-else-if="disposeOpen" class="drug-operation-page">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回列表</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIssue">返回列表</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
 </template>

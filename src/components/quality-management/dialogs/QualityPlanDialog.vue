@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -92,7 +93,7 @@ function sopName(id) { const t = props.sopTemplates.find(x => x.id === id); retu
 
 <template>
   <PageFrame kind="workspace" class="quality-plan-page">
-    <PageHeader title="质控计划配置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控计划</el-button></template></PageHeader>
+    <PageHeader title="质控计划配置"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回质控计划</PageBackButton></template></PageHeader>
     <template v-if="current">
     <el-alert title="质控计划用于定义类型、阶段、频次、触发规则和 SOP 模板；计划触发后生成独立质控任务。Mock 中也可随时手动生成任务。" type="info" :closable="false" show-icon class="dialog-info-alert" />
     <div class="quality-plan-editor">

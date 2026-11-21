@@ -152,9 +152,6 @@
 .remote-detail-page { margin-top: 12px; background: white; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); }
 .ctms-nav-row { display: flex; min-width: 0; }
 .ctms-primary-nav .ctms-nav-link { flex: 1; min-width: 0; }
-.ctms-primary-nav .ctms-nav-toggle { flex: 0 0 34px; width: 34px; padding: 8px; justify-content: center; }
-.ctms-nav-toggle .el-icon { transform: rotate(-90deg); transition: transform .15s; }
-.ctms-nav-toggle .el-icon.is-open { transform: rotate(0); }
 .ctms-primary-nav .ctms-inactive-submenu button { min-height: 36px; padding: 6px 12px 6px 41px; color: var(--ctms-text-2); font-size: 13px; }
 .ctms-project-nav { padding-inline: var(--space-3); }
 .ctms-nav-group { flex: none; padding: var(--space-3) var(--space-2) var(--space-1); color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
@@ -167,10 +164,8 @@
 .ctms-project-nav .ctms-inactive-submenu button, .ctms-project-nav #ctms-submenu-target :is(.platform-menu-item, .remote-side-item) { padding-left: 44px; }
 .ctms-sidebar.is-collapsed .ctms-nav-group { display: none; }
 .ctms-sidebar.is-collapsed .ctms-back { margin-inline: auto; }
-.ctms-sidebar.is-collapsed .ctms-nav-toggle { display: none; }
 .ctms-sidebar.is-collapsed .ctms-inactive-submenu { display: none; }
 @media (max-width: 768px) {
-  .ctms-sidebar.is-collapsed .ctms-nav-toggle { display: flex; }
   .ctms-sidebar.is-collapsed .ctms-inactive-submenu { display: block; }
 }
 
@@ -256,3 +251,15 @@
   .remote-auth-strip, .medical-scope-banner, .subject-permission-banner { grid-template-columns: auto minmax(0, 1fr); }
   .remote-auth-strip > .el-tag, .medical-scope-banner > .el-tag, .subject-permission-banner > .el-switch { grid-column: 2; justify-self: start; }
 }
+
+.ctms-primary-nav .ctms-nav-link .ctms-nav-chevron {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: auto;
+  background: transparent;
+  transform: rotate(-90deg);
+  transition: transform .15s;
+}
+.ctms-primary-nav .ctms-nav-link .ctms-nav-chevron.is-open { transform: rotate(0); }
+.ctms-sidebar.is-collapsed .ctms-nav-link .ctms-nav-chevron { display: none; }

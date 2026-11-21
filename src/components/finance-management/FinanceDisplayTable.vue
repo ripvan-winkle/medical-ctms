@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -681,7 +682,7 @@ const { draft: tableFilterDraft2, apply: confirmTableFilters2 } = useFilterDraft
       <FinanceExpenseDialog v-if="entryMode === 'expense' && entryContext" ref="entryForm" :model-value="true" :available="entryCurrent" :context-lost="!!entryContext" :projects="projects" :contracts="fundContracts" :subjects="subjects" :project-no="entryContext.projectNo" @update:model-value="closeEntry" @save="saveExpense" />
       <PageFrame kind="workspace" v-if="entryMode && !entryContext" class="finance-detail-page">
         <PageHeader title="财务记录不可用">
-          <template #actions><el-button link type="primary" @click="closeEntry">← 返回财务台账</el-button></template>
+          <template #back><PageBackButton @click="closeEntry">返回财务台账</PageBackButton></template>
         </PageHeader>
         <el-empty description="当前项目不存在或无权操作" />
       </PageFrame>
@@ -690,7 +691,7 @@ const { draft: tableFilterDraft2, apply: confirmTableFilters2 } = useFilterDraft
         <el-empty v-if="!budgetAvailable" :description="budgetContext ? '项目或角色已变化，试算草稿已保留；恢复原上下文后可继续。' : '当前项目不存在或无权查看预算试算'" />
       </section>
       <PageFrame kind="workspace" v-if="contractDetailOpen" class="finance-detail-page">
-        <PageHeader title="合同详情"><template #actions><el-button link type="primary" @click="closeContractDetail">← {{ interviewReturn ? '返回证据来源' : '返回合同列表' }}</el-button></template></PageHeader>
+        <PageHeader title="合同详情"><template #back><PageBackButton @click="closeContractDetail">{{ interviewReturn ? '返回证据来源' : '返回合同列表' }}</PageBackButton></template></PageHeader>
         <FinanceContractDetailDrawer v-if="detailContract" :contract="detailContract" :incomes="detailIncomes" :expenses="detailExpenses" :can-view-fund="visibleMenus.some(item => item.key === 'fund')" @view-fund="openContractFund(detailContract)" />
         <el-empty v-else description="合同不存在、编号不唯一、所属项目不匹配或当前角色无权查看" />
       </PageFrame>

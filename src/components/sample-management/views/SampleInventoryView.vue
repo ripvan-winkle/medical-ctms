@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { downloadCsv } from '../../../utils/csvExport.js'
@@ -288,7 +289,7 @@ function exportLedger() {
 
   </PageFrame>
     <PageFrame kind="workspace" v-if="opVisible" class="sample-detail-page">
-      <PageHeader :title="opAllowed ? `流转操作 · ${opDef.label} · ${opSample.id}` : '流转操作'"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader>
+      <PageHeader :title="opAllowed ? `流转操作 · ${opDef.label} · ${opSample.id}` : '流转操作'"><template #back><PageBackButton @click="closeDetail">返回样本台账</PageBackButton></template></PageHeader>
       <el-empty v-if="!opSample" description="样本不存在、编号不唯一、操作不可用或当前角色无权操作" />
       <el-alert v-if="opSample && !opAllowed" title="项目、角色或样本已变化，草稿已保留" type="warning" :closable="false" />
       <div v-show="opAllowed" v-if="opSample && opDef" class="sample-detail-card">
@@ -327,7 +328,7 @@ function exportLedger() {
     </PageFrame>
 
     <PageFrame kind="workspace" v-if="drawerVisible" class="sample-detail-page">
-      <PageHeader :title="active ? `样本详情 · ${active.id}` : '样本详情'"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader>
+      <PageHeader :title="active ? `样本详情 · ${active.id}` : '样本详情'"><template #back><PageBackButton @click="closeDetail">返回样本台账</PageBackButton></template></PageHeader>
       <div v-if="active" class="sample-detail-card">
         <div class="si-detail-head">
           <div>
@@ -374,10 +375,10 @@ function exportLedger() {
 
     <SampleManualEntryDialog v-if="manualOpen && manualEditorMounted" :key="route.path" ref="manualEditor" :available="canEditInventory" :project-no="projectNo" :sites="siteOptions" :subject-options="subjectOptions" :existing-ids="existingIds" @close="closeDetail" @submit="onManualSubmit" />
     <PageFrame kind="workspace" v-else-if="manualOpen" class="sample-detail-page">
-    <PageHeader title="手工录入样本"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader><el-empty description="当前项目无法确认或当前角色无权录入样本" /></PageFrame>
+    <PageHeader title="手工录入样本"><template #back><PageBackButton @click="closeDetail">返回样本台账</PageBackButton></template></PageHeader><el-empty description="当前项目无法确认或当前角色无权录入样本" /></PageFrame>
     <SampleImportDialog v-if="importOpen && importEditorMounted" :key="route.path" ref="importEditor" :model-value="true" :available="canEditInventory" :sites="siteOptions" :subject-options="subjectOptions" :existing-ids="existingIds" @update:model-value="closeDetail" @submit="onImportSubmit" />
     <PageFrame kind="workspace" v-else-if="importOpen" class="sample-detail-page">
-    <PageHeader title="导入样本"><template #actions><el-button link type="primary" @click="closeDetail">← 返回样本台账</el-button></template></PageHeader><el-empty description="当前项目无法确认或当前角色无权导入样本" /></PageFrame>
+    <PageHeader title="导入样本"><template #back><PageBackButton @click="closeDetail">返回样本台账</PageBackButton></template></PageHeader><el-empty description="当前项目无法确认或当前角色无权导入样本" /></PageFrame>
 </template>
 
 <style scoped>

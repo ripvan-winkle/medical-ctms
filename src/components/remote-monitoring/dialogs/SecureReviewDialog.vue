@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, ref, watch } from 'vue'
@@ -111,7 +112,7 @@ function finishScope() {
   <section class="secure-review-page">
     <PageHeader title="远程安全阅览">
       <template #description>{{ visit.visitNo }} · {{ visit.siteNo }} {{ visit.siteName }}</template>
-      <template #actions><el-button link type="primary" @click="visible=false">← 返回监查工作台</el-button></template>
+      <template #back><PageBackButton @click="visible=false">返回监查工作台</PageBackButton></template>
     </PageHeader>
 
     <div class="secure-access-banner">

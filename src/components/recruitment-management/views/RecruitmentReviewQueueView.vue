@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -183,6 +184,7 @@ function actByPatient(patient, action) {
   <div class="rq-view">
     <PageFrame v-show="!detailOpen" class="rq-list-content">
     <PageHeader title="待我审核" />
+    <slot name="handoff" />
     <div class="rq-note">
       <el-icon><MagicStick /></el-icon>
       <div>
@@ -257,7 +259,7 @@ function actByPatient(patient, action) {
     </PageFrame>
     <PageFrame kind="workspace" v-if="detailOpen" class="rq-detail">
       <PageHeader title="候选判定详情">
-        <template #actions><el-button link type="primary" @click="closeDetail">返回审核队列</el-button></template>
+        <template #back><PageBackButton @click="closeDetail">返回审核队列</PageBackButton></template>
       </PageHeader>
       <RecruitmentVerdictDrawer
         v-if="detailRow?.patient && detailRow.group"

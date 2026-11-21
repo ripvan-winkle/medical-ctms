@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
@@ -13,7 +14,7 @@ const availableContracts=computed(()=>props.contracts.filter(x=>x.projectNo===fo
 watch(()=>props.modelValue,v=>{if(v){const projectNo=props.projectNo||'';const first=props.contracts.find(x=>x.projectNo===projectNo&&x.status==='已生效')||props.contracts.find(x=>x.projectNo===projectNo);Object.assign(form,{projectNo,contractId:first?.id||null,date:'2026-09-03',subjectCode:'',payee:'',amount:null,applicant:'朱某',remark:''});markBaseline()}}, { immediate: true })
 function save(){if(!props.available)return;if(!form.projectNo||!form.contractId||!form.subjectCode||!form.payee.trim()||!form.amount)return ElMessage.warning('请选择关联合同并完整填写支出申请');const s=props.subjects.find(x=>x.code===form.subjectCode);emit('save',{...form,subject:s?.name||'',amount:Number(form.amount)})}
 </script>
-<template><PageFrame kind="workspace" class="finance-entry-page"><PageHeader title="支出登记"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回财务台账</el-button></template></PageHeader>
+<template><PageFrame kind="workspace" class="finance-entry-page"><PageHeader title="支出登记"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回财务台账</PageBackButton></template></PageHeader>
 <template v-if="available">
 <el-form label-width="100px" class="management-form"><div class="form-grid-2">
 <el-form-item label="关联合同" class="span-2"><el-select v-model="form.contractId" style="width:100%" placeholder="请选择经费来源合同"><el-option v-for="item in availableContracts" :key="item.id" :label="`${item.contractNo}｜${item.contractName}`" :value="item.id"/></el-select></el-form-item>

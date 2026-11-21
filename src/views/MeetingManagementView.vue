@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { useFilterDraft } from '../composables/useFilterDraft.js'
@@ -253,7 +254,7 @@ function exportCsvFile() {
         </PageFrame>
         <PageFrame v-if="detailVisible" kind="workspace" class="meeting-detail-page">
           <PageHeader title="会议详情">
-            <template #actions><el-button link type="primary" @click="closeDetail">返回会议台账</el-button></template>
+            <template #back><PageBackButton @click="closeDetail">返回会议台账</PageBackButton></template>
           </PageHeader>
           <MeetingDetailDrawer v-if="active" :key="active.id" :meeting="active" :available="canUseMeetings" :editable="canEditMeetings" @close="closeDetail" />
           <el-empty v-else description="会议不存在、所属项目不匹配或当前页面不可访问" />

@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
@@ -120,7 +121,7 @@ function save() {
 
 <template>
   <PageFrame kind="workspace" class="remote-create-page">
-    <PageHeader title="新建远程监查访视（RMV）"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查工作台</el-button></template></PageHeader>
+    <PageHeader title="新建远程监查访视（RMV）"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回监查工作台</PageBackButton></template></PageHeader>
     <el-alert title="CTMS 负责访视计划、范围、Finding 和报告闭环；源数据通过授权的只读阅览通道访问。" type="info" :closable="false" show-icon class="remote-form-alert" />
     <el-form label-width="104px" class="management-form remote-create-form">
       <div class="form-grid-2">

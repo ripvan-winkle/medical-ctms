@@ -1010,10 +1010,15 @@ body {
   background: var(--ctms-primary-lighter);
   color: var(--ctms-text-2);
 }
+/* Preserve modal dimming while tables use the light Element Plus loading mask. */
+.el-loading-mask { --el-mask-color: rgb(255 255 255 / 90%); }
+
 .el-card {
-  border-radius: var(--ctms-radius-card);
-  border-color: var(--ctms-border-light);
-  box-shadow: var(--ctms-shadow-card);
+  --el-card-bg-color: var(--color-bg);
+  --el-card-padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-card);
 }
 .el-card__header {
   border-bottom-color: var(--ctms-border-light);

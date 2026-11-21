@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { useFilterDraft } from '../composables/useFilterDraft.js'
@@ -250,7 +251,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
       <DrugFlowView v-else-if="active !== 'warning'" :flow-key="active" />
 
     <PageFrame kind="workspace" v-if="active === 'dispatch' && batchVisible" class="batch-dispatch-page">
-      <PageHeader title="全院批量发放"><template #actions><el-button link type="primary" @click="closeBatch">← 返回批次列表</el-button></template></PageHeader>
+      <PageHeader title="全院批量发放"><template #back><PageBackButton @click="closeBatch">返回批次列表</PageBackButton></template></PageHeader>
       <el-alert v-if="!batchAllowed" :title="!batchRows ? '批次不存在或不唯一' : batchContext ? '角色、批次或访视版本已变化，草稿已保留' : '当前角色无权批量发药'" type="warning" :closable="false" />
       <div v-show="batchAllowed">
       <el-alert type="info" :closable="false" show-icon style="margin-bottom:14px">

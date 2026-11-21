@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageFrame from '../components/common/PageFrame.vue'
@@ -27,7 +28,7 @@ function back() { if (window.history.state?.back === '/system-home') router.back
   <div class="system-home-scroll ctms-framed-route"><PageFrame>
     <PageHeader :title="detail ? '项目样本明细' : '系统首页'">
       <template #description><DemoScopeBadge label="模拟数据 · 只读" />{{ detail ? '与首页项目样本同一集合，按行展示。' : '当前页面载入的前端模拟集合，不代表实际平台规模。' }}</template>
-      <template v-if="detail" #actions><el-button @click="back">返回系统首页</el-button></template>
+      <template #back v-if="detail"><PageBackButton @click="back">返回系统首页</PageBackButton></template>
     </PageHeader>
     <template v-if="!detail">
       <div class="system-metrics">

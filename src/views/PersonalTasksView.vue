@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -76,7 +77,7 @@ function openBusiness() { if (canOpenBusiness.value) router.push(businessRoute.v
         </div>
       </template>
       <template v-else>
-        <PageHeader title="任务详情"><template #description><DemoScopeBadge label="会话模拟" />演示数据 · 任务完成状态与业务页面不同步。</template><template #actions><el-button @click="closeTask">返回任务列表</el-button></template></PageHeader>
+        <PageHeader title="任务详情"><template #description><DemoScopeBadge label="会话模拟" />演示数据 · 任务完成状态与业务页面不同步。</template><template #back><PageBackButton @click="closeTask">返回任务列表</PageBackButton></template></PageHeader>
         <section v-if="selected" class="ctms-surface personal-detail">
           <h2>{{ selected.title }}</h2>
           <dl><div><dt>所属项目</dt><dd>{{ projectOf(selected.projectId)?.projectNo || '项目不可用' }} · {{ projectOf(selected.projectId)?.name || '项目不存在' }}</dd></div><div><dt>类型</dt><dd>{{ selected.type }}</dd></div><div><dt>截止日期</dt><dd>{{ selected.dueDate }}</dd></div><div><dt>状态</dt><dd>{{ selected.status }}</dd></div><div><dt>来源</dt><dd>{{ selected.source }}</dd></div><div><dt>说明</dt><dd>{{ selected.description }}</dd></div></dl>

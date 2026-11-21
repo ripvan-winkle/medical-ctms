@@ -1,4 +1,5 @@
 <script setup>
+import TableRowActions from '../../common/TableRowActions.js'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -184,12 +185,12 @@ async function restoreDefault() {
         </el-table-column>
         <el-table-column label="操作" width="196" fixed="right">
           <template #default="s">
-            <template v-if="canEdit">
+            <template v-if="canEdit"><TableRowActions>
               <el-button type="primary" text   @click="openEdit(s.row)">编辑</el-button>
               <el-button type="primary" text   :disabled="(posMap[s.row.id]?.i ?? 0) <= 0" @click="move(s.row, -1)">上移</el-button>
               <el-button type="primary" text   :disabled="(posMap[s.row.id]?.i ?? 0) >= (posMap[s.row.id]?.len ?? 1) - 1" @click="move(s.row, 1)">下移</el-button>
               <el-button type="primary" text   @click="remove(s.row)">删除</el-button>
-            </template><span v-else>—</span>
+            </TableRowActions></template><span v-else>—</span>
           </template>
         </el-table-column>
       </el-table>

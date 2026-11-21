@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { useFilterDraft } from '../../../composables/useFilterDraft.js'
@@ -268,7 +269,7 @@ function onSigned() {
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailOpen" class="approval-detail-page">
     <PageHeader title="在线立项审批">
-      <template #actions><el-button link type="primary" @click="closeApproval">返回审批列表</el-button></template>
+      <template #back><PageBackButton @click="closeApproval">返回审批列表</PageBackButton></template>
     </PageHeader>
     <el-skeleton v-if="loading && !activeTask" :rows="6" animated />
     <ApprovalDrawer v-else-if="activeTask" :key="activeTask.id" page :model-value="true" :task="activeTask" :can-edit="canEditProjectApproval(role)" @update:model-value="closeApproval" @processed="onProcessed" />

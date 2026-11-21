@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { drugMenuItems as menuItems } from '../data/sidebarMenus.js'
@@ -138,7 +139,7 @@ function changeMenu(key) {
         <StrategySourcesDemo v-if="validProject && strategyVisible && activeMenu === 'overview'" :project-no="projectNo" />
         <PageFrame v-if="validProject && detailOpen" kind="workspace" class="drug-overview-frame">
           <PageHeader title="药品全流程记录">
-            <template #actions><el-button link type="primary" @click="closeDetail">← 返回</el-button></template>
+            <template #back><PageBackButton @click="closeDetail">返回</PageBackButton></template>
           </PageHeader>
           <DrugDetailDrawer v-if="detailDrug" page :drug="detailDrug" />
           <el-empty v-else description="药品批次不存在、编号不唯一或当前页面不可访问" />

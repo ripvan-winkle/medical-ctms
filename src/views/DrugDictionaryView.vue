@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { useFilterDraft } from '../composables/useFilterDraft.js'
@@ -365,7 +366,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     </PageFrame>
 
     <PageFrame kind="workspace" v-if="detailOpen" class="dd-page">
-      <PageHeader title="药品详情"><template #actions><el-button link type="primary" @click="closePage">← 返回药品字典</el-button></template></PageHeader>
+      <PageHeader title="药品详情"><template #back><PageBackButton @click="closePage">返回药品字典</PageBackButton></template></PageHeader>
       <template v-if="detailMaster">
         <el-descriptions :column="2" border size="small" class="dd-detail">
           <el-descriptions-item v-for="f in detailFields" :key="f.label" :label="f.label" :span="f.span || 1">
@@ -389,7 +390,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     </PageFrame>
 
     <PageFrame kind="workspace" v-if="editorOpen" class="dd-page">
-      <PageHeader :title="recordKey === 'new' ? '新增药品' : '编辑药品基础信息'"><template #actions><el-button link type="primary" @click="closePage">← 返回药品字典</el-button></template></PageHeader>
+      <PageHeader :title="recordKey === 'new' ? '新增药品' : '编辑药品基础信息'"><template #back><PageBackButton @click="closePage">返回药品字典</PageBackButton></template></PageHeader>
       <el-form v-if="editorAvailable" :model="form.base" label-width="92px" class="dd-form">
         <div class="dd-form-title">基础信息（同药品各规格共享）</div>
         <el-row :gutter="14">

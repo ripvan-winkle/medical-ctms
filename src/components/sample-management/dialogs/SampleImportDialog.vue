@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref, watch, onBeforeUnmount } from 'vue'
@@ -131,7 +132,7 @@ function confirmImport() {
 
 <template>
   <PageFrame kind="workspace" class="sample-import-page">
-    <PageHeader title="Excel 批量导入样本"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回样本台账</el-button></template></PageHeader>
+    <PageHeader title="Excel 批量导入样本"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回样本台账</PageBackButton></template></PageHeader>
     <el-alert v-if="!canImport" title="当前项目或角色无法导入，草稿已保留" type="warning" :closable="false" />
     <div v-show="canImport">
     <el-alert type="info" :closable="false" show-icon class="imp-note">

@@ -314,7 +314,7 @@ button, input, select, textarea { font-family: inherit; }
 .panel-head {
   min-height: 42px;
   padding: 0 12px;
-  background: #f7f7f8;
+  background: var(--color-bg);
   border-bottom: 1px solid var(--ctms-border);
   display: flex;
   align-items: center;
@@ -401,7 +401,7 @@ button, input, select, textarea { font-family: inherit; }
 .filter-bar .el-select { width: 180px; }
 .document-summary {
   min-height: 62px;
-  background: #f7f7f8;
+  background: var(--color-bg);
   border: 1px solid var(--ctms-border);
   border-bottom: 0;
   display: grid;
@@ -4143,3 +4143,12 @@ html, body, #app {
 .remote-v218-content {
   padding: 16px 24px 24px;
 }
+
+.document-summary > div {
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-1);
+}
+.document-summary > div > :is(.el-select, .el-progress) { width: 100%; min-width: 0; max-width: 100%; }

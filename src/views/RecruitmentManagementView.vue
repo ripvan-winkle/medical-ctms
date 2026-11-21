@@ -14,6 +14,12 @@ import RecruitmentCriteriaMaintainView from '../components/recruitment-managemen
 import RecruitmentAiEngineView from '../components/recruitment-management/views/RecruitmentAiEngineView.vue'
 import RecruitmentOverviewView from '../components/recruitment-management/views/RecruitmentOverviewView.vue'
 import RecruitmentAuditView from '../components/recruitment-management/views/RecruitmentAuditView.vue'
+import RecruitmentHandoffView from '../components/recruitment-management/views/RecruitmentHandoffView.vue'
+import { currentAccount } from '../data/platformManagement.js'
+import { handoffState, performHandoff } from '../composables/useRecruitmentHandoff.js'
+import { HANDOFF, handoffAccess, handoffRevision, handoffStatus, lookupHandoff } from '../utils/recruitmentHandoff.js'
+import { ElMessage } from 'element-plus'
+import RecruitmentPrescreenView from '../components/recruitment-management/views/RecruitmentPrescreenView.vue'
 import RecruitmentEvidenceDemo from '../components/recruitment-management/views/RecruitmentEvidenceDemo.vue'
 import { useWorkspaceProject } from '../composables/useWorkspaceProject.js'
 import { candidates } from '../composables/useRecruitmentCandidates.js'
@@ -75,6 +81,48 @@ const groupsWithBadge = computed(() => {
 const visibleGroups = useMenuAccess(role, 'recruitment', groupsWithBadge, MENU_ROLES, activeMenu)
 const activeAllowed = computed(() => visibleGroups.value.some(group => group.items.some(item => item.key === activeMenu.value)))
 const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
+const prescreenAllowed = computed(() => !props.scoped && activeAllowed.value && activeMenu.value === 'screening')
+const prescreenOpen = computed(() => prescreenAllowed.value && route.query.detail === 'recruitment-prescreen')
+const handoffContext = computed(() => ({
+  scoped: props.scoped, scopeValid: validProject.value && activeAllowed.value,
+  projectId: ws.projectId.value, projectNo: projectNo.value,
+  view: activeMenu.value, role: role.value, account: currentAccount
+}))
+const handoffRequested = computed(() => [route.query.detail].flat().includes(HANDOFF.detail))
+const handoffVisible = computed(() => handoffAccess(handoffContext.value))
+const handoffRouteStatus = computed(() => lookupHandoff(handoffState.value, handoffContext.value, route.query))
+const hideScreening = computed(() => evidenceOpen.value || prescreenOpen.value || handoffRequested.value)
+function openHandoff() {
+  if (!handoffVisible.value) return
+  router.push({ query: {
+    ...route.query, view: activeMenu.value, detail: HANDOFF.detail, record: HANDOFF.candidate,
+    rev: handoffRevision(handoffState.value)
+  } })
+}
+function closeHandoff() {
+  const { detail, record, rev, ...query } = route.query
+  const destination = { path: route.path, query }
+  if (handoffRouteStatus.value === 'current' && globalThis.window?.history?.state?.back === router.resolve(destination).fullPath) router.back()
+  else router.replace(destination)
+}
+function runHandoffAction(action, reason, captured) {
+  const query = route.query
+  if (query.rev !== captured.rev || !performHandoff(handoffContext.value, { ...captured, action, reason, query })) {
+    return ElMessage.warning('候选版本、项目或角色已变化，请从当前工作台重新打开。')
+  }
+  router.replace({ query: { ...query, rev: handoffRevision(handoffState.value) } })
+}
+function openPrescreen() {
+  if (prescreenAllowed.value) router.push({ query: { ...route.query, detail: 'recruitment-prescreen' } })
+}
+function closePrescreen() {
+  const { detail, ...query } = route.query
+  const destination = { path: route.path, query }
+  if (globalThis.window?.history?.state?.back === router.resolve(destination).fullPath) router.back()
+  else router.replace(destination)
+}
+
+
 </script>
 
 <template>
@@ -116,10 +164,21 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
         </PageFrame>
         <div v-if="scopeOpened" v-show="validProject" :inert="!validProject || undefined" class="ctms-view-content">
         <KeepAlive :max="1"><RecruitmentAuditView v-if="activeMenu === 'audit'" :key="scoped ? `project:${projectNo}` : 'hospital'" :project-no="projectNo" :standalone="!scoped" /></KeepAlive>
-        <div v-if="activeMenu === 'screening'" v-show="!evidenceOpen" :inert="evidenceOpen || undefined" class="ctms-view-content">
-          <RecruitmentScreeningView :project-no="projectNo" :standalone="!scoped" :scope-valid="validProject" @open-evidence="openEvidence" />
+        <div v-if="activeMenu === 'screening'" v-show="!hideScreening" :inert="hideScreening || undefined" class="ctms-view-content">
+          <RecruitmentScreeningView :project-no="projectNo" :standalone="!scoped" :scope-valid="validProject" @open-evidence="openEvidence" @open-prescreen="openPrescreen">
+            <template #handoff><el-button v-if="handoffVisible" type="primary" @click="openHandoff">打开合成候选交接</el-button></template>
+          </RecruitmentScreeningView>
         </div>
-        <RecruitmentReviewQueueView v-else-if="activeMenu === 'review'" :project-no="projectNo" :scoped="scoped" :scope-valid="validProject" />
+        <div v-else-if="activeMenu === 'review'" v-show="!handoffRequested" :inert="handoffRequested || undefined" class="ctms-view-content">
+          <RecruitmentReviewQueueView :project-no="projectNo" :scoped="scoped" :scope-valid="validProject">
+            <template v-if="handoffVisible" #handoff>
+              <div class="rm-handoff-entry">
+                <span>合成候选 {{ HANDOFF.candidate }} · {{ handoffStatus[handoffState.status] }}</span>
+                <el-button @click="openHandoff">打开合成候选复核</el-button>
+              </div>
+            </template>
+          </RecruitmentReviewQueueView>
+        </div>
         <RecruitmentMyReferralsView v-else-if="activeMenu === 'mine'" :project-no="projectNo" :standalone="!scoped" />
         <RecruitmentProtocolView v-else-if="activeMenu === 'protocol'" :project-no="projectNo" :standalone="!scoped" />
         <RecruitmentCriteriaMaintainView v-else-if="activeMenu === 'criteria'" :project-no="projectNo" :standalone="!scoped" :scope-valid="validProject" />
@@ -129,7 +188,18 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
           <el-empty description="现有演示汇总未按项目区分，暂无可可靠展示的项目统计" />
         </PageFrame>
         <RecruitmentOverviewView v-else-if="activeMenu === 'overview'" />
+        <RecruitmentPrescreenView v-if="prescreenOpen" :key="role" :role="role" @close="closePrescreen" />
         <RecruitmentEvidenceDemo v-if="evidenceOpen" @close="closeEvidence" />
+        <template v-if="handoffRequested && activeAllowed && validProject">
+          <RecruitmentHandoffView v-if="handoffRouteStatus === 'current'"
+            :state="handoffState" :context="handoffContext" @close="closeHandoff" @perform="runHandoffAction" />
+          <PageFrame v-else kind="workspace">
+            <PageHeader title="合成候选交接" />
+            <el-empty :description="handoffRouteStatus === 'stale' ? '此候选版本已过期，请返回工作台打开当前版本。' : '当前项目或角色无权访问此合成候选。'">
+              <el-button @click="closeHandoff">返回当前工作台</el-button>
+            </el-empty>
+          </PageFrame>
+        </template>
         </div>
         </div>
       </div>
@@ -145,6 +215,7 @@ const openedMenu = useRetainedMenu(activeMenu, activeAllowed)
   min-height: 44px; flex: 0 0 auto; padding: 8px 16px;
   background: #fff; border-bottom: 1px solid #e6e6e7;
 }
+.rm-handoff-entry { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; }
 .rm-project-label { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: #50505b; white-space: nowrap; }
 .rm-project-select { width: 320px; }
 .rm-project-meta { font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); white-space: nowrap; }

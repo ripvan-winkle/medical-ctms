@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -30,7 +31,7 @@ function mockReportText(report){
 
 <template>
   <PageFrame kind="workspace" class="drug-report-page">
-    <PageHeader title="质检报告管理"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质检报告</el-button></template></PageHeader>
+    <PageHeader title="质检报告管理"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回质检报告</PageBackButton></template></PageHeader>
     <el-empty v-if="!available" description="批次不存在、不唯一或项目、角色已变化" />
     <div v-show="available">
     <div v-if="drug" class="compact-summary"><div><span>药品</span><b>{{drug.drug}} {{drug.spec}}</b></div><div><span>批号</span><b>{{drug.batch}}</b></div><div><span>已有报告</span><b>{{reports.length}} 份</b></div></div>

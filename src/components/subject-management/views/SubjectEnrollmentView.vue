@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, ref, watch } from 'vue'
@@ -198,7 +199,7 @@ function savePlanWithSum() {
 
     </PageFrame>
     <PageFrame kind="workspace" v-if="editOpen" class="enrollment-edit-page">
-      <PageHeader title="编辑入组计划"><template #actions><el-button link type="primary" @click="closePlan">← 返回入组计划</el-button></template></PageHeader>
+      <PageHeader title="编辑入组计划"><template #back><PageBackButton @click="closePlan">返回入组计划</PageBackButton></template></PageHeader>
       <div v-if="draft" v-show="editAvailable">
         <div class="plan-edit-header">
           <span>{{ draft.projectName }}</span>

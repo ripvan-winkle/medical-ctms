@@ -1,4 +1,6 @@
 <script setup>
+import TableRowActions from '../../common/TableRowActions.js'
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
@@ -365,12 +367,12 @@ function handleSaved() { closeDesigner() }
         <el-table-column label="操作" width="248" fixed="right">
           <template #default="s">
             <span class="rt-action-context">{{ s.row.name }} · {{ s.row.id }} · {{ s.row.version }} · {{ s.row.status }}</span>
-            <el-button type="primary" text   size="small" :icon="Edit" :disabled="!designerAllowed" :aria-label="`设计模板 ${s.row.id}`" @click="openDesign(s.row)">设计</el-button>
+            <TableRowActions><el-button type="primary" text   size="small" :icon="Edit" :disabled="!designerAllowed" :aria-label="`设计模板 ${s.row.id}`" @click="openDesign(s.row)">设计</el-button>
             <el-button type="primary" text   size="small" :icon="View" :aria-label="`查看模板 ${s.row.id} 的版本`" @click="openHistory(s.row)">版本</el-button>
             <el-button type="primary" text v-if="s.row.status !== '已发布'"   size="small" :icon="CopyDocument" :disabled="!designerAllowed" :aria-label="`复制模板 ${s.row.id}`" @click="handleCopy(s.row)">复制</el-button>
             <el-button type="primary" text v-if="s.row.status === '草稿'"   size="small" :icon="Check" :disabled="!designerAllowed" :aria-label="`发布模板 ${s.row.id}`" @click="handlePublish(s.row)">发布</el-button>
             <el-button type="primary" text v-if="s.row.status === '已发布'"   size="small" :icon="Close" :disabled="!designerAllowed" :aria-label="`停用模板 ${s.row.id}`" @click="handleDisable(s.row)">停用</el-button>
-            <el-button type="primary" text   size="small" :icon="Delete" :disabled="!designerAllowed" :aria-label="`删除模板 ${s.row.id}`" @click="handleRemove(s.row)">删除</el-button>
+            <el-button type="primary" text   size="small" :icon="Delete" :disabled="!designerAllowed" :aria-label="`删除模板 ${s.row.id}`" @click="handleRemove(s.row)">删除</el-button></TableRowActions>
           </template>
         </el-table-column>
       </el-table>
@@ -384,7 +386,7 @@ function handleSaved() { closeDesigner() }
 
   </PageFrame>
     <PageFrame kind="workspace" v-if="historyVisible" class="rt-history-page">
-      <PageHeader :title="`版本历史 · ${historyRow?.name || '报告模板'}`"><template #actions><el-button link type="primary" @click="closeHistory">← 返回模板列表</el-button></template></PageHeader>
+      <PageHeader :title="`版本历史 · ${historyRow?.name || '报告模板'}`"><template #back><PageBackButton @click="closeHistory">返回模板列表</PageBackButton></template></PageHeader>
       <template v-if="historyRow">
       <div v-if="historyRow" class="rt-his-head">
         <span>共 <b>{{ historyRow.history.length }}</b> 个版本</span>
@@ -452,7 +454,7 @@ function handleSaved() { closeDesigner() }
   <template v-if="designerOpen">
     <ReportTemplateDesignerDialog v-if="designerContext" v-show="designerAvailable" :key="designerRecord" :inert="!designerAvailable || undefined" :enabled="designerAvailable" :can-edit="() => designerAvailable" :template="designerContext.template" @close="closeDesigner" @saved="handleSaved" />
     <PageFrame v-if="!designerAvailable" kind="workspace" class="rt-history-page">
-    <PageHeader title="报告模板不可编辑"><template #actions><el-button link type="primary" @click="closeDesigner">← 返回模板列表</el-button></template></PageHeader>
+    <PageHeader title="报告模板不可编辑"><template #back><PageBackButton @click="closeDesigner">返回模板列表</PageBackButton></template></PageHeader>
     <el-empty description="模板、项目或角色已变化，恢复原上下文后可继续编辑" />
   </PageFrame>
   </template>

@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch, onMounted, onBeforeUnmount, onActivated, onDeactivated } from 'vue'
@@ -401,7 +402,7 @@ function onDesignerSave() {
     <!-- 新建流程 -->
     <PageFrame v-if="createVisible" kind="workspace" class="workflow-create-page">
       <PageHeader title="新建流程">
-        <template #actions><el-button link type="primary" :disabled="creatingProcess" @click="closeCreate">返回流程配置</el-button></template>
+        <template #back><PageBackButton :disabled="creatingProcess" @click="closeCreate">返回流程配置</PageBackButton></template>
       </PageHeader>
       <template v-if="createAvailable">
       <div class="wf-dlg-intro">

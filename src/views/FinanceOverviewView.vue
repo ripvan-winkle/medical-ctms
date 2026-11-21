@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { computed } from 'vue'
@@ -71,7 +72,7 @@ function exportOverview() {
     <template v-if="projectNo || invalidQuery">
       <PageHeader :title="contractId ? '合同详情' : '项目合同'">
         <template #description>会话模拟数据 · 只读 · 合同总额仅计已生效合同；到账与支出沿用财务总览口径。</template>
-        <template #actions><el-button @click="goBack">返回{{ contractId && projectNo && !projectResult.error ? '合同列表' : '财务总览' }}</el-button></template>
+        <template #back><PageBackButton @click="goBack">返回{{ contractId && projectNo && !projectResult.error ? '合同列表' : '财务总览' }}</PageBackButton></template>
       </PageHeader>
       <div v-if="invalidQuery" class="ctms-surface drill-panel"><el-empty description="链接参数无效或重复，无法定位合同。" /></div>
       <div v-else-if="contractId && detailResult.error" class="ctms-surface drill-panel"><el-empty :description="detailResult.error" /></div>

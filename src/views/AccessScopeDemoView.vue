@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -25,7 +26,7 @@ function back() { const { project, record, ...query } = route.query; const targe
 </script>
 <template>
   <div class="scope-scroll ctms-framed-route"><PageFrame>
-    <PageHeader title="权限与数据范围对照"><template #description><DemoScopeBadge label="固定样本 · 只读" />合成身份 · 只读范围演示。仅为前端模拟过滤，不改变当前登录身份，也不提供服务端访问控制保障。</template><template v-if="detail" #actions><el-button @click="back">返回范围列表</el-button></template></PageHeader>
+    <PageHeader title="权限与数据范围对照"><template #description><DemoScopeBadge label="固定样本 · 只读" />合成身份 · 只读范围演示。仅为前端模拟过滤，不改变当前登录身份，也不提供服务端访问控制保障。</template><template #back v-if="detail"><PageBackButton @click="back">返回范围列表</PageBackButton></template></PageHeader>
     <div class="ctms-surface scope-identities"><span>合成身份</span><el-button v-for="id in ['DEMO-CRA-A','DEMO-CRA-B']" :key="id" :type="identity === id ? 'primary' : 'default'" :aria-pressed="identity === id" @click="switchIdentity(id)">{{ id }}</el-button><span v-if="!validIdentity || !validParams" class="scope-warning">身份或参数无效，请选择合成身份。</span></div>
     <div class="scope-panels"><section class="ctms-surface scope-panel"><h2>功能范围 · CRA</h2><p>来源：现有角色菜单权限矩阵</p><div v-for="feature in features" :key="feature.key" class="scope-feature"><strong>{{ feature.name }}</strong><span>查看：{{ feature.view ? '允许' : '不允许' }} · 编辑：{{ feature.edit ? '允许' : '不允许' }}</span></div></section>
       <section class="ctms-surface scope-panel"><h2>数据范围 · 合成授权</h2><p v-if="grant">项目：{{ grant.projectNo }}</p><p v-if="grant">合成授权来源：{{ grant.grant }}</p><p v-else class="scope-warning">{{ missing && validIdentity && validParams ? '项目范围：待确认 · 缺少授权来源' : '项目范围：待确认 · 身份或参数无效' }}</p><p>中心范围：待确认 · 无依据</p><p>字段可见性：待确认 · 无依据</p><p>导出策略：待确认 · 无依据</p></section></div>

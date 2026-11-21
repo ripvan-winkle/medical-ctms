@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import PageFrame from '../../../components/common/PageFrame.vue'
 import { reactive, ref, watch } from 'vue'
@@ -34,7 +35,7 @@ function save() {
 <template>
   <PageFrame kind="workspace" class="document-upload-page">
     <PageHeader title="上传文档">
-      <template #actions><el-button link type="primary" @click="close">← 返回文档列表</el-button></template>
+      <template #back><PageBackButton @click="close">返回文档列表</PageBackButton></template>
     </PageHeader>
     <el-alert v-if="!available" title="目录不存在、不唯一或项目、角色已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="available" class="ctms-surface ctms-upload-form">

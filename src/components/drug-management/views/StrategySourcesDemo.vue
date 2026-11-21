@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageFrame from '../../common/PageFrame.vue'
@@ -27,7 +28,7 @@ function back() {
 </script>
 <template>
   <div class="strategy-scroll"><PageFrame>
-    <PageHeader :title="hasSelection ? '策略来源对照' : '策略来源样例'"><template #description><DemoScopeBadge label="合成样例 · 只读" />独立合成数据，仅比较记录字段；优先级、实际使用版本、生效时间和库存、发放影响均待确认。</template><template #actions><el-button @click="back">{{ hasSelection || !paramsValid ? '返回样例列表' : '返回药品页面' }}</el-button></template></PageHeader>
+    <PageHeader :title="hasSelection ? '策略来源对照' : '策略来源样例'"><template #description><DemoScopeBadge label="合成样例 · 只读" />独立合成数据，仅比较记录字段；优先级、实际使用版本、生效时间和库存、发放影响均待确认。</template><template #back><PageBackButton @click="back">{{ hasSelection || !paramsValid ? '返回样例列表' : '返回药品页面' }}</PageBackButton></template></PageHeader>
     <el-empty v-if="!paramsValid" description="项目、规格或筛选参数无效，无法定位样例。" />
     <template v-else-if="!hasSelection"><div v-if="!isProject" class="ctms-surface strategy-filter"><span>项目筛选</span><el-button @click="filterProject('')">全部</el-button><el-button v-for="id in projectKeys" :key="id" :type="filter === id ? 'primary' : 'default'" @click="filterProject(id)">{{ id }}</el-button></div><section class="ctms-surface strategy-panel"><p v-if="isProject">当前项目：{{ projectNo }}</p><p>机构和项目各自的样例记录；不代表实际药品策略。</p><el-empty v-if="!filtered.length" description="当前项目没有合成策略样例" /><div v-for="row in filtered" :key="`${row.projectNo}:${row.spec}`" class="strategy-row"><div><strong>{{ row.spec }} · {{ row.name }}</strong><p>项目：{{ row.projectNo }} · 项目记录 {{ row.project.version }}</p></div><el-button type="primary" plain @click="open(row)">查看来源与差异</el-button></div></section></template>
     <el-empty v-else-if="selected?.error" :description="selected.error" />

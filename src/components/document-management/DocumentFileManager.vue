@@ -1,4 +1,5 @@
 <script setup>
+import TableRowActions from '../common/TableRowActions.js'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
@@ -994,6 +995,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
                 <template #default="s">
                   <span class="document-action-name">{{ s.row.name }}</span>
                   <template v-if="s.row.nodeType === 'folder'">
+                    <TableRowActions>
                     <el-button type="primary" text   :aria-label="`打开文件夹 ${s.row.name}`" @click="openFolder(s.row)">打开</el-button>
                     <template v-if="batchAllowed && canEditStructure && !isRowLocked(s.row) && !isScopeRoot(s.row)">
                       <el-button type="primary" text   :aria-label="`重命名文件夹 ${s.row.name}`" @click="renameNode(s.row)">重命名</el-button>
@@ -1001,6 +1003,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
                       <el-button type="primary" text   :aria-label="`删除文件夹 ${s.row.name}`" @click="removeNode(s.row)">删除</el-button>
                     </template>
                     <span v-else-if="isRowLocked(s.row)" class="document-row-locked">只读引用</span>
+                    </TableRowActions>
                   </template>
                   <template v-else>
                     <el-button type="primary" text   :aria-label="`预览文件 ${s.row.name}`" @click="preview(s.row)">预览</el-button>

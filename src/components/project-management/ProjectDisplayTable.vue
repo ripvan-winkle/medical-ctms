@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import PageFrame from '../../components/common/PageFrame.vue'
 import PaginationScrollRegion from '../common/PaginationScrollRegion.vue'
@@ -34,7 +35,6 @@ const applied = reactive({ ...EMPTY_FILTER })
 const draft = reactive({ ...EMPTY_FILTER })
 
 /** 搜索面板默认展开（规范 p6 展示的就是展开态），可折叠 */
-const searchOpen = ref(true)
 
 function applyFilter() { Object.assign(applied, draft) }
 function resetFilter() {
@@ -86,7 +86,7 @@ const { role } = useRoleManagement()
 useRoleListState(role, JSON.stringify([currentAccount, 'hospital', 'project', 'project']), {
   ...Object.fromEntries(Object.keys(EMPTY_FILTER).map(key => [`applied.${key}`, toRef(applied, key)])),
   ...Object.fromEntries(Object.keys(EMPTY_FILTER).map(key => [`draft.${key}`, toRef(draft, key)])),
-  searchOpen, currentPage, pageSize
+  currentPage, pageSize
 }, total)
 
 /* ---------- 里程碑 ---------- */
@@ -183,22 +183,22 @@ function statusType(value) {
     </PageHeader>
     <!-- 概览指标 -->
     <div class="project-kpis">
-      <div class="project-kpi"><span>项目总数</span><b>{{ kpis.total }}<em>个</em></b></div>
-      <div class="project-kpi"><span>立项阶段</span><b>{{ kpis.initiating }}<em>个</em></b></div>
-      <div class="project-kpi ok"><span>实施阶段（在研）</span><b>{{ kpis.ongoing }}<em>个</em></b></div>
-      <div class="project-kpi"><span>关中心阶段</span><b>{{ kpis.closing }}<em>个</em></b></div>
-      <div class="project-kpi" :class="{ danger: kpis.overdue > 0 }">
+      <el-card class="project-kpi" shadow="never"><span>项目总数</span><b>{{ kpis.total }}<em>个</em></b></el-card>
+      <el-card class="project-kpi" shadow="never"><span>立项阶段</span><b>{{ kpis.initiating }}<em>个</em></b></el-card>
+      <el-card class="project-kpi ok" shadow="never"><span>实施阶段（在研）</span><b>{{ kpis.ongoing }}<em>个</em></b></el-card>
+      <el-card class="project-kpi" shadow="never"><span>关中心阶段</span><b>{{ kpis.closing }}<em>个</em></b></el-card>
+      <el-card class="project-kpi" shadow="never" :class="{ danger: kpis.overdue > 0 }">
         <span>里程碑延期</span><b>{{ kpis.overdue }}<em>个</em></b>
-      </div>
+      </el-card>
     </div>
 
     <div class="project-list-controls ctms-surface">
-      <SearchPanel v-model:open="searchOpen" @query="applyFilter" @reset="resetFilter">
+      <SearchPanel :collapsible="false" @query="applyFilter" @reset="resetFilter">
         <el-input v-model="draft.keyword" clearable placeholder="关键词：" aria-label="关键词" class="project-search-input" :prefix-icon="Search" />
-        <el-select v-if="searchOpen" v-model="draft.phase" clearable placeholder="项目阶段" aria-label="项目阶段" class="project-filter-select">
+        <el-select v-model="draft.phase" clearable placeholder="项目阶段" aria-label="项目阶段" class="project-filter-select">
           <el-option v-for="item in phaseOptions" :key="item" :label="item" :value="item" />
         </el-select>
-        <el-select v-if="searchOpen" v-model="draft.status" clearable placeholder="项目状态" aria-label="项目状态" class="project-filter-select">
+        <el-select v-model="draft.status" clearable placeholder="项目状态" aria-label="项目状态" class="project-filter-select">
           <el-option v-for="item in statusOptions" :key="item" :label="item" :value="item" />
         </el-select>
       </SearchPanel>
@@ -322,8 +322,9 @@ function statusType(value) {
   </PageFrame>
   <PageFrame v-if="detailVisible" kind="workspace" class="project-detail-container">
     <PageHeader :title="activeProject ? `项目详情 · ${activeProject.projectNo}` : '项目详情'">
+      <template #back><PageBackButton @click="closeDetail">返回项目列表</PageBackButton></template>
       <template #actions>
-        <el-button link type="primary" @click="closeDetail">← 返回项目列表</el-button>
+
         <el-button v-if="activeProject" type="primary" @click="$emit('enter-project', activeProject)">进入项目</el-button>
       </template>
     </PageHeader>
@@ -343,7 +344,7 @@ function statusType(value) {
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-2);
 }
-.project-kpi { min-width: 0; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); padding: var(--space-2); }
+.project-kpi { min-width: 0; }
 .project-kpi.ok b { color: var(--ctms-success); }
 .project-kpi.danger b { color: var(--ctms-danger); }
 .project-kpi span { display: block; font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); color: var(--ctms-text-2); }

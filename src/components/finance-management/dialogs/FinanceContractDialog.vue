@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, watch } from 'vue'
@@ -21,7 +22,7 @@ function save(){
 }
 </script>
 <template>
-  <PageFrame kind="workspace" class="finance-entry-page"><PageHeader title="新增合同 / 补充协议"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回财务台账</el-button></template></PageHeader>
+  <PageFrame kind="workspace" class="finance-entry-page"><PageHeader title="新增合同 / 补充协议"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回财务台账</PageBackButton></template></PageHeader>
     <template v-if="available">
     <el-form label-width="100px" class="management-form"><div class="form-grid-2">
       <el-form-item label="合同类型"><el-select v-model="form.contractType" style="width:100%"><el-option label="主合同" value="主合同"/><el-option label="补充协议" value="补充协议"/></el-select></el-form-item>

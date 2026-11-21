@@ -16,8 +16,8 @@ assert.deepEqual(resolveGuard({ path: '/recruitment', query: { view: 'screening'
 const report = { path: '/workspace/1/safety', query: { view: 'reportTemplate', detail: 'safety-template', record: 'x' } }
 assert.equal(roleChangeDestination(report, 'CRC').path, '/workspace/1/workbench', 'restricted submenu is left before changing role')
 assert.deepEqual(roleChangeDestination({ path: '/project', query: { view: 'workflow' } }, 'CRC'), { path: '/project', query: { view: 'overview' } })
-assert.deepEqual(roleChangeDestination({ path: '/recruitment', query: { view: 'screening' } }, '安全审计员'), { path: '/project', query: { view: 'overview' } })
-assert.equal(roleChangeDestination({ path: '/recruitment', query: { view: 'audit' } }, '安全审计员'), null)
+assert.deepEqual(roleChangeDestination({ path: '/recruitment', query: { view: 'screening' } }, '安全审计员'), { path: '/project', query: { denied: 'recruitment' } })
+assert.deepEqual(roleChangeDestination({ path: '/recruitment', query: { view: 'audit' } }, '安全审计员'), { path: '/project', query: { denied: 'recruitment' } })
 
 let role = '系统管理员'
 const router = { currentRoute: { value: report }, push: async () => ({ type: 4 }) }

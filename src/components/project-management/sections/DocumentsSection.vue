@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -145,7 +146,7 @@ function syncToTmf() {
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailVisible" class="document-version-page">
     <PageHeader :title="`资料详情 · ${detailRow?.name || '立项资料'}`">
-      <template #actions><el-button link type="primary" @click="closeVersions">返回立项资料</el-button></template>
+      <template #back><PageBackButton @click="closeVersions">返回立项资料</PageBackButton></template>
     </PageHeader>
     <template v-if="detailRow">
       <el-alert title="文件信息为模拟元数据，当前不提供真实文件预览或上传。" type="info" :closable="false" show-icon />
@@ -165,7 +166,7 @@ function syncToTmf() {
   </PageFrame>
   <PageFrame kind="workspace" v-if="versionVisible" class="document-version-page">
     <PageHeader :title="`版本历史 · ${versionRow?.name || '立项资料'}`">
-      <template #actions><el-button link type="primary" @click="closeVersions">返回立项资料</el-button></template>
+      <template #back><PageBackButton @click="closeVersions">返回立项资料</PageBackButton></template>
     </PageHeader>
     <VersionHistoryDialog v-if="versionRow"
       :key="`${projectNo}:${versionRow.key}`"

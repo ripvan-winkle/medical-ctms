@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive } from 'vue'
@@ -67,7 +68,7 @@ form.subjectNo = form.subjectNo.trim()
 
 <template>
   <PageFrame kind="workspace" class="sample-entry-page">
-    <PageHeader title="手工录入样本"><template #actions><el-button link type="primary" @click="emit('close')">← 返回样本台账</el-button></template></PageHeader>
+    <PageHeader title="手工录入样本"><template #back><PageBackButton @click="emit('close')">返回样本台账</PageBackButton></template></PageHeader>
     <el-alert v-if="!canSubmit" title="当前项目或角色无法录入，草稿已保留" type="warning" :closable="false" />
     <div v-show="canSubmit">
     <el-alert type="info" :closable="false" show-icon class="me-note">

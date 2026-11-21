@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -101,7 +102,8 @@ function removeFile(documentItem) {
 <template>
   <PageFrame kind="workspace" class="application-page">
     <PageHeader title="立项申请">
-      <template #actions><el-button link type="primary" @click="emit('close')">返回</el-button><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></template>
+      <template #back><PageBackButton @click="emit('close')">返回</PageBackButton></template>
+      <template #actions><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></template>
     </PageHeader>
     <el-alert
       title="项目类型会决定研究类型、产品字段和立项资料清单；文件仅在当前 Mock 中记录文件名，不上传服务器。"

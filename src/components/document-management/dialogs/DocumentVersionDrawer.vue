@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -84,7 +85,7 @@ function rollback(v) {
 
 <template>
   <PageFrame kind="workspace" class="document-version-page">
-    <PageHeader title="版本记录"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档列表</el-button></template></PageHeader>
+    <PageHeader title="版本记录"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回文档列表</PageBackButton></template></PageHeader>
     <el-empty v-if="!available" description="文件不存在、不唯一或项目、角色已变化" />
     <template v-if="available && file">
       <div class="version-file-head"><strong>{{ file.name }}</strong><span>当前版本 {{ file.version }}</span></div>

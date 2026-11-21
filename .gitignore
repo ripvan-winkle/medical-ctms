@@ -3,3 +3,8 @@ dist/
 .DS_Store
 /work/
 *.log
+
+# Local server credentials
+.env
+.env.*
+!.env.example

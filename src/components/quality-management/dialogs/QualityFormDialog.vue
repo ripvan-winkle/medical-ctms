@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
@@ -99,7 +100,7 @@ async function submit() {
 
 <template>
   <PageFrame kind="workspace" class="quality-task-editor">
-    <PageHeader :title="record ? '修改质控任务' : '新建质控任务'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回质控任务</el-button></template></PageHeader>
+    <PageHeader :title="record ? '修改质控任务' : '新建质控任务'"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回质控任务</PageBackButton></template></PageHeader>
     <el-form v-if="available" ref="formRef" :model="form" :rules="rules" label-width="96px" class="management-form">
       <div class="form-grid-2">
         <el-form-item class="span-2" label="来源计划">

@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -209,7 +210,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
   </PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目、账号或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="新增团队成员" intro="新增成员默认待授权，需经 PI 审核资质与分工、机构办备案。" :fields="createFields" confirm-text="加入团队" @update:model-value="closeCreate" @save="saveMember" />
     <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
-      <PageHeader title="授权详情"><template #actions><el-button link type="primary" @click="closeDetail">← 返回研究团队</el-button></template></PageHeader>
+      <PageHeader title="授权详情"><template #back><PageBackButton @click="closeDetail">返回研究团队</PageBackButton></template></PageHeader>
       <template v-if="activeMember">
         <div class="st-head">
           <el-icon class="st-ic"><UserFilled /></el-icon>

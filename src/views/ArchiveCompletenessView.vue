@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../components/common/PageBackButton.vue'
 import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -35,7 +36,7 @@ function back() { const { scope, batch, ...query } = route.query; router.replace
   <div class="archive-demo-scroll ctms-framed-route"><PageFrame>
     <PageHeader :title="isDetail ? '归档材料查验 · 清单来源' : '归档材料查验'">
       <template #description><DemoScopeBadge label="固定清单 · 只读" />合成清单 · 只读材料查验。材料齐备仅表示适用必需项均有合成记录，不代表正式归档验收结论。</template>
-      <template v-if="isDetail" #actions><el-button @click="back">返回查验列表</el-button></template>
+      <template #back v-if="isDetail"><PageBackButton @click="back">返回查验列表</PageBackButton></template>
     </PageHeader>
     <template v-if="!isDetail">
       <div class="ctms-surface archive-list"><div class="archive-filters ctms-filter-strip"><el-select v-model="draftProject" aria-label="项目筛选" placeholder="全部项目" clearable><el-option v-for="id in ['1','3']" :key="id" :label="projectOf(id)?.shortName" :value="id" /></el-select><el-select v-model="draftCenter" aria-label="中心筛选" placeholder="全部中心" clearable><el-option v-for="center in ['演示中心 A','演示中心 B']" :key="center" :label="center" :value="center" /></el-select><el-button type="primary" @click="applyFilters">确定</el-button><el-button @click="reset">重置</el-button></div>

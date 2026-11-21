@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
@@ -237,7 +238,7 @@ function exportList() {
     <SusarReportDialog v-model="reportVisible" :record="report.valid.value ? selected : null" @export="report.exportCurrent" />
   </PageFrame>
   <PageFrame v-if="formVisible && !editorMounted" kind="workspace" class="safety-form-page">
-    <PageHeader title="安全事件不可编辑"><template #actions><el-button link type="primary" @click="closeForm">← 返回事件台账</el-button></template></PageHeader>
+    <PageHeader title="安全事件不可编辑"><template #back><PageBackButton @click="closeForm">返回事件台账</PageBackButton></template></PageHeader>
     <el-alert title="安全事件和流程状态均为前端模拟，不代表实际对外报告；内部审批不是 SAE 报告的前置条件。" type="info" :closable="false" show-icon />
     <el-empty description="事件不存在、项目无法确认或无权编辑" />
   </PageFrame>

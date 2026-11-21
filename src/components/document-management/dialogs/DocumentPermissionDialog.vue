@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 /**
@@ -72,7 +73,7 @@ function submit() {
 
 <template>
   <PageFrame kind="workspace" class="document-permission-page">
-    <PageHeader title="文档权限配置"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档权限</el-button></template></PageHeader>
+    <PageHeader title="文档权限配置"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回文档权限</PageBackButton></template></PageHeader>
     <template v-if="available && node">
     <el-alert v-if="!editable" title="当前为只读状态或上下文已变化，不能保存修改。" type="info" :closable="false" show-icon />
     <div v-if="node" class="dp-node">

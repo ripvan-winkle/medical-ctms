@@ -132,13 +132,20 @@ function setExpanded(item, value) {
   try { sessionStorage.setItem(EXPANDED_KEY, JSON.stringify(expanded.value)) } catch { /* storage is optional */ }
 }
 function submenus(item) {
+  if (item.path === '/recruitment') return []
   const definition = item.key === 'platform' ? { items: platformMenus } : sidebarMenuDefinitions[item.key]
   if (!definition) return []
   const all = definition.items || definition.groups.flatMap(group => group.items)
   return all.filter(sub => keepItem(role.value, item.key, sub, definition.roles || {}))
 }
 function hasSubmenu(item) { return !!item && submenus(item).length > 1 }
-function toggleGroup(item) { if (hasSubmenu(item)) setExpanded(item, !isExpanded(item)) }
+function activateModule(item, event) {
+  if (hasSubmenu(item) && (sidebarOpen.value || mobileOpen.value)) {
+    setExpanded(item, !isExpanded(item))
+    return
+  }
+  return navigate(item.path, event)
+}
 function navigateSub(item, sub) {
   const current = navigationItems.value.find(entry => entry.key === item?.key && entry.path === item?.path)
   if (!current || !submenus(current).some(entry => entry.key === sub?.key)) return
@@ -267,6 +274,7 @@ async function navigate(path, event) {
     }
   }
   mobileOpen.value = false
+  if (path === '/recruitment' && route.query.detail) return router.push(path)
   if (activePath.value === path || activePath.value.startsWith(path + '/')) return
   if (inProjectWorkspace.value && path.startsWith('/workspace/')) {
     const { projectNo, projectName } = route.query
@@ -310,10 +318,10 @@ function backToWorkspace() {
           <template v-for="(item, index) in navigationItems" :key="item.key">
             <div v-if="item.group && item.group !== navigationItems[index - 1]?.group" class="ctms-nav-group" :style="{ order: index * 3 }">{{ item.group }}</div>
             <div class="ctms-nav-row" :class="{ 'is-current': activeNavIndex === index }" :style="{ order: index * 3 + 1 }">
-              <button class="ctms-nav-link" :title="item.label" :aria-label="item.label" :aria-haspopup="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? 'dialog' : undefined" :aria-controls="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? 'ctms-collapsed-popover' : undefined" :aria-expanded="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? (collapsedMenuOpen && collapsedMenuKey === item.key) : undefined" :class="{ active: activeNavIndex === index && (!hasSubmenu(item) || !isExpanded(item) || (!sidebarOpen && !mobileOpen)) }" :aria-current="activeNavIndex === index && !hasSubmenu(item) ? 'page' : undefined" @click="navigate(item.path, $event)">
+              <button class="ctms-nav-link" :title="item.label" :aria-label="item.label" :aria-haspopup="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? 'dialog' : undefined" :aria-controls="!sidebarOpen && !mobileOpen && submenus(item).length > 1 ? 'ctms-collapsed-popover' : undefined" :aria-expanded="hasSubmenu(item) ? (sidebarOpen || mobileOpen ? isExpanded(item) : collapsedMenuOpen && collapsedMenuKey === item.key) : undefined" :class="{ active: activeNavIndex === index && (!hasSubmenu(item) || !isExpanded(item) || (!sidebarOpen && !mobileOpen)) }" :aria-current="activeNavIndex === index && !hasSubmenu(item) ? 'page' : undefined" @click="activateModule(item, $event)">
                 <el-icon><component :is="moduleIcons[item.key] || Menu" /></el-icon><span>{{ item.label }}</span>
+                <el-icon v-if="hasSubmenu(item)" class="ctms-nav-chevron" :class="{ 'is-open': isExpanded(item) }"><ArrowDown /></el-icon>
               </button>
-              <button v-if="hasSubmenu(item)" class="ctms-nav-toggle" :aria-label="`${isExpanded(item) ? '收起' : '展开'}${item.label}菜单`" :aria-expanded="isExpanded(item)" @click="toggleGroup(item)"><el-icon :class="{ 'is-open': isExpanded(item) }"><ArrowDown /></el-icon></button>
             </div>
             <div v-if="activeNavIndex !== index && hasSubmenu(item) && isExpanded(item)" class="ctms-inactive-submenu" :style="{ order: index * 3 + 2 }">
               <button v-for="sub in submenus(item)" :key="sub.key" @click="navigateSub(item, sub)">{{ sub.label }}</button>

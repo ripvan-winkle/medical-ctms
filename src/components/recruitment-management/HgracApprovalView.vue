@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -355,7 +356,7 @@ watch([projectNo, validScope], () => { filingDocVisible.value = false })
   </PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="新建遗传办申报" intro="依据《人类遗传资源管理条例实施细则》申报。创建后进入待受理。" :fields="createFields" confirm-text="创建申报" @update:model-value="closeCreate" @save="saveHgrac" />
     <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
-      <PageHeader title="遗传办审批流程"><template #actions><el-button link type="primary" @click="closeDetail">← 返回申报列表</el-button></template></PageHeader>
+      <PageHeader title="遗传办审批流程"><template #back><PageBackButton @click="closeDetail">返回申报列表</PageBackButton></template></PageHeader>
       <template v-if="active">
         <div class="hg-head">
           <el-icon class="hg-ic"><Stamp /></el-icon>

@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 /**
@@ -76,7 +77,7 @@ function applyContract() {
 
 <template>
   <PageFrame kind="workspace" class="finance-budget-page">
-    <PageHeader title="经费预算与税费"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回合同列表</el-button></template></PageHeader>
+    <PageHeader title="经费预算与税费"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回合同列表</PageBackButton></template></PageHeader>
     <el-alert type="info" :closable="false" show-icon class="fb-alert">
       <template #title>合同必须插入医院《经费预算表》</template>
       <span>预算科目名称<b>不允许增加、删除、修改</b>；税费按增值税 3% + 附加税 12% 计算，总经费 <b>E = F × 2575/2491</b>（F 为不含税经费合计）。</span>

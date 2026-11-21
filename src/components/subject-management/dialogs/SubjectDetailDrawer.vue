@@ -1,4 +1,5 @@
 <script setup>
+import TableRowActions from '../../common/TableRowActions.js'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 /**
  * 试验参与者详情
@@ -449,7 +450,7 @@ function statusType(v) {
             </el-table-column>
             <el-table-column label="操作" width="176" fixed="right">
               <template #default="{ row }">
-                <template v-if="row.nodeType === 'folder'">
+                <TableRowActions><template v-if="row.nodeType === 'folder'">
                   <span v-if="isTopLevelFolder(row)" class="sd-folder-fixed">系统目录</span>
                   <template v-else>
                     <el-button type="primary" text   @click.stop="renameFolder(row)">重命名</el-button>
@@ -460,7 +461,7 @@ function statusType(v) {
                   <el-button type="primary" text   :disabled="row.voided" @click.stop="openVersion(row)">新版本</el-button>
                   <el-button type="primary" text   @click.stop="openHistory(row)">历史</el-button>
                   <el-button type="primary" text v-if="!row.voided"   @click.stop="voidFile(row)">作废</el-button>
-                </template>
+                </template></TableRowActions>
               </template>
             </el-table-column>
           </el-table>

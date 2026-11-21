@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import { computed, reactive, ref, shallowRef, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
@@ -439,9 +440,10 @@ function addAccessLog(doc) {
       <section v-if="findingDetailVisible" ref="findingDetailEl" class="remote-finding-detail">
         <PageHeader :title="selectedFinding ? `发现项 ${selectedFinding.no}` : '发现项详情'">
           <template v-if="selectedFinding" #description>{{ working.visitNo }} · {{ working.siteName }}</template>
+          <template #back><PageBackButton @click="closeFindingDetail">返回发现项列表</PageBackButton></template>
           <template #actions>
             <el-tag v-if="selectedFinding" :type="statusType(selectedFinding.status)" effect="plain">{{ selectedFinding.status }}</el-tag>
-            <el-button link type="primary" @click="closeFindingDetail">← 返回发现项列表</el-button>
+
           </template>
         </PageHeader>
         <template v-if="selectedFinding">

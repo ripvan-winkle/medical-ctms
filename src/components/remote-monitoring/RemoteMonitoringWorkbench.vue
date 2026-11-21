@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -223,7 +224,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     </div>
     <PageFrame v-if="detailOpen" kind="workspace" class="remote-visit-detail">
       <PageHeader title="远程访视详情">
-        <template #actions><el-button link type="primary" @click="closeDetail">← 返回远程访视列表</el-button></template>
+        <template #back><PageBackButton @click="closeDetail">返回远程访视列表</PageBackButton></template>
       </PageHeader>
       <RemoteVisitDetailDrawer v-if="selectedVisit" v-show="visitCurrent" :inert="!visitCurrent || undefined" :visit="selectedVisit" :access-logs="logs" :active-role="activeRole" :global-role="role" :editable="canEdit && visitCurrent" :applications="applications" @close="closeDetail" @update-visit="updateVisit" @add-access-log="addAccessLog" />
       <el-empty v-if="!visitCurrent" description="远程访视不存在、项目不唯一或不属于当前项目；已有草稿会保留" />
@@ -231,7 +232,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     <NewRemoteVisitDialog v-if="createVisible && createContext" v-show="createCurrent" :inert="!createCurrent || undefined" ref="createForm" :model-value="true" :project="currentProject" @update:model-value="closeCreate" @save="createVisit" />
     <PageFrame v-if="createVisible && !createCurrent" kind="workspace" class="remote-visit-detail">
       <PageHeader title="远程访视不可用">
-        <template #actions><el-button link type="primary" @click="closeCreate">← 返回远程访视列表</el-button></template>
+        <template #back><PageBackButton @click="closeCreate">返回远程访视列表</PageBackButton></template>
       </PageHeader>
       <el-empty :description="createContext ? '项目或角色已变化，草稿会保留；恢复原上下文后可继续' : '当前项目或角色无权新建远程访视'" />
     </PageFrame>

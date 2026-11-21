@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import PageFrame from '../../common/PageFrame.vue'
 /**
@@ -151,7 +152,7 @@ function confirm() {
 <template>
   <PageFrame kind="workspace" class="batch-upload-page">
     <PageHeader title="批量上传文档">
-      <template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回文档管理</el-button></template>
+      <template #back><PageBackButton @click="emit('update:modelValue', false)">返回文档管理</PageBackButton></template>
     </PageHeader>
     <template v-if="available && openedProject === projectNo">
     <!-- 规则说明：上传界面必须把规则讲清楚，否则用户不知道该怎么命名 -->

@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
@@ -485,7 +486,7 @@ function verTagType(s) {
 
     </PageFrame>
     <PageFrame kind="workspace" v-if="dialogVisible" class="cm-editor">
-      <PageHeader :title="!editing ? '标准不可用' : (editing.index >= 0 ? '编辑标准' : '新增标准')"><template #actions><el-button link type="primary" @click="closeRow()">← 返回标准列表</el-button></template></PageHeader>
+      <PageHeader :title="!editing ? '标准不可用' : (editing.index >= 0 ? '编辑标准' : '新增标准')"><template #back><PageBackButton @click="closeRow()">返回标准列表</PageBackButton></template></PageHeader>
       <el-alert v-if="!rowAllowed" :title="editing ? '项目、角色或标准已变化，草稿已保留；恢复原上下文后可继续。' : '项目、角色或标准不可用，请返回列表重新选择。'" type="warning" :closable="false" show-icon />
       <el-form v-if="editing && rowAllowed" label-position="top">
         <el-form-item label="标准原文（方案语言，面向医生）" required>

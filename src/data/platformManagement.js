@@ -1,3 +1,4 @@
+import { serverAuth, serverAccount } from '../utils/publicAuth.js'
 import { projectRows } from './projectManagement.js'
 import {
   MODULE_ORDER, MODULE_LABEL, MODULE_MENUS, MENU_LABEL, MENU_PERM, ROLE_LIST,
@@ -353,7 +354,7 @@ export const ALL_ROLE_NAMES = roleRows.filter(r => r.enabled).map(r => r.name)
  * ⚠️ 模块级常量只在加载时求值一次 —— 登录成功后必须**整页刷新**才能切到新账号，
  *    所以 doLogin() 用的是 location.reload() 而不是 router.push()。
  */
-const CURRENT_ACCOUNT = globalThis.localStorage?.getItem('ctms_current_account') || 'user01'
+const CURRENT_ACCOUNT = serverAuth ? serverAccount : globalThis.localStorage?.getItem('ctms_current_account') || 'user01'
 
 export const userRows = [
   { name: '钱某', account: 'user01', email: 'user01@ctms-demo.cn', company: '医药**附属医院', status: '启用', projectRoles: [

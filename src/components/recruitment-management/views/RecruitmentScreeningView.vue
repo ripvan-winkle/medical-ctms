@@ -37,7 +37,7 @@ import { screeningOperationError } from '../../../utils/recruitmentScreeningCont
 import { isScreeningWithdrawn, markScreeningWithdrawn, clearScreeningWithdrawn } from '../../../utils/recruitmentScreeningSession.js'
 import { useRoleListState } from '../../../composables/useRoleListState.js'
 import { currentAccount, defaultRolePermissionKeys } from '../../../data/platformManagement.js'
-const emit = defineEmits(['open-evidence'])
+const emit = defineEmits(['open-evidence', 'open-prescreen'])
 
 const logAudit = useRecruitmentAudit()
 const { role } = useRoleManagement()
@@ -738,6 +738,8 @@ watch(threshold, () => notifyDisposition(applyThresholdDisposition()))
   <PageFrame class="screening-view">
     <PageHeader title="患者筛选工作台" />
     <div class="screening-demo-entry">
+      <slot name="handoff" />
+      <el-button v-if="standalone" type="primary" @click="emit('open-prescreen')">小样本预筛</el-button>
       <el-button @click="emit('open-evidence')">预筛证据演示</el-button>
     </div>
     <!-- 项目外：先选方案，再用该方案当前启用的纳排标准筛 -->

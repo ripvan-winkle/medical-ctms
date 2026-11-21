@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, watch } from 'vue'
@@ -48,7 +49,7 @@ markBaseline()
 <template>
   <PageFrame kind="workspace" class="intention-create-page">
     <PageHeader title="新建材料评审">
-      <template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">返回材料评审</el-button></template>
+      <template #back><PageBackButton @click="emit('update:modelValue', false)">返回材料评审</PageBackButton></template>
     </PageHeader>
     <template v-if="available">
     <el-form label-position="top" class="two-column-form" @submit.prevent>

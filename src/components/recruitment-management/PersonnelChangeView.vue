@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -188,8 +189,9 @@ function doReview(approved) {
     <el-alert :type="validScope ? 'info' : 'warning'" :title="validScope ? '仅显示明确归属当前项目的申请，历史未归属记录不显示。' : '当前项目无法唯一确认。'" :closable="false" show-icon />
     <PageHeader title="人员变更申请">
       <template #description>项目人员的新增、信息变更与离职交接均须发起变更申请，经机构办审核通过后该人员方获得项目权限</template>
+      <template #back><PageBackButton :icon="Back" @click="emit('back')">返回研究团队</PageBackButton></template>
       <template #actions>
-        <el-button :icon="Back" @click="emit('back')">返回研究团队</el-button>
+
         <el-button @click="exportChanges"><el-icon><Download /></el-icon>导出</el-button>
         <el-button type="primary" @click="openCreate" :disabled="!detailAllowed"><el-icon><Plus /></el-icon>发起变更</el-button>
       </template>
@@ -257,7 +259,7 @@ function doReview(approved) {
   </PageFrame>
     <CreateRecordPage v-if="createVisible" :key="projectNo" ref="createForm" :model-value="true" :available="createCurrent" :unavailable-text="createContext ? '项目、账号或角色已变化，草稿已保留；恢复原上下文后可继续，或返回并重新打开。' : '当前项目不存在或无权操作'" title="发起人员变更申请" intro="人员变更须经机构办审核；邮箱须与系统账号绑定的邮箱一致。" :fields="createFields" confirm-text="提交机构审核" @update:model-value="closeCreate" @save="save" />
     <PageFrame kind="workspace" v-if="detailOpen" class="startup-detail-page">
-      <PageHeader title="人员变更申请"><template #actions><el-button link type="primary" @click="closeDetail">← 返回人员变更列表</el-button></template></PageHeader>
+      <PageHeader title="人员变更申请"><template #back><PageBackButton @click="closeDetail">返回人员变更列表</PageBackButton></template></PageHeader>
       <template v-if="activeRow">
         <div class="pc-head">
           <div>

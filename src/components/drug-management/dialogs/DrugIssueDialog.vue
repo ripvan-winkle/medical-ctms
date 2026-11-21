@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, watch, nextTick } from 'vue'
@@ -113,7 +114,7 @@ function save() {
 </script>
 <template>
   <PageFrame kind="workspace" class="drug-issue-page">
-    <PageHeader title="药品发放"><template #actions><el-button link type="primary" @click="$emit('update:modelValue', false)">← 返回列表</el-button></template></PageHeader>
+    <PageHeader title="药品发放"><template #back><PageBackButton @click="$emit('update:modelValue', false)">返回列表</PageBackButton></template></PageHeader>
     <el-alert v-if="!contextAllowed" title="项目、角色或批次已变化，草稿已保留" type="warning" :closable="false" />
     <div v-show="contextAllowed">
     <div class="drug-pick">

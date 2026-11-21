@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import { useFilterDraft } from '../../composables/useFilterDraft.js'
@@ -489,12 +490,12 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     <PageHeader title="材料评审" />
     <!-- 概览指标 -->
     <div class="intention-kpis">
-      <div class="intention-kpi"><span>评审总数</span><b>{{ stats.total }}<em>项</em></b></div>
-      <div class="intention-kpi warn"><span>待机构评估</span><b>{{ stats.evaluating }}<em>项</em></b></div>
-      <div class="intention-kpi"><span>补充资料</span><b>{{ stats.supplement }}<em>项</em></b></div>
-      <div class="intention-kpi ok"><span>评估通过</span><b>{{ stats.passed }}<em>项</em></b></div>
-      <div class="intention-kpi danger"><span>不通过</span><b>{{ stats.rejected }}<em>项</em></b></div>
-      <div class="intention-kpi"><span>评估通过率</span><b>{{ stats.passRate }}<em>%</em></b></div>
+      <el-card class="intention-kpi" shadow="never"><span>评审总数</span><b>{{ stats.total }}<em>项</em></b></el-card>
+      <el-card class="intention-kpi warn" shadow="never"><span>待机构评估</span><b>{{ stats.evaluating }}<em>项</em></b></el-card>
+      <el-card class="intention-kpi" shadow="never"><span>补充资料</span><b>{{ stats.supplement }}<em>项</em></b></el-card>
+      <el-card class="intention-kpi ok" shadow="never"><span>评估通过</span><b>{{ stats.passed }}<em>项</em></b></el-card>
+      <el-card class="intention-kpi danger" shadow="never"><span>不通过</span><b>{{ stats.rejected }}<em>项</em></b></el-card>
+      <el-card class="intention-kpi" shadow="never"><span>评估通过率</span><b>{{ stats.passRate }}<em>%</em></b></el-card>
     </div>
 
     <div class="project-table-toolbar">
@@ -578,8 +579,8 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
             >
               <span>
                 <el-button type="primary" text
-                  
-                  
+
+
                   size="small"
                   :disabled="!canStartApplication(scope.row)"
                   @click="emit('start-application', scope.row)"
@@ -606,7 +607,8 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailVisible && !evalVisible && !materialVisible && !materialVersionVisible" class="intention-detail-page">
     <PageHeader :title="activeRow ? `材料评审详情 · ${activeRow.id}` : '材料评审详情'">
-      <template #actions><el-button link type="primary" @click="closeDetail">返回材料评审列表</el-button><el-button v-if="activeRow && canEdit" type="primary" @click="openEvaluate(activeRow)">进入评审</el-button></template>
+      <template #back><PageBackButton @click="closeDetail">返回材料评审列表</PageBackButton></template>
+      <template #actions><el-button v-if="activeRow && canEdit" type="primary" @click="openEvaluate(activeRow)">进入评审</el-button></template>
     </PageHeader>
     <div v-if="activeRow" class="intention-detail-card">
         <div class="it-head">
@@ -711,7 +713,8 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
 
   <PageFrame kind="workspace" v-if="evalVisible" class="intention-detail-page">
     <PageHeader :title="evalRow ? `材料评估 · ${evalRow.id}` : '材料评估'">
-      <template #actions><el-button link type="primary" @click="closeEvaluate">返回评审详情</el-button><el-button v-if="evalEditable" :disabled="submitting" @click="closeEvaluate">取消</el-button><el-button v-if="evalEditable" type="primary" :loading="submitting" :disabled="!currentNode" @click="submitEvaluate">提交评估</el-button></template>
+      <template #back><PageBackButton @click="closeEvaluate">返回评审详情</PageBackButton></template>
+      <template #actions><el-button v-if="evalEditable" :disabled="submitting" @click="closeEvaluate">取消</el-button><el-button v-if="evalEditable" type="primary" :loading="submitting" :disabled="!currentNode" @click="submitEvaluate">提交评估</el-button></template>
     </PageHeader>
     <div v-if="evalRow && evalEditable" class="intention-detail-card">
         <div class="it-eval-target">{{ evalRow.projectName }}<span>{{ evalRow.sponsor }} · {{ evalRow.department }} · PI {{ evalRow.pi }}</span></div>
@@ -812,7 +815,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     <!-- 材料版本历史：同一材料多次上传留痕 -->
     <PageFrame kind="workspace" v-if="materialVersionVisible" class="intention-detail-page">
       <PageHeader :title="`材料版本历史 · ${materialVersionRow?.name || '材料'}`">
-        <template #actions><el-button link type="primary" @click="closeMaterialVersions">返回评审材料</el-button></template>
+        <template #back><PageBackButton @click="closeMaterialVersions">返回评审材料</PageBackButton></template>
       </PageHeader>
     <VersionHistoryDialog v-if="materialVersionRow"
       :key="`${String(route.query.record)}:${String(route.query.fileTarget)}`"
@@ -841,7 +844,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
     <!-- 上传评审材料：按项目类型列出应传文档 -->
     <PageFrame kind="workspace" v-if="materialVisible" class="intention-detail-page">
       <PageHeader title="上传评审材料">
-        <template #actions><el-button link type="primary" @click="closeMaterial">返回评审详情</el-button></template>
+        <template #back><PageBackButton @click="closeMaterial">返回评审详情</PageBackButton></template>
       </PageHeader>
       <template v-if="materialRow && canEdit">
       <div v-if="materialRow" class="it-up-head">
@@ -907,9 +910,9 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
   gap: 10px;
   padding: 10px 12px;
   border-bottom: 1px solid #dfe3e8;
-  background: #f7f7f8;
+  background: var(--color-bg);
 }
-.intention-kpi { background: #fff; border: 1px solid #e6e6e7; border-radius: 6px; padding: 9px 12px; }
+.intention-kpi { min-width: 0; }
 .intention-kpi.warn b { color: var(--ctms-warning); }
 .intention-kpi.ok b { color: var(--ctms-success); }
 .intention-kpi.danger b { color: var(--ctms-danger); }

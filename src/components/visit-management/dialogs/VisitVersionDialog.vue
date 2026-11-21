@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -122,7 +123,7 @@ function publish() {
 
 <template>
   <PageFrame kind="workspace" class="visit-version-page">
-    <PageHeader title="访视版本配置"><template #actions><el-button link type="primary" @click="emit('close')">← 返回访视配置</el-button></template></PageHeader>
+    <PageHeader title="访视版本配置"><template #back><PageBackButton @click="emit('close')">返回访视配置</PageBackButton></template></PageHeader>
     <el-alert title="版本配置采用快照机制：发布新版本时复制源版本的访视组、访视节点/时间窗和活动项，历史版本保持不变。" type="info" :closable="false" show-icon class="dialog-info-alert" />
     <div class="version-publish-row version-publish-row-v2">
       <el-select :model-value="sourceVersion" aria-label="源版本" placeholder="源版本" @change="changeSource"><el-option v-for="item in projectVersions" :key="item.version" :label="`${item.version} · ${item.status}`" :value="item.version" /></el-select>

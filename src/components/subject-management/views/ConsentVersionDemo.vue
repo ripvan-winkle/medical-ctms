@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
 import DemoScopeBadge from '../../common/DemoScopeBadge.vue'
 import { computed, ref } from 'vue'
@@ -25,7 +26,7 @@ function reset() { keyword.value = ''; status.value = '' }
   <div class="consent-scroll"><PageFrame>
     <PageHeader :title="isDetail ? '知情同意版本查验 · 来源' : '知情同意版本查验'">
       <template #description><DemoScopeBadge label="合成案例 · 只读" />合成案例 · 只读版本查验。版本一致仅表示所展示的版本号相同，不代表同意合法有效；撤回登记不代表临床处置结论。</template>
-      <template #actions><el-button @click="isDetail ? list() : close()">{{ isDetail ? '返回查验台账' : '返回试验参与者档案' }}</el-button></template>
+      <template #back><PageBackButton @click="isDetail ? list() : close()">{{ isDetail ? '返回查验台账' : '返回试验参与者档案' }}</PageBackButton></template>
     </PageHeader>
     <template v-if="!isDetail">
       <div class="ctms-surface consent-toolbar"><el-input v-model="keyword" clearable placeholder="搜索匿名参与者编号" aria-label="搜索匿名参与者编号" /><el-select v-model="status" clearable placeholder="查验状态" aria-label="查验状态"><el-option v-for="item in statuses" :key="item" :label="item" :value="item" /></el-select><el-button @click="reset">重置</el-button></div>

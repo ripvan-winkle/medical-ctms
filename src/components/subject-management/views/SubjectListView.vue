@@ -1,4 +1,5 @@
 <script setup>
+import TableRowActions from '../../common/TableRowActions.js'
 import { useFilterDraft } from '../../../composables/useFilterDraft.js'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import PageFrame from '../../../components/common/PageFrame.vue'
@@ -197,10 +198,10 @@ const { draft: tableFilterDraft, apply: confirmTableFilters, sync: syncTableFilt
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="s">
             <div class="subject-action-identity">{{ s.row.screenNo }}</div>
-            <el-button type="primary" text   :aria-label="`查看试验参与者 ${s.row.screenNo}`" @click="viewDetail(s.row)">查看</el-button>
+            <TableRowActions><el-button type="primary" text   :aria-label="`查看试验参与者 ${s.row.screenNo}`" @click="viewDetail(s.row)">查看</el-button>
             <el-button type="primary" text v-if="canEdit"   :aria-label="`修改试验参与者 ${s.row.screenNo}`" @click="openEdit(s.row)">修改</el-button>
             <el-button type="primary" text v-if="canEdit"   :aria-label="`状态变更 ${s.row.screenNo}`" @click="openStatus(s.row)">状态变更</el-button>
-            <el-button type="primary" text   :aria-label="`跳转试验参与者 ${s.row.screenNo}`" @click="jumpTo(s.row)">跳转</el-button>
+            <el-button type="primary" text   :aria-label="`跳转试验参与者 ${s.row.screenNo}`" @click="jumpTo(s.row)">跳转</el-button></TableRowActions>
           </template>
         </el-table-column>
       </el-table>

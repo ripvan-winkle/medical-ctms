@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { useFilterDraft } from '../../../composables/useFilterDraft.js'
@@ -330,7 +331,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
 
     <!-- 导入模板 -->
     <PageFrame kind="workspace" v-if="importVisible" class="va-import-page">
-      <PageHeader title="导入访视活动项"><template #actions><el-button link type="primary" @click="closeImport">← 返回访视活动项</el-button></template></PageHeader>
+      <PageHeader title="导入访视活动项"><template #back><PageBackButton @click="closeImport">返回访视活动项</PageBackButton></template></PageHeader>
       <el-alert v-if="!importAllowed" :title="importContext ? '项目、版本或角色不可用，导入草稿已保留' : '当前项目或角色无权导入访视活动项'" type="warning" :closable="false" />
       <div v-show="importAllowed">
       <el-alert

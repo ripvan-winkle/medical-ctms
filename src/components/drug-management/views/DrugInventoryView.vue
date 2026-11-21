@@ -1,4 +1,6 @@
 <script setup>
+import TableRowActions from '../../common/TableRowActions.js'
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed, reactive, ref, toRef, watch } from 'vue'
@@ -235,11 +237,11 @@ function applyOp(kind, payload, done) {
             <!-- 5 个按钮必须一行排开：用 flex 不换行，避免 el-button 默认 margin-left 把行挤断 -->
             <span class="di-action-object">{{ scope.row.drug }} · {{ scope.row.batch }}</span>
             <div class="row-ops">
-              <el-button type="primary" text   size="small" :aria-label="`查看 ${scope.row.drug} 批号 ${scope.row.batch}`" @click="open(scope.row, 'detail')">详情</el-button>
+              <TableRowActions><el-button type="primary" text   size="small" :aria-label="`查看 ${scope.row.drug} 批号 ${scope.row.batch}`" @click="open(scope.row, 'detail')">详情</el-button>
               <el-button type="primary" text   size="small" :aria-label="`发放 ${scope.row.drug} 批号 ${scope.row.batch}`" :disabled="scope.row.availableQty <= 0" v-if="mayOperate('issue')" @click="open(scope.row, 'issue')">发放</el-button>
               <el-button type="primary" text   size="small" :aria-label="`回收 ${scope.row.drug} 批号 ${scope.row.batch}`" v-if="mayOperate('recover')" @click="open(scope.row, 'recover')">回收</el-button>
               <el-button type="primary" text   size="small" :aria-label="`隔离 ${scope.row.drug} 批号 ${scope.row.batch}`" :disabled="scope.row.availableQty <= 0" v-if="mayOperate('isolate')" @click="open(scope.row, 'isolate')">隔离</el-button>
-              <el-button type="primary" text   size="small" :aria-label="`退回 ${scope.row.drug} 批号 ${scope.row.batch}`" :disabled="scope.row.availableQty <= 0" v-if="mayOperate('return')" @click="open(scope.row, 'return')">退回</el-button>
+              <el-button type="primary" text   size="small" :aria-label="`退回 ${scope.row.drug} 批号 ${scope.row.batch}`" :disabled="scope.row.availableQty <= 0" v-if="mayOperate('return')" @click="open(scope.row, 'return')">退回</el-button></TableRowActions>
             </div>
           </template>
         </el-table-column>
@@ -250,12 +252,12 @@ function applyOp(kind, payload, done) {
   </PageFrame>
   <DrugIssueDialog v-if="issueOpen && operationContext" :key="String(route.query.record)" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="(p, done) => applyOp('issue', p, done)" />
   <PageFrame kind="workspace" v-else-if="issueOpen" class="drug-issue-unavailable">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回库存</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIssue">返回库存</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
   <component :is="operationComponents[operationType]" v-if="operationType && operationContext" :key="route.fullPath" :model-value="true" :available="operationAllowed" :project-no="editorProjectNo" :drug="operationContext.batch" @update:model-value="closeIssue" @save="(p, done) => applyOp(operationType, p, done)" />
   <PageFrame kind="workspace" v-else-if="operationType" class="drug-issue-unavailable">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIssue">← 返回库存</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIssue">返回库存</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
 </template>

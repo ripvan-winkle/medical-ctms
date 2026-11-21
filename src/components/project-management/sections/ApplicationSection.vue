@@ -27,9 +27,11 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
   <InterviewEvidencePanel v-if="route.query.detail === 'interview-case'" />
   <PageFrame v-show="route.query.detail !== 'interview-case' && (!(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo'))) || !returnedAllowed)" id="application" class="pm-block">
     <PmSectionHeader title="立项申请" description="支持外网线上递交；登记注册类药物临床试验立项信息并进入机构受理。">
-      <template #actions><el-button v-if="canEdit" type="primary" :icon="Plus" @click="emit('create')">新建立项申请</el-button></template>
+      <template #actions>
+        <el-button text type="primary" @click="router.push({ query: { ...route.query, detail: 'interview-case', record: 'DEMO-APP-001' } })">查看 DEMO-APP-001 立项与启动证据</el-button>
+        <el-button v-if="canEdit" type="primary" :icon="Plus" @click="emit('create')">新建立项申请</el-button>
+      </template>
     </PmSectionHeader>
-    <div class="panel" style="padding:12px"><span>合成演示 · CTMS-2026-001</span> <el-button link type="primary" @click="router.push({ query: { ...route.query, detail: 'interview-case', record: 'DEMO-APP-001' } })">查看 DEMO-APP-001 立项与启动证据</el-button></div>
     <div class="panel no-top-margin ctms-filter-table">
       <PmFilterBar
       :keyword="keyword"

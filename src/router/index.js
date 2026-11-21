@@ -1,8 +1,10 @@
+import { serverAuth, publicSessionIsCurrent } from '../utils/publicAuth.js'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import MainLayout from '../components/MainLayout.vue'
 import SystemHomeView from '../views/SystemHomeView.vue'
 import ProjectManagementView from '../views/ProjectManagementView.vue'
 import RecruitmentManagementView from '../views/RecruitmentManagementView.vue'
+import HospitalRecruitmentView from '../views/HospitalRecruitmentView.vue'
 import StartupManagementView from '../views/StartupManagementView.vue'
 import MeetingManagementView from '../views/MeetingManagementView.vue'
 import SubjectManagementView from '../views/SubjectManagementView.vue'
@@ -58,13 +60,7 @@ const routes = [
       { path: 'platform', component: PlatformManagementView },
       { path: 'platform/drug-dictionary', component: DrugDictionaryView },
 
-      /**
-       * 智能患者招募 —— **项目外顶级路由**（2026-10-21 从工作区移出）
-       *
-       * 招募是跨项目能力，挂在 `/workspace/:projectId/recruitment` 下会让同一批候选
-       * 在别的项目里凭空消失。旧的深链保留一条重定向，避免历史链接 / 收藏直接 404。
-       */
-      { path: 'recruitment', component: RecruitmentManagementView },
+      { path: 'recruitment', component: HospitalRecruitmentView },
       // 全院药品批量发放（项目外顶级路由）：跨项目药品总览与多项目批量发药
       { path: 'drug-batch', component: DrugBatchDispatchView },
       // 全院财务总览（项目外顶级路由）：跨项目经费总貌，含所属项目维度
@@ -87,14 +83,7 @@ const routes = [
       { path: 'workspace/:projectId/document', component: DocumentManagementView },
       { path: 'workspace/:projectId/closing', component: ClosingStudyView },
 
-      /**
-       * 项目内招募（2026-10-26 恢复）
-       *
-       * 与项目外 `/recruitment` 是**两套**，定位不同：
-       *   · 项目内：项目上下文来自路由，筛出来的候选直接归本项目，方案/纳排标准也取本项目的；
-       *   · 项目外：不依赖项目（方案需手动维护/外部导入），审核通过时才选落哪个项目。
-       * `scoped` 让同一个视图走两套项目上下文 ✓
-       */
+      // 项目内筛选与候选交接使用路由对应的项目上下文。
       { path: 'workspace/:projectId/recruitment', component: RecruitmentManagementView, props: { scoped: true } },
 
       // 旧的裸 segment 一律回项目列表（recruitment 已有顶级路由，见上）
@@ -119,6 +108,13 @@ const router = createRouter({
 })
 
 // 工作区模块的路由级权限守卫（导航里看不到的，直接输 URL 也进不去）
+if (serverAuth) router.beforeEach(async to => {
+  if (to.path === '/login') return true
+  if (to.path === '/activate' || !await publicSessionIsCurrent()) {
+    return { path: '/login', query: to.path === '/activate' ? {} : { reason: 'session' }, replace: true }
+  }
+  return true
+})
 installPermissionGuard(router)
 
 export default router

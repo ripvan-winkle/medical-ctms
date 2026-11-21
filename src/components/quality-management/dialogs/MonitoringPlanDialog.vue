@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 /**
@@ -123,7 +124,7 @@ function save() {
 
 <template>
   <PageFrame kind="workspace" class="monitoring-editor">
-    <PageHeader :title="isEdit ? '编辑监查计划' : '新建监查计划'"><template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回监查记录</el-button></template></PageHeader>
+    <PageHeader :title="isEdit ? '编辑监查计划' : '新建监查计划'"><template #back><PageBackButton @click="emit('update:modelValue', false)">返回监查记录</PageBackButton></template></PageHeader>
     <el-form v-if="available" label-width="110px">
       <div class="mp-grid">
         <el-form-item label="监查类型" required>

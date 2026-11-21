@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import PaginationScrollRegion from '../../common/PaginationScrollRegion.vue'
@@ -464,7 +465,7 @@ function exportTasks() {
   <QualityIssueDialog v-if="issueOpen" :key="`${workspaceProjectNo}:${recordKey}`" ref="issueForm" :model-value="true" :available="issueAvailable" :record="sourceTask" :catalog="problemCatalog" :sop-templates="qualitySopTemplates" @update:model-value="closeTaskEditor" @save="handleIssueSave" />
   <QualityChecklistDialog v-if="checklistOpen" :key="`${workspaceProjectNo}:${recordKey}`" ref="checklistForm" :model-value="true" :available="checklistAvailable" :record="sourceTask" :sop-templates="qualitySopTemplates" @update:model-value="closeTaskEditor" @save="saveChecklistPage" />
   <PageFrame v-if="taskEditorOpen && !editorMounted" kind="workspace" class="quality-task-editor">
-    <PageHeader title="质控任务不可编辑"><template #actions><el-button link type="primary" @click="closeTaskEditor">← 返回质控任务</el-button></template></PageHeader>
+    <PageHeader title="质控任务不可编辑"><template #back><PageBackButton @click="closeTaskEditor">返回质控任务</PageBackButton></template></PageHeader>
     <el-empty description="当前项目或角色无权编辑质控任务" />
   </PageFrame>
   <QualityFormDialog v-if="taskEditorOpen && editorMounted" :key="`${ownerPath}:${recordKey}`" ref="taskForm" :model-value="true" :available="editorAvailable" :record="sourceTask" :project-no="workspaceProjectNo" :plans="projectPlans" :sop-templates="qualitySopTemplates" @update:model-value="closeTaskEditor" @save="handleFormSave" />

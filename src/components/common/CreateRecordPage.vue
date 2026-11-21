@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from './PageBackButton.vue'
 import PageFrame from './PageFrame.vue'
 import PageHeader from './PageHeader.vue'
 import { computed, reactive, ref, watch } from 'vue'
@@ -102,7 +103,7 @@ async function submit() {
 <template>
   <PageFrame kind="workspace" class="create-record-page">
     <PageHeader :title="title">
-      <template #actions><el-button link type="primary" @click="emit('update:modelValue', false)">← 返回列表</el-button></template>
+      <template #back><PageBackButton @click="emit('update:modelValue', false)">返回列表</PageBackButton></template>
     </PageHeader>
     <template v-if="available">
     <div v-if="intro" class="crd-intro">

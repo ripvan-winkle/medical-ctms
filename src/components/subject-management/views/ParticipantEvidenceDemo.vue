@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import DemoScopeBadge from '../../common/DemoScopeBadge.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -46,7 +47,7 @@ function close() { const { evidence, evidenceQ, evidenceCase, evidenceType, evid
 </script>
 <template>
   <div class="evidence-scroll"><PageFrame>
-    <PageHeader :title="hasSource ? '关联证据 · 合成来源' : hasCase ? '参与者关联证据' : '关联证据概览'"><template #description><DemoScopeBadge label="合成案例 · 只读" />合成案例 · 只读关联演示。缺少关联不代表未用药或未发生事件；本页不作临床判断。</template><template #actions><el-button @click="hasSource ? backSource() : hasCase ? backList() : close()">{{ hasSource ? (returnDrug ? '返回药品来源' : '返回参与者概览') : hasCase ? '返回案例列表' : '返回试验参与者档案' }}</el-button></template></PageHeader>
+    <PageHeader :title="hasSource ? '关联证据 · 合成来源' : hasCase ? '参与者关联证据' : '关联证据概览'"><template #description><DemoScopeBadge label="合成案例 · 只读" />合成案例 · 只读关联演示。缺少关联不代表未用药或未发生事件；本页不作临床判断。</template><template #back><PageBackButton @click="hasSource ? backSource() : hasCase ? backList() : close()">{{ hasSource ? (returnDrug ? '返回药品来源' : '返回参与者概览') : hasCase ? '返回案例列表' : '返回试验参与者档案' }}</PageBackButton></template></PageHeader>
     <template v-if="!hasCase && !hasSource">
       <div class="ctms-surface evidence-filter"><el-input v-model="keyword" clearable placeholder="搜索匿名参与者编号" aria-label="搜索匿名参与者编号" /><el-button @click="keyword = ''">重置</el-button></div>
       <section class="ctms-surface evidence-panel"><h2>当前项目 · {{ currentProject?.projectNo }}</h2><el-empty v-if="!cases.length" :description="evidenceCases.some(c => c.projectNo === projectNo) ? '没有符合条件的合成案例' : '当前项目暂无合成案例'" /><div v-for="item in cases" :key="item.subjectNo" class="evidence-row"><div><strong>{{ item.subjectNo }}</strong><p>项目：{{ item.projectNo }}</p></div><el-button link type="primary" :aria-label="`查看案例 ${item.subjectNo}`" @click="openCase(item)">查看关联</el-button></div></section>

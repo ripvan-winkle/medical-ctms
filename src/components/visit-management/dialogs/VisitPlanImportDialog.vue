@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -182,7 +183,7 @@ function importHis() {
 
 <template>
   <PageFrame kind="workspace" class="vpi-page">
-    <PageHeader title="方案导入 · 在 CTMS 组装"><template #actions><el-button link type="primary" @click="emit('close')">← 返回访视配置</el-button></template></PageHeader>
+    <PageHeader title="方案导入 · 在 CTMS 组装"><template #back><PageBackButton @click="emit('close')">返回访视配置</PageBackButton></template></PageHeader>
     <el-alert type="info" :closable="false" show-icon class="vpi-note">
       <template #title>
         <b>EDC</b> 提供方案骨架（访视组 / 访视 / 时间窗），<b>HIS</b> 提供院内执行内容（活动项）；

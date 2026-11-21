@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -110,14 +111,14 @@ function downloadSummary(row) {
   </PageFrame>
   <PageFrame kind="workspace" v-if="packageVisible" class="certificate-archive-page">
     <PageHeader :title="packageRow ? `立项批件 · 资料包 · ${packageRow.approvalNo}` : '立项批件 · 资料包'">
-      <template #actions><el-button link type="primary" @click="closeArchive">返回批件列表</el-button></template>
+      <template #back><PageBackButton @click="closeArchive">返回批件列表</PageBackButton></template>
     </PageHeader>
     <CertificatePackageDialog v-if="packageRow" :certificate="packageRow" :documents="packageDocs" />
     <el-empty v-else description="批件或项目不存在、编号不唯一或当前角色无权访问" />
   </PageFrame>
   <PageFrame kind="workspace" v-if="archiveVisible" class="certificate-archive-page">
     <PageHeader title="立项批件 · 归档记录">
-      <template #actions><el-button link type="primary" @click="closeArchive">返回批件列表</el-button></template>
+      <template #back><PageBackButton @click="closeArchive">返回批件列表</PageBackButton></template>
     </PageHeader>
     <CertificateArchiveDialog v-if="archiveRow" :certificate="archiveRow" :documents="archiveDocuments" @open-package="goPackage" />
     <el-empty v-else description="批件或项目不存在、编号不唯一或当前角色无权访问" />

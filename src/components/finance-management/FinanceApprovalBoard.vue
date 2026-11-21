@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../common/PageBackButton.vue'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 /**
@@ -166,7 +167,7 @@ function submit(result) {
   </PageFrame>
   <PageFrame v-if="detailOpen" kind="workspace" class="fin-approval-page" :aria-label="`${title}详情`">
       <PageHeader :title="`${title}详情`">
-        <template #actions><el-button link type="primary" @click="closeDetail">← 返回{{ title }}</el-button></template>
+        <template #back><PageBackButton @click="closeDetail">返回{{ title }}</PageBackButton></template>
       </PageHeader>
       <template v-if="approvalCurrent">
         <el-alert class="fin-simulation-note" title="审批为前端模拟，结果仅保存在当前会话，刷新后重置。" type="info" :closable="false" show-icon />

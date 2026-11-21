@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -380,7 +381,7 @@ const infoRows = computed(() => [
 
     <!-- 项目外方案：录入 / 导入核对 -->
     <PageFrame kind="workspace" v-if="protoVisible" class="recruitment-protocol-editor">
-      <PageHeader :title="protoForm.fileName ? '核对方案信息' : '录入方案信息'"><template #actions><el-button link type="primary" @click="closeProto">← 返回方案信息</el-button></template></PageHeader>
+      <PageHeader :title="protoForm.fileName ? '核对方案信息' : '录入方案信息'"><template #back><PageBackButton @click="closeProto">返回方案信息</PageBackButton></template></PageHeader>
       <el-form v-if="draftAvailable" label-width="104px">
         <div class="proto-form-grid">
           <el-form-item label="方案号" required><el-input v-model="protoForm.protocolNo" :disabled="recordKey !== 'new'" placeholder="如 LP-2026-012" /></el-form-item>

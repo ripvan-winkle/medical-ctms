@@ -1,4 +1,5 @@
 <script setup>
+import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import TableScrollRegion from '../../common/TableScrollRegion.vue'
@@ -243,12 +244,12 @@ function onDispose(payload, done) {
   </PageFrame>
   <DrugIsolateDialog v-if="isolateOpen && disposeContext" :key="route.fullPath" :model-value="true" :available="disposeAllowed" :drug="disposeContext.batch" :project-no="editorProjectNo" @update:model-value="closeIsolate" @save="handleIsolateSave" />
   <PageFrame kind="workspace" v-else-if="isolateOpen" class="drug-operation-page">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIsolate">← 返回预警</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIsolate">返回预警</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
   <DrugIsolateDisposeDialog v-if="disposeOpen && disposeContext" :key="route.fullPath" :model-value="true" :available="disposeAllowed" :drug="disposeContext.batch" :project-no="editorProjectNo" @update:model-value="closeIsolate" @save="onDispose" />
   <PageFrame kind="workspace" v-else-if="disposeOpen" class="drug-operation-page">
-    <PageHeader title="操作不可用"><template #actions><el-button link type="primary" @click="closeIsolate">← 返回预警</el-button></template></PageHeader>
+    <PageHeader title="操作不可用"><template #back><PageBackButton @click="closeIsolate">返回预警</PageBackButton></template></PageHeader>
     <el-empty description="批次不存在、编号不唯一或不属于当前项目，或当前角色无权操作" />
   </PageFrame>
 </template>
