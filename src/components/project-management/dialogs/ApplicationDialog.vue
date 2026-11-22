@@ -103,10 +103,10 @@ function removeFile(documentItem) {
   <PageFrame kind="workspace" class="application-page">
     <PageHeader title="立项申请">
       <template #back><PageBackButton @click="emit('close')">返回</PageBackButton></template>
-      <template #actions><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></template>
+      <template #actions><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">模拟提交</el-button></template>
     </PageHeader>
     <el-alert
-      title="项目类型会决定研究类型、产品字段和立项资料清单；文件仅在当前 Mock 中记录文件名，不上传服务器。"
+      title="项目类型决定研究类型和资料清单。模拟提交仅在演示中流转，资料只记录文件名。"
       type="info"
       :closable="false"
       show-icon
@@ -262,7 +262,7 @@ function removeFile(documentItem) {
       </TableScrollRegion>
     </div>
 
-    <div class="application-actions application-actions-bottom"><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">在线提交</el-button></div>
+    <div class="application-actions application-actions-bottom"><el-button :disabled="busy" @click="emit('save-draft')">保存草稿</el-button><el-button :disabled="busy" @click="emit('close')">取消</el-button><el-button type="primary" :loading="busy" @click="emit('submit')">模拟提交</el-button></div>
   </PageFrame>
 </template>
 

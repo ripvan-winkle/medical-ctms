@@ -629,6 +629,8 @@ async function submitApplication() {
           :projects="filteredProjects"
           :keyword="filters.overview.keyword"
           :audits="projectAuditRows"
+          :can-view-application="visibleMenus.some(item => item.key === 'application')"
+          @open-interview-evidence="router.push({ path: '/project', query: { view: 'application', detail: 'interview-case', record: 'DEMO-APP-001' } })"
           @update:keyword="filters.overview.keyword = $event"
           @reset="resetFilter('overview')"
           @show-detail="openOverviewProject"

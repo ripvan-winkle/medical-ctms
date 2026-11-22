@@ -113,7 +113,7 @@ function primaryReason(row) {
     <div v-show="!caseDetail" ref="list" class="query-scroll">
       <PageFrame kind="workspace" class="query-frame">
         <PageHeader title="智能招募">
-          <template #description><DemoScopeBadge label="合成病例" /> {{ prescreenCasesV2.length }} 例 · 预筛日 {{ PRESCREEN_DATE }}</template>
+          <template #description><DemoScopeBadge label="合成病例" /> {{ prescreenCasesV2.length }} 例 · 预筛日 {{ PRESCREEN_DATE }} · 仅供研究者复核演示</template>
           <template #actions>
             <el-button @click="router.push({ query: { detail: 'recruitment-prescreen' } })">固定预筛演示</el-button>
             <el-button @click="router.push({ query: { detail: 'recruitment-evidence-demo' } })">预筛证据演示</el-button>

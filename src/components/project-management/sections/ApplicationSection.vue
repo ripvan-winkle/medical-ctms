@@ -26,7 +26,7 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
   <ReturnedEvidenceDemo v-if="returnedAllowed && route.query.detail !== 'interview-case'" :allowed="returnedAllowed" :application-allowed="true" origin="application" />
   <InterviewEvidencePanel v-if="route.query.detail === 'interview-case'" />
   <PageFrame v-show="route.query.detail !== 'interview-case' && (!(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo'))) || !returnedAllowed)" id="application" class="pm-block">
-    <PmSectionHeader title="立项申请" description="支持外网线上递交；登记注册类药物临床试验立项信息并进入机构受理。">
+    <PmSectionHeader title="立项申请" description="使用合成数据演示试验立项登记与机构受理。">
       <template #actions>
         <el-button text type="primary" @click="router.push({ query: { ...route.query, detail: 'interview-case', record: 'DEMO-APP-001' } })">查看 DEMO-APP-001 立项与启动证据</el-button>
         <el-button v-if="canEdit" type="primary" :icon="Plus" @click="emit('create')">新建立项申请</el-button>

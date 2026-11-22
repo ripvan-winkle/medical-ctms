@@ -268,7 +268,8 @@ function onSigned() {
 
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailOpen" class="approval-detail-page">
-    <PageHeader title="在线立项审批">
+    <PageHeader title="立项审批">
+      <template #description>模拟审批和电子签名，仅记录演示操作。</template>
       <template #back><PageBackButton @click="closeApproval">返回审批列表</PageBackButton></template>
     </PageHeader>
     <el-skeleton v-if="loading && !activeTask" :rows="6" animated />

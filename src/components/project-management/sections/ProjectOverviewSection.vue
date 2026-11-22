@@ -19,7 +19,8 @@ const props = defineProps({
   stats: { type: Array, default: () => [] },
   projects: { type: Array, default: () => [] },
   keyword: { type: String, default: '' },
-  audits: { type: Array, default: () => [] }
+  audits: { type: Array, default: () => [] },
+  canViewApplication: Boolean
 })
 
 const emit = defineEmits([
@@ -27,6 +28,7 @@ const emit = defineEmits([
   'reset',
   'show-detail',
   'open-approval',
+  'open-interview-evidence',
   'goto-approval'
 ])
 
@@ -99,7 +101,11 @@ function stageSteps(phase) {
 
 <template>
   <PageFrame kind="overview" id="overview" class="pm-block">
-    <PageHeader title="项目概览" />
+    <PageHeader title="项目概览">
+      <template v-if="canViewApplication" #actions>
+        <el-button type="primary" @click="emit('open-interview-evidence')">查看 001 合成立项证据</el-button>
+      </template>
+    </PageHeader>
     <div class="pm-metrics">
       <el-card v-for="item in metrics" :key="item.label" class="metric-box" shadow="always" :body-style="{ padding: '12px 16px' }">
         <div class="metric-label">{{ item.label }}</div>

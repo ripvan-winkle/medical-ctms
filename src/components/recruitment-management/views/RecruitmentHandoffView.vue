@@ -41,6 +41,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
     </section>
     <section v-if="available.length" class="ctms-surface handoff-panel" aria-label="交接操作">
       <h2>交接操作</h2>
+      <p>填写说明后执行当前角色的模拟操作。</p>
       <label class="handoff-reason">交接说明或理由（必填）
         <el-input v-model="reason" type="textarea" :rows="2" maxlength="300" />
       </label>
@@ -58,7 +59,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
     </section>
     <section class="ctms-surface handoff-panel" aria-label="交接历史">
       <h2>交接历史</h2>
-      <p v-if="!state.history.length">当前会话尚无交接记录。</p>
+      <p v-if="!state.history.length">当前会话尚无交接记录。首次提交后可在此核对操作人和证据版本。</p>
       <ol v-else class="handoff-history">
         <li v-for="item in state.history" :key="item.revision">
           <strong>{{ handoffActions[item.action] }} · {{ item.actor }}（{{ item.role }}）</strong>

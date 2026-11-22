@@ -10,6 +10,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['apply', 'manual'])
 const original = ref('')
+const showLive = ref(false)
 const form = ref(null)
 const parsed = ref(null)
 const failure = ref('')
@@ -59,10 +60,10 @@ watch(() => props.suspended, value => {
 onBeforeUnmount(cancelRequest)
 
 async function parse(source) {
+  if (loading.value || props.suspended || (source === 'model' && !showLive.value)) return
   if (source === 'fixed') original.value = QUERY_DRAFT_EXAMPLE
   const text = original.value.trim()
-  if (!text || props.suspended) return
-  cancelRequest()
+  if (!text) return
   parsed.value = null
   trace.value = null
   failure.value = ''
@@ -112,20 +113,24 @@ function locate(span) {
 
 <template>
   <section ref="form" class="ai-draft" aria-label="自然语言条件">
-    <el-form label-position="top" @submit.prevent="parse('model')">
+    <p>先用固定示例查看原句与条件。解析服务不可用时，可到条件编排载入四条件示例，直接筛选合成病例。</p>
+    <div class="ai-actions">
+      <el-button type="primary" :disabled="loading" @click="parse('fixed')">使用固定示例</el-button>
+      <el-button @click="emit('manual')">转到条件编排</el-button>
+      <el-button :aria-expanded="showLive" :disabled="loading" @click="showLive = !showLive">{{ showLive ? '收起实时解析' : '展开实时解析' }}</el-button>
+    </div>
+    <el-form v-show="showLive || original" label-position="top" @submit.prevent="parse('model')">
+      <p v-if="showLive">实时解析需配置模型，公网模式还需账号获授权。仅输入合成筛选条件。</p>
       <el-form-item label="筛选原句" for="hospital-query-prompt">
         <el-input id="hospital-query-prompt" v-model="original" :rows="3" type="textarea" maxlength="500" show-word-limit
-          placeholder="例如：20–45 周岁的女性。请只输入合成筛选条件。" />
+          :readonly="!showLive" placeholder="例如：20–45 周岁的女性。" />
       </el-form-item>
-      <div class="ai-actions">
-        <el-button native-type="submit" type="primary" :disabled="!original.trim()" :loading="loading">解析条件</el-button>
-        <el-button @click="parse('fixed')">使用固定示例</el-button>
-        <el-button @click="emit('manual')">转到条件编排</el-button>
-      </div>
+      <el-button v-if="showLive" native-type="submit" :disabled="!original.trim() || loading">解析条件</el-button>
     </el-form>
+    <p v-if="loading" role="status">正在获取解析草稿…</p>
     <div v-if="failure" class="ai-feedback" role="alert">
       <el-alert :title="draftErrors[failure]" type="warning" :closable="false" />
-      <p>可重试，或继续编辑和筛选已保留的条件。</p>
+      <p>可重试，或到条件编排采用手工条件。还没有条件时，可载入四条件示例。</p>
     </div>
     <p v-if="trace" class="trace-meta">{{ originLabel }} · {{ trace.model || trace.promptVersion }} · 请求 {{ trace.requestId }}</p>
 
