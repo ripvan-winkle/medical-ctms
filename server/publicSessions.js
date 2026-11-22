@@ -39,7 +39,7 @@ export function createPublicSessions(ttlSeconds, now = Date.now) {
     const time = now()
     for (const [key, session] of active) if (session.expiresAt <= time) active.delete(key)
     const token = randomBytes(32).toString('base64url')
-    const session = { ...account, expiresAt: time + ttlSeconds * 1000 }
+    const session = { ...account, taskGeneration: randomBytes(18).toString('base64url'), expiresAt: time + ttlSeconds * 1000 }
     active.set(digest(token), session)
     res.setHeader('Set-Cookie', cookie(token, ttlSeconds))
     return session

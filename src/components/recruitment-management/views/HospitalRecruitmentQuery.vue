@@ -15,7 +15,7 @@ import {
 } from '../../../utils/hospitalRecruitmentConditions.js'
 import { PRESCREEN_OUTCOMES, runRecruitmentConditions } from '../../../utils/recruitmentPrescreen.js'
 import { currentAccount } from '../../../data/platformManagement.js'
-import { serverAuth } from '../../../utils/publicAuth.js'
+import { handlePublicModelResponse, publicTaskGeneration, serverAuth } from '../../../utils/publicAuth.js'
 import { prescreenTaskKey, readPrescreenTask, writePrescreenTask } from '../../../utils/hospitalRecruitmentSavedTask.js'
 import { queryConditionMatchesExcerpt, queryTraceLabel } from '../../../utils/prescreenQueryDraft.js'
 
@@ -39,11 +39,15 @@ const detail = ref(null)
 const taskKey = ref('')
 const taskStatus = ref('empty')
 const taskMessage = ref('')
+const publicTaskBusy = ref(false)
 const taskErrors = {
   empty: '此账号没有已保存任务。',
   invalid: '已保存任务无法读取。请重新确认条件后替换。',
   stale: '保存任务的数据集或规则版本已变化。请重新确认条件后替换。',
-  unavailable: '无法使用当前浏览器的保存功能。请登录本机演示账号，或继续直接筛选。'
+  session_changed: '当前登录会话已更换。此页面不会读写新账号的任务；请刷新后继续。',
+  forbidden: '当前账号没有保存预筛任务的权限。',
+  unavailable: serverAuth ? '任务保存服务暂不可用，可继续筛选。' :
+    '无法使用当前浏览器的保存功能。请登录本机演示账号，或继续直接筛选。'
 }
 let version = 0
 let savedScroll = 0
@@ -98,8 +102,31 @@ function refreshTask(event) {
   taskMessage.value = ''
 }
 
+async function publicTaskRequest(input) {
+  try {
+    const response = await fetch('/api/prescreen/task', {
+      cache: 'no-store', credentials: 'same-origin',
+      headers: { 'X-CTMS-Task-Generation': publicTaskGeneration, ...(input ? { 'Content-Type': 'application/json' } : {}) },
+      ...(input ? { method: 'POST',
+        body: JSON.stringify(input) } : {})
+    })
+    if (response.status === 401) { handlePublicModelResponse(response); return { status: 'unavailable' } }
+    if (response.status === 409) return { status: 'session_changed' }
+    if (response.status === 403) return { status: 'forbidden' }
+    if (!response.ok && response.status !== 400) return { status: 'unavailable' }
+    const result = await response.json()
+    if (result.status === 'ready' || Object.hasOwn(taskErrors, result.status)) return result
+  } catch { /* Keep the current screen available on storage or network errors. */ }
+  return { status: 'unavailable' }
+}
+
 onMounted(async () => {
-  if (serverAuth) return
+  if (serverAuth) {
+    publicTaskBusy.value = true
+    taskStatus.value = (await publicTaskRequest()).status
+    publicTaskBusy.value = false
+    return
+  }
   window.addEventListener('storage', refreshTask)
   if (!activeTaskStorage()) {
     taskStatus.value = 'unavailable'
@@ -120,18 +147,33 @@ onBeforeUnmount(() => {
   if (!serverAuth) window.removeEventListener('storage', refreshTask)
 })
 
-function saveTask() {
-  if (!run.value) return
-  const status = writePrescreenTask(activeTaskStorage(), taskKey.value, {
-    conditions: run.value.conditions, queue: queue.value, trace: adopted.value?.trace
-  })
-  if (status === 'ready') taskStatus.value = status
-  taskMessage.value = status === 'ready' ? '已保存到此浏览器。' :
+async function saveTask() {
+  if (!run.value || publicTaskBusy.value) return
+  const snapshot = { conditions: run.value.conditions, queue: queue.value, trace: adopted.value?.trace }
+  let status
+  if (serverAuth) {
+    publicTaskBusy.value = true
+    status = (await publicTaskRequest(snapshot)).status
+    publicTaskBusy.value = false
+  } else {
+    status = writePrescreenTask(activeTaskStorage(), taskKey.value, snapshot)
+  }
+  if (['ready', 'session_changed', 'forbidden'].includes(status)) taskStatus.value = status
+  taskMessage.value = status === 'ready' ? (serverAuth ? '已保存到当前登录账号。' : '已保存到此浏览器。') :
     status === 'invalid' ? '当前条件或来源无法保存。请核对后重新确认。' : taskErrors[status]
 }
 
-function openTask() {
-  const { status, task } = readPrescreenTask(activeTaskStorage(), taskKey.value)
+async function openTask() {
+  if (publicTaskBusy.value) return
+  let result
+  if (serverAuth) {
+    publicTaskBusy.value = true
+    result = await publicTaskRequest()
+    publicTaskBusy.value = false
+  } else {
+    result = readPrescreenTask(activeTaskStorage(), taskKey.value)
+  }
+  const { status, task } = result
   taskStatus.value = status
   if (!task) {
     taskMessage.value = taskErrors[status]
@@ -205,15 +247,15 @@ function primaryReason(row) {
           </template>
         </PageHeader>
 
-        <section v-if="!serverAuth" class="query-section" aria-labelledby="prescreen-saved-task">
+        <section class="query-section" aria-labelledby="prescreen-saved-task">
           <div class="query-heading">
             <div>
-              <h2 id="prescreen-saved-task">本机演示任务</h2>
-              <p>按演示账号在此浏览器保存一份已确认条件。打开会替换当前条件，并按原合成数据集重算。</p>
+              <h2 id="prescreen-saved-task">{{ serverAuth ? '合成预筛任务' : '本机演示任务' }}</h2>
+              <p>{{ serverAuth ? '每个登录账号只保存一份已确认的合成任务。' : '按演示账号在此浏览器保存一份已确认条件。' }}打开会替换当前条件，并按原合成数据集重算。</p>
             </div>
-            <div v-if="taskKey" class="query-actions">
-              <el-button :disabled="!run" @click="saveTask">{{ taskStatus === 'ready' ? '更新已保存任务' : '保存已确认任务' }}</el-button>
-              <el-button :disabled="taskStatus !== 'ready'" @click="openTask">打开已保存任务</el-button>
+            <div v-if="taskKey || (serverAuth && !['unavailable', 'forbidden', 'session_changed'].includes(taskStatus))" class="query-actions">
+              <el-button :disabled="!run || publicTaskBusy" @click="saveTask">{{ taskStatus === 'ready' ? '更新已保存任务' : '保存已确认任务' }}</el-button>
+              <el-button :disabled="taskStatus !== 'ready' || publicTaskBusy" @click="openTask">打开已保存任务</el-button>
             </div>
           </div>
           <p v-if="taskMessage || (taskStatus !== 'ready' && taskStatus !== 'empty')" class="task-status" role="status">

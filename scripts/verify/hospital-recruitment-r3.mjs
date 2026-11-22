@@ -9,7 +9,7 @@ import { createPublicApp, PUBLIC_HOST } from '../../server/publicApp.js'
 import { createPasswordHash } from '../../server/publicAccounts.js'
 import { SESSION_COOKIE } from '../../server/publicSessions.js'
 import { fixtureQueryDraft } from '../../server/prescreenFixtures.js'
-import { QUERY_DRAFT_CONTRACT, QUERY_DRAFT_EXAMPLE } from '../../src/utils/prescreenQueryDraft.js'
+import { QUERY_DRAFT_CONTRACT, QUERY_DRAFT_EXAMPLE, toQueryCondition, validateQueryDraft } from '../../src/utils/prescreenQueryDraft.js'
 import { PRESCREEN_DRAFT_PATH } from '../../src/utils/prescreenDraftContract.js'
 import { PRESCREEN_FACTS_PATH, annotatedFacts } from '../../src/utils/prescreenFactsContract.js'
 import { PRESCREEN_CASE_VERSION_V2, prescreenCasesV2 } from '../../src/data/recruitmentPrescreenCasesV2.js'
@@ -20,6 +20,8 @@ const tlsKey = join(directory, 'tls-key.pem')
 const accountsPath = join(directory, 'accounts.json')
 const dist = join(directory, 'dist')
 const origin = 'https://ctms.test'
+const taskDir = join(directory, 'tasks')
+const taskPath = '/api/prescreen/task'
 const configuration = {
   CTMS_PUBLIC_ORIGIN: origin, CTMS_PUBLIC_TLS_CERT_FILE: certPath, CTMS_PUBLIC_TLS_KEY_FILE: tlsKey,
   CTMS_PUBLIC_ACCOUNTS_FILE: accountsPath, CTMS_PUBLIC_SESSION_SECONDS: '60',
@@ -88,17 +90,89 @@ try {
   execFileSync('openssl', ['req', '-x509', '-nodes', '-newkey', 'rsa:2048', '-days', '2',
     '-subj', '/CN=ctms.test', '-keyout', tlsKey, '-out', certPath], { stdio: 'ignore' })
   await mkdir(join(dist, 'assets'), { recursive: true })
+  await mkdir(taskDir, { mode: 0o700 })
   await writeFile(join(dist, 'index.html'), '<!doctype html><html><head></head><body></body></html>')
   await writeFile(join(dist, 'assets', 'app-test.js'), 'export const synthetic = true')
   const passwordHash = await createPasswordHash(password)
   const records = [
     { username: 'interview', demoAccount: 'user01', passwordHash, canScreen: true },
-    { username: 'observer', demoAccount: 'user01', passwordHash, canScreen: false }
+    { username: 'observer', demoAccount: 'user01', passwordHash, canScreen: false },
+    { username: 'second-screening', demoAccount: 'user01', passwordHash, canScreen: true }
   ]
   await writeFile(accountsPath, JSON.stringify(records), { mode: 0o600 })
   for (const env of [{}, { ...configuration, CTMS_PUBLIC_ACCOUNTS_FILE: '' },
     { ...configuration, CTMS_PUBLIC_ORIGIN: 'http://ctms.test' },
     { ...configuration, CTMS_PUBLIC_TLS_CERT_FILE: '' }]) await assert.rejects(createPublicApp({ env }))
+
+  // A same-account snapshot cannot be inferred from a shared frontend demo identity.
+  const taskEnv = { ...configuration, CTMS_PUBLIC_TASK_DIR: taskDir }
+  const parsed = validateQueryDraft(fixtureQueryDraft(QUERY_DRAFT_EXAMPLE), QUERY_DRAFT_EXAMPLE)
+  const conditions = parsed.clauses.map((clause, index) => toQueryCondition(clause, `saved-${index}`, 'ai'))
+  const task = { conditions, queue: 'pending', trace: { requestId: 'unknown-synthetic', mode: 'live', provider: 'qwen' } }
+  const generation = async (call, cookie) => {
+    const html = await call('/', { cookie })
+    return { 'X-CTMS-Task-Generation': html.text.match(/ctms-task-generation" content="([A-Za-z0-9_-]+)"/)?.[1] }
+  }
+  let firstCookie, firstHeaders, canonical
+  await exercise(taskEnv, async call => {
+    assert.equal((await call(taskPath)).status, 401)
+    const observed = await login(call, 'observer')
+    assert.equal((await call(taskPath, { cookie: token(observed) })).status, 403)
+    assert.equal((await call(taskPath, { cookie: token(observed), body: task })).status, 403)
+    const first = await login(call, 'interview')
+    firstCookie = token(first)
+    firstHeaders = await generation(call, firstCookie)
+    assert.equal(first.json.taskScope, undefined)
+    assert.equal(first.json.taskGeneration, undefined)
+    assert.equal((await call('/api/auth/session', { cookie: firstCookie })).json.taskScope, undefined)
+    assert.equal((await call(taskPath, { cookie: firstCookie })).status, 409)
+    const firstOptions = { cookie: firstCookie, headers: firstHeaders }
+    assert.equal((await call(taskPath, firstOptions)).json.status, 'empty')
+    assert.equal((await call(taskPath, { ...firstOptions, body: task, headers: { ...firstHeaders, Origin: 'https://other.test' } })).status, 403)
+    assert.equal((await call(taskPath, { ...firstOptions, headers: { ...firstHeaders, 'Sec-Fetch-Site': 'same-site' } })).status, 403)
+    assert.equal((await call(taskPath, { ...firstOptions, body: { ...task, patientRecord: 'synthetic unwanted field' } })).status, 400)
+    assert.equal((await call(taskPath, { ...firstOptions, body: task })).status, 400)
+    const issued = await call(PRESCREEN_DRAFT_PATH, { cookie: firstCookie, body: draft })
+    assert.equal(issued.status, 200)
+    const { requestId, mode, provider } = issued.json.trace
+    canonical = { requestId, mode, provider }
+    const trueConditions = issued.json.draft.clauses.map((clause, index) => toQueryCondition(clause, `verified-${index}`, 'ai'))
+    const real = { ...task, conditions: trueConditions, trace: canonical }
+    const altered = { ...real, conditions: trueConditions.map((clause, i) => i ? clause : { ...clause, value: { min: 20, max: 50 } }) }
+    assert.equal((await call(taskPath, { ...firstOptions, body: altered })).status, 400)
+    const forgedTrace = { ...canonical, provider: 'ollama', mode: 'fixture' }
+    assert.equal((await call(taskPath, { ...firstOptions, body: { ...real, trace: forgedTrace } })).json.status, 'ready')
+    const read = await call(taskPath, firstOptions)
+    assert.equal(read.headers['cache-control'], 'no-store')
+    assert.equal(read.json.task.queue, 'pending')
+    assert.deepEqual(read.json.task.trace, canonical)
+    const second = await login(call, 'second-screening', password, firstCookie)
+    const secondCookie = token(second), secondHeaders = await generation(call, secondCookie)
+    assert.equal(second.json.account, first.json.account)
+    assert.equal((await call(taskPath, { cookie: secondCookie, headers: firstHeaders })).status, 409)
+    assert.equal((await call(taskPath, { cookie: secondCookie, headers: firstHeaders, body: real })).status, 409)
+    assert.equal((await call(taskPath, { cookie: secondCookie, headers: secondHeaders })).json.status, 'empty')
+    assert.equal((await call(taskPath, { cookie: secondCookie, headers: secondHeaders, body: real })).status, 400)
+    const manual = { ...real, conditions: altered.conditions.map(item => ({ ...item, source: 'edited' })) }
+    assert.equal((await call(taskPath, { cookie: secondCookie, headers: secondHeaders, body: manual })).status, 200)
+    const clean = (await call(taskPath, { cookie: secondCookie, headers: secondHeaders })).json.task
+    assert.equal(clean.trace, null)
+    assert.ok(clean.conditions.every(item => item.source === 'manual' && !item.excerpt))
+  })
+  await exercise(taskEnv, async call => {
+    assert.equal((await call(taskPath, { cookie: firstCookie })).status, 401)
+    const replacement = token(await login(call, 'interview')), headers = await generation(call, replacement)
+    assert.equal((await call(taskPath, { cookie: replacement, headers: firstHeaders })).status, 409)
+    const reloaded = (await call(taskPath, { cookie: replacement, headers })).json.task
+    assert.deepEqual(reloaded.trace, canonical)
+    assert.equal((await call(taskPath, { cookie: replacement, headers, body: reloaded })).json.status, 'ready')
+    const second = token(await login(call, 'second-screening'))
+    const secondData = (await call(taskPath, { cookie: second, headers: await generation(call, second) })).json.task
+    assert.equal(secondData.trace, null)
+  })
+  assert.equal(modelCalls.length, 1)
+  modelCalls.length = 0
+  log.length = 0
 
   await exercise(configuration, async call => {
     assert.deepEqual((await call('/healthz')).json, { status: 'ok', model: 'configured' })

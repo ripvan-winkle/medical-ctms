@@ -8,7 +8,7 @@ try {
   })
   server.listen(port, PUBLIC_HOST, () => console.info(`CTMS public service listening on ${PUBLIC_HOST}:${port}`))
 } catch (error) {
-  const known = ['origin_config', 'port_config', 'session_config', 'transport_config', 'accounts_config', 'build_config']
+  const known = ['origin_config', 'port_config', 'session_config', 'transport_config', 'accounts_config', 'build_config', 'task_storage_config']
   console.error(`CTMS public service did not start: ${known.includes(error.message) ? error.message : 'startup_error'}`)
   process.exitCode = 1
 }

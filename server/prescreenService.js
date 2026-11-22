@@ -15,14 +15,14 @@ function write(res, status, content) {
   res.end(JSON.stringify(content))
 }
 
-export async function readJsonInput(req) {
+export async function readJsonInput(req, maxBytes = 4096) {
   if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') throw new Error()
   const chunks = []
   let size = 0
   // Stop accumulating oversize input and let the server drain the stream.
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     size += chunk.length
-    if (size > 4096) { req.resume(); throw new Error() }
+    if (size > maxBytes) { req.resume(); throw new Error() }
     chunks.push(chunk)
   }
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
@@ -81,7 +81,7 @@ async function hasLocalModel(fetcher, model, signal) {
 }
 
 export function createPrescreenMiddleware(feature, { env = process.env, fetcher = globalThis.fetch, log = console.info,
-  publicOrigin, qwenOnly = false
+  publicOrigin, qwenOnly = false, onResult
 } = {}) {
   const configuredMode = env.CTMS_PRESCREEN_MODE || 'live'
   const scenario = env[feature.scenarioKey] || 'success'
@@ -122,6 +122,7 @@ export function createPrescreenMiddleware(feature, { env = process.env, fetcher 
       const provider = mode === 'ollama' ? 'ollama' : model && mode === 'live' && qwen ? 'qwen' : undefined
       log(JSON.stringify({ event: feature.event, requestId, mode: scope, status, elapsedMs, promptVersion, provider }))
       const trace = { requestId, mode: scope, elapsedMs, promptVersion, model, provider }
+      if (input.query && content?.draft) onResult?.(req, content.draft, trace)
       write(res, requestStatus[status] || 200, { ...content, trace })
     }
     const fail = code => finish(code, { code })

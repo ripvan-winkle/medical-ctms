@@ -2,6 +2,7 @@ const meta = name => globalThis.document?.querySelector?.(`meta[name="${name}"]`
 
 export const serverAuth = meta('ctms-auth-mode') === 'server'
 export const serverAccount = meta('ctms-demo-account')
+export const publicTaskGeneration = meta('ctms-task-generation')
 
 async function post(path, body) {
   try {

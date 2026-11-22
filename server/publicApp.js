@@ -4,6 +4,8 @@ import { readFile, realpath } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 import { authenticatePublicAccount, loadPublicAccounts } from './publicAccounts.js'
 import { createPublicSessions } from './publicSessions.js'
+import { createPrescreenTaskProvenance } from './prescreenTaskProvenance.js'
+import { publicTaskStore } from './publicPrescreenTasks.js'
 import { createPrescreenDraftMiddleware } from './prescreenDraft.js'
 import { createPrescreenFactsMiddleware } from './prescreenFacts.js'
 import { providerSettings, readJsonInput } from './prescreenService.js'
@@ -40,6 +42,8 @@ function json(res, status, body) {
   res.end(body === undefined ? undefined : JSON.stringify(body))
 }
 
+const sessionSummary = ({ account, canScreen, expiresAt }) => ({ account, canScreen, expiresAt })
+
 function withoutCache(res, type, body, head) {
   res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' })
   res.end(head ? undefined : body)
@@ -67,7 +71,7 @@ async function loadStatic(dist) {
     if (!head && req.method !== 'GET') return json(res, 405, { code: 'method' })
     if (path === '/' || path === '/index.html') {
       const appMode = '<meta name="ctms-auth-mode" content="server">'
-      const principal = session ? `<meta name="ctms-demo-account" content="${session.account}"><meta name="ctms-session-expiry" content="${session.expiresAt}">` : ''
+      const principal = session ? `<meta name="ctms-demo-account" content="${session.account}"><meta name="ctms-session-expiry" content="${session.expiresAt}"><meta name="ctms-task-generation" content="${session.taskGeneration}">` : ''
       return withoutCache(res, 'text/html; charset=utf-8', index.replace('</head>', `${appMode}${principal}</head>`), head)
     }
     const type = mime[extname(path)]
@@ -86,13 +90,17 @@ export async function createPublicApp({
   env = process.env, dist = resolve('dist'), fetcher, log, now
 } = {}) {
   const settings = publicSettings(env)
-  const [accounts, serveStatic] = await Promise.all([
-    loadPublicAccounts(env.CTMS_PUBLIC_ACCOUNTS_FILE), loadStatic(dist)
+  const [accounts, serveStatic, tasks] = await Promise.all([
+    loadPublicAccounts(env.CTMS_PUBLIC_ACCOUNTS_FILE), loadStatic(dist),
+    publicTaskStore(env.CTMS_PUBLIC_TASK_DIR, dist)
   ])
   const sessions = createPublicSessions(settings.ttl, now)
+  const provenance = createPrescreenTaskProvenance(now)
+  const taskRequestScopes = new WeakMap()
   const providerReady = !providerSettings(env, true).error
   const modelOptions = { env: { ...env, CTMS_PRESCREEN_MODE: 'live' }, fetcher, log,
-    qwenOnly: true, publicOrigin: settings.origin.origin }
+    qwenOnly: true, publicOrigin: settings.origin.origin,
+    onResult: (req, draft, trace) => provenance.remember(taskRequestScopes.get(req), draft, trace) }
   const modelEndpoints = new Map([
     [PRESCREEN_DRAFT_PATH, createPrescreenDraftMiddleware(modelOptions)],
     [PRESCREEN_FACTS_PATH, createPrescreenFactsMiddleware(modelOptions)]
@@ -112,7 +120,37 @@ export async function createPublicApp({
         if (req.method !== 'GET') return json(res, 405, { code: 'method' })
         if (req.headers.origin && !requiresOrigin(req, settings)) return json(res, 403, { code: 'origin' })
         const session = sessions.get(req)
-        return session ? json(res, 200, session) : json(res, 401, { code: 'session_required' })
+        return session ? json(res, 200, sessionSummary(session)) : json(res, 401, { code: 'session_required' })
+      }
+      if (path === '/api/prescreen/task') {
+        if (!['GET', 'POST'].includes(req.method)) return json(res, 405, { code: 'method' })
+        if ((req.method === 'POST' || req.headers.origin) && !requiresOrigin(req, settings) ||
+            req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') {
+          return json(res, 403, { code: 'origin' })
+        }
+        const session = sessions.get(req)
+        if (!session) return json(res, 401, { code: 'session_required' })
+        if (!session.canScreen) return json(res, 403, { code: 'screening_forbidden' })
+        if (req.headers['x-ctms-task-generation'] !== session.taskGeneration) {
+          return json(res, 409, { status: 'session_changed' })
+        }
+        if (!tasks) return json(res, 503, { status: 'unavailable' })
+        if (req.method === 'GET') {
+          const result = await tasks.read(session.taskScope)
+          return json(res, result.status === 'unavailable' ? 503 : 200, result)
+        }
+        let input
+        try { input = await readJsonInput(req, 16384) } catch { return json(res, 400, { status: 'invalid' }) }
+        if (!input || Object.getPrototypeOf(input) !== Object.prototype ||
+            Object.keys(input).some(key => !['conditions', 'queue', 'trace'].includes(key))) {
+          return json(res, 400, { status: 'invalid' })
+        }
+        const saved = await tasks.read(session.taskScope)
+        if (saved.status === 'unavailable') return json(res, 503, { status: 'unavailable' })
+        const verified = provenance.verify(session.taskScope, input, saved.task)
+        if (!verified) return json(res, 400, { status: 'invalid' })
+        const status = await tasks.save(session.taskScope, verified)
+        return json(res, status === 'ready' ? 200 : status === 'invalid' ? 400 : 503, { status })
       }
       const model = modelEndpoints.get(path)
       if (!model && !['/api/auth/login', '/api/auth/logout'].includes(path)) return json(res, 404, { code: 'not_found' })
@@ -125,7 +163,7 @@ export async function createPublicApp({
             !Object.hasOwn(input, 'username') || !Object.hasOwn(input, 'password')) return json(res, 400, { code: 'input' })
         const account = await authenticatePublicAccount(accounts, input.username, input.password)
         if (!account) return json(res, 401, { code: 'invalid_credentials' })
-        return json(res, 200, sessions.start(req, res, account))
+        return json(res, 200, sessionSummary(sessions.start(req, res, account)))
       }
       if (path === '/api/auth/logout') {
         sessions.end(req, res)
@@ -135,6 +173,7 @@ export async function createPublicApp({
       if (!session) return json(res, 401, { code: 'session_required' })
       if (!session.canScreen) return json(res, 403, { code: 'screening_forbidden' })
       if (!providerReady) return json(res, 503, { code: 'model_unavailable' })
+      if (path === PRESCREEN_DRAFT_PATH) taskRequestScopes.set(req, session.taskScope)
       return model(req, res, () => json(res, 404, { code: 'not_found' }))
     }
     return serveStatic(req, res, path, sessions.get(req))

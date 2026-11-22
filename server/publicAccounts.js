@@ -1,4 +1,4 @@
-import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import { readFile } from 'node:fs/promises'
 import { userRows } from '../src/data/platformManagement.js'
@@ -45,5 +45,6 @@ export async function authenticatePublicAccount(accounts, username, password) {
   const entry = accounts.get(username)
   const candidate = await derive(password, entry?.salt ?? unknownSalt, 32, cost)
   return timingSafeEqual(candidate, entry?.hash ?? unknownHash) && entry
-    ? { account: entry.demoAccount, canScreen: entry.canScreen } : null
+    ? { account: entry.demoAccount, canScreen: entry.canScreen,
+      taskScope: 'ctms-public-prescreen-v2:' + createHash('sha256').update(username).digest('hex') } : null
 }
