@@ -135,7 +135,7 @@ export function createPrescreenMiddleware(feature, { env = process.env, fetcher 
         if (fixtureScenario === 'timeout') await delay(timeout + 100, undefined, { signal })
         else if (fixtureScenario === 'slow') await delay(1800, undefined, { signal })
         payload = fixtureScenario === 'invalid' ? null : feature.fixture(input, fixtureScenario)
-      } else if (mode === 'ollama' && !qwen) {
+      } else if (mode === 'ollama' && !publicOrigin && !qwenOnly) {
         model = ollamaModel(env)
         if (!model) return fail('config')
         let response

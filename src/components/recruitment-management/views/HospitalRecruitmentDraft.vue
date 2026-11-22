@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { conditionText, validateRecruitmentConditions } from '../../../utils/hospitalRecruitmentConditions.js'
-import { QUERY_DRAFT_EXAMPLE, toQueryCondition } from '../../../utils/prescreenQueryDraft.js'
+import { QUERY_DRAFT_EXAMPLE, queryTraceLabel, toQueryCondition } from '../../../utils/prescreenQueryDraft.js'
 import { draftErrors, requestQueryDraft } from '../../../utils/prescreenDraftClient.js'
 
 const props = defineProps({
@@ -25,7 +25,6 @@ const proposal = computed(() => parsed.value?.draft.clauses.map((clause, index) 
 const issues = computed(() => parsed.value?.draft.issues ?? [])
 const hasOutputError = computed(() => issues.value.some(issue => ['omitted', 'mismatch'].includes(issue.reason)))
 const canApply = computed(() => !hasOutputError.value && !validateRecruitmentConditions(proposal.value))
-const originLabel = computed(() => trace.value?.mode === 'fixture' ? '固定响应' : trace.value?.provider === 'qwen' ? 'Qwen 实时解析' : '解析服务')
 const label = item => `${item.zone === 'include' ? '纳入' : '排除'} · ${conditionText(item)}`
 const difference = computed(() => {
   const oldLabels = props.conditions.map(label), nextLabels = proposal.value.map(label)
@@ -120,7 +119,8 @@ function locate(span) {
       <el-button :aria-expanded="showLive" :disabled="loading" @click="showLive = !showLive">{{ showLive ? '收起实时解析' : '展开实时解析' }}</el-button>
     </div>
     <el-form v-show="showLive || original" label-position="top" @submit.prevent="parse('model')">
-      <p v-if="showLive">实时解析需配置模型，公网模式还需账号获授权。仅输入合成筛选条件。</p>
+      <p v-if="showLive">仅输入合成筛选条件。支持含两端的周岁区间、性别、二型糖尿病史和高血压史。病史可区分本人或亲属、有或无，纳排方向请写清楚。</p>
+      <p v-if="showLive">实时解析需配置模型，公网模式还需账号获授权。「近期控制良好」等表述需要澄清。病例缺少明确证据时进入待复核。</p>
       <el-form-item label="筛选原句" for="hospital-query-prompt">
         <el-input id="hospital-query-prompt" v-model="original" :rows="3" type="textarea" maxlength="500" show-word-limit
           :readonly="!showLive" placeholder="例如：20–45 周岁的女性。" />
@@ -132,7 +132,7 @@ function locate(span) {
       <el-alert :title="draftErrors[failure]" type="warning" :closable="false" />
       <p>可重试，或到条件编排采用手工条件。还没有条件时，可载入四条件示例。</p>
     </div>
-    <p v-if="trace" class="trace-meta">{{ originLabel }} · {{ trace.model || trace.promptVersion }} · 请求 {{ trace.requestId }}</p>
+    <p v-if="trace" class="trace-meta">{{ queryTraceLabel(trace) }} · {{ trace.model || trace.promptVersion }} · 请求 {{ trace.requestId }}</p>
 
     <template v-if="parsed">
       <h3>原话与识别条件</h3>

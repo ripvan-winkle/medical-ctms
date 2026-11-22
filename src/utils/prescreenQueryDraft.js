@@ -55,6 +55,26 @@ function classify(span) {
   }
 }
 
+export function supportedQueryExcerpt(quote) {
+  return !conditionInputError(quote) && quote === quote.trim() ? classify({ quote }) : null
+}
+
+export function queryConditionMatchesExcerpt(condition) {
+  const quoted = supportedQueryExcerpt(condition.excerpt?.quote)
+  if (!quoted || quoted.field !== condition.field || quoted.subject !== condition.subject ||
+      quoted.direction !== condition.zone) return false
+  return quoted.field === 'age'
+    ? quoted.value[0] === condition.value?.min && quoted.value[1] === condition.value?.max
+    : quoted.value === condition.value
+}
+
+export function queryTraceLabel(trace) {
+  if (trace?.mode === 'fixture') return '固定响应'
+  if (trace?.provider === 'ollama') return '本机 Ollama 实时解析'
+  if (trace?.provider === 'qwen') return 'Qwen 实时解析'
+  return '实时解析'
+}
+
 // Infer adjacency only when the entire piece has one supported reading.
 function splitAdjacent(text, offset, raw) {
   const memo = new Map()

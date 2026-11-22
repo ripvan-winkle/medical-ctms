@@ -76,9 +76,9 @@ assert.equal(validateQueryDraft({ clauses: [sex, age], issues: [] }, '女性'), 
 assert.equal(validateQueryDraft({ clauses: [sex], issues: [{ reason: 'ambiguous', quote: '女性' }] }, '女性'), null)
 assert.equal(summarizeQueryDraft(example, { ...standard, clauses: [{ ...age, value: [20, 50] }, ...standard.clauses.slice(1)] }), null)
 
-async function locally(env, fetcher, check) {
+async function locally(env, fetcher, check, providerPolicy = {}) {
   const logs = []
-  const middleware = createPrescreenDraftMiddleware({ env, fetcher, log: item => logs.push(JSON.parse(item)) })
+  const middleware = createPrescreenDraftMiddleware({ env, fetcher, log: item => logs.push(JSON.parse(item)), ...providerPolicy })
   const server = createServer((req, res) => middleware(req, res, () => res.writeHead(404).end()))
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
@@ -170,4 +170,33 @@ for (const [text, response, reason, size] of [
     }
   })
 }
-console.log('Hospital recruitment R2: partial drafts, grounded semantics, fixed responses and injected Qwen wire contract passed')
+const ollamaEnv = { CTMS_PRESCREEN_MODE: 'ollama', CTMS_PRESCREEN_OLLAMA_MODEL: 'devstral:latest' }
+const loopbackCalls = []
+await locally(ollamaEnv, (url, options) => {
+  loopbackCalls.push(url)
+  if (url === 'http://127.0.0.1:11434/api/tags') {
+    return Response.json({ models: [{ model: 'devstral:latest', details: { format: 'gguf' }, size: 42 }] })
+  }
+  assert.equal(url, 'http://127.0.0.1:11434/api/chat')
+  assert.equal(options.redirect, 'error')
+  const body = JSON.parse(options.body)
+  assert.equal(body.model, 'devstral:latest')
+  assert.match(body.messages[0].content, /不含有高血压/)
+  assert.equal(body.messages[1].content, example)
+  return Response.json({ done: true, message: { content: JSON.stringify(owner) } })
+}, async post => {
+  const [status, body] = await post()
+  assert.equal(status, 200)
+  assert.deepEqual(body.draft, standard)
+  assert.equal(body.trace.mode, 'live')
+  assert.equal(body.trace.provider, 'ollama')
+  assert.deepEqual(loopbackCalls, ['http://127.0.0.1:11434/api/tags', 'http://127.0.0.1:11434/api/chat'])
+  assert.equal((await post(example, 'fixed'))[0], 200)
+  assert.equal(loopbackCalls.length, 2)
+})
+await locally(ollamaEnv, noProvider, async post => {
+  const [status, body] = await post()
+  assert.equal(status, 503)
+  assert.equal(body.code, 'config')
+}, { qwenOnly: true })
+console.log('Hospital recruitment R2: partial drafts, grounded semantics, fixed responses, injected Qwen and loopback-only Ollama passed')

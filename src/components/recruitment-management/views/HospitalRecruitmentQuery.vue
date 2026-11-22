@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
@@ -14,6 +14,10 @@ import {
   recruitmentExample, validateRecruitmentConditions
 } from '../../../utils/hospitalRecruitmentConditions.js'
 import { PRESCREEN_OUTCOMES, runRecruitmentConditions } from '../../../utils/recruitmentPrescreen.js'
+import { currentAccount } from '../../../data/platformManagement.js'
+import { serverAuth } from '../../../utils/publicAuth.js'
+import { prescreenTaskKey, readPrescreenTask, writePrescreenTask } from '../../../utils/hospitalRecruitmentSavedTask.js'
+import { queryConditionMatchesExcerpt, queryTraceLabel } from '../../../utils/prescreenQueryDraft.js'
 
 const props = defineProps({ suspended: Boolean })
 const route = useRoute()
@@ -23,7 +27,8 @@ const tab = ref('builder')
 const adopted = ref(null)
 const included = ref([])
 const excluded = ref([])
-const conditions = computed(() => recruitmentConditionGroups(included.value, excluded.value))
+const conditions = computed(() => recruitmentConditionGroups(included.value, excluded.value).map(condition =>
+  condition.excerpt && !queryConditionMatchesExcerpt(condition) ? { ...condition, source: 'edited' } : condition))
 const error = computed(() => validateRecruitmentConditions(conditions.value))
 const signature = computed(() => recruitmentConditionSignature(conditions.value))
 const confirmed = ref(null)
@@ -31,6 +36,15 @@ const run = computed(() => confirmed.value?.signature === signature.value ? conf
 const queue = ref('met')
 const list = ref(null)
 const detail = ref(null)
+const taskKey = ref('')
+const taskStatus = ref('empty')
+const taskMessage = ref('')
+const taskErrors = {
+  empty: '此账号没有已保存任务。',
+  invalid: '已保存任务无法读取。请重新确认条件后替换。',
+  stale: '保存任务的数据集或规则版本已变化。请重新确认条件后替换。',
+  unavailable: '无法使用当前浏览器的保存功能。请登录本机演示账号，或继续直接筛选。'
+}
 let version = 0
 let savedScroll = 0
 let savedRecord = ''
@@ -46,7 +60,7 @@ const selectedClauses = computed(() => conditions.value.map(condition => ({
   condition, clause: selected.value?.clauses.find(clause => clause.conditionId === condition.id)
 })).filter(item => item.clause))
 
-watch(signature, () => { confirmed.value = null })
+watch(signature, () => { confirmed.value = null }, { flush: 'sync' })
 watch(caseDetail, async open => {
   await nextTick()
   if (open) {
@@ -61,6 +75,77 @@ watch(caseDetail, async open => {
     list.value.querySelector(`[data-case-evidence="${savedRecord}"]`)?.focus({ preventScroll: true })
   }
 })
+
+function activeTaskStorage() {
+  if (serverAuth) return null
+  try {
+    const storage = window.localStorage
+    return currentAccount && storage.getItem('ctms_current_account') === currentAccount ? storage : null
+  } catch { return null }
+}
+
+function refreshTask(event) {
+  if (event.key !== null && event.key !== 'ctms_current_account' && event.key !== taskKey.value) return
+  const storage = activeTaskStorage()
+  if (storage && taskKey.value) {
+    taskStatus.value = readPrescreenTask(storage, taskKey.value).status
+    taskMessage.value = ''
+    return
+  }
+  if (taskKey.value) clear()
+  taskKey.value = ''
+  taskStatus.value = 'unavailable'
+  taskMessage.value = ''
+}
+
+onMounted(async () => {
+  if (serverAuth) return
+  window.addEventListener('storage', refreshTask)
+  if (!activeTaskStorage()) {
+    taskStatus.value = 'unavailable'
+    return
+  }
+  try {
+    const key = await prescreenTaskKey(currentAccount)
+    const storage = activeTaskStorage()
+    if (!storage || !key) {
+      taskStatus.value = 'unavailable'
+      return
+    }
+    taskKey.value = key
+    taskStatus.value = readPrescreenTask(storage, key).status
+  } catch { taskStatus.value = 'unavailable' }
+})
+onBeforeUnmount(() => {
+  if (!serverAuth) window.removeEventListener('storage', refreshTask)
+})
+
+function saveTask() {
+  if (!run.value) return
+  const status = writePrescreenTask(activeTaskStorage(), taskKey.value, {
+    conditions: run.value.conditions, queue: queue.value, trace: adopted.value?.trace
+  })
+  if (status === 'ready') taskStatus.value = status
+  taskMessage.value = status === 'ready' ? '已保存到此浏览器。' :
+    status === 'invalid' ? '当前条件或来源无法保存。请核对后重新确认。' : taskErrors[status]
+}
+
+function openTask() {
+  const { status, task } = readPrescreenTask(activeTaskStorage(), taskKey.value)
+  taskStatus.value = status
+  if (!task) {
+    taskMessage.value = taskErrors[status]
+    return
+  }
+  included.value = task.conditions.filter(item => item.zone === 'include')
+  excluded.value = task.conditions.filter(item => item.zone === 'exclude')
+  tab.value = 'builder'
+  adopted.value = task.trace ? { trace: task.trace, restored: true, issues: [] } : null
+  confirmed.value = null
+  filter()
+  queue.value = task.queue
+  taskMessage.value = '已恢复保存任务，已按原数据集重新筛选。'
+}
 
 function loadExample() {
   const example = recruitmentExample(field => createRecruitmentCondition(field, `example-${field}`, 'example'))
@@ -120,6 +205,21 @@ function primaryReason(row) {
           </template>
         </PageHeader>
 
+        <section v-if="!serverAuth" class="query-section" aria-labelledby="prescreen-saved-task">
+          <div class="query-heading">
+            <div>
+              <h2 id="prescreen-saved-task">本机演示任务</h2>
+              <p>按演示账号在此浏览器保存一份已确认条件。打开会替换当前条件，并按原合成数据集重算。</p>
+            </div>
+            <div v-if="taskKey" class="query-actions">
+              <el-button :disabled="!run" @click="saveTask">{{ taskStatus === 'ready' ? '更新已保存任务' : '保存已确认任务' }}</el-button>
+              <el-button :disabled="taskStatus !== 'ready'" @click="openTask">打开已保存任务</el-button>
+            </div>
+          </div>
+          <p v-if="taskMessage || (taskStatus !== 'ready' && taskStatus !== 'empty')" class="task-status" role="status">
+            {{ taskMessage || taskErrors[taskStatus] }}
+          </p>
+        </section>
         <section class="query-section">
           <el-tabs v-model="tab" aria-label="筛选条件录入方式">
             <el-tab-pane label="条件编排" name="builder">
@@ -145,8 +245,9 @@ function primaryReason(row) {
           </section>
           <details v-if="adopted && conditions.some(condition => condition.excerpt)" class="query-origin">
             <summary>查看当前草稿的解析来源</summary>
-            <p>{{ adopted.trace.mode === 'fixture' ? '固定响应' : 'Qwen 实时解析' }} · 请求 {{ adopted.trace.requestId }}</p>
-            <blockquote>{{ adopted.original }}</blockquote>
+            <p>{{ queryTraceLabel(adopted.trace) }} · 请求 {{ adopted.trace.requestId }}</p>
+            <p v-if="adopted.restored">保存任务仅保留已采用条件的原句片段。</p>
+            <blockquote v-else>{{ adopted.original }}</blockquote>
             <p v-for="condition in conditions.filter(item => item.excerpt)" :key="condition.id">
               {{ conditionText(condition) }} · 「{{ condition.excerpt.quote }}」{{ condition.source === 'edited' ? ' · 已人工编辑' : '' }}
             </p>
@@ -221,7 +322,7 @@ function primaryReason(row) {
 .query-heading, .query-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .query-heading { justify-content: space-between; margin-bottom: 12px; }
 .query-heading h2, .evidence-panel h2 { margin: 0; font-size: var(--ctms-fs-section-title); }
-.query-heading p, .query-submit span { margin: 4px 0 0; color: var(--ctms-text-2); }
+.query-heading p, .query-submit span, .task-status { margin: 4px 0 0; color: var(--ctms-text-2); }
 .builder-actions { justify-content: flex-end; margin-bottom: 10px; }
 .shared-query { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--ctms-border); }
 .shared-query h3 { margin: 0; font-size: var(--ctms-fs-body); }

@@ -64,6 +64,7 @@ const checks = [
   ['hospital recruitment public session', ['scripts/verify/hospital-recruitment-r3.mjs']],
   ['hospital recruitment AI condition draft', ['scripts/verify/hospital-recruitment-r2.mjs']],
   ['hospital recruitment condition query', ['scripts/verify/hospital-recruitment-r1.mjs']],
+  ['hospital recruitment saved task', ['scripts/verify/hospital-recruitment-saved-task.mjs']],
   ['recruitment synthetic prescreen', ['scripts/verify/recruitment-prescreen.mjs']],
   ['recruitment screening context', ['scripts/verify/recruitment-screening-context.mjs']],
   ['recruitment screening permissions', ['scripts/verify/recruitment-screening-permissions.mjs']],
