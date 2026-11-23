@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { currentInterviewProject, INTERVIEW_APPLICATION, interviewApplicationRoute, interviewProgress, interviewSession } from '../../../data/interviewStartupSession.js'
+import { currentInterviewProject, INTERVIEW_APPLICATION, interviewApplicationRoute, interviewProgress, startedInterviewSnapshot } from '../../../data/interviewStartupSession.js'
 import PageFrame from '../../common/PageFrame.vue'
 import InterviewEvidencePanel from '../common/InterviewEvidencePanel.vue'
 import { useRouter } from 'vue-router'
@@ -24,7 +24,7 @@ const props = defineProps({
 const displayedRows = computed(() => {
   const project = currentInterviewProject()
   if (!project) return props.rows
-  const session = interviewProgress(interviewSession.value)
+  const session = interviewProgress(startedInterviewSnapshot)
   const row = {
     id: INTERVIEW_APPLICATION, projectNo: project.projectNo, projectName: project.name,
     sponsor: project.sponsor, projectType: project.type, phase: 'I 期',
@@ -36,7 +36,8 @@ const displayedRows = computed(() => {
   return matches && (!props.status || props.status === row.status) ? [row, ...props.rows] : props.rows
 })
 function openInterviewApplication() {
-  router.push({ ...interviewApplicationRoute, query: { ...route.query, ...interviewApplicationRoute.query } })
+  const { scenario, ...query } = route.query
+  router.push({ ...interviewApplicationRoute, query: { ...query, ...interviewApplicationRoute.query } })
 }
 const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 'show-detail', 'scroll-to', 'view', 'edit', 'accept'])
 </script>

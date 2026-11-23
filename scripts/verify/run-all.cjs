@@ -9,6 +9,7 @@ const checks = [
   ['001 project prescreen', ['scripts/verify/project-prescreen-mvp.mjs']],
   ['001 interview execution and close', ['scripts/verify/interview-execution-mvp.mjs']],
   ['001 interview continuation', ['scripts/verify/interview-continuation.mjs']],
+  ['001 approved scenario and isolated replay', ['scripts/verify/interview-scenario.mjs']],
   ['closing drug reconciliation', ['scripts/verify/closing-drug-evidence.mjs']],
   ['dispensing strategy sources', ['scripts/verify/dispensing-strategy-demo.mjs']],
   ['system home scope and totals', ['scripts/verify/system-home.mjs']],

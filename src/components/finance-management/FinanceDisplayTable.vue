@@ -191,7 +191,7 @@ function openContractDetail(row) {
 }
 const interviewReturn = computed(() => {
   const evidence = resolveInterviewEvidence(workspaceProjectNo.value, projectRows, contracts.value, undefined, dayText())
-  return interviewFinanceReturn({ source: route.query.interviewFrom, stateSource: globalThis.window?.history?.state?.ctmsInterviewSource, projectId: projectId.value, projectNo: workspaceProjectNo.value, record: route.query.record, contractNo: detailContract.value?.contractNo, evidenceValid: detailAllowed.value && evidence.contract === detailContract.value, canAccess: target => !roleChangeDestination(router.resolve(target), role.value) })
+  return interviewFinanceReturn({ source: route.query.interviewFrom, stateSource: globalThis.window?.history?.state?.ctmsInterviewSource, scenario: route.query.scenario, stateReplay: globalThis.window?.history?.state?.ctmsInterviewReplay, projectId: projectId.value, projectNo: workspaceProjectNo.value, record: route.query.record, contractNo: detailContract.value?.contractNo, evidenceValid: detailAllowed.value && evidence.contract === detailContract.value, canAccess: target => !roleChangeDestination(router.resolve(target), role.value) })
 })
 function closeContractDetail() {
   const target = interviewReturn.value

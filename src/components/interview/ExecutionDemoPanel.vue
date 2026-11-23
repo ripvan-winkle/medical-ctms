@@ -5,6 +5,7 @@ import { ElMessageBox } from 'element-plus'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import PageBackButton from '../common/PageBackButton.vue'
+import InterviewScenarioSummary from './InterviewScenarioSummary.vue'
 import InterviewRoleLink from './InterviewRoleLink.vue'
 import ExecutionParticipantPanel from './ExecutionParticipantPanel.vue'
 import ExecutionMovementPanel from './ExecutionMovementPanel.vue'
@@ -12,9 +13,10 @@ import ExecutionCenterPanel from './ExecutionCenterPanel.vue'
 import { applyExecution, executionState, stageExecutionProof, useExecutionContext } from '../../composables/useInterviewExecution.js'
 import { handoffState } from '../../composables/useRecruitmentHandoff.js'
 import { canExecuteAction, canResetExecution, executionPageAllowed, reviewedCandidate, validConsent } from '../../utils/interviewExecution.js'
-import { executionArchiveLocation, executionCaseMatches, executionDate, executionDetail, executionIdentity as x, executionPath } from '../../utils/interviewExecutionRoutes.js'
+import { executionArchiveLocation, executionCaseMatches, executionDetail, executionIdentity as x, executionPath } from '../../utils/interviewExecutionRoutes.js'
 import { HANDOFF, handoffAccess, handoffRevision, lookupHandoff } from '../../utils/recruitmentHandoff.js'
 import { candidateContinuation, closingProofDraft, executionContinuation } from '../../utils/interviewContinuation.js'
+import { canUseInterviewExecution } from '../../utils/interviewScenario.js'
 import { roleChangeDestination } from '../../utils/roleTransition.js'
 
 const props = defineProps({
@@ -26,7 +28,8 @@ const titles = { participant: '001 合成筛选与参与者档案', visit: '001 
   recover: '001 同一发放单回收', closing: '001 中心结题核对', projectArchive: '001 关中心决定与归档' }
 const route = useRoute(), router = useRouter()
 const context = useExecutionContext(() => props.page)
-const available = computed(() => props.active && executionPageAllowed(context.value, props.page) &&
+const scenarioAllowed = computed(() => canUseInterviewExecution(context.value, executionState.value.day))
+const available = computed(() => props.active && scenarioAllowed.value && executionPageAllowed(context.value, props.page) &&
   (props.embedded && route.query.detail === undefined || executionCaseMatches(props.page, route)))
 const canReset = computed(() => available.value && canResetExecution(context.value))
 const candidate = computed(() => reviewedCandidate(handoffState.value))
@@ -144,13 +147,15 @@ async function confirm(action, args) {
       <template v-if="!embedded || route.query.detail === executionDetail" #back><PageBackButton @click="back">返回来源或列表</PageBackButton></template>
       <template #description>CTMS-2026-001 · {{ x.center }} · 合成会话 · {{ context.role }}</template>
     </PageHeader>
-    <el-empty v-if="!available" description="合成记录无法定位或当前角色无权查看。">
+    <el-empty v-if="!available" :description="context.replay ? '立项回放不能进行研究操作。请返回已启动场景。' : '合成记录无法定位或当前角色无权查看。'">
+      <el-button v-if="context.replay && context.scopeValid" type="primary"
+        @click="router.push('/workspace/1/workbench')">返回已启动场景</el-button>
       <el-button @click="back">返回当前模块列表</el-button>
     </el-empty>
     <template v-else>
       <section class="ctms-surface execution-box execution-top" aria-label="演示时间点">
         <div>
-          <strong>{{ executionState.day === 'execution' ? '执行日' : '关中心核对日' }} · {{ executionDate[executionState.day] }}</strong>
+          <InterviewScenarioSummary />
           <p v-if="executionState.day === 'closing'">既有执行记录为该时间点的合成快照。补证和关中心决定记录本轮操作者与时间。</p>
         </div>
         <div v-if="canReset" class="execution-actions">

@@ -7,7 +7,9 @@ import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Search, Download } from '@element-plus/icons-vue'
 import InterviewSessionPanel from '../project-management/common/InterviewSessionPanel.vue'
-import { INTERVIEW_PROJECT, INTERVIEW_HISTORICAL_START, interviewProgress, interviewSession } from '../../data/interviewStartupSession.js'
+import InterviewScenarioSummary from '../interview/InterviewScenarioSummary.vue'
+import { interviewScenario } from '../../composables/useInterviewExecution.js'
+import { INTERVIEW_PROJECT, INTERVIEW_HISTORICAL_START } from '../../data/interviewStartupSession.js'
 import ApprovalFlowDiagram from '../project-management/dialogs/ApprovalFlowDiagram.vue'
 import DocumentPreviewDialog from '../common/DocumentPreviewDialog.vue'
 import { useStartupScope } from '../../composables/useStartupScope.js'
@@ -60,7 +62,7 @@ const projectInfo = computed(() => {
     cro: row.cro,
     type: row.type,
     subType: row.subType,
-    phase: interviewCase.value ? interviewProgress(interviewSession.value).phase : row.phase,
+    phase: interviewCase.value ? interviewScenario.value.projectPhase : row.phase,
     pi: row.pi,
     department: row.department,
     startupDate: interviewCase.value ? INTERVIEW_HISTORICAL_START : row.startupDate,
@@ -118,6 +120,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
         <el-button :disabled="!filesAvailable" @click="exportArchive"><el-icon><Download /></el-icon>导出</el-button>
       </template>
     </PageHeader>
+    <InterviewScenarioSummary v-if="interviewCase" />
 
     <!-- 项目基本信息 -->
     <div v-if="projectInfo" class="project-info-card">

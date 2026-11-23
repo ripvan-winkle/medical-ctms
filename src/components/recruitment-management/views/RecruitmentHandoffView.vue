@@ -5,6 +5,7 @@ import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { executionState } from '../../../composables/useInterviewExecution.js'
 import { canExecuteAction, executionPageAllowed, reviewedCandidate } from '../../../utils/interviewExecution.js'
+import InterviewScenarioSummary from '../../interview/InterviewScenarioSummary.vue'
 import InterviewRoleLink from '../../interview/InterviewRoleLink.vue'
 import { candidateContinuation } from '../../../utils/interviewContinuation.js'
 import { executionPath } from '../../../utils/interviewExecutionRoutes.js'
@@ -22,6 +23,7 @@ const emit = defineEmits(['close', 'perform'])
 const reason = ref('')
 const router = useRouter()
 const nextRole = computed(() => {
+  if (props.context.day === 'closing') return null
   if (props.state.status === 'pending') return candidateContinuation(props.context, props.state, 'PI', 'review')
   if (props.state.status === 'needsEvidence') return candidateContinuation(props.context, props.state, 'CRC', 'screening')
   return null
@@ -33,7 +35,7 @@ const linkedExecution = computed(() => {
       execution.candidateReview?.revision !== handoffRevision(props.state)) return null
   return execution
 })
-const canContinue = computed(() => props.context.view === 'review' && reviewedCandidate(props.state) &&
+const canContinue = computed(() => props.context.day !== 'closing' && props.context.view === 'review' && reviewedCandidate(props.state) &&
   canExecuteAction({ ...props.context, page: 'participant' }, 'create'))
 function continueToScreening() {
   if (canContinue.value) router.push({ ...executionPath('participant'), state: { ctmsM3Source: 'candidate' } })
@@ -45,7 +47,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
 <template>
   <PageFrame kind="workspace" class="handoff">
     <PageHeader :title="`合成候选 ${HANDOFF.candidate}`">
-      <template #description>{{ HANDOFF.projectNo }} · 实体瘤试验 · 会话模拟</template>
+      <template #description>{{ HANDOFF.projectNo }} · 实体瘤试验 · 会话模拟<InterviewScenarioSummary /></template>
       <template #back><PageBackButton @click="emit('close')">{{ context.view === 'review' ? '返回候选复核' : '返回 AI 预筛' }}</PageBackButton></template>
     </PageHeader>
     <section class="ctms-surface handoff-panel" aria-label="候选当前状态">
@@ -55,7 +57,8 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
       <p>本地预筛结果：{{ handoffOutcome[evaluateHandoff(state)] }}</p>
       <p>研究者复核：{{ state.confirmation ? handoffOutcome[state.confirmation] : '当前版本尚未确认' }}</p>
       <p v-if="state.evidence === 'E1'">待核对分层登记。缺少字段时保留待复核。</p>
-      <p v-if="handoffTo">下一步 · {{ handoffTo }}</p>
+      <p v-if="context.day === 'closing'">关中心核对日为只读回看，重置执行日后可继续交接。</p>
+      <p v-else-if="handoffTo">下一步 · {{ handoffTo }}</p>
       <InterviewRoleLink v-if="nextRole && nextRole.role !== context.role" :next="nextRole"
         :label="state.status === 'pending' ? '打开同一候选复核' : '打开同一候选补证'" primary />
       <el-button v-if="canContinue" type="primary" @click="continueToScreening">打开参与者筛选任务</el-button>

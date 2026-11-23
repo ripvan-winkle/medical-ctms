@@ -1,5 +1,6 @@
 <script setup>
 import ExecutionDemoPanel from '../../interview/ExecutionDemoPanel.vue'
+import { replayRequested } from '../../../utils/interviewScenario.js'
 import { executionState } from '../../../composables/useInterviewExecution.js'
 import { executionDetail, executionIdentity } from '../../../utils/interviewExecutionRoutes.js'
 import PageFrame from '../../common/PageFrame.vue'
@@ -73,7 +74,7 @@ const activeTab = computed({
           <el-tab-pane label="结题关中心" name="closing">
             <ExecutionDemoPanel v-if="interviewCase && activeTab === 'closing'" page="closing" embedded />
             <ProjectClosingPanel v-if="!interviewCase" :key="current.projectNo" :project="current" :editable="editable" :active="activeTab === 'closing'" />
-            <details v-else-if="executionState.day === 'execution' && !route.query.detail" class="stage-existing">
+            <details v-else-if="executionState.day === 'execution' && !route.query.detail && !replayRequested(route)" class="stage-existing">
               <summary>查看既有项目结题资料</summary>
               <ProjectClosingPanel :project="current" :editable="editable" :active="activeTab === 'closing'" />
             </details>

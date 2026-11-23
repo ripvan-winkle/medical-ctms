@@ -1,3 +1,4 @@
+import { canUseInterviewExecution } from './interviewScenario.js'
 import { getUserProjectRoles, defaultRolePermissionKeys, userRows } from '../data/platformManagement.js'
 import { roleChangeDestination } from './roleTransition.js'
 import { HANDOFF, handoffAccess, handoffRevision } from './recruitmentHandoff.js'
@@ -131,6 +132,7 @@ function drugProofProblem(state, proof, unit) {
 
 export function changeExecution(state, context, action, args = {}, at) {
   if (!at || !executionContextAllowed(context)) return denied('当前账号或项目无权操作。')
+  if (!canUseInterviewExecution(context, state.day)) return denied('立项回放或未获准方案不能进行当前研究操作。请返回已启动场景。')
   if (action === 'reset') {
     if (!canResetExecution(context) || !Object.hasOwn(executionDate, args.day)) return denied('当前角色没有重置权限。')
     return { state: createExecutionState(args.day, state.revision + 1) }

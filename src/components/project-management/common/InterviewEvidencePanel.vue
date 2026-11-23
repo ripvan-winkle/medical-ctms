@@ -8,9 +8,11 @@ import { projectRows } from '../../../data/projectManagement.js'
 import { financeSessionContracts } from '../../../data/financeSessionStore.js'
 import { resolveInterviewEvidence } from '../../../data/interviewProjectEvidence.js'
 import { dayText } from '../../../utils/datetime.js'
+import { APPROVAL_REPLAY, replayLocation } from '../../../utils/interviewScenario.js'
 import { interviewFinanceSource } from '../../../utils/interviewFinanceReturn.js'
 const props = defineProps({ inline: { type: Boolean, default: false }, projectNo: { type: String, default: 'CTMS-2026-001' } })
 const route = useRoute(), router = useRouter(), { role } = useRoleManagement()
+const replay = computed(() => route.query.scenario === APPROVAL_REPLAY)
 const validRecord = computed(() => props.inline || (route.query.detail === 'interview-case' && route.query.record === 'DEMO-APP-001'))
 const evidence = computed(() => validRecord.value ? resolveInterviewEvidence(props.projectNo, projectRows, financeSessionContracts.value, undefined, dayText()) : { ready:false, problems:['演示申请编号无效或重复'] })
 const destinations = [
@@ -24,21 +26,22 @@ function target(item) {
   if (!evidence.value.project) return null
   if (item.label === '财务主合同' && !evidence.value.contract) return null
   const dest = { path:`/workspace/${evidence.value.project.id}/${item.segment}`, query:{ view:item.view, ...(item.label === '财务主合同' ? { detail:'finance-contract', record:String(evidence.value.contract.id) } : {}) } }
-  return roleChangeDestination(router.resolve(dest), role.value) ? null : dest
+  const location = replay.value ? replayLocation(dest) : dest
+  return roleChangeDestination(router.resolve(location), role.value) ? null : location
 }
 function go(item) {
   const dest = target(item)
   if (!dest) return
   const source = item.label === '财务主合同' ? interviewFinanceSource(route, evidence.value.project?.id) : ''
   if (source && !roleChangeDestination(router.resolve(route.fullPath), role.value)) {
-    router.push({ ...dest, query: { ...dest.query, interviewFrom: source }, state: { ctmsInterviewSource: source } })
+    router.push({ ...dest, query: { ...dest.query, interviewFrom: source }, state: { ctmsInterviewSource: source, ctmsInterviewReplay: replay.value } })
   } else router.push(dest)
 }
 const caseRoute = { path:'/project', query:{ view:'application', detail:'interview-case', record:'DEMO-APP-001' } }
 const canSeeApplication = computed(() => !roleChangeDestination(router.resolve(caseRoute), role.value))
 const visibleDestinations = computed(() => destinations.filter(item => !!target(item)))
-function returnToCase() { if (canSeeApplication.value) router.push(caseRoute) }
-function back() { const { detail, record, ...query } = route.query; const dest = { path:'/project', query:{ ...query, view:'application' } }; if (window.history.state?.back === router.resolve(dest).fullPath) router.back(); else router.replace(dest) }
+function returnToCase() { if (canSeeApplication.value) router.push(replay.value ? replayLocation(caseRoute) : caseRoute) }
+function back() { const { detail, record, scenario, ...query } = route.query; const dest = { path:'/project', query:{ ...query, view:'application' } }; if (window.history.state?.back === router.resolve(dest).fullPath) router.back(); else router.replace(dest) }
 </script>
 <template>
   <section class="interview-panel">

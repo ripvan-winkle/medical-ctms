@@ -1,3 +1,4 @@
+import { canUseInterviewExecution } from './interviewScenario.js'
 import { evaluateEvidenceRule, overallEvidenceOutcome } from './projectEvidenceChecks.js'
 import { keepItem } from '../composables/useMenuAccess.js'
 import { defaultRolePermissionKeys, getUserProjectRoles, userRows } from '../data/platformManagement.js'
@@ -18,8 +19,8 @@ export const handoffActions = Object.freeze({
   review: '记录复核结论', changeCondition: '切换条件版本并重算', reset: '重置合成候选'
 })
 
-export function handoffAccess({ scoped, scopeValid, projectId, projectNo, view, role, account }) {
-  if (!scoped || !scopeValid || projectId !== HANDOFF.projectId || projectNo !== HANDOFF.projectNo ||
+export function handoffAccess({ scoped, scopeValid, projectId, projectNo, view, role, account, replay }) {
+  if (replay || !scoped || !scopeValid || projectId !== HANDOFF.projectId || projectNo !== HANDOFF.projectNo ||
       typeof account !== 'string' || !account || !getUserProjectRoles(account, projectId).includes(role)) return false
   const user = userRows.find(item => item.account === account && item.status === '启用')
   if (!user?.projectRoles.some(item => [projectId, projectNo].includes(String(item.projectId)))) return false
@@ -48,7 +49,7 @@ export function lookupHandoff(state, context, query = {}) {
 }
 
 export function allowedHandoffActions(state, context) {
-  if (!handoffAccess(context)) return []
+  if (!handoffAccess(context) || (context.day ?? 'execution') !== 'execution' || !canUseInterviewExecution(context, 'execution')) return []
   if (context.view === 'review') {
     if (state.status !== 'pending') return []
     return evaluateHandoff(state) === 'pending' ? ['requestEvidence'] : ['review']

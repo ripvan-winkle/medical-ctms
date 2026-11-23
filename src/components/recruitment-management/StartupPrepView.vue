@@ -2,6 +2,7 @@
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import InterviewSessionPanel from '../project-management/common/InterviewSessionPanel.vue'
+import { isInterviewReplay } from '../../utils/interviewScenario.js'
 import { INTERVIEW_PROJECT } from '../../data/interviewStartupSession.js'
 import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
 import { downloadCsv } from '../../utils/csvExport.js'
@@ -150,7 +151,7 @@ function resolveCheckItem(id) {
 <template>
   <PageFrame v-if="allowed && interviewCase" class="startup-page">
     <PageHeader title="启动管理">
-      <template #description>核对 001 本次模拟启动所需证据。</template>
+      <template #description>{{ isInterviewReplay(route) ? '独立立项回放 · 核对模拟启动所需证据。' : '查看 001 已启动场景的合成证据。' }}</template>
       <template #actions>
         <el-button @click="goMeeting">会议管理</el-button>
       </template>

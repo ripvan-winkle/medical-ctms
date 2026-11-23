@@ -7,7 +7,9 @@ import { dayText, nowTextSec } from '../utils/datetime.js'
 import { keepItem } from '../composables/useMenuAccess.js'
 import { canEditProjectMenu } from '../utils/returnedInstance.js'
 import { canEditProjectApproval } from '../utils/approvalTask.js'
-import { defaultRolePermissionKeys } from './platformManagement.js'
+import { isInterviewReplay } from '../utils/interviewScenario.js'
+import { readInterviewTabState, writeInterviewTabState } from '../utils/interviewSessionStorage.js'
+import { currentAccount, defaultRolePermissionKeys } from './platformManagement.js'
 
 const historicalApplication = interviewEvidence.applications[0]
 export const INTERVIEW_APPLICATION = historicalApplication.id
@@ -112,23 +114,36 @@ export function transitionInterviewSession(state, action, context) {
   }] }
 }
 
-export const interviewSession = shallowRef(newInterviewSession())
+export const startedInterviewSnapshot = Object.freeze({
+  status: 'launched', revision: 2, events: [], checked: Object.freeze({ team: true, protocol: true, drug: true }), sample: 'complete'
+})
+export const interviewSession = shallowRef(readInterviewTabState(currentAccount, 'approval-replay', value =>
+  !!value && Object.hasOwn(statuses, value.status) && Number.isSafeInteger(value.revision) && value.revision >= 1 &&
+  value.checked && Array.isArray(value.events) && sampleVariants.some(sample => value.sample === sample.key), newInterviewSession))
+export function interviewSessionForRoute(route) {
+  return isInterviewReplay(route) ? interviewSession.value : startedInterviewSnapshot
+}
 
 export function currentInterviewProject() {
   const project = projectRows.find(item => item.projectNo === INTERVIEW_PROJECT)
   return project && hasUniqueMeetingProject(projectRows, project.id, INTERVIEW_PROJECT) ? project : null
 }
 
-export function getInterviewChecks() {
-  return interviewStartupChecks(interviewSession.value, projectRows, financeSessionContracts.value, dayText())
+export function getInterviewChecks(route, asOf = dayText()) {
+  return interviewStartupChecks(interviewSessionForRoute(route), projectRows, financeSessionContracts.value, asOf)
 }
 
-export function updateInterviewSession(expected, action, role, account) {
-  if (interviewSession.value !== expected || !currentInterviewProject()) return false
+const replayActions = {
+  application: ['revised', 'reset'],
+  approval: ['returned', 'approved'],
+  'startup-prep': ['center', 'sample', 'launched']
+}
+export function updateInterviewSession(expected, action, role, account, route) {
+  if (!isInterviewReplay(route) || !replayActions[route.query.view]?.includes(action?.kind) || account !== currentAccount || interviewSession.value !== expected || !currentInterviewProject()) return false
   const next = transitionInterviewSession(expected, action, {
-    role, account, checks: action.kind === 'launched' ? getInterviewChecks() : null, time: nowTextSec()
+    role, account, checks: action.kind === 'launched' ? getInterviewChecks(route) : null, time: nowTextSec()
   })
-  if (!next) return false
+  if (!next || !writeInterviewTabState(account, 'approval-replay', next)) return false
   interviewSession.value = next
   return true
 }

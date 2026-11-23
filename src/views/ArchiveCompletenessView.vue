@@ -1,7 +1,9 @@
 <script setup>
+import InterviewScenarioSummary from '../components/interview/InterviewScenarioSummary.vue'
 import { executionState } from '../composables/useInterviewExecution.js'
 import { useRoleManagement } from '../composables/useRoleManagement.js'
 import { currentAccount } from '../data/platformManagement.js'
+import { replayRequested } from '../utils/interviewScenario.js'
 import { executionPageAllowed } from '../utils/interviewExecution.js'
 import { hasUniqueMeetingProject } from '../utils/meetingScope.js'
 import { executionCaseMatches, executionIdentity, executionPath } from '../utils/interviewExecutionRoutes.js'
@@ -20,12 +22,13 @@ const centerFilter = computed(() => typeof route.query.center === 'string' ? rou
 const isDetail = computed(() => Object.hasOwn(route.query, 'batch') || Object.hasOwn(route.query, 'scope'))
 const selected = computed(() => archiveBatchForProject(route.query.scope, route.query.batch))
 const { role } = useRoleManagement()
-const centerReviewAllowed = computed(() => selected.value?.id === executionIdentity.archive &&
-  selected.value.projectId === executionIdentity.projectId && selected.value.center === executionIdentity.center &&
-  selected.value.source === executionIdentity.close && executionPageAllowed({
+const scenarioVisible = computed(() => !replayRequested(route) && selected.value?.projectId === executionIdentity.projectId &&
+  executionPageAllowed({
     account: currentAccount, role: role.value, projectId: executionIdentity.projectId, projectNo: executionIdentity.projectNo,
     scopeValid: hasUniqueMeetingProject(projectRows, executionIdentity.projectId, executionIdentity.projectNo)
   }, 'closing'))
+const centerReviewAllowed = computed(() => scenarioVisible.value && selected.value.id === executionIdentity.archive &&
+  selected.value.center === executionIdentity.center && selected.value.source === executionIdentity.close)
 const centerDecision = computed(() => centerReviewAllowed.value &&
   executionState.value.decision?.projectNo === executionIdentity.projectNo &&
   executionState.value.decision?.centerId === executionIdentity.centerId &&
@@ -83,11 +86,13 @@ function back() { const { scope, batch, ...query } = route.query; router.replace
       <section class="ctms-surface archive-panel"><h2>{{ selected.id }} · {{ completeness(selected).status }}</h2><p>项目：{{ projectOf(selected.projectId)?.name }}（{{ projectOf(selected.projectId)?.projectNo }}）</p><p>中心：{{ selected.center }}　·　合成清单来源：{{ selected.source }}　·　版本：{{ selected.version || '待核对' }}</p><p>必需项完成数：{{ completeness(selected).count }}　·　完整率：{{ completeness(selected).rate }}</p><p>口径：已提供的必需项 ÷ 适用必需项；可选和不适用项不计入。</p></section>
       <section v-if="centerReviewAllowed" class="ctms-surface archive-panel" aria-label="同中心关中心决定">
         <h2>同中心关中心决定</h2>
+        <InterviewScenarioSummary />
         <p v-if="centerDecision">{{ centerDecision.id }} · {{ centerDecision.centerId }} · {{ centerDecision.date }} · 六项已复核</p>
         <p v-if="centerDecision">{{ centerDecision.role }}（{{ centerDecision.actor }}） · 实际记录时间 {{ centerDecision.at }}</p>
         <p v-else>本轮尚无同中心关中心决定。</p>
         <el-button @click="openCenterReview">返回同中心关中心核对</el-button>
       </section>
+      <InterviewScenarioSummary v-if="scenarioVisible && !centerReviewAllowed" />
       <section class="ctms-surface archive-panel"><h2>合成清单逐项结果</h2><p v-if="!selected.items" class="archive-warning">缺少可核对的清单快照，请核对来源 {{ selected.source }}。</p><TableScrollRegion v-else label="归档清单逐项结果">
         <el-table data-ctms-table-id="archive-completeness-items" :data="selected.items" :data-ctms-table-variant="selected.id" row-key="name" size="small">
           <el-table-column prop="name" label="材料" min-width="160" />

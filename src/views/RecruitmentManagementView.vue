@@ -1,6 +1,8 @@
 <script setup>
 import InterviewRoleLink from '../components/interview/InterviewRoleLink.vue'
 import { candidateContinuation } from '../utils/interviewContinuation.js'
+import { executionState } from '../composables/useInterviewExecution.js'
+import { replayRequested } from '../utils/interviewScenario.js'
 import { executionPageAllowed } from '../utils/interviewExecution.js'
 import { executionCaseMatches } from '../utils/interviewExecutionRoutes.js'
 import PageFrame from '../components/common/PageFrame.vue'
@@ -90,6 +92,7 @@ const prescreenAllowed = computed(() => !props.scoped && activeAllowed.value && 
 const prescreenOpen = computed(() => prescreenAllowed.value && route.query.detail === 'recruitment-prescreen')
 const handoffContext = computed(() => ({
   scoped: props.scoped, scopeValid: validProject.value && activeAllowed.value,
+  replay: replayRequested(route), day: executionState.value.day,
   projectId: ws.projectId.value, projectNo: projectNo.value,
   view: activeMenu.value, role: role.value, account: currentAccount
 }))

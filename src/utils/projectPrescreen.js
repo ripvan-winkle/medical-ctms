@@ -1,3 +1,4 @@
+import { canUseInterviewExecution } from './interviewScenario.js'
 import { CRITERIA_VERSIONS } from '../data/recruitmentCriteria.js'
 import { defaultRolePermissionKeys, getUserProjectRoles, userRows } from '../data/platformManagement.js'
 import { keepItem } from '../composables/useMenuAccess.js'
@@ -21,7 +22,7 @@ export function projectPrescreenAccess({ account, role, projectId, projectNo, sc
     keepItem(role, 'recruitment', { key: 'screening' }, recruitmentMenuRoles)
 }
 export function canRunProjectPrescreen(context) {
-  return projectPrescreenAccess(context) &&
+  return projectPrescreenAccess(context) && canUseInterviewExecution(context, 'execution') && (context.day ?? 'execution') === 'execution' &&
     (defaultRolePermissionKeys[context.role] || []).includes('recruitment.screening.edit') && projectProtocolAvailable()
 }
 

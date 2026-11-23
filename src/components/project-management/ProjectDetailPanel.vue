@@ -15,7 +15,8 @@ import { gateChecksOf } from '../../data/milestoneGates.js'
 import { logClosingAudit } from '../../data/closingAudit.js'
 import { generateTasksFromMilestone } from '../../composables/useQualityManagement.js'
 import InterviewSessionPanel from './common/InterviewSessionPanel.vue'
-import { currentInterviewProject, INTERVIEW_HISTORICAL_START, interviewProgress, interviewSession } from '../../data/interviewStartupSession.js'
+import { interviewScenario } from '../../composables/useInterviewExecution.js'
+import { currentInterviewProject, INTERVIEW_HISTORICAL_START } from '../../data/interviewStartupSession.js'
 import ApprovalFlowDiagram from './dialogs/ApprovalFlowDiagram.vue'
 import { useClosingActionContext } from '../../composables/useClosingActionContext.js'
 
@@ -225,7 +226,7 @@ function handleEarlyDeclare(m) {
       <span class="k">项目简称</span><span class="v">{{ project.shortName }}</span>
       <span class="k">主要研究者</span><span class="v">{{ project.pi }}</span>
       <span class="k">承担科室</span><span class="v">{{ project.department }}</span>
-      <span class="k">项目阶段</span><span class="v">{{ interviewCase ? interviewProgress(interviewSession).phase : project.phase }}</span>
+      <span class="k">项目阶段</span><span class="v">{{ interviewCase ? interviewScenario.projectPhase : project.phase }}</span>
       <span class="k">{{ interviewCase ? '历史启动日期' : '立项日期' }}</span><span class="v">{{ interviewCase ? INTERVIEW_HISTORICAL_START : project.startupDate }}</span>
       <template v-if="!interviewCase">
       <span class="k">项目进度</span>

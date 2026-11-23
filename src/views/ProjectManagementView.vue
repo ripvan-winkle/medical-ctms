@@ -227,7 +227,7 @@ watch([intentionVisible, intentionAllowed], ([open, allowed]) => {
  */
 
 function changeMenu(key) {
-  const { detail, record, tab, mode, applicationSource, ...query } = router.currentRoute.value.query
+  const { detail, record, tab, mode, applicationSource, scenario, ...query } = router.currentRoute.value.query
   router.push({ path: '/project', query: { ...query, view: key } })
 }
 

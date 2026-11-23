@@ -1,7 +1,8 @@
 <script setup>
 import InterviewGuide from '../components/interview/InterviewGuide.vue'
 import InterviewSessionPanel from '../components/project-management/common/InterviewSessionPanel.vue'
-import { INTERVIEW_PROJECT, interviewProgress, interviewSession } from '../data/interviewStartupSession.js'
+import InterviewScenarioSummary from '../components/interview/InterviewScenarioSummary.vue'
+import { INTERVIEW_PROJECT } from '../data/interviewStartupSession.js'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { computed } from 'vue'
@@ -117,7 +118,7 @@ const interviewCase = computed(() => validProject.value && projectNo.value === I
 const projectInfo = computed(() => ({
   name: currentProject.value?.shortName || currentProject.value?.name || fullProject.value?.shortName || '—',
   no: projectNo.value || '—',
-  phase: interviewCase.value ? interviewProgress(interviewSession.value).phase : fullProject.value?.phase || '—',
+  phase: fullProject.value?.phase || '—',
   sponsor: fullProject.value?.sponsor || '—',
   pi: fullProject.value?.pi || '—',
   progress: interviewCase.value ? null : fullProject.value?.progress ?? null,
@@ -192,8 +193,10 @@ function go(target) {
           <div class="wb-hero-meta">
             <span>项目编号 {{ projectInfo.no }}</span>
             <span class="sep">·</span>
-            <span>{{ projectInfo.phase }}</span>
-            <span class="sep">·</span>
+            <template v-if="!interviewCase">
+              <span>{{ projectInfo.phase }}</span>
+              <span class="sep">·</span>
+            </template>
             <span>PI {{ projectInfo.pi }}</span>
             <span class="sep">·</span>
             <span>申办方 {{ projectInfo.sponsor }}</span>
@@ -202,6 +205,7 @@ function go(target) {
               <span>进度 {{ projectInfo.progress }}%</span>
             </template>
           </div>
+          <InterviewScenarioSummary v-if="interviewCase" />
         </template>
         <template #actions>
           <div class="wb-hero-role">

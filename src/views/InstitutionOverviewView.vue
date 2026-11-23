@@ -1,4 +1,6 @@
 <script setup>
+import InterviewScenarioSummary from '../components/interview/InterviewScenarioSummary.vue'
+import { interviewScenario } from '../composables/useInterviewExecution.js'
 import PageBackButton from '../components/common/PageBackButton.vue'
 import DemoScopeBadge from '../components/common/DemoScopeBadge.vue'
 import { computed } from 'vue'
@@ -19,7 +21,8 @@ const route = useRoute(), router = useRouter(), { role } = useRoleManagement()
 const keyword = computed({ get: () => typeof route.query.q === 'string' ? route.query.q : '', set: q => update({ q: q || undefined }) })
 const stage = computed(() => typeof route.query.stage === 'string' ? route.query.stage : '')
 const detail = computed(() => Object.hasOwn(route.query, 'task'))
-const keywordProjects = computed(() => orgProjectsForKeyword(keyword.value))
+const keywordProjects = computed(() => orgProjectsForKeyword(keyword.value).map(item =>
+  item.projectNo === 'CTMS-2026-001' ? { ...item, stage: interviewScenario.value.projectPhase } : item))
 const visibleProjects = computed(() => keywordProjects.value.filter(p => !stage.value || p.stage === stage.value))
 const visibleTasks = computed(() => orgDemoTasks.filter(t => visibleProjects.value.some(p => p.projectNo === t.projectNo)))
 const metrics = computed(() => {
@@ -62,7 +65,7 @@ function openProject() {
     <PageHeader :title="detail ? '机构待办 · 来源详情' : '机构总览'"><template #description><DemoScopeBadge label="固定样本 · 只读" />模拟项目与待办 · 仅展示固定样本，不代表真实机构归属或审批结论。</template><template #back v-if="detail"><PageBackButton @click="back">返回机构总览</PageBackButton></template></PageHeader>
     <template v-if="!detail">
       <section v-if="interviewRoute" class="ctms-surface org-feature" aria-label="继续项目 001">
-        <div><h2>{{ interviewProject.shortName || interviewProject.name }}</h2><p>{{ interviewProject.projectNo }} · {{ interviewProject.phase || interviewProject.status }}</p></div>
+        <div><h2>{{ interviewProject.shortName || interviewProject.name }}</h2><p>{{ interviewProject.projectNo }}</p><InterviewScenarioSummary /></div>
         <el-button type="primary" @click="router.push(interviewRoute)">进入 001 项目工作台</el-button>
       </section>
       <section class="org-metrics" aria-label="当前筛选概览">

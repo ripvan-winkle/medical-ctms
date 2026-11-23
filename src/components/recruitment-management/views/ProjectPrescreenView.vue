@@ -1,6 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import InterviewScenarioSummary from '../../interview/InterviewScenarioSummary.vue'
+import { executionState } from '../../../composables/useInterviewExecution.js'
+import { canUseInterviewExecution } from '../../../utils/interviewScenario.js'
 import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
@@ -18,7 +21,8 @@ const props = defineProps({ context: { type: Object, required: true }, handoff: 
 const emit = defineEmits(['handoff'])
 const route = useRoute(), router = useRouter()
 const canView = computed(() => projectPrescreenAccess(props.context))
-const canRun = computed(() => canRunProjectPrescreen(props.context))
+const scenarioAllowed = computed(() => canUseInterviewExecution(props.context, executionState.value.day))
+const canRun = computed(() => scenarioAllowed.value && executionState.value.day === 'execution' && canRunProjectPrescreen(props.context))
 const protocolReady = computed(projectProtocolAvailable)
 const version = projectPrescreenVersion
 const tab = ref('natural')
@@ -169,13 +173,17 @@ function next(row) {
   <PageFrame kind="workspace" class="project-prescreen">
     <PageHeader :title="caseDetail ? '候选判定依据' : '项目 AI 预筛'">
       <template #back v-if="caseDetail"><PageBackButton @click="closeCase">返回预筛结果</PageBackButton></template>
-      <template #description>{{ context.projectNo }} · CT-101 · 生效方案 {{ version.protocol }}（{{ version.amendment }}） · 合成演示</template>
+      <template #description>{{ context.projectNo }} · CT-101 · {{ version.amendment }} · 合成演示</template>
       <template #actions v-if="!caseDetail && ($slots.handoff || $slots['handoff-entry'])">
         <slot name="handoff" /><slot name="handoff-entry" />
       </template>
     </PageHeader>
 
-    <el-empty v-if="!canView" description="当前账号或角色无权查看 001 合成预筛。" />
+    <InterviewScenarioSummary v-if="canView" />
+    <el-empty v-if="canView && !scenarioAllowed" description="立项回放不能进行研究操作。请返回已启动场景。">
+      <el-button type="primary" @click="router.push('/workspace/1/workbench')">返回已启动场景</el-button>
+    </el-empty>
+    <el-empty v-else-if="!canView" description="当前账号或角色无权查看 001 合成预筛。" />
     <el-empty v-else-if="!protocolReady" description="当前生效方案无法确认，筛选已停用。" />
     <template v-else-if="caseDetail">
       <el-empty v-if="!activeCase" description="当前账号没有此候选的筛选结果。请确认条件并执行筛选。">
@@ -263,7 +271,7 @@ function next(row) {
         </div>
         <p v-if="feedback" role="status">{{ feedback }}</p>
       </section>
-      <el-alert v-else title="当前角色可查看已有结果。条件编辑和执行需要项目筛选权限。" type="info" :closable="false" show-icon />
+      <el-alert v-else :title="executionState.day === 'closing' ? '关中心核对日可回看预筛结果。重置执行日后可重新筛选。' : '当前角色可查看已有结果。条件编辑和执行需要项目筛选权限。'" type="info" :closable="false" show-icon />
 
       <section class="ctms-surface project-prescreen-panel">
         <div class="pp-results-head">

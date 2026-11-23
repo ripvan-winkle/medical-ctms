@@ -4,7 +4,7 @@ import { HANDOFF, handoffAccess, handoffRevision } from './recruitmentHandoff.js
 import { roleChangeDestination } from './roleTransition.js'
 
 export function candidateContinuation(context, state, role, view) {
-  if (!executionContextAllowed(context) || !handoffAccess({ ...context, scoped: true, role, view })) return null
+  if (context.day === 'closing' || !executionContextAllowed(context) || !handoffAccess({ ...context, scoped: true, role, view })) return null
   return { role, destination: {
     path: `/workspace/${x.projectId}/recruitment`,
     query: { view, detail: HANDOFF.detail, record: HANDOFF.candidate, rev: handoffRevision(state) }

@@ -1,6 +1,6 @@
 <script setup>
 import InterviewSessionPanel from '../common/InterviewSessionPanel.vue'
-import { currentInterviewProject, INTERVIEW_APPLICATION, interviewApprovalRoute, interviewSession } from '../../../data/interviewStartupSession.js'
+import { currentInterviewProject, INTERVIEW_APPLICATION, interviewApprovalRoute, startedInterviewSnapshot } from '../../../data/interviewStartupSession.js'
 import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
@@ -42,12 +42,12 @@ const ordinaryTasks = computed(() => rawTasks.value.map(task => ({ ...task, proj
 const interviewTask = computed(() => {
   const project = currentInterviewProject()
   if (!project || !props.allowed) return null
-  const { status, revision } = interviewSession.value
-  const taskStatus = { submitted: '待审批', revised: '待审批', returned: '已退回', approved: '已完成', launched: '已完成' }
+  const { revision } = startedInterviewSnapshot
+
   return {
     id: INTERVIEW_APPLICATION, businessKey: INTERVIEW_APPLICATION, businessName: project.shortName,
     projectNo: project.projectNo, name: `001 立项复核 · 第 ${revision} 版`,
-    taskDefinitionKey: '001 合成演示', status: taskStatus[status], createTime: '—', candidateGroups: []
+    taskDefinitionKey: '001 合成演示', status: '已完成', createTime: '—', candidateGroups: []
   }
 })
 const tasks = computed(() => interviewTask.value ? [interviewTask.value, ...ordinaryTasks.value] : ordinaryTasks.value)
@@ -121,10 +121,11 @@ function taskStatusType(s) {
 function openApproval(row) {
   if (!findApprovalTask(tasks.value, row?.id, props.allowed)) return ElMessage.warning('任务编号缺失或不唯一，无法打开审批详情')
   const query = row.id === INTERVIEW_APPLICATION ? interviewApprovalRoute.query : { detail: 'approval-task', record: String(row.id) }
-  router.push({ query: { ...route.query, ...query } })
+  const { scenario, ...listQuery } = route.query
+  router.push({ query: { ...listQuery, ...query } })
 }
 function closeApproval() {
-  const { detail, record, tab, mode, ...query } = route.query
+  const { detail, record, tab, mode, scenario, ...query } = route.query
   router.replace({ query })
 }
 /**
@@ -287,7 +288,7 @@ function onSigned() {
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailOpen" class="approval-detail-page">
     <PageHeader title="立项审批">
-      <template #description>{{ interviewDetail ? '复核同一份合成立项申请及补件记录。' : '模拟审批和电子签名，仅记录演示操作。' }}</template>
+      <template #description>{{ interviewDetail ? '查看合成立项依据或进入独立回放。' : '模拟审批和电子签名，仅记录演示操作。' }}</template>
       <template #back><PageBackButton @click="closeApproval">返回审批列表</PageBackButton></template>
     </PageHeader>
     <InterviewSessionPanel v-if="interviewDetail && interviewTask && route.query.record === INTERVIEW_APPLICATION" mode="approval" />

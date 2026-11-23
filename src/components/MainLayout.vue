@@ -4,7 +4,8 @@ import { Menu, ArrowLeft, ArrowDown, Files, OfficeBuilding, HomeFilled, FolderOp
 import { useRoute, useRouter } from 'vue-router'
 import { platformNavItems, projectWorkspaceModules } from '../data/modules.js'
 import { projectRows } from '../data/projectManagement.js'
-import { currentInterviewProject, INTERVIEW_PROJECT, interviewProgress, interviewSession } from '../data/interviewStartupSession.js'
+import InterviewScenarioSummary from './interview/InterviewScenarioSummary.vue'
+import { currentInterviewProject, INTERVIEW_PROJECT } from '../data/interviewStartupSession.js'
 import { isProjectApproved } from '../data/applicationToTmf.js'
 import { useRoleManagement } from '../composables/useRoleManagement.js'
 import { currentAccount, getUserRoleInProject } from '../data/platformManagement.js'
@@ -170,7 +171,8 @@ function projectContextById(id) {
     projectName: p.shortName || p.name,
     shortName: p.shortName || p.name,
     name: p.name,
-    phase: interviewCase ? interviewProgress(interviewSession.value).phase : p.phase,
+    interviewCase,
+    phase: p.phase,
     status: interviewCase ? '' : p.status,
     approved: isProjectApproved(p)
   }
@@ -260,7 +262,8 @@ function backToHospital() {
               <span>{{ currentProject.projectNo }}</span>
               <el-tag v-if="currentProject.status" :type="statusType(currentProject.status)" effect="light" size="small">{{ currentProject.status }}</el-tag>
             </div>
-            <div v-if="currentProject.phase" class="ctms-project-phase">{{ currentProject.phase }}</div>
+            <InterviewScenarioSummary v-if="currentProject.interviewCase" compact />
+            <div v-else-if="currentProject.phase" class="ctms-project-phase">{{ currentProject.phase }}</div>
           </div>
           <div v-else class="ctms-context-name">项目不存在或当前会话中不可用</div>
         </div>
