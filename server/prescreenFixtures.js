@@ -1,4 +1,4 @@
-import { QUERY_DRAFT_EXAMPLE } from '../src/utils/prescreenQueryDraft.js'
+import { DEFAULT_QUERY_TEXT, QUERY_DRAFT_EXAMPLE } from '../src/utils/prescreenQueryDraft.js'
 import { FIXED_PRESCREEN_TEXT } from '../src/data/recruitmentPrescreenCases.js'
 
 export const FIXTURE_PARAPHRASE = '请筛选年龄20到45岁的女性，确诊2型糖尿病且无高血压病史'
@@ -28,6 +28,7 @@ function fourClauses([age, sex, diabetes, hypertension]) {
 }
 
 const querySamples = new Map([
+  [DEFAULT_QUERY_TEXT, fourClauses(['20-45周岁', '女性', '有二型糖尿病', '没有高血压'])],
   [QUERY_DRAFT_EXAMPLE, fourClauses(['20–45周岁', '女性', '拥有二型糖尿病', '不含有高血压'])],
   [FIXTURE_PARAPHRASE, fixtureDraft(FIXTURE_PARAPHRASE)],
   ['女性', { clauses: [{ field: 'sex', direction: 'include', subject: 'self', operator: 'equals', value: 'female', quote: '女性' }], issues: [] }],

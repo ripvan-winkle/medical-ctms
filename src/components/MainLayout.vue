@@ -234,7 +234,7 @@ const workspaceModules = computed(() => getFilteredModules(role.value))
 
 const navigationItems = computed(() => {
   // 项目外（项目管理 / 系统平台）也要按角色过滤 —— 见 modules.js 的 getFilteredPlatformNav
-  if (!inProjectWorkspace.value) return getFilteredPlatformNav(role.value)
+  if (!inProjectWorkspace.value) return getFilteredPlatformNav(role.value).filter(item => item.key !== 'access-scope-demo')
   return workspaceModules.value.map((item) => ({
     ...item,
     group: projectNavGroups.find(group => group.keys.includes(item.key))?.label,

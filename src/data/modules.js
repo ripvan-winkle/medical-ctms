@@ -11,16 +11,16 @@ export const platformNavItems = [
   { key: 'access-scope-demo', label: '权限与数据范围对照', path: '/access-scope-demo' },
   { key: 'org-overview', label: '机构总览', path: '/org-overview' },
   { key: 'my', label: '我的工作台', path: '/my' },
-  { key: 'audit', label: '审计留痕', path: '/audit' },
-  { key: 'archive-completeness', label: '归档材料查验', path: '/archive-completeness' },
-  { key: 'institution-templates', label: '机构表单模板', path: '/institution-templates' },
   { key: 'project', label: '项目管理', path: '/project' },
-  { key: 'platform', label: '系统平台', path: '/platform' },
   { key: 'recruitment', label: '智能招募', path: '/recruitment' },
+  { key: 'platform', label: '系统平台', path: '/platform' },
   // 全院药品批量发放：跨项目药品总览与多项目批量发药，独立于单一项目工作区
   { key: 'drug-batch', label: '全院药品管理', path: '/drug-batch' },
   // 全院财务总览：跨项目经费总貌，独立于单一项目工作区
-  { key: 'finance-overview', label: '全院财务总览', path: '/finance-overview' }
+  { key: 'finance-overview', label: '全院财务总览', path: '/finance-overview' },
+  { key: 'institution-templates', label: '机构表单模板', path: '/institution-templates' },
+  { key: 'archive-completeness', label: '归档材料查验', path: '/archive-completeness' },
+  { key: 'audit', label: '审计留痕', path: '/audit' },
 ]
 
 export const projectWorkspaceModules = [

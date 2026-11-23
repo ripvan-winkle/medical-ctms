@@ -272,7 +272,7 @@ function primaryReason(row) {
               <RecruitmentConditionBuilder v-model:included="included" v-model:excluded="excluded" />
             </el-tab-pane>
             <el-tab-pane label="AI 自然语言筛选" name="ai">
-              <HospitalRecruitmentDraft :conditions="conditions" :suspended="props.suspended || caseDetail"
+              <HospitalRecruitmentDraft :conditions="conditions" :suspended="props.suspended || caseDetail || tab !== 'ai'"
                 @apply="applyDraft" @manual="tab = 'builder'" />
             </el-tab-pane>
           </el-tabs>

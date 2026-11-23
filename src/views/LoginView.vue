@@ -19,7 +19,7 @@ const errorText = ref(serverAuth && route.query.reason === 'session' ? '请登�
 
 const form = reactive({
   account: defaultAccount,
-  password: '',
+  password: defaultAccount,
   remember: true
 })
 

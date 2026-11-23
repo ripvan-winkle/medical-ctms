@@ -2,6 +2,7 @@ import { conditionInputError } from './prescreenDraftContract.js'
 import { CONDITION_FIELDS, validateRecruitmentConditions } from './hospitalRecruitmentConditions.js'
 
 export const QUERY_DRAFT_CONTRACT = 'query-v2'
+export const DEFAULT_QUERY_TEXT = '20-45周岁的女性 有二型糖尿病 并没有高血压'
 export const QUERY_DRAFT_EXAMPLE = '我要20–45周岁的女性，拥有二型糖尿病，不含有高血压'
 
 const diagnosis = '(?:(?:二|2|II)型糖尿病|T2DM|高血压)'

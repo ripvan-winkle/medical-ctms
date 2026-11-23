@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { conditionText, validateRecruitmentConditions } from '../../../utils/hospitalRecruitmentConditions.js'
-import { QUERY_DRAFT_EXAMPLE, queryTraceLabel, toQueryCondition } from '../../../utils/prescreenQueryDraft.js'
+import { DEFAULT_QUERY_TEXT, QUERY_DRAFT_EXAMPLE, queryTraceLabel, toQueryCondition } from '../../../utils/prescreenQueryDraft.js'
 import { draftErrors, requestQueryDraft } from '../../../utils/prescreenDraftClient.js'
 
 const props = defineProps({
@@ -57,6 +57,11 @@ watch(() => props.suspended, value => {
   if (value) cancelRequest()
 }, { flush: 'sync' })
 onBeforeUnmount(cancelRequest)
+
+function toggleLive() {
+  showLive.value = !showLive.value
+  if (showLive.value && !original.value) original.value = DEFAULT_QUERY_TEXT
+}
 
 async function parse(source) {
   if (loading.value || props.suspended || (source === 'model' && !showLive.value)) return
@@ -116,7 +121,7 @@ function locate(span) {
     <div class="ai-actions">
       <el-button type="primary" :disabled="loading" @click="parse('fixed')">使用固定示例</el-button>
       <el-button @click="emit('manual')">转到条件编排</el-button>
-      <el-button :aria-expanded="showLive" :disabled="loading" @click="showLive = !showLive">{{ showLive ? '收起实时解析' : '展开实时解析' }}</el-button>
+      <el-button :aria-expanded="showLive" :disabled="loading" @click="toggleLive">{{ showLive ? '收起实时解析' : '展开实时解析' }}</el-button>
     </div>
     <el-form v-show="showLive || original" label-position="top" @submit.prevent="parse('model')">
       <p v-if="showLive">仅输入合成筛选条件。支持含两端的周岁区间、性别、二型糖尿病史和高血压史。病史可区分本人或亲属、有或无，纳排方向请写清楚。</p>
