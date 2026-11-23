@@ -1,4 +1,6 @@
 <script setup>
+import { computed } from 'vue'
+import { currentInterviewProject, INTERVIEW_APPLICATION, interviewApplicationRoute, interviewProgress, interviewSession } from '../../../data/interviewStartupSession.js'
 import PageFrame from '../../common/PageFrame.vue'
 import InterviewEvidencePanel from '../common/InterviewEvidencePanel.vue'
 import { useRouter } from 'vue-router'
@@ -19,6 +21,23 @@ const props = defineProps({
   canEdit: { type: Boolean, default: true },
   returnedAllowed: { type: Boolean, default: false }
 })
+const displayedRows = computed(() => {
+  const project = currentInterviewProject()
+  if (!project) return props.rows
+  const session = interviewProgress(interviewSession.value)
+  const row = {
+    id: INTERVIEW_APPLICATION, projectNo: project.projectNo, projectName: project.name,
+    sponsor: project.sponsor, projectType: project.type, phase: 'I 期',
+    department: project.department, pi: project.pi, source: '合成演示',
+    status: session.label, revision: session.revision
+  }
+  const keyword = props.keyword.trim().toLowerCase()
+  const matches = [row.id, row.projectNo, row.projectName, row.sponsor].some(value => String(value || '').toLowerCase().includes(keyword))
+  return matches && (!props.status || props.status === row.status) ? [row, ...props.rows] : props.rows
+})
+function openInterviewApplication() {
+  router.push({ ...interviewApplicationRoute, query: { ...route.query, ...interviewApplicationRoute.query } })
+}
 const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 'show-detail', 'scroll-to', 'view', 'edit', 'accept'])
 </script>
 
@@ -28,7 +47,7 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
   <PageFrame v-show="route.query.detail !== 'interview-case' && (!(route.query.detail === 'returned-evidence-demo' || (Array.isArray(route.query.detail) && route.query.detail.includes('returned-evidence-demo'))) || !returnedAllowed)" id="application" class="pm-block">
     <PmSectionHeader title="立项申请" description="使用合成数据演示试验立项登记与机构受理。">
       <template #actions>
-        <el-button text type="primary" @click="router.push({ query: { ...route.query, detail: 'interview-case', record: 'DEMO-APP-001' } })">查看 DEMO-APP-001 立项与启动证据</el-button>
+        <el-button text type="primary" @click="openInterviewApplication">查看 DEMO-APP-001 立项与启动证据</el-button>
         <el-button v-if="canEdit" type="primary" :icon="Plus" @click="emit('create')">新建立项申请</el-button>
       </template>
     </PmSectionHeader>
@@ -44,10 +63,12 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
       @reset="emit('reset')"
     />
       <TableScrollRegion label="立项申请列表">
-      <el-table data-ctms-table-id="a28b55a8-1" :data="rows" border size="small">
+      <el-table data-ctms-table-id="a28b55a8-1" :data="displayedRows" border size="small">
         <!-- 列宽合计需 ≤ 表格可用宽（1600 视口下约 1330px），
              否则固定右侧的「操作」列会压住「完整度」「状态」，导致百分比与状态看不见。 -->
-        <el-table-column prop="id" label="申请编号" width="124" />
+        <el-table-column prop="id" label="申请编号" width="142">
+          <template #default="{ row }">{{ row.id }}<div v-if="row.id === INTERVIEW_APPLICATION">第 {{ row.revision }} 版</div></template>
+        </el-table-column>
         <el-table-column prop="projectNo" label="项目编号" width="124" />
         <el-table-column prop="projectName" label="项目名称" min-width="196" show-overflow-tooltip />
         <el-table-column prop="sponsor" label="申办方" width="132" />
@@ -56,10 +77,12 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
         <el-table-column prop="department" label="专业科室" width="90" />
         <el-table-column prop="pi" label="PI" width="74" />
         <el-table-column prop="source" label="来源" width="98" />
-        <el-table-column label="完整度" width="112" fixed="right"><template #default="scope"><el-progress :percentage="scope.row.completeness" :stroke-width="7"><span class="ctms-progress-value">{{ scope.row.completeness }}%</span></el-progress></template></el-table-column>
+        <el-table-column label="完整度" width="112" fixed="right"><template #default="scope"><span v-if="scope.row.id === INTERVIEW_APPLICATION">{{ scope.row.revision > 1 ? '已补件' : '待补件' }}</span><el-progress v-else :percentage="scope.row.completeness" :stroke-width="7"><span class="ctms-progress-value">{{ scope.row.completeness }}%</span></el-progress></template></el-table-column>
         <el-table-column prop="status" label="状态" width="90" fixed="right"><template #default="scope"><PmStatusTag :value="scope.row.status" /></template></el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="scope">
+            <el-button v-if="scope.row.id === INTERVIEW_APPLICATION" type="primary" text @click="openInterviewApplication">查看 001 申请</el-button>
+            <template v-else>
             <el-button type="primary" text
               v-if="canEdit && scope.row.status === '待受理'"
               @click="emit('accept', scope.row)"
@@ -69,6 +92,7 @@ const emit = defineEmits(['update:keyword', 'update:status', 'reset', 'create', 
               v-if="canEdit"
               @click="emit('edit', scope.row)"
             >修改</el-button>
+            </template>
           </template>
         </el-table-column>
       </el-table>

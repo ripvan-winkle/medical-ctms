@@ -1,10 +1,9 @@
 <script setup>
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
+import InterviewSessionPanel from '../project-management/common/InterviewSessionPanel.vue'
+import { INTERVIEW_PROJECT } from '../../data/interviewStartupSession.js'
 import InterviewEvidencePanel from '../project-management/common/InterviewEvidencePanel.vue'
-import { resolveInterviewEvidence } from '../../data/interviewProjectEvidence.js'
-import { financeSessionContracts } from '../../data/financeSessionStore.js'
-import { dayText } from '../../utils/datetime.js'
 import { downloadCsv } from '../../utils/csvExport.js'
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -19,7 +18,6 @@ import { startupApprovalGateFor, startupLaunchState, startupChecklistState, mark
 import { useRoleManagement } from '../../composables/useRoleManagement.js'
 import { defaultRolePermissionKeys } from '../../data/platformManagement.js'
 import { keepItem } from '../../composables/useMenuAccess.js'
-import { roleChangeDestination } from '../../utils/roleTransition.js'
 
 /** 批件未就绪时点「去处理」→ 让父级切到对应的审批页 */
 const emit = defineEmits(['go'])
@@ -31,8 +29,7 @@ const { role } = useRoleManagement()
 const allowed = computed(() => validScope.value && keepItem(role.value, 'startup', { key: 'startup-prep' }))
 const writeAllowed = computed(() => allowed.value && (defaultRolePermissionKeys[role.value] || []).includes('startup.startup-prep.edit'))
 const approvalGate = computed(() => startupApprovalGateFor(validScope.value ? workspaceProjectNo.value : ''))
-const interviewGate = computed(() => workspaceProjectNo.value === 'CTMS-2026-001' ? resolveInterviewEvidence(workspaceProjectNo.value, projectRows, financeSessionContracts.value, undefined, dayText()) : null)
-const canViewEvidence = (segment, view) => !roleChangeDestination(router.resolve({ path: `/workspace/${projectId.value}/${segment}`, query: { view } }), role.value)
+const interviewCase = computed(() => workspaceProjectNo.value === INTERVIEW_PROJECT)
 const currentProject = computed(() => validScope.value ? projectRows.find(p => String(p.id) === projectId.value) || null : null)
 
 
@@ -43,7 +40,7 @@ const baseThresholdItems = computed(() => {
     { id: 'team', label: '中心与研究团队' },
     { id: 'protocol', label: '方案与访视' },
     { id: 'drug', label: '药品与物资' }
-  ].map(item => item.id === 'contract' && interviewGate.value ? ({ ...item, done: interviewGate.value.ready, desc: interviewGate.value.ready ? (canViewEvidence('finance', 'contract') ? `共享财务主合同 ${interviewGate.value.contract.contractNo} · 已生效` : '合同依据已核对') : '前置证据待核对', evidence: true }) : ({ ...item, done: saved[item.id] === true, desc: saved[item.id] ? '已人工核对（本会话）' : '尚未人工核对' }))
+  ].map(item => ({ ...item, done: saved[item.id] === true, desc: saved[item.id] ? '已人工核对（本会话）' : '尚未人工核对' }))
 })
 
 /**
@@ -51,14 +48,9 @@ const baseThresholdItems = computed(() => {
  * 机构 / 伦理 / 遗传办 三道批件，状态**由批件登记结果派生**，不再写死 done: true。
  * 判定口径见 data/startupApprovals.js：有批件号 + 未过期。
  */
-const approvalItems = computed(() => approvalGate.value.map(g => {
-  if (interviewGate.value && ['institution', 'ethics'].includes(g.key)) {
-    const row = g.key === 'institution' ? interviewGate.value.institution : interviewGate.value.ethics
-    const canView = canViewEvidence('startup', g.key === 'institution' ? 'institution-review' : 'ethics-review')
-    return { id: g.key, done: !!row, label: g.label, desc: row ? (canView ? `合成证据：${row.approvalNo || row.id} · ${row.status}` : '相关依据已核对') : '合成来源缺失、冲突或失效，待核对', approval: true }
-  }
-  return { id: g.key, done: g.ok, label: g.label, desc: g.reason, approval: true }
-}))
+const approvalItems = computed(() => approvalGate.value.map(g => ({
+  id: g.key, done: g.ok, label: g.label, desc: g.reason, approval: true
+})))
 
 /** 启动会：会议管理是唯一来源（不再在本页写死「已完成」） */
 const kickoffMeeting = computed(() => validScope.value ? kickoffMeetingOf(workspaceProjectNo.value) : null)
@@ -81,9 +73,8 @@ const meetingItem = computed(() => {
 const thresholdItems = computed(() => [...approvalItems.value, ...baseThresholdItems.value, meetingItem.value])
 
 /** 启动清单是否全部核对通过 */
-const allChecked = computed(() => validScope.value && thresholdItems.value.every(i => i.done))
-// Only the 001 interview case adds evidence gating to the approval panel.
-const engineActionable = computed(() => writeAllowed.value && (!interviewGate.value || allChecked.value))
+const allChecked = computed(() => validScope.value && !interviewCase.value && thresholdItems.value.every(i => i.done))
+const engineActionable = computed(() => writeAllowed.value && !interviewCase.value)
 const validateEngineAction = () => engineActionable.value && !!currentProject.value
 const statCards = computed(() => {
   const members = validScope.value ? teamRowsForProject(workspaceProjectNo.value) : []
@@ -106,7 +97,7 @@ function exportList() {
 }
 /** 项目启动：启动清单全部核对通过后，执行启动审批并开放入组 */
 function updatePlan() {
-  if (!writeAllowed.value) return ElMessage.warning('当前项目无法确认或无权操作')
+  if (!engineActionable.value) return ElMessage.warning('当前项目无法确认或无权操作')
   const openedProject = workspaceProjectNo.value
   const openedRole = role.value
   if (launched.value) {
@@ -127,7 +118,7 @@ function updatePlan() {
     '项目启动确认',
     { confirmButtonText: '确认启动', cancelButtonText: '取消', type: 'warning', closeOnHashChange: false }
   ).then(() => {
-    if (!writeAllowed.value || workspaceProjectNo.value !== openedProject || role.value !== openedRole || !allChecked.value) return ElMessage.warning('项目、角色或启动条件已变化，请重新核对')
+    if (!engineActionable.value || workspaceProjectNo.value !== openedProject || role.value !== openedRole || !allChecked.value) return ElMessage.warning('项目、角色或启动条件已变化，请重新核对')
     launched.value = true
     ElMessage.success('本会话已模拟标记项目启动')
   }).catch(() => {})
@@ -139,14 +130,13 @@ function goMeeting() {
 }
 
 function resolveCheckItem(id) {
-  if (!allowed.value) return ElMessage.warning('当前项目无法确认或无权操作')
+  if (!allowed.value || interviewCase.value) return ElMessage.warning('当前项目无法确认或无权操作')
   // 启动会不在这里「点一下就完成」—— 它由会议管理台账里的会议状态决定
   if (id === 'meeting') { goMeeting(); return }
   // 批件门槛：不在这里勾选，跳到对应审批页登记批件
   const APPROVAL_ROUTE = { institution: 'institution-review', ethics: 'ethics-review', hgrac: 'hgrac-approval' }
   if (APPROVAL_ROUTE[id]) { emit('go', APPROVAL_ROUTE[id]); return }
   const item = baseThresholdItems.value.find(c => c.id === id)
-  if (item?.evidence) return ElMessage.warning('合同与立项、伦理证据需核对，不能人工绕过')
   if (writeAllowed.value && item && !item.done) {
     const openedProject = workspaceProjectNo.value
     const openedRole = role.value
@@ -158,8 +148,17 @@ function resolveCheckItem(id) {
 </script>
 
 <template>
-  <PageFrame class="startup-page">
-    <InterviewEvidencePanel v-if="allowed && workspaceProjectNo === 'CTMS-2026-001'" inline :project-no="workspaceProjectNo" />
+  <PageFrame v-if="allowed && interviewCase" class="startup-page">
+    <PageHeader title="启动管理">
+      <template #description>核对 001 本次模拟启动所需证据。</template>
+      <template #actions>
+        <el-button @click="goMeeting">会议管理</el-button>
+      </template>
+    </PageHeader>
+    <InterviewSessionPanel mode="startup" />
+    <InterviewEvidencePanel inline :project-no="workspaceProjectNo" />
+  </PageFrame>
+  <PageFrame v-else class="startup-page">
     <el-alert v-if="!validScope" title="当前项目无法唯一确认，启动核对暂不可用。" type="warning" :closable="false" show-icon />
     <!-- 页面标题栏 -->
     <PageHeader title="启动管理">

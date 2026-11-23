@@ -6,6 +6,8 @@ import TableScrollRegion from '../common/TableScrollRegion.vue'
 import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Search, Download } from '@element-plus/icons-vue'
+import InterviewSessionPanel from '../project-management/common/InterviewSessionPanel.vue'
+import { INTERVIEW_PROJECT, INTERVIEW_HISTORICAL_START, interviewProgress, interviewSession } from '../../data/interviewStartupSession.js'
 import ApprovalFlowDiagram from '../project-management/dialogs/ApprovalFlowDiagram.vue'
 import DocumentPreviewDialog from '../common/DocumentPreviewDialog.vue'
 import { useStartupScope } from '../../composables/useStartupScope.js'
@@ -46,6 +48,7 @@ function exportArchive() {
   ElMessage.success(`已导出 ${filteredFiles.value.length} 条档案记录`)
 }
 
+const interviewCase = computed(() => allowed.value && workspaceProjectNo.value === INTERVIEW_PROJECT)
 const projectInfo = computed(() => {
   const row = allowed.value ? projectRows.find(p => String(p.id) === projectId.value) : null
   if (!row) return null
@@ -57,10 +60,10 @@ const projectInfo = computed(() => {
     cro: row.cro,
     type: row.type,
     subType: row.subType,
-    phase: row.phase,
+    phase: interviewCase.value ? interviewProgress(interviewSession.value).phase : row.phase,
     pi: row.pi,
     department: row.department,
-    startupDate: row.startupDate,
+    startupDate: interviewCase.value ? INTERVIEW_HISTORICAL_START : row.startupDate,
     progress: row.progress,
     status: row.status
   }
@@ -121,7 +124,7 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
       <div class="project-info-header">
         <span class="project-info-title">项目基本信息</span>
         <el-tag :type="projectInfo.status === '进行中' ? 'success' : projectInfo.status === '关中心' ? 'danger' : 'warning'" size="small">
-          {{ projectInfo.status }}
+          {{ interviewCase ? '历史 · ' + projectInfo.status : projectInfo.status }}
         </el-tag>
       </div>
       <div class="project-info-grid">
@@ -158,10 +161,10 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
           <span class="info-value">{{ projectInfo.department }}</span>
         </div>
         <div class="info-item">
-          <span class="info-label">立项日期</span>
+          <span class="info-label">{{ interviewCase ? '历史启动日期' : '立项日期' }}</span>
           <span class="info-value">{{ projectInfo.startupDate }}</span>
         </div>
-        <div class="info-item">
+        <div v-if="!interviewCase" class="info-item">
           <span class="info-label">项目进度</span>
           <span class="info-value">
             <el-progress :percentage="projectInfo.progress" :status="projectInfo.progress === 100 ? 'success' : ''" :stroke-width="12"><span class="ctms-progress-value">{{ projectInfo.progress }}%</span></el-progress>
@@ -176,7 +179,8 @@ const { draft: tableFilterDraft, apply: confirmTableFilters } = useFilterDraft({
         <span class="section-title">立项审批流</span>
         <span class="section-hint">仅展示项目记录中明确关联的审批流程</span>
       </div>
-      <ApprovalFlowDiagram v-if="approvalSteps.length" :steps="approvalSteps" />
+      <InterviewSessionPanel v-if="interviewCase" history />
+      <ApprovalFlowDiagram v-else-if="approvalSteps.length" :steps="approvalSteps" />
       <el-empty v-else description="未找到该项目关联的立项审批流程" :image-size="60" />
     </div>
 

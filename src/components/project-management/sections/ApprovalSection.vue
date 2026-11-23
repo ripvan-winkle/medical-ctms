@@ -1,4 +1,6 @@
 <script setup>
+import InterviewSessionPanel from '../common/InterviewSessionPanel.vue'
+import { currentInterviewProject, INTERVIEW_APPLICATION, interviewApprovalRoute, interviewSession } from '../../../data/interviewStartupSession.js'
 import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
@@ -36,7 +38,19 @@ const props = defineProps({
 
 const loading = ref(false)
 const rawTasks = ref([])
-const tasks = computed(() => rawTasks.value.map(task => ({ ...task, projectNo: approvalProjectNo(task, props.applications) })))
+const ordinaryTasks = computed(() => rawTasks.value.map(task => ({ ...task, projectNo: approvalProjectNo(task, props.applications) })))
+const interviewTask = computed(() => {
+  const project = currentInterviewProject()
+  if (!project || !props.allowed) return null
+  const { status, revision } = interviewSession.value
+  const taskStatus = { submitted: '待审批', revised: '待审批', returned: '已退回', approved: '已完成', launched: '已完成' }
+  return {
+    id: INTERVIEW_APPLICATION, businessKey: INTERVIEW_APPLICATION, businessName: project.shortName,
+    projectNo: project.projectNo, name: `001 立项复核 · 第 ${revision} 版`,
+    taskDefinitionKey: '001 合成演示', status: taskStatus[status], createTime: '—', candidateGroups: []
+  }
+})
+const tasks = computed(() => interviewTask.value ? [interviewTask.value, ...ordinaryTasks.value] : ordinaryTasks.value)
 const keyword = ref('')
 const status = ref('')
 const { draft: filterDraft, apply: applyFilters } = useFilterDraft({ keyword, status })
@@ -44,15 +58,16 @@ const { role } = useRoleManagement()
 useRoleListState(role, JSON.stringify([currentAccount, 'hospital', 'project', 'approval']), { keyword, status })
 const route = useRoute()
 const router = useRouter()
-const detailOpen = computed(() => route.path === '/project' && route.query.view === 'approval' && route.query.detail === 'approval-task')
-const activeTask = computed(() => detailOpen.value ? findApprovalTask(tasks.value, route.query.record, props.allowed) : null)
+const interviewDetail = computed(() => route.query.detail === 'interview-approval')
+const detailOpen = computed(() => route.path === '/project' && route.query.view === 'approval' && (interviewDetail.value || route.query.detail === 'approval-task'))
+const activeTask = computed(() => detailOpen.value && !interviewDetail.value ? findApprovalTask(ordinaryTasks.value, route.query.record, props.allowed) : null)
 let handledFocus = ''
 function focusTask() {
   if (!props.focusNo || handledFocus === props.focusNo || detailOpen.value) return
   // Project navigation must not leave the requested tasks hidden by an older list filter.
   keyword.value = props.focusNo
   status.value = ''
-  const matches = findApprovalTasksForProject(tasks.value, props.focusNo)
+  const matches = focusedTasks.value
   handledFocus = props.focusNo
   if (matches.length === 1) openApproval(matches[0])
 }
@@ -82,10 +97,10 @@ const rows = computed(() => {
   })
 })
 
-const pendingCount = computed(() => tasks.value.filter(t => t.status !== '已完成').length)
+const pendingCount = computed(() => tasks.value.filter(t => t.status !== '已完成' && t.status !== '已退回').length)
 
 /** 被定位到的任务（来自项目列表的「去审批」） */
-const focusedTasks = computed(() => findApprovalTasksForProject(tasks.value, props.focusNo))
+const focusedTasks = computed(() => findApprovalTasksForProject(tasks.value, props.focusNo).filter(task => task.status !== '已退回'))
 
 /** 行高亮：定位到的任务加底色 */
 function rowClass({ row }) {
@@ -105,7 +120,8 @@ function taskStatusType(s) {
 }
 function openApproval(row) {
   if (!findApprovalTask(tasks.value, row?.id, props.allowed)) return ElMessage.warning('任务编号缺失或不唯一，无法打开审批详情')
-  router.push({ query: { ...route.query, detail: 'approval-task', record: String(row.id) } })
+  const query = row.id === INTERVIEW_APPLICATION ? interviewApprovalRoute.query : { detail: 'approval-task', record: String(row.id) }
+  router.push({ query: { ...route.query, ...query } })
 }
 function closeApproval() {
   const { detail, record, tab, mode, ...query } = route.query
@@ -176,8 +192,10 @@ function onSigned() {
         <div class="approval-filters ctms-filter-strip">
           <el-input v-model="filterDraft.keyword" clearable size="small" placeholder="项目编号 / 项目名称 / 任务名称" :prefix-icon="Search" style="width: 240px" />
           <el-select v-model="filterDraft.status" clearable size="small" placeholder="任务状态" style="width: 120px">
+            <el-option label="待审批" value="待审批" />
             <el-option label="待认领" value="待认领" />
             <el-option label="已认领" value="已认领" />
+            <el-option label="已退回" value="已退回" />
             <el-option label="已完成" value="已完成" />
           </el-select>
           <el-button type="primary" @click="applyFilters">确定</el-button>
@@ -195,7 +213,7 @@ function onSigned() {
           class="project-display-table"
           @row-click="openApproval"
         >
-          <el-table-column prop="id" label="任务编号" width="86" />
+          <el-table-column prop="id" label="任务编号" width="138" />
           <el-table-column label="项目编号" width="150">
             <template #default="scope">
               <div>{{ scope.row.projectNo || '待生成 / 未关联' }}</div>
@@ -228,7 +246,7 @@ function onSigned() {
           </el-table-column>
           <el-table-column label="操作" width="90" fixed="right" align="center">
             <template #default="scope">
-              <el-button type="primary" text   size="small" @click.stop="openApproval(scope.row)">{{ scope.row.status === '已完成' || !canEditProjectApproval(role) ? '查看' : '审批' }}</el-button>
+              <el-button type="primary" text   size="small" @click.stop="openApproval(scope.row)">{{ ['已完成', '已退回'].includes(scope.row.status) || !canEditProjectApproval(role) ? '查看' : '审批' }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -269,10 +287,11 @@ function onSigned() {
   </PageFrame>
   <PageFrame kind="workspace" v-if="detailOpen" class="approval-detail-page">
     <PageHeader title="立项审批">
-      <template #description>模拟审批和电子签名，仅记录演示操作。</template>
+      <template #description>{{ interviewDetail ? '复核同一份合成立项申请及补件记录。' : '模拟审批和电子签名，仅记录演示操作。' }}</template>
       <template #back><PageBackButton @click="closeApproval">返回审批列表</PageBackButton></template>
     </PageHeader>
-    <el-skeleton v-if="loading && !activeTask" :rows="6" animated />
+    <InterviewSessionPanel v-if="interviewDetail && interviewTask && route.query.record === INTERVIEW_APPLICATION" mode="approval" />
+    <el-skeleton v-else-if="!interviewDetail && loading && !activeTask" :rows="6" animated />
     <ApprovalDrawer v-else-if="activeTask" :key="activeTask.id" page :model-value="true" :task="activeTask" :can-edit="canEditProjectApproval(role)" @update:model-value="closeApproval" @processed="onProcessed" />
     <el-empty v-else description="审批任务不存在、编号不唯一、已处理或当前页面不可访问" />
   </PageFrame>

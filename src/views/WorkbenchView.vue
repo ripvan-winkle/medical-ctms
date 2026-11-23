@@ -1,4 +1,6 @@
 <script setup>
+import InterviewSessionPanel from '../components/project-management/common/InterviewSessionPanel.vue'
+import { INTERVIEW_PROJECT, interviewProgress, interviewSession } from '../data/interviewStartupSession.js'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { computed } from 'vue'
@@ -110,13 +112,14 @@ const fullProject = computed(() => {
   return projectRows.find(p => p.projectNo === pno) || null
 })
 
+const interviewCase = computed(() => validProject.value && projectNo.value === INTERVIEW_PROJECT)
 const projectInfo = computed(() => ({
   name: currentProject.value?.shortName || currentProject.value?.name || fullProject.value?.shortName || '—',
   no: projectNo.value || '—',
-  phase: fullProject.value?.phase || '—',
+  phase: interviewCase.value ? interviewProgress(interviewSession.value).phase : fullProject.value?.phase || '—',
   sponsor: fullProject.value?.sponsor || '—',
   pi: fullProject.value?.pi || '—',
-  progress: fullProject.value?.progress ?? null,
+  progress: interviewCase.value ? null : fullProject.value?.progress ?? null,
 }))
 
 const todoTotal = computed(() => todos.value.reduce((s, t) => s + (Number(t.count) || 0), 0))
@@ -206,6 +209,7 @@ function go(target) {
           </div>
         </template>
       </PageHeader>
+      <InterviewSessionPanel v-if="interviewCase" />
 
       <!-- 关键指标（按角色） -->
       <div class="ctms-surface wb-section">

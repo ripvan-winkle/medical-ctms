@@ -1,4 +1,5 @@
 <script setup>
+import InterviewSessionPanel from './InterviewSessionPanel.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useRoleManagement } from '../../../composables/useRoleManagement.js'
@@ -42,9 +43,11 @@ function back() { const { detail, record, ...query } = route.query; const dest =
 <template>
   <section class="interview-panel">
     <el-button v-if="!inline" link type="primary" @click="back">← 返回立项申请</el-button><el-button v-else-if="canSeeApplication" link type="primary" @click="returnToCase">← 返回合成申请证据</el-button>
-    <h2>立项与启动证据 · CTMS-2026-001</h2><p>合成演示 · 只读；院内立项不代表监管许可或备案。</p>
+    <h2>立项与启动证据 · CTMS-2026-001</h2>
+    <InterviewSessionPanel v-if="validRecord && evidence.project && !inline" mode="application" />
+    <p>合成历史证据 · 只读；院内立项不代表监管许可或备案。</p>
     <el-alert v-if="!evidence.ready" :title="`待核对：${evidence.problems.join('；')}`" type="warning" :closable="false" show-icon />
-    <template v-if="evidence.application"><p v-if="canSeeApplication">申请 {{ evidence.application.id }} · {{ evidence.application.status }} · 方案 {{ evidence.application.protocolVersion }}</p><p v-if="evidence.institution && target(destinations[0])">院内立项：{{ evidence.institution.id }} · {{ evidence.institution.status }} · {{ evidence.institution.date }}</p><p v-if="evidence.ethics && target(destinations[1])">伦理批件：{{ evidence.ethics.approvalNo }} · 方案 {{ evidence.ethics.protocolVersion }} · 有效期至 {{ evidence.ethics.validTo }}</p><p v-if="evidence.contract && target(destinations[3])">财务主合同：{{ evidence.contract.contractNo }} · {{ evidence.contract.status }}</p><p v-if="evidence.snapshot && target(destinations[0]) && target(destinations[1]) && target(destinations[3])">{{ evidence.snapshot.status }} · {{ evidence.snapshot.date }}；此为固定历史快照，不表示真实启动。</p><p v-else-if="!evidence.snapshot">启动快照不可确认或前置证据未就绪。</p></template>
+    <template v-if="evidence.application"><p v-if="canSeeApplication">历史申请快照 {{ evidence.application.id }} · {{ evidence.application.status }} · 方案 {{ evidence.application.protocolVersion }}</p><p v-if="evidence.institution && target(destinations[0])">院内立项：{{ evidence.institution.id }} · {{ evidence.institution.status }} · {{ evidence.institution.date }}</p><p v-if="evidence.ethics && target(destinations[1])">伦理批件：{{ evidence.ethics.approvalNo }} · 方案 {{ evidence.ethics.protocolVersion }} · 有效期至 {{ evidence.ethics.validTo }}</p><p v-if="evidence.contract && target(destinations[3])">财务主合同：{{ evidence.contract.contractNo }} · {{ evidence.contract.status }}</p><p v-if="evidence.snapshot && target(destinations[0]) && target(destinations[1]) && target(destinations[3])">{{ evidence.snapshot.status }} · {{ evidence.snapshot.date }}；此为固定历史快照，不表示真实启动。</p><p v-else-if="!evidence.snapshot">启动快照不可确认或前置证据未就绪。</p></template>
     <div class="interview-links"><el-button v-for="item in visibleDestinations" :key="item.label" @click="go(item)">{{ item.label }}</el-button></div>
   </section>
 </template>

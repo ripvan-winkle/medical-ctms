@@ -14,6 +14,8 @@ import {
 import { gateChecksOf } from '../../data/milestoneGates.js'
 import { logClosingAudit } from '../../data/closingAudit.js'
 import { generateTasksFromMilestone } from '../../composables/useQualityManagement.js'
+import InterviewSessionPanel from './common/InterviewSessionPanel.vue'
+import { currentInterviewProject, INTERVIEW_HISTORICAL_START, interviewProgress, interviewSession } from '../../data/interviewStartupSession.js'
 import ApprovalFlowDiagram from './dialogs/ApprovalFlowDiagram.vue'
 import { useClosingActionContext } from '../../composables/useClosingActionContext.js'
 
@@ -39,7 +41,14 @@ const TODAY = '2026-09-18'
 /** 里程碑确认人（原型固定为机构办当前用户） */
 const CURRENT_OPERATOR = '钱某（机构办）'
 
-const milestones = computed(() => (props.project ? computeMilestones(props.project.projectNo) : []))
+const interviewCase = computed(() => {
+  const project = currentInterviewProject()
+  return !!project && props.project?.projectNo === project.projectNo && String(props.project.id) === String(project.id)
+})
+const milestones = computed(() => {
+  const items = props.project ? computeMilestones(props.project.projectNo) : []
+  return interviewCase.value ? items.filter(item => !['approval', 'ethics', 'contract', 'siv'].includes(item.key)) : items
+})
 const team = computed(() => (props.project ? (PROJECT_TEAMS[props.project.projectNo] || []) : []))
 
 /** 阶段流转：立项批准 → 伦理与合同 → 启动准备 → 中心启动 → 入组与在研 → 结题关中心 → 归档 */
@@ -208,7 +217,7 @@ function handleEarlyDeclare(m) {
         <strong>{{ project.name }}</strong>
         <span>{{ project.sponsor }} · {{ project.type }} / {{ project.subType }} · CRO {{ project.cro }}</span>
       </div>
-      <el-tag :type="statusType(project.status)" effect="plain" size="small">{{ project.status }}</el-tag>
+      <el-tag :type="statusType(project.status)" effect="plain" size="small">{{ interviewCase ? '历史 · ' + project.status : project.status }}</el-tag>
     </div>
 
     <div class="pd-kv">
@@ -216,22 +225,25 @@ function handleEarlyDeclare(m) {
       <span class="k">项目简称</span><span class="v">{{ project.shortName }}</span>
       <span class="k">主要研究者</span><span class="v">{{ project.pi }}</span>
       <span class="k">承担科室</span><span class="v">{{ project.department }}</span>
-      <span class="k">项目阶段</span><span class="v">{{ project.phase }}</span>
-      <span class="k">立项日期</span><span class="v">{{ project.startupDate }}</span>
+      <span class="k">项目阶段</span><span class="v">{{ interviewCase ? interviewProgress(interviewSession).phase : project.phase }}</span>
+      <span class="k">{{ interviewCase ? '历史启动日期' : '立项日期' }}</span><span class="v">{{ interviewCase ? INTERVIEW_HISTORICAL_START : project.startupDate }}</span>
+      <template v-if="!interviewCase">
       <span class="k">项目进度</span>
       <span class="v"><el-progress :percentage="project.progress" :stroke-width="10"><span class="ctms-progress-value">{{ project.progress }}%</span></el-progress></span>
+      </template>
     </div>
 
     <h2 class="pd-block-title">
       <el-icon aria-hidden="true"><TrendCharts /></el-icon>
       <span>项目阶段流转</span>
-      <em>立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档</em>
+      <em v-if="!interviewCase">立项 → 伦理合同 → 启动准备 → 中心启动 → 入组在研 → 结题关中心 → 归档</em>
     </h2>
-    <ApprovalFlowDiagram :steps="lifecycleSteps" />
+    <InterviewSessionPanel v-if="interviewCase" history />
+    <ApprovalFlowDiagram v-else :steps="lifecycleSteps" />
 
     <h2 class="pd-block-title">
       <el-icon aria-hidden="true"><Flag /></el-icon>
-      <span>里程碑 / 关键节点</span>
+      <span>{{ interviewCase ? '既有试验执行及关中心里程碑' : '里程碑 / 关键节点' }}</span>
       <em>共 {{ milestones.length }} 个 · 逾期 {{ milestones.filter(m => m.overdue).length }} 个 · 滞后完成 {{ milestones.filter(m => m.slipped).length }} 个</em>
     </h2>
     <div class="pd-milestones">

@@ -4,6 +4,7 @@ import { Menu, ArrowLeft, ArrowDown, Files, OfficeBuilding, HomeFilled, FolderOp
 import { useRoute, useRouter } from 'vue-router'
 import { platformNavItems, projectWorkspaceModules } from '../data/modules.js'
 import { projectRows } from '../data/projectManagement.js'
+import { currentInterviewProject, INTERVIEW_PROJECT, interviewProgress, interviewSession } from '../data/interviewStartupSession.js'
 import { isProjectApproved } from '../data/applicationToTmf.js'
 import { useRoleManagement } from '../composables/useRoleManagement.js'
 import { currentAccount, getUserRoleInProject } from '../data/platformManagement.js'
@@ -162,14 +163,15 @@ watch(() => route.fullPath, (fullPath, previous) => {
 function projectContextById(id) {
   const p = projectRows.find(x => String(x.id) === String(id))
   if (!p) return null
+  const interviewCase = p.projectNo === INTERVIEW_PROJECT && currentInterviewProject() === p
   return {
     id: String(p.id),
     projectNo: p.projectNo,
     projectName: p.shortName || p.name,
     shortName: p.shortName || p.name,
     name: p.name,
-    phase: p.phase,
-    status: p.status,
+    phase: interviewCase ? interviewProgress(interviewSession.value).phase : p.phase,
+    status: interviewCase ? '' : p.status,
     approved: isProjectApproved(p)
   }
 }

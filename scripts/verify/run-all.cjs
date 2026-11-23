@@ -5,6 +5,7 @@ const checks = [
   ['participant evidence linked visit', ['scripts/verify/participant-evidence-linked-visit.mjs']],
   ['interview finance return', ['scripts/verify/interview-finance-return.mjs']],
   ['interview project evidence', ['scripts/verify/interview-project-evidence.mjs']],
+  ['interview startup session', ['scripts/verify/mvp-startup-session.mjs']],
   ['closing drug reconciliation', ['scripts/verify/closing-drug-evidence.mjs']],
   ['dispensing strategy sources', ['scripts/verify/dispensing-strategy-demo.mjs']],
   ['system home scope and totals', ['scripts/verify/system-home.mjs']],
