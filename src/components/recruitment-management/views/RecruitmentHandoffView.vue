@@ -3,7 +3,10 @@ import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { canExecuteAction, reviewedCandidate } from '../../../utils/interviewExecution.js'
+import { executionState } from '../../../composables/useInterviewExecution.js'
+import { canExecuteAction, executionPageAllowed, reviewedCandidate } from '../../../utils/interviewExecution.js'
+import InterviewRoleLink from '../../interview/InterviewRoleLink.vue'
+import { candidateContinuation } from '../../../utils/interviewContinuation.js'
 import { executionPath } from '../../../utils/interviewExecutionRoutes.js'
 import PageHeader from '../../common/PageHeader.vue'
 import {
@@ -18,6 +21,18 @@ const props = defineProps({
 const emit = defineEmits(['close', 'perform'])
 const reason = ref('')
 const router = useRouter()
+const nextRole = computed(() => {
+  if (props.state.status === 'pending') return candidateContinuation(props.context, props.state, 'PI', 'review')
+  if (props.state.status === 'needsEvidence') return candidateContinuation(props.context, props.state, 'CRC', 'screening')
+  return null
+})
+const handoffTo = computed(() => props.state.status === 'pending' ? 'PI 复核' : props.state.status === 'needsEvidence' ? 'CRC 补证' : '')
+const linkedExecution = computed(() => {
+  const execution = executionState.value
+  if (!executionPageAllowed(props.context, 'participant') || execution.day !== 'execution' ||
+      execution.candidateReview?.revision !== handoffRevision(props.state)) return null
+  return execution
+})
 const canContinue = computed(() => props.context.view === 'review' && reviewedCandidate(props.state) &&
   canExecuteAction({ ...props.context, page: 'participant' }, 'create'))
 function continueToScreening() {
@@ -31,7 +46,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
   <PageFrame kind="workspace" class="handoff">
     <PageHeader :title="`合成候选 ${HANDOFF.candidate}`">
       <template #description>{{ HANDOFF.projectNo }} · 实体瘤试验 · 会话模拟</template>
-      <template #back><PageBackButton @click="emit('close')">{{ context.view === 'review' ? '返回待我审核' : '返回筛选工作台' }}</PageBackButton></template>
+      <template #back><PageBackButton @click="emit('close')">{{ context.view === 'review' ? '返回候选复核' : '返回 AI 预筛' }}</PageBackButton></template>
     </PageHeader>
     <section class="ctms-surface handoff-panel" aria-label="候选当前状态">
       <h2>当前状态 <el-tag effect="plain">{{ handoffStatus[state.status] }}</el-tag></h2>
@@ -40,6 +55,10 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
       <p>本地预筛结果：{{ handoffOutcome[evaluateHandoff(state)] }}</p>
       <p>研究者复核：{{ state.confirmation ? handoffOutcome[state.confirmation] : '当前版本尚未确认' }}</p>
       <p v-if="state.evidence === 'E1'">待核对分层登记。缺少字段时保留待复核。</p>
+      <p v-if="handoffTo">下一步 · {{ handoffTo }}</p>
+      <InterviewRoleLink v-if="nextRole && nextRole.role !== context.role" :next="nextRole"
+        :label="state.status === 'pending' ? '打开同一候选复核' : '打开同一候选补证'" primary />
+      <el-button v-if="canContinue" type="primary" @click="continueToScreening">打开参与者筛选任务</el-button>
     </section>
     <section class="ctms-surface handoff-panel" aria-label="合成记录来源">
       <h2>合成记录来源</h2>
@@ -62,9 +81,10 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
     </section>
     <section class="ctms-surface handoff-panel" aria-label="后续业务">
       <h2>后续业务</h2>
-      <el-button v-if="canContinue" type="primary" @click="continueToScreening">打开参与者筛选任务</el-button>
       <ul class="handoff-steps">
-        <li>正式筛选 · 尚未发起</li><li>知情同意 · 尚未登记</li><li>正式入组 · 尚未登记</li>
+        <li>正式筛选 · {{ linkedExecution?.screening ? '已登记结论' : linkedExecution?.candidateReview ? '已建立任务' : '尚未发起' }}</li>
+        <li>知情同意 · {{ linkedExecution?.consent?.status || '尚未登记' }}</li>
+        <li>正式入组 · {{ linkedExecution?.enrollment?.id || linkedExecution?.screening?.disposition || '尚未登记' }}</li>
       </ul>
     </section>
     <section class="ctms-surface handoff-panel" aria-label="交接历史">

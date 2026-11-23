@@ -7,6 +7,13 @@ import { hasUniqueMeetingProject } from '../utils/meetingScope.js'
 import { changeExecution, createExecutionState } from '../utils/interviewExecution.js'
 
 export const executionState = shallowRef(createExecutionState())
+let proofDraft = null
+export function stageExecutionProof(draft) { proofDraft = draft }
+export function takeExecutionProof() {
+  const draft = proofDraft
+  proofDraft = null
+  return draft
+}
 export function useExecutionContext(page) {
   const { projectId, projectNo } = useWorkspaceProject()
   const { role } = useRoleManagement()

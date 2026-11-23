@@ -170,13 +170,17 @@ function next(row) {
     <PageHeader :title="caseDetail ? '候选判定依据' : '项目 AI 预筛'">
       <template #back v-if="caseDetail"><PageBackButton @click="closeCase">返回预筛结果</PageBackButton></template>
       <template #description>{{ context.projectNo }} · CT-101 · 生效方案 {{ version.protocol }}（{{ version.amendment }}） · 合成演示</template>
-      <template #actions v-if="!caseDetail && $slots.handoff"><slot name="handoff" /></template>
+      <template #actions v-if="!caseDetail && ($slots.handoff || $slots['handoff-entry'])">
+        <slot name="handoff" /><slot name="handoff-entry" />
+      </template>
     </PageHeader>
 
     <el-empty v-if="!canView" description="当前账号或角色无权查看 001 合成预筛。" />
     <el-empty v-else-if="!protocolReady" description="当前生效方案无法确认，筛选已停用。" />
     <template v-else-if="caseDetail">
-      <el-empty v-if="!activeCase" description="当前账号没有此候选的筛选结果。请返回工作台确认条件并执行筛选。" />
+      <el-empty v-if="!activeCase" description="当前账号没有此候选的筛选结果。请确认条件并执行筛选。">
+        <el-button @click="closeCase">返回 AI 预筛</el-button>
+      </el-empty>
       <section v-else class="ctms-surface project-prescreen-panel">
         <h2>{{ activeCase.id }} <el-tag :type="tags[activeCase.outcome]" effect="plain">{{ outcomes[activeCase.outcome] }}</el-tag></h2>
         <p>方案 {{ version.protocol }} · 规则 {{ version.criteria }} · 病例 {{ version.dataset }} · 证据 {{ run.evidence }}</p>
@@ -200,8 +204,11 @@ function next(row) {
             <strong>{{ source.id }} · {{ source.date }} · {{ source.location }}</strong><p>「{{ source.quote }}」</p>
           </li>
         </ul>
-        <template v-if="activeCase.id === HANDOFF.candidate && $slots.handoff">
-          <el-button v-if="handoffPairCurrent" @click="emit('handoff')">打开此候选交接</el-button>
+        <template v-if="activeCase.id === HANDOFF.candidate && ($slots.handoff || $slots['handoff-entry'])">
+          <template v-if="handoffPairCurrent">
+            <el-button v-if="$slots.handoff" @click="emit('handoff')">打开此候选交接</el-button>
+            <slot v-else name="handoff-entry" />
+          </template>
           <p v-else>交接当前使用「病理支持实体瘤、分层 {{ handoffRequiredValue(handoff) }}」与 {{ evidenceVersion }}，请按该组条件和最新证据重算后进入交接。</p>
         </template>
       </section>

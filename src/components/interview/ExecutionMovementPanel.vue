@@ -46,8 +46,11 @@ const activity = computed(() => props.state.events.filter(event => event.kind ==
         <el-button type="primary" :disabled="outOfWindow && !explanation.trim()"
           @click="emit('perform', 'visit', { date, note: explanation })">登记实际访视</el-button>
       </el-form>
-      <el-button v-if="state.visit && canOpen('dispense')" @click="emit('go', 'dispense')">打开此访视的发放记录</el-button>
-      <el-button v-else-if="state.visit && canOpen('recover')" @click="emit('go', 'recover')">打开此访视的用药回收</el-button>
+      <div v-if="state.visit" class="execution-actions">
+        <slot v-if="$slots.next" name="next" />
+        <el-button v-else-if="canOpen('dispense')" @click="emit('go', 'dispense')">打开此访视的发放记录</el-button>
+        <el-button v-else-if="canOpen('recover')" @click="emit('go', 'recover')">打开此访视的用药回收</el-button>
+      </div>
       <p v-if="state.visit && !state.dispense">下一位处理人 · 药品管理员</p>
     </section>
 
@@ -58,7 +61,10 @@ const activity = computed(() => props.state.events.filter(event => event.kind ==
       <p v-else-if="!state.visit">须先完成同一计划访视，发放尚未就绪。</p>
       <el-button v-if="live && !state.dispense && allowed('dispense')" type="primary" :disabled="!state.visit"
         @click="emit('perform', 'dispense')">登记发放凭证</el-button>
-      <el-button v-if="state.dispense && canOpen('recover')" @click="emit('go', 'recover')">打开同一发放单的回收</el-button>
+      <div class="execution-actions">
+        <slot name="proof-return" />
+        <el-button v-if="state.dispense && canOpen('recover')" @click="emit('go', 'recover')">打开同一发放单的回收</el-button>
+      </div>
     </section>
 
     <section v-else class="ctms-surface execution-box">
@@ -84,7 +90,8 @@ const activity = computed(() => props.state.events.filter(event => event.kind ==
         </el-form-item>
         <el-button type="primary" :disabled="!state.dispense" @click="emit('perform', 'recover', { unit, quantity })">核对并登记回收</el-button>
       </el-form>
-      <el-button v-if="state.recovery && canOpen('closing')" @click="emit('go', 'closing')">回看同批次关中心核对</el-button>
+      <slot v-if="$slots.next" name="next" />
+      <el-button v-else-if="state.recovery && canOpen('closing')" @click="emit('go', 'closing')">回看同批次关中心核对</el-button>
     </section>
     <section v-if="activity.length" class="ctms-surface execution-box">
       <h2>本次会话记录</h2>

@@ -1,4 +1,6 @@
 <script setup>
+import InterviewRoleLink from '../components/interview/InterviewRoleLink.vue'
+import { candidateContinuation } from '../utils/interviewContinuation.js'
 import { executionPageAllowed } from '../utils/interviewExecution.js'
 import { executionCaseMatches } from '../utils/interviewExecutionRoutes.js'
 import PageFrame from '../components/common/PageFrame.vue'
@@ -96,6 +98,7 @@ const projectPrescreen = computed(() => props.scoped && validProject.value &&
 const projectCaseRequested = computed(() => [route.query.detail].flat().includes('project-prescreen-case'))
 const handoffRequested = computed(() => [route.query.detail].flat().includes(HANDOFF.detail))
 const handoffVisible = computed(() => handoffAccess(handoffContext.value))
+const crcHandoff = computed(() => candidateContinuation(handoffContext.value, handoffState.value, 'CRC', 'screening'))
 const handoffRouteStatus = computed(() => lookupHandoff(handoffState.value, handoffContext.value, route.query))
 const hideScreening = computed(() => evidenceOpen.value || prescreenOpen.value || handoffRequested.value)
 function openHandoff() {
@@ -177,6 +180,7 @@ function closePrescreen() {
         <div v-if="activeMenu === 'screening'" v-show="!hideScreening" :inert="hideScreening || undefined" class="ctms-view-content">
           <ProjectPrescreenView v-if="projectPrescreen" :context="handoffContext" :handoff="handoffState" @handoff="openHandoff">
             <template v-if="handoffVisible" #handoff><el-button @click="openHandoff">打开合成候选交接</el-button></template>
+            <template v-else-if="crcHandoff" #handoff-entry><InterviewRoleLink :next="crcHandoff" label="打开合成候选交接" /></template>
           </ProjectPrescreenView>
           <PageFrame v-else-if="projectCaseRequested" kind="workspace">
             <PageHeader title="候选判定依据" />

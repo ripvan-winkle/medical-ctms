@@ -1,27 +1,46 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { takeExecutionProof } from '../../composables/useInterviewExecution.js'
+import { executionCaseMatches, executionPath } from '../../utils/interviewExecutionRoutes.js'
+import { readClosingProofDraft } from '../../utils/interviewContinuation.js'
 import { centerChecks } from '../../utils/interviewExecution.js'
 import { executionIdentity as x } from '../../utils/interviewExecutionRoutes.js'
 
 const props = defineProps({
-  page: String, state: Object, allowed: Function, canOpen: Function, canOpenArchive: Boolean, busy: Boolean, error: String
+  page: String, state: Object, allowed: Function, canOpen: Function, canOpenArchive: Boolean, busy: Boolean, error: String, context: Object
 })
 const emit = defineEmits(['perform', 'go', 'archive', 'close'])
 const route = useRoute(), router = useRouter()
 const checks = computed(() => centerChecks(props.state))
 const count = computed(() => checks.value.filter(gate => gate.ok).length)
 const ready = computed(() => count.value === checks.value.length)
+const nextGate = computed(() => checks.value.find(item => !item.ok))
 const gateRequested = computed(() => Object.hasOwn(route.query, 'check'))
 const gate = computed(() => checks.value.find(item => item.key === route.query.check))
 const proof = ref('')
 const unit = ref(x.unit)
+const filledFromSource = ref(false)
 const evidenceEvents = computed(() => props.state.events.filter(event => event.kind === 'drugProof'))
-watch([() => props.state.baseline, () => route.fullPath], () => { proof.value = ''; unit.value = x.unit })
+watch([() => props.state.baseline, () => route.fullPath], () => {
+  proof.value = ''
+  unit.value = x.unit
+  filledFromSource.value = false
+  if (props.page !== 'closing' || !props.allowed('drugProof') || route.query.check !== 'drugs') return
+  const draft = readClosingProofDraft(takeExecutionProof(), props.context, props.state, route)
+  if (!draft) return
+  proof.value = draft.proof
+  unit.value = draft.unit
+  filledFromSource.value = true
+}, { immediate: true })
 function backToChecks() {
   const { check, ...query } = route.query
   const dest = { path: route.path, query }
-  if (globalThis.window?.history?.state?.back === router.resolve(dest).fullPath) router.back()
+  const history = globalThis.window?.history?.state
+  const previous = history?.back?.startsWith('/') ? router.resolve(history.back) : null
+  if (previous?.fullPath === router.resolve(dest).fullPath || (previous?.path === executionPath('closing').path &&
+      previous.query.view === 'stage' && previous.query.stageTab === 'closing' && !Object.hasOwn(previous.query, 'check') &&
+      (!Object.hasOwn(previous.query, 'detail') || executionCaseMatches('closing', previous)))) router.back()
   else router.replace(dest)
 }
 </script>
@@ -75,7 +94,8 @@ function backToChecks() {
                 <el-option label="支 · 与批次一致" value="支" /><el-option label="瓶 · 单位不符反例" value="瓶" />
               </el-select>
             </el-form-item>
-            <p>从同一发放原单核对参与者、访视、凭证编号和单位。</p>
+            <p v-if="filledFromSource">已从原单带入编号和单位。请核对后提交复核。</p>
+            <p v-else>从同一发放原单核对参与者、访视、凭证编号和单位。</p>
             <el-button type="primary" @click="emit('perform', 'drugProof', { proof, unit })">补录凭证并复核批次</el-button>
           </el-form>
           <ul v-if="evidenceEvents.length" class="execution-list" aria-label="用药补证记录">
@@ -96,7 +116,10 @@ function backToChecks() {
         <h2>中心六项核对 · {{ count }}/{{ checks.length }} 已就绪</h2>
         <el-button v-if="!state.decision && allowed('close')" type="primary" :disabled="!ready || busy" @click="emit('close')">模拟关中心</el-button>
       </header>
-      <p v-if="!ready" role="status">尚未通过 {{ checks.filter(item => !item.ok).map(item => item.label).join('、') }}</p>
+      <div v-if="nextGate" class="execution-row">
+        <p role="status">尚未通过 {{ checks.filter(item => !item.ok).map(item => item.label).join('、') }}</p>
+        <el-button type="primary" plain @click="emit('go', 'closing', { check: nextGate.key })">处理{{ nextGate.label }}缺口</el-button>
+      </div>
       <article v-for="item in checks" :key="item.key" class="execution-row execution-evidence-row">
         <div><strong>{{ item.label }}</strong><p>{{ item.summary }} · {{ item.owner }}</p></div>
         <div class="execution-actions">

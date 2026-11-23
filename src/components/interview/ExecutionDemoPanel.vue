@@ -5,14 +5,16 @@ import { ElMessageBox } from 'element-plus'
 import PageFrame from '../common/PageFrame.vue'
 import PageHeader from '../common/PageHeader.vue'
 import PageBackButton from '../common/PageBackButton.vue'
+import InterviewRoleLink from './InterviewRoleLink.vue'
 import ExecutionParticipantPanel from './ExecutionParticipantPanel.vue'
 import ExecutionMovementPanel from './ExecutionMovementPanel.vue'
 import ExecutionCenterPanel from './ExecutionCenterPanel.vue'
-import { applyExecution, executionState, useExecutionContext } from '../../composables/useInterviewExecution.js'
+import { applyExecution, executionState, stageExecutionProof, useExecutionContext } from '../../composables/useInterviewExecution.js'
 import { handoffState } from '../../composables/useRecruitmentHandoff.js'
-import { canExecuteAction, canResetExecution, executionPageAllowed, reviewedCandidate } from '../../utils/interviewExecution.js'
+import { canExecuteAction, canResetExecution, executionPageAllowed, reviewedCandidate, validConsent } from '../../utils/interviewExecution.js'
 import { executionArchiveLocation, executionCaseMatches, executionDate, executionDetail, executionIdentity as x, executionPath } from '../../utils/interviewExecutionRoutes.js'
 import { HANDOFF, handoffAccess, handoffRevision, lookupHandoff } from '../../utils/recruitmentHandoff.js'
+import { candidateContinuation, closingProofDraft, executionContinuation } from '../../utils/interviewContinuation.js'
 import { roleChangeDestination } from '../../utils/roleTransition.js'
 
 const props = defineProps({
@@ -58,12 +60,53 @@ const canOpenCandidate = computed(() => !!candidate.value &&
   handoffAccess({ ...context.value, view: context.value.role === 'CRC' ? 'screening' : 'review', scoped: true }))
 const candidateSourceChanged = computed(() => executionState.value.day === 'execution' &&
   !!executionState.value.candidateReview && executionState.value.candidateReview.revision !== candidate.value?.revision)
+const pendingRoleStep = computed(() => {
+  const state = executionState.value
+  if (props.page === 'participant' && state.day === 'execution') {
+    if (!candidate.value && !state.candidateReview) {
+      const review = handoffState.value.status === 'pending'
+      const next = candidateContinuation(context.value, handoffState.value, review ? 'PI' : 'CRC', review ? 'review' : 'screening')
+      return next && { next, label: review ? '打开候选复核' : '打开候选交接' }
+    }
+    if ((!state.candidateReview && !allowed('create')) ||
+        (state.candidateReview && (validConsent(state) && !state.screening && !allowed('screen') ||
+         state.screening && !state.enrollment && !state.screening.disposition && !allowed('enroll')))) {
+      const next = executionContinuation(context.value, 'participant', 'PI')
+      return next && next.role !== context.value.role ? { next, label: '继续参与者筛选任务' } : null
+    }
+  }
+  if (props.page === 'visit' && state.day === 'execution' && state.visit && !state.dispense) {
+    const next = executionContinuation(context.value, 'dispense', '药品管理员')
+    return next && { next, label: '打开此访视的发放记录' }
+  }
+  if (props.page === 'recover' && state.day === 'execution' && state.recovery) {
+    const next = executionContinuation(context.value, 'closing', '系统管理员')
+    return next && { next, label: '打开关中心核对' }
+  }
+  return null
+})
+function priorRoute() {
+  const history = globalThis.window?.history?.state
+  return history?.back?.startsWith('/') ? router.resolve(history.back) : null
+}
+function draftFromProof() {
+  if (globalThis.window?.history?.state?.ctmsM3Source !== 'closing') return null
+  return closingProofDraft(context.value, executionState.value, route, priorRoute())
+}
+const proofReturnAvailable = computed(() => available.value && props.page === 'dispense' && !!draftFromProof())
+function returnProof() {
+  if (!proofReturnAvailable.value) return
+  const draft = draftFromProof()
+  if (!draft) return
+  stageExecutionProof(draft)
+  router.back()
+}
 function back() {
   const { detail, record, check, ...query } = route.query
   const dest = { path: route.path, query }
   const history = globalThis.window?.history?.state
   const previous = history?.ctmsM3Source
-  const previousRoute = history?.back?.startsWith('/') ? router.resolve(history.back) : null
+  const previousRoute = priorRoute()
   if (available.value && previousRoute) {
     if (canOpen(previous) && executionCaseMatches(previous, previousRoute)) return router.back()
     if (previous === 'candidate' && previousRoute.path === `/workspace/${x.projectId}/recruitment` &&
@@ -99,9 +142,11 @@ async function confirm(action, args) {
   <PageFrame kind="workspace" class="execution-page">
     <PageHeader :title="titles[page]">
       <template v-if="!embedded || route.query.detail === executionDetail" #back><PageBackButton @click="back">返回来源或列表</PageBackButton></template>
-      <template #description>CTMS-2026-001 · {{ x.center }} · 合成会话</template>
+      <template #description>CTMS-2026-001 · {{ x.center }} · 合成会话 · {{ context.role }}</template>
     </PageHeader>
-    <el-empty v-if="!available" description="合成记录无法定位或当前角色无权查看。" />
+    <el-empty v-if="!available" description="合成记录无法定位或当前角色无权查看。">
+      <el-button @click="back">返回当前模块列表</el-button>
+    </el-empty>
     <template v-else>
       <section class="ctms-surface execution-box execution-top" aria-label="演示时间点">
         <div>
@@ -110,16 +155,31 @@ async function confirm(action, args) {
         </div>
         <div v-if="canReset" class="execution-actions">
           <el-button :disabled="busy" @click="confirm('reset', { day: 'execution' })">重置执行日</el-button>
-          <el-button :disabled="busy" @click="confirm('reset', { day: 'closing' })">重置关中心核对日</el-button>
+          <el-button :disabled="busy" :type="page === 'closing' && executionState.day === 'execution' ? 'primary' : 'default'"
+            @click="confirm('reset', { day: 'closing' })">
+            {{ page === 'closing' && executionState.day === 'execution' ? '进入关中心核对日' : '重置关中心核对日' }}
+          </el-button>
         </div>
       </section>
       <el-alert v-if="error && !inlineError" :title="error" type="warning" :closable="false" show-icon />
       <ExecutionParticipantPanel v-if="page === 'participant'" :key="context.role" :state="executionState" :allowed="allowed" :candidate="candidate"
-        :can-open-candidate="canOpenCandidate" :candidate-source-changed="candidateSourceChanged" :visit-visible="canOpen('visit')" @perform="perform" @candidate="goCandidate" @visit="go('visit')" />
+        :can-open-candidate="canOpenCandidate" :candidate-source-changed="candidateSourceChanged" :visit-visible="canOpen('visit')"
+        @perform="perform" @candidate="goCandidate" @visit="go('visit')">
+        <template v-if="pendingRoleStep" #next>
+          <InterviewRoleLink :next="pendingRoleStep.next" :label="pendingRoleStep.label" />
+        </template>
+      </ExecutionParticipantPanel>
       <ExecutionMovementPanel v-else-if="['visit','dispense','recover'].includes(page)" :key="page + context.role" :page="page" :state="executionState"
-        :allowed="allowed" :can-open="canOpen" :error="inlineError ? error : ''" @perform="perform" @go="go" />
+        :allowed="allowed" :can-open="canOpen" :error="inlineError ? error : ''" @perform="perform" @go="go">
+        <template v-if="pendingRoleStep" #next>
+          <InterviewRoleLink :next="pendingRoleStep.next" :label="pendingRoleStep.label" />
+        </template>
+        <template v-if="proofReturnAvailable" #proof-return>
+          <el-button type="primary" @click="returnProof">返回并带入此发放凭证</el-button>
+        </template>
+      </ExecutionMovementPanel>
       <ExecutionCenterPanel v-else :key="page + context.role" :page="page" :state="executionState" :allowed="allowed" :can-open="canOpen" :can-open-archive="canOpenArchive"
-        :busy="busy" :error="inlineError ? error : ''" @perform="perform" @go="go" @archive="gotoArchive" @close="confirm('close', {})" />
+        :busy="busy" :context="context" :error="inlineError ? error : ''" @perform="perform" @go="go" @archive="gotoArchive" @close="confirm('close', {})" />
     </template>
   </PageFrame>
 </template>

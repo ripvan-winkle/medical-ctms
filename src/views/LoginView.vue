@@ -39,6 +39,13 @@ function switchTab(key) {
   errorText.value = ''
 }
 
+function selectInterviewDemo() {
+  if (serverAuth || submitting.value) return
+  switchTab('account')
+  form.account = 'user01'
+  form.password = 'demo'
+}
+
 function togglePassword() {
   passwordVisible.value = !passwordVisible.value
 }
@@ -163,6 +170,10 @@ function onHelp() {
             </el-button>
           </el-form>
 
+          <el-button v-if="!serverAuth" link type="primary" class="login-interview" @click="selectInterviewDemo">
+            使用 001 多角色演示账号
+          </el-button>
+
           <details v-if="!serverAuth" class="login-options">
             <summary>其他登录选项</summary>
             <div class="login-tabs" role="group" aria-label="登录方式">
@@ -240,4 +251,5 @@ function onHelp() {
 @media (max-width: 900px), (max-height: 540px) {
   .login-options { position: static; margin-top: var(--space-3); padding-inline: 0; }
 }
+.login-interview { margin-top: var(--space-3); max-width: 100%; }
 </style>

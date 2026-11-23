@@ -1,4 +1,5 @@
 <script setup>
+import InterviewGuide from '../components/interview/InterviewGuide.vue'
 import InterviewSessionPanel from '../components/project-management/common/InterviewSessionPanel.vue'
 import { INTERVIEW_PROJECT, interviewProgress, interviewSession } from '../data/interviewStartupSession.js'
 import PageFrame from '../components/common/PageFrame.vue'
@@ -209,6 +210,7 @@ function go(target) {
           </div>
         </template>
       </PageHeader>
+      <InterviewGuide v-if="interviewCase" />
       <InterviewSessionPanel v-if="interviewCase" />
 
       <!-- 关键指标（按角色） -->

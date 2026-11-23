@@ -14,6 +14,12 @@ const consentValid = computed(() => validConsent(props.state))
 const consentVersion = ref(demoConsent.version)
 const checks = ref({})
 const reason = ref('')
+const screeningHeading = ref(null)
+function goToFormalScreening() {
+  const heading = screeningHeading.value
+  heading?.scrollIntoView({ block: 'start' })
+  heading?.focus({ preventScroll: true })
+}
 const eventLabels = { create: '建立筛选任务', consent: '登记知情同意', withdrawConsent: '撤销同意',
   screen: '登记正式筛选结论', enroll: '登记入组', fail: '登记筛败' }
 const events = computed(() => props.state.events.filter(event => Object.hasOwn(eventLabels, event.kind)))
@@ -37,6 +43,7 @@ watch([() => props.state.baseline, () => props.state.candidateReview, consentVal
       <el-button v-if="canOpenCandidate" @click="emit('candidate')">查看候选复核来源</el-button>
       <el-button v-if="live && !state.candidateReview && allowed('create')" type="primary" :disabled="!candidate"
         @click="emit('perform', 'create')">建立筛选任务</el-button>
+      <slot v-if="!state.candidateReview" name="next" />
     </div>
   </section>
 
@@ -56,13 +63,17 @@ watch([() => props.state.baseline, () => props.state.candidateReview, consentVal
           <p>签署时间 {{ demoConsent.date }} · 虚拟凭证 {{ demoConsent.record }}</p>
           <el-button type="primary" @click="emit('perform', 'consent', { version: consentVersion })">登记知情同意</el-button>
         </el-form>
-        <el-button v-else-if="allowed('withdrawConsent')" @click="emit('perform', 'withdrawConsent')">撤销本次模拟同意</el-button>
+        <div v-else class="execution-actions">
+          <el-button type="primary" @click="goToFormalScreening">前往正式筛选</el-button>
+          <el-button v-if="allowed('withdrawConsent')" @click="emit('perform', 'withdrawConsent')">撤销本次模拟同意</el-button>
+        </div>
       </template>
     </section>
 
     <section class="ctms-surface execution-box">
-      <h2>研究特异性正式筛选</h2>
-      <p v-if="!consentValid">缺少有效知情同意，无法进行正式筛选。</p>
+      <h2 ref="screeningHeading" tabindex="-1">研究特异性正式筛选</h2>
+      <p v-if="!consentValid">缺少有效知情同意，无法进行正式筛选。请先在上一节登记生效版本。</p>
+      <slot v-if="consentValid && !state.screening" name="next" />
       <template v-if="state.screening">
         <p>{{ state.screening.record }} · {{ state.screening.date }} · {{ state.screening.outcome === 'pass' ? '通过' : '未通过' }}</p>
         <ul class="execution-list">
@@ -96,6 +107,7 @@ watch([() => props.state.baseline, () => props.state.candidateReview, consentVal
           :disabled="!consentValid || state.screening?.outcome !== 'pass'" @click="emit('perform', 'enroll')">登记入组</el-button>
         <el-button v-if="live && state.screening?.outcome === 'fail' && !state.screening.disposition && allowed('fail')"
           @click="emit('perform', 'fail')">登记筛败</el-button>
+        <slot v-if="state.screening && !state.enrollment && !state.screening.disposition" name="next" />
         <el-button v-if="state.enrollment && visitVisible" @click="emit('visit')">打开同一参与者访视</el-button>
       </div>
     </section>
