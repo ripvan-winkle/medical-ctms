@@ -6,6 +6,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useInitialView } from '../composables/useInitialView.js'
 import RecruitmentSecondaryMenu from '../components/recruitment-management/RecruitmentSecondaryMenu.vue'
+import ProjectPrescreenView from '../components/recruitment-management/views/ProjectPrescreenView.vue'
 import RecruitmentScreeningView from '../components/recruitment-management/views/RecruitmentScreeningView.vue'
 import RecruitmentReviewQueueView from '../components/recruitment-management/views/RecruitmentReviewQueueView.vue'
 import RecruitmentMyReferralsView from '../components/recruitment-management/views/RecruitmentMyReferralsView.vue'
@@ -88,6 +89,9 @@ const handoffContext = computed(() => ({
   projectId: ws.projectId.value, projectNo: projectNo.value,
   view: activeMenu.value, role: role.value, account: currentAccount
 }))
+const projectPrescreen = computed(() => props.scoped && validProject.value &&
+  ws.projectId.value === HANDOFF.projectId && projectNo.value === HANDOFF.projectNo)
+const projectCaseRequested = computed(() => [route.query.detail].flat().includes('project-prescreen-case'))
 const handoffRequested = computed(() => [route.query.detail].flat().includes(HANDOFF.detail))
 const handoffVisible = computed(() => handoffAccess(handoffContext.value))
 const handoffRouteStatus = computed(() => lookupHandoff(handoffState.value, handoffContext.value, route.query))
@@ -165,12 +169,29 @@ function closePrescreen() {
         <div v-if="scopeOpened" v-show="validProject" :inert="!validProject || undefined" class="ctms-view-content">
         <KeepAlive :max="1"><RecruitmentAuditView v-if="activeMenu === 'audit'" :key="scoped ? `project:${projectNo}` : 'hospital'" :project-no="projectNo" :standalone="!scoped" /></KeepAlive>
         <div v-if="activeMenu === 'screening'" v-show="!hideScreening" :inert="hideScreening || undefined" class="ctms-view-content">
-          <RecruitmentScreeningView :project-no="projectNo" :standalone="!scoped" :scope-valid="validProject" @open-evidence="openEvidence" @open-prescreen="openPrescreen">
+          <ProjectPrescreenView v-if="projectPrescreen" :context="handoffContext" :handoff="handoffState" @handoff="openHandoff">
+            <template v-if="handoffVisible" #handoff><el-button @click="openHandoff">打开合成候选交接</el-button></template>
+          </ProjectPrescreenView>
+          <PageFrame v-else-if="projectCaseRequested" kind="workspace">
+            <PageHeader title="候选判定依据" />
+            <el-empty description="此合成候选不属于当前项目范围。" />
+          </PageFrame>
+          <RecruitmentScreeningView v-else :project-no="projectNo" :standalone="!scoped" :scope-valid="validProject" @open-evidence="openEvidence" @open-prescreen="openPrescreen">
             <template #handoff><el-button v-if="handoffVisible" type="primary" @click="openHandoff">打开合成候选交接</el-button></template>
           </RecruitmentScreeningView>
         </div>
         <div v-else-if="activeMenu === 'review'" v-show="!handoffRequested" :inert="handoffRequested || undefined" class="ctms-view-content">
-          <RecruitmentReviewQueueView :project-no="projectNo" :scoped="scoped" :scope-valid="validProject">
+          <PageFrame v-if="projectPrescreen && route.query.detail !== 'recruitment-review'" kind="workspace">
+            <PageHeader title="候选复核">
+              <template #description>001 · 研究者复核队列</template>
+            </PageHeader>
+            <div v-if="handoffVisible" class="ctms-surface rm-handoff-entry">
+              <span>{{ HANDOFF.candidate }} · {{ handoffStatus[handoffState.status] }}</span>
+              <el-button @click="openHandoff">打开合成候选复核</el-button>
+            </div>
+            <el-empty v-else description="当前角色没有分配的 001 合成复核任务。" />
+          </PageFrame>
+          <RecruitmentReviewQueueView v-else :project-no="projectNo" :scoped="scoped" :scope-valid="validProject">
             <template v-if="handoffVisible" #handoff>
               <div class="rm-handoff-entry">
                 <span>合成候选 {{ HANDOFF.candidate }} · {{ handoffStatus[handoffState.status] }}</span>

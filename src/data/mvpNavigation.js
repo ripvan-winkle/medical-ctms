@@ -29,7 +29,10 @@ export function mvpNavigation(role, projectId = '') {
     const children = (item.views || []).map(key => items.find(sub => sub.key === key))
       .filter(sub => sub && keepItem(role, item.key, sub, definition.roles))
     if (item.views && !children.length) return []
-    return [{ key: item.key, label: item.label, children, query: item.query,
+    const navigationChildren = projectId === '1' && item.key === 'recruitment'
+      ? children.map(sub => ({ ...sub, label: sub.key === 'screening' ? 'AI 预筛' : '候选复核' }))
+      : children
+    return [{ key: item.key, label: item.label, children: navigationChildren, query: item.query,
       path: projectId ? `/workspace/${projectId}/${module.segment}` : module.path }]
   })
 }

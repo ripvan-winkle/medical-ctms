@@ -6,6 +6,7 @@ const checks = [
   ['interview finance return', ['scripts/verify/interview-finance-return.mjs']],
   ['interview project evidence', ['scripts/verify/interview-project-evidence.mjs']],
   ['interview startup session', ['scripts/verify/mvp-startup-session.mjs']],
+  ['001 project prescreen', ['scripts/verify/project-prescreen-mvp.mjs']],
   ['closing drug reconciliation', ['scripts/verify/closing-drug-evidence.mjs']],
   ['dispensing strategy sources', ['scripts/verify/dispensing-strategy-demo.mjs']],
   ['system home scope and totals', ['scripts/verify/system-home.mjs']],

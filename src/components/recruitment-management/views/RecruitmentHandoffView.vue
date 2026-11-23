@@ -27,7 +27,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
     <section class="ctms-surface handoff-panel" aria-label="候选当前状态">
       <h2>当前状态 <el-tag effect="plain">{{ handoffStatus[state.status] }}</el-tag></h2>
       <p>条件组 {{ state.condition }} · 证据 {{ state.evidence }} · 修订 {{ state.revision }}</p>
-      <p>模拟条件：实体瘤登记，且分层登记为 {{ handoffRequiredValue(state) }}。</p>
+      <p>V2.0 演示预筛 P1／P2 · 病理支持实体瘤，分层登记为 {{ handoffRequiredValue(state) }}。</p>
       <p>本地预筛结果：{{ handoffOutcome[evaluateHandoff(state)] }}</p>
       <p>研究者复核：{{ state.confirmation ? handoffOutcome[state.confirmation] : '当前版本尚未确认' }}</p>
       <p v-if="state.evidence === 'E1'">待核对分层登记。缺少字段时保留待复核。</p>
@@ -65,6 +65,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
           <strong>{{ handoffActions[item.action] }} · {{ item.actor }}（{{ item.role }}）</strong>
           <p>{{ item.at }} · 条件组 {{ item.condition }} · 证据 {{ item.evidence }} · 修订 {{ item.revision }}</p>
           <p>{{ item.reason }}</p>
+          <p v-if="item.previousOutcome && (item.previousEvidence !== item.evidence || item.previousCondition !== item.condition)">变更前：{{ item.previousCondition }} ／ {{ item.previousEvidence }} · {{ handoffOutcome[item.previousOutcome] }}</p>
           <p>当时预筛：{{ handoffOutcome[item.outcome] }}<span v-if="item.confirmed"> · 当时复核：{{ handoffOutcome[item.confirmed] }}</span></p>
           <p v-if="item.replacedConfirmation">旧确认已失效，历史结论保留在原复核条目。</p>
         </li>

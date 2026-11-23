@@ -1,3 +1,4 @@
+import { evaluateEvidenceRule, overallEvidenceOutcome } from './projectEvidenceChecks.js'
 import { keepItem } from '../composables/useMenuAccess.js'
 import { defaultRolePermissionKeys, getUserProjectRoles, userRows } from '../data/platformManagement.js'
 import { recruitmentMenuRoles } from '../data/sidebarMenus.js'
@@ -5,8 +6,8 @@ import { recruitmentMenuRoles } from '../data/sidebarMenus.js'
 export const HANDOFF = Object.freeze({
   projectId: '1', projectNo: 'CTMS-2026-001', candidate: 'CAND-SYN-001-01', detail: 'recruitment-handoff',
   sources: [
-    { id: 'TUM-SYN-001-R1', date: '2026-11-10', location: '合成病例 · 诊断登记', quote: '合成组织病理登记为实体瘤。试验预筛分层字段待补录。' },
-    { id: 'TUM-SYN-001-R2', date: '2026-11-12', location: '合成补证 · 分层登记', quote: '本次补录的演示分层字段为 L1。' }
+    { id: 'TUM-SYN-001-R1', facts: { pathology: 'solid' }, date: '2026-11-10', location: '合成病例 · 诊断登记', quote: '合成组织病理登记为实体瘤。试验预筛分层字段待补录。' },
+    { id: 'TUM-SYN-001-R2', facts: { stratum: 'L1' }, date: '2026-11-12', location: '合成补证 · 分层登记', quote: '本次补录的演示分层字段为 L1。' }
   ]
 })
 
@@ -33,8 +34,11 @@ export function createHandoffState(epoch) {
 export const handoffRevision = state => `${state.epoch}.${state.revision}`
 export const handoffSources = state => state.evidence === 'E2' ? HANDOFF.sources : HANDOFF.sources.slice(0, 1)
 export const handoffRequiredValue = state => state.condition === 'C1' ? 'L1' : 'L2'
-export const evaluateHandoff = state =>
-  state.evidence === 'E1' ? 'pending' : handoffRequiredValue(state) === 'L1' ? 'met' : 'conflict'
+export function evaluateHandoff(state) {
+  const rules = [{ field: 'pathology', value: 'solid' }, { field: 'stratum', value: handoffRequiredValue(state) }]
+  const records = handoffSources(state)
+  return overallEvidenceOutcome(rules.map(rule => evaluateEvidenceRule(rule, records)))
+}
 
 export function lookupHandoff(state, context, query = {}) {
   if (!handoffAccess(context) || query.view !== context.view || query.detail !== HANDOFF.detail ||
@@ -94,6 +98,7 @@ export function applyHandoff(state, context, operation, at) {
   const event = {
     action: operation.action, actor: context.account, role: context.role, at, reason,
     condition: next.condition, evidence: next.evidence, revision: next.revision,
+    previousOutcome: evaluateHandoff(state), previousEvidence: state.evidence, previousCondition: state.condition,
     outcome: evaluateHandoff(next), confirmed: next.confirmation,
     replacedConfirmation: state.confirmation !== null && next.confirmation === null
   }

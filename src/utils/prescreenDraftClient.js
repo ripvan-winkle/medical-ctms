@@ -1,5 +1,6 @@
 import { handlePublicModelResponse } from './publicAuth.js'
 import { QUERY_DRAFT_CONTRACT, summarizeQueryDraft } from './prescreenQueryDraft.js'
+import { PROJECT_DRAFT_CONTRACT, validateProjectDraft } from './projectPrescreenDraft.js'
 import { PRESCREEN_DRAFT_PATH, validateConditionDraft } from './prescreenDraftContract.js'
 
 export const draftErrors = Object.freeze({
@@ -24,6 +25,10 @@ export async function requestQueryDraft(text, source, signal) {
   return requestDraft({ text, contract: QUERY_DRAFT_CONTRACT, source }, signal)
 }
 
+export function requestProjectDraft(text, source, signal) {
+  return requestDraft({ text, contract: PROJECT_DRAFT_CONTRACT, source }, signal)
+}
+
 async function requestDraft(input, signal) {
   const { text, contract, source } = input
   let response
@@ -46,6 +51,13 @@ async function requestDraft(input, signal) {
   if (typeof trace?.requestId !== 'string' || !['fixture', 'live'].includes(trace.mode) ||
       !Array.isArray(draft?.issues) || !Array.isArray(draft?.clauses) ||
       !['draft', 'needs_clarification'].includes(draft.status)) return { code: 'invalid_output' }
+
+  if (contract === PROJECT_DRAFT_CONTRACT) {
+    if (source === 'fixed' && trace.mode !== 'fixture') return { code: 'invalid_output', trace }
+    const normalized = { clauses: draft.clauses, issues: draft.issues.filter(issue => issue?.reason === 'ambiguous' || issue?.reason === 'unsupported') }
+    const checked = validateProjectDraft(normalized, text.trim())
+    return checked?.status === draft.status ? { draft: checked, trace } : { code: 'invalid_output', trace }
+  }
 
   if (contract === QUERY_DRAFT_CONTRACT) {
     if (source === 'fixed' && trace.mode !== 'fixture') return { code: 'invalid_output', trace }
