@@ -231,6 +231,7 @@ const checks = [
   ['menu redirect', ['scripts/verify/menu-redirect.mjs']],
   ['personnel change permissions', ['scripts/verify/personnel-change-permissions.mjs']],
   ['sidebar menus', ['scripts/verify/sidebar-menus.mjs']],
+  ['interview MVP navigation', ['scripts/verify/mvp-navigation.mjs']],
   ['collapsed sidebar navigation', ['scripts/verify/sidebar-collapsed-navigation.mjs']],
   ['empty menu access', ['scripts/verify/menu-empty-access-render.mjs']],
   ['table configuration migration', ['scripts/verify/table-config-identity.mjs']],

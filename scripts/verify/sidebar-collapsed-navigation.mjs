@@ -54,7 +54,7 @@ try {
     assert.equal(state.sidebarOpen, true, 'wide breakpoint defaults to expanded')
     state.sidebarOpen = false
     await state.navigate(startup.path, { currentTarget: anchor })
-    const sub = state.submenus(startup).find(item => item.key === 'protocol-design')
+    const sub = state.submenus(startup).find(item => item.key === 'ethics-review')
     const blockNavigation = router.beforeEach(() => false)
     await state.navigateSub(startup, sub); await nextTick()
     assert.equal(router.currentRoute.value.path, '/workspace/1/recruitment', 'cancelled route leaves the current page intact')
@@ -62,7 +62,7 @@ try {
     await state.navigate(startup.path, { currentTarget: anchor })
     await state.navigateSub(startup, sub); await nextTick()
     assert.equal(router.currentRoute.value.path, startup.path)
-    assert.equal(router.currentRoute.value.query.view, 'protocol-design')
+    assert.equal(router.currentRoute.value.query.view, 'ethics-review')
     assert.equal(state.collapsedMenuOpen, false)
     const single = state.navigationItems.find(item => state.submenus(item).length === 1)
     assert.ok(single, 'a single-entry module is available for direct navigation')

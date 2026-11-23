@@ -111,7 +111,7 @@ const router = createRouter({
 if (serverAuth) router.beforeEach(async to => {
   if (to.path === '/login') return true
   if (to.path === '/activate' || !await publicSessionIsCurrent()) {
-    return { path: '/login', query: to.path === '/activate' ? {} : { reason: 'session' }, replace: true }
+    return { path: '/login', query: to.path === '/activate' ? {} : { reason: 'session', next: to.fullPath }, replace: true }
   }
   return true
 })

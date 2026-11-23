@@ -1,9 +1,11 @@
 <script setup>
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { User, Lock, View, Hide, TopRight } from '@element-plus/icons-vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { serverAuth, signInPublic } from '../utils/publicAuth.js'
 import { getUserProjectRoles, resolveLocalDemoLogin } from '../data/platformManagement.js'
+import { resolveLoginDestination } from '../router/loginDestination.js'
+import { mvpHospitalLanding } from '../data/mvpNavigation.js'
 import AuthBrandPanel from '../components/auth/AuthBrandPanel.vue'
 
 /** 默认进入的项目：演示账号在 CTMS-2026-001 里角色最全 */
@@ -14,7 +16,7 @@ const view = ref('login')          // login | forgot
 const activeTab = ref('account')   // account | email | phone
 const passwordVisible = ref(false)
 const submitting = ref(false)
-const route = useRoute()
+const route = useRoute(), router = useRouter()
 const errorText = ref(serverAuth && route.query.reason === 'session' ? '请登录以继续。会话失效后需要重新登录。' : '')
 
 const form = reactive({
@@ -74,7 +76,9 @@ async function doLogin() {
     if (!form.remember) sessionStorage.setItem('ctms_no_remember', '1')
     else sessionStorage.removeItem('ctms_no_remember')
   }
-  window.location.hash = '#/project'
+  const destination = resolveLoginDestination(router, route.query.next)
+    ?? router.resolve(mvpHospitalLanding(roles[0])).fullPath
+  window.location.hash = `#${destination}`
   window.location.reload()
 }
 

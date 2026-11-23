@@ -11,6 +11,9 @@ import TableScrollRegion from '../components/common/TableScrollRegion.vue'
 import { projectRows } from '../data/projectManagement.js'
 import { orgDemoTasks, orgStages, orgProjectsForKeyword, orgTaskForVisibleProjects, orgTargetProject } from '../data/institutionOverviewDemo.js'
 import { useRoleManagement } from '../composables/useRoleManagement.js'
+import { hasUniqueMeetingProject } from '../utils/meetingScope.js'
+import { getUserRoleInProject, currentAccount } from '../data/platformManagement.js'
+import { canAccessSegment } from '../router/permissionGuard.js'
 import { roleChangeDestination } from '../utils/roleTransition.js'
 const route = useRoute(), router = useRouter(), { role } = useRoleManagement()
 const keyword = computed({ get: () => typeof route.query.q === 'string' ? route.query.q : '', set: q => update({ q: q || undefined }) })
@@ -36,6 +39,13 @@ const project = computed(() => selected.value && visibleProjects.value.find(p =>
 const target = computed(() => orgTargetProject(selected.value, projectRows))
 const targetRoute = computed(() => target.value ? { path: '/project', query: { view: 'project', detail: 'project', record: String(target.value.id) } } : null)
 const denied = computed(() => targetRoute.value && roleChangeDestination(router.resolve(targetRoute.value), role.value))
+const interviewProject = computed(() => projectRows.find(item => item.projectNo === 'CTMS-2026-001'))
+const interviewRoute = computed(() => {
+  const item = interviewProject.value
+  if (!item || !hasUniqueMeetingProject(projectRows, item.id, item.projectNo) ||
+      !canAccessSegment(getUserRoleInProject(currentAccount, item.id), 'workbench')) return null
+  return { path: `/workspace/${item.id}/workbench` }
+})
 function update(patch) { router.replace({ path: '/org-overview', query: { ...route.query, ...patch } }) }
 function selectStage(value) { update({ stage: stage.value === value ? undefined : value }) }
 function reset() { router.replace({ path: '/org-overview', query: {} }) }
@@ -51,6 +61,10 @@ function openProject() {
   <div class="org-scroll ctms-framed-route"><PageFrame :kind="detail ? 'management' : 'overview'">
     <PageHeader :title="detail ? '机构待办 · 来源详情' : '机构总览'"><template #description><DemoScopeBadge label="固定样本 · 只读" />模拟项目与待办 · 仅展示固定样本，不代表真实机构归属或审批结论。</template><template #back v-if="detail"><PageBackButton @click="back">返回机构总览</PageBackButton></template></PageHeader>
     <template v-if="!detail">
+      <section v-if="interviewRoute" class="ctms-surface org-feature" aria-label="继续项目 001">
+        <div><h2>{{ interviewProject.shortName || interviewProject.name }}</h2><p>{{ interviewProject.projectNo }} · {{ interviewProject.phase || interviewProject.status }}</p></div>
+        <el-button type="primary" @click="router.push(interviewRoute)">进入 001 项目工作台</el-button>
+      </section>
       <section class="org-metrics" aria-label="当前筛选概览">
         <el-card v-for="metric in metrics" :key="metric.label" class="org-metric" :class="`is-${metric.tone}`" shadow="never">
           <div class="org-metric-summary">
@@ -94,6 +108,9 @@ function openProject() {
 <style scoped>
 .org-scroll { height: 100%; min-height: 0; overflow: auto; }
 .org-scroll:has(.org-metrics), .org-scroll > .ctms-page-overview { background: var(--ctms-fill); }
+.org-feature { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4); }
+.org-feature h2 { margin: 0; font-size: var(--ctms-fs-section-title, 16px); }
+.org-feature p { margin: 4px 0 0; color: var(--ctms-text-2); }
 .org-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 .org-metric {
   --metric-color: var(--ctms-primary);

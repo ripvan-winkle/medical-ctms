@@ -44,7 +44,9 @@ export function clearDemoLogin() {
 
 export function reloadLogin(expired = false) {
   clearDemoLogin()
-  window.location.hash = expired ? '#/login?reason=session' : '#/login'
+  const current = window.location.hash.slice(1)
+  const next = new URLSearchParams({ reason: 'session', next: current })
+  window.location.hash = expired ? `#/login?${next}` : '#/login'
   window.location.reload()
 }
 

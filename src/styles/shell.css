@@ -152,7 +152,7 @@
 .remote-detail-page { margin-top: 12px; background: white; border: 1px solid var(--ctms-border); border-radius: var(--ctms-radius-card); }
 .ctms-nav-row { display: flex; min-width: 0; }
 .ctms-primary-nav .ctms-nav-link { flex: 1; min-width: 0; }
-.ctms-primary-nav .ctms-inactive-submenu button { min-height: 36px; padding: 6px 12px 6px 41px; color: var(--ctms-text-2); font-size: 13px; }
+.ctms-primary-nav .ctms-nav-submenu button { min-height: 36px; padding: 6px 12px 6px 41px; color: var(--ctms-text-2); font-size: 13px; }
 .ctms-project-nav { padding-inline: var(--space-3); }
 .ctms-nav-group { flex: none; padding: var(--space-3) var(--space-2) var(--space-1); color: var(--ctms-text-2); font-size: var(--ctms-fs-aux); line-height: var(--ctms-lh-aux); }
 .ctms-project-nav .ctms-nav-row { flex: none; margin-block: 2px; border-radius: var(--radius-md); }
@@ -161,12 +161,12 @@
 .ctms-project-nav .ctms-nav-row.is-current { background: var(--ctms-primary-light); }
 .ctms-project-nav .ctms-nav-row.is-current .ctms-nav-link { color: var(--ctms-primary); font-weight: 600; }
 .ctms-project-nav .ctms-nav-row.is-current .ctms-nav-link > .el-icon { background: color-mix(in srgb, var(--ctms-primary) 10%, var(--ctms-primary-light)); color: var(--ctms-primary); }
-.ctms-project-nav .ctms-inactive-submenu button, .ctms-project-nav #ctms-submenu-target :is(.platform-menu-item, .remote-side-item) { padding-left: 44px; }
+.ctms-project-nav .ctms-nav-submenu button, .ctms-project-nav #ctms-submenu-target :is(.platform-menu-item, .remote-side-item) { padding-left: 44px; }
 .ctms-sidebar.is-collapsed .ctms-nav-group { display: none; }
 .ctms-sidebar.is-collapsed .ctms-back { margin-inline: auto; }
-.ctms-sidebar.is-collapsed .ctms-inactive-submenu { display: none; }
+.ctms-sidebar.is-collapsed .ctms-nav-submenu { display: none; }
 @media (max-width: 768px) {
-  .ctms-sidebar.is-collapsed .ctms-inactive-submenu { display: block; }
+  .ctms-sidebar.is-collapsed .ctms-nav-submenu { display: block; }
 }
 
 /* Teleported Element Plus overlays must fit the viewport on every surface. */
@@ -263,3 +263,6 @@
 }
 .ctms-primary-nav .ctms-nav-link .ctms-nav-chevron.is-open { transform: rotate(0); }
 .ctms-sidebar.is-collapsed .ctms-nav-link .ctms-nav-chevron { display: none; }
+
+.ctms-primary-nav .ctms-nav-submenu button { width: 100%; text-align: start; }
+.ctms-primary-nav .ctms-nav-submenu button[aria-current='page'] { color: var(--ctms-primary); background: var(--ctms-primary-light); }
