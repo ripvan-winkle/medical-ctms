@@ -2,6 +2,9 @@
 import PageBackButton from '../../common/PageBackButton.vue'
 import PageFrame from '../../common/PageFrame.vue'
 import { computed, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { canExecuteAction, reviewedCandidate } from '../../../utils/interviewExecution.js'
+import { executionPath } from '../../../utils/interviewExecutionRoutes.js'
 import PageHeader from '../../common/PageHeader.vue'
 import {
   allowedHandoffActions, evaluateHandoff, HANDOFF, handoffActions, handoffOutcome,
@@ -14,6 +17,12 @@ const props = defineProps({
 })
 const emit = defineEmits(['close', 'perform'])
 const reason = ref('')
+const router = useRouter()
+const canContinue = computed(() => props.context.view === 'review' && reviewedCandidate(props.state) &&
+  canExecuteAction({ ...props.context, page: 'participant' }, 'create'))
+function continueToScreening() {
+  if (canContinue.value) router.push({ ...executionPath('participant'), state: { ctmsM3Source: 'candidate' } })
+}
 const available = computed(() => allowedHandoffActions(props.state, props.context))
 watch(() => [props.state.revision, props.context.role, props.context.view], () => { reason.value = '' }, { flush: 'sync' })
 </script>
@@ -53,6 +62,7 @@ watch(() => [props.state.revision, props.context.role, props.context.view], () =
     </section>
     <section class="ctms-surface handoff-panel" aria-label="后续业务">
       <h2>后续业务</h2>
+      <el-button v-if="canContinue" type="primary" @click="continueToScreening">打开参与者筛选任务</el-button>
       <ul class="handoff-steps">
         <li>正式筛选 · 尚未发起</li><li>知情同意 · 尚未登记</li><li>正式入组 · 尚未登记</li>
       </ul>

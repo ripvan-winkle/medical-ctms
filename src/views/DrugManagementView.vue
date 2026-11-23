@@ -1,4 +1,7 @@
 <script setup>
+import ExecutionDemoEntry from '../components/interview/ExecutionDemoEntry.vue'
+import ExecutionDemoPanel from '../components/interview/ExecutionDemoPanel.vue'
+import { executionDetail } from '../utils/interviewExecutionRoutes.js'
 import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
@@ -68,6 +71,8 @@ const menuAccessible = computed(() => isMenuViewAccessible(activeMenu.value, men
 const openedMenu = useRetainedMenu(activeMenu, menuAccessible)
 const strategyVisible = computed(() => isProjectStrategyView(activeMenu.value, route.query.detail))
 function openStrategy() { if (validProject.value) { const { k15filter, k15project, k15spec, ...query } = route.query; router.push({ query: { ...query, detail: 'strategy-demo' } }) } }
+const executionOpen = computed(() => [route.query.detail].flat().includes(executionDetail))
+const movementPage = computed(() => activeMenu.value === 'recover' ? 'recover' : 'dispense')
 const detailOpen = computed(() => route.query.detail === 'drug')
 const detailRecord = computed(() => typeof route.query.record === 'string' ? route.query.record : '')
 const detailAllowed = computed(() => validProject.value && ['overview', 'inventory'].includes(activeMenu.value) && visibleMenus.value.some(item => item.key === activeMenu.value))
@@ -101,7 +106,8 @@ function changeMenu(key) {
       <div class="project-secondary-content">
         <el-empty v-if="!menuAccessible" description="当前角色无权访问此页面" />
         <div v-if="openedMenu === activeMenu && hasOpenedProject" v-show="menuAccessible" :inert="!menuAccessible || undefined" class="ctms-view-content">
-        <div v-show="validProject && !detailOpen && !strategyVisible" :inert="!validProject || undefined" class="ctms-view-content">
+        <ExecutionDemoPanel v-if="executionOpen && validProject && menuAccessible" :key="movementPage" :page="movementPage" />
+        <div v-show="validProject && !executionOpen && !detailOpen && !strategyVisible" :inert="!validProject || undefined" class="ctms-view-content">
         <PageFrame v-show="activeMenu === 'overview'" class="drug-overview-frame">
           <PageHeader title="药品总览">
             <template #actions><el-button @click="openStrategy">查看合成策略来源</el-button><span class="strategy-note">合成样例 · 只读</span></template>
@@ -117,8 +123,12 @@ function changeMenu(key) {
         <DrugProjectDrugsView v-else-if="activeMenu === 'trialdrugs'" />
 
         <!-- 流转类子页：接收 / 发放 / 回收 / 退回 / 隔离（项目内只处理当前项目） -->
+        <div v-else-if="['dispense','recover'].includes(activeMenu)">
+          <ExecutionDemoEntry v-if="!detailOpen && !executionOpen && validProject" :page="movementPage" />
+          <DrugFlowView :key="activeMenu" :flow-key="activeMenu" :project-valid="validProject" :retained-project-no="retainedProjectNo" />
+        </div>
         <DrugFlowView
-          v-else-if="['receive', 'dispense', 'recover', 'return', 'isolate'].includes(activeMenu)"
+          v-else-if="['receive', 'return', 'isolate'].includes(activeMenu)"
           :key="activeMenu"
           :flow-key="activeMenu"
           :project-valid="validProject"

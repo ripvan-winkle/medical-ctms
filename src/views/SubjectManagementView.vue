@@ -1,4 +1,7 @@
 <script setup>
+import ExecutionDemoEntry from '../components/interview/ExecutionDemoEntry.vue'
+import ExecutionDemoPanel from '../components/interview/ExecutionDemoPanel.vue'
+import { executionDetail } from '../utils/interviewExecutionRoutes.js'
 import PageBackButton from '../components/common/PageBackButton.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import PageFrame from '../components/common/PageFrame.vue'
@@ -55,6 +58,7 @@ const groupsWithBadge = computed(() =>
 const visibleGroups = useMenuAccess(role, 'subject', groupsWithBadge, MENU_ROLES, activeMenu)
 const menuAccessible = computed(() => isMenuViewAccessible(activeMenu.value, MENU_GROUPS, visibleGroups))
 const openedMenu = useRetainedMenu(activeMenu, menuAccessible)
+const executionOpen = computed(() => [route.query.detail].flat().includes(executionDetail))
 const detailOpen = computed(() => route.query.detail === 'subject')
 const detailRecord = computed(() => detailOpen.value && typeof route.query.record === 'string' ? route.query.record : '')
 const detailAllowed = computed(() => hasUniqueMeetingProject(projectRows, projectId.value, projectNo.value) && ['overview', 'subjects', 'exit'].includes(activeMenu.value) && visibleGroups.value.some(group => group.items.some(item => item.key === activeMenu.value)))
@@ -88,7 +92,9 @@ function closeDetail() { const { detail, record, tab, mode, fileTarget, ...query
         <el-empty v-if="!validProject" description="当前项目不存在、编号待生成或编号不唯一，无法安全访问试验参与者数据。">
           <el-button type="primary" @click="router.push({ path: '/project', query: { view: 'project' } })">返回项目列表</el-button>
         </el-empty>
-        <div v-show="!detailOpen && validProject" class="ctms-view-content">
+        <ExecutionDemoPanel v-if="executionOpen && validProject && menuAccessible" page="participant" />
+        <div v-show="!executionOpen && !detailOpen && validProject" class="ctms-view-content">
+        <ExecutionDemoEntry v-if="activeMenu === 'subjects' && !detailOpen && !executionOpen" page="participant" />
         <KeepAlive>
         <SubjectOverviewView v-if="activeMenu === 'overview'" :key="`${projectId}:overview`" @view-detail="showDetail" />
         <SubjectListView v-else-if="activeMenu === 'subjects'" :key="`${projectId}:subjects`" @view-detail="showDetail" />

@@ -1,4 +1,7 @@
 <script setup>
+import ExecutionDemoPanel from '../../interview/ExecutionDemoPanel.vue'
+import { executionState } from '../../../composables/useInterviewExecution.js'
+import { executionDetail, executionIdentity } from '../../../utils/interviewExecutionRoutes.js'
 import PageFrame from '../../common/PageFrame.vue'
 import PageHeader from '../../common/PageHeader.vue'
 import { computed } from 'vue'
@@ -38,6 +41,8 @@ const current = computed(() =>
     : null
 )
 
+const interviewCase = computed(() => current.value?.projectNo === executionIdentity.projectNo &&
+  projectId.value === executionIdentity.projectId)
 const route = useRoute()
 const router = useRouter()
 const tabs = ['stage', 'closing', 'archive']
@@ -46,6 +51,11 @@ const activeTab = computed({
   set: tab => {
     if (!tabs.includes(tab) || tab === activeTab.value) return
     const { stageTab, ...query } = route.query
+    if (query.detail === executionDetail) {
+      delete query.detail
+      delete query.record
+      delete query.check
+    }
     router.push({ query: { ...query, ...(tab === 'stage' ? {} : { stageTab: tab }) } })
   }
 })
@@ -61,9 +71,15 @@ const activeTab = computed({
             <ProjectDetailPanel :key="current.projectNo" :project="current" :editable="editable" :active="activeTab === 'stage'" />
           </el-tab-pane>
           <el-tab-pane label="结题关中心" name="closing">
-            <ProjectClosingPanel :key="current.projectNo" :project="current" :editable="editable" :active="activeTab === 'closing'" />
+            <ExecutionDemoPanel v-if="interviewCase && activeTab === 'closing'" page="closing" embedded />
+            <ProjectClosingPanel v-if="!interviewCase" :key="current.projectNo" :project="current" :editable="editable" :active="activeTab === 'closing'" />
+            <details v-else-if="executionState.day === 'execution' && !route.query.detail" class="stage-existing">
+              <summary>查看既有项目结题资料</summary>
+              <ProjectClosingPanel :project="current" :editable="editable" :active="activeTab === 'closing'" />
+            </details>
           </el-tab-pane>
           <el-tab-pane label="归档管理" name="archive">
+            <ExecutionDemoPanel v-if="interviewCase && activeTab === 'archive'" page="projectArchive" embedded />
             <ProjectArchivePanel :key="current.projectNo" :project="current" :editable="editable" :active="activeTab === 'archive'" />
           </el-tab-pane>
         </el-tabs>
@@ -80,6 +96,8 @@ const activeTab = computed({
   background: #fff; border: 1px solid var(--ctms-border); border-radius: 6px;
   padding: 8px 18px 16px;
 }
+.stage-existing { margin: 16px; }
+.stage-existing > summary { cursor: pointer; }
 /* 页签本身不占额外高度，内容区独立滚动 */
 .stage-tabs :deep(.el-tabs__header) { margin-bottom: 12px; }
 </style>

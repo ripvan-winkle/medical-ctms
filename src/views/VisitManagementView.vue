@@ -1,4 +1,7 @@
 <script setup>
+import ExecutionDemoEntry from '../components/interview/ExecutionDemoEntry.vue'
+import ExecutionDemoPanel from '../components/interview/ExecutionDemoPanel.vue'
+import { executionDetail } from '../utils/interviewExecutionRoutes.js'
 import PageBackButton from '../components/common/PageBackButton.vue'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
@@ -73,6 +76,7 @@ const menuAccessible = computed(() => {
 })
 const viewAvailable = computed(() => validScope.value && menuAccessible.value)
 const openedMenu = useRetainedMenu(activeMenu, viewAvailable)
+const executionOpen = computed(() => [route.query.detail].flat().includes(executionDetail))
 const detailOpen = computed(() => route.query.detail === 'visit-record')
 const detailAllowed = computed(() => validScope.value && ['overview', 'schedule', 'calendar', 'timeline'].includes(activeMenu.value) && visibleGroups.value.some(group => group.items.some(item => item.key === activeMenu.value)))
 const detailMode = computed(() => ['view', 'edit'].includes(String(route.query.mode)) ? String(route.query.mode) : 'view')
@@ -127,7 +131,9 @@ function saveVisit(payload) {
     <div class="platform-settings-shell project-management-shell">
       <VisitSecondaryMenu :groups="visibleGroups" :active-key="activeMenu" @change="k => (activeMenu = k)" />
       <div class="project-secondary-content">
-        <div v-show="!detailOpen" class="visit-view-underlay">
+        <ExecutionDemoPanel v-if="executionOpen && viewAvailable" page="visit" />
+        <div v-show="executionOpen ? !viewAvailable : !detailOpen" class="visit-view-underlay">
+        <ExecutionDemoEntry v-if="activeMenu === 'schedule' && viewAvailable && !detailOpen && !executionOpen" page="visit" />
         <el-empty v-if="!validScope || !menuAccessible" :description="!validScope ? '当前项目不存在、编号待生成或编号不唯一，无法安全访问访视数据。' : '当前角色无权访问该访视页面。'">
           <el-button v-if="!validScope" type="primary" @click="router.push({ path: '/project', query: { view: 'project' } })">返回项目列表</el-button>
         </el-empty>

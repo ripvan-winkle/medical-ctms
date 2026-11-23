@@ -1,4 +1,6 @@
 <script setup>
+import { executionPageAllowed } from '../utils/interviewExecution.js'
+import { executionCaseMatches } from '../utils/interviewExecutionRoutes.js'
 import PageFrame from '../components/common/PageFrame.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import { recruitmentMenuItems as MENU_GROUPS, recruitmentMenuRoles as MENU_ROLES } from '../data/sidebarMenus.js'
@@ -106,7 +108,11 @@ function openHandoff() {
 function closeHandoff() {
   const { detail, record, rev, ...query } = route.query
   const destination = { path: route.path, query }
-  if (handoffRouteStatus.value === 'current' && globalThis.window?.history?.state?.back === router.resolve(destination).fullPath) router.back()
+  const history = globalThis.window?.history?.state
+  const previous = history?.back?.startsWith('/') ? router.resolve(history.back) : null
+  if (handoffRouteStatus.value === 'current' && history?.ctmsM3Source === 'participant' && previous &&
+      executionPageAllowed(handoffContext.value, 'participant') && executionCaseMatches('participant', previous)) return router.back()
+  if (handoffRouteStatus.value === 'current' && previous?.fullPath === router.resolve(destination).fullPath) router.back()
   else router.replace(destination)
 }
 function runHandoffAction(action, reason, captured) {
