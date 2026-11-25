@@ -10,7 +10,7 @@ import PrescreenRecordFacts from './PrescreenRecordFacts.vue'
 import { PRESCREEN_DATE } from '../../../data/recruitmentPrescreenCases.js'
 import { PRESCREEN_CASE_VERSION_V2, prescreenCasesV2 } from '../../../data/recruitmentPrescreenCasesV2.js'
 import {
-  conditionText, createRecruitmentCondition, recruitmentConditionGroups, recruitmentConditionSignature,
+  conditionText, recruitmentClauseLabel, createRecruitmentCondition, recruitmentConditionGroups, recruitmentConditionSignature,
   recruitmentExample, validateRecruitmentConditions
 } from '../../../utils/hospitalRecruitmentConditions.js'
 import { PRESCREEN_OUTCOMES, runRecruitmentConditions } from '../../../utils/recruitmentPrescreen.js'
@@ -24,6 +24,8 @@ const route = useRoute()
 const router = useRouter()
 const caseDetail = computed(() => route.query.detail === 'recruitment-query-case')
 const tab = ref('builder')
+const aiPending = ref(false)
+const needsDraftConfirmation = computed(() => tab.value === 'ai' && aiPending.value)
 const adopted = ref(null)
 const included = ref([])
 const excluded = ref([])
@@ -32,7 +34,7 @@ const conditions = computed(() => recruitmentConditionGroups(included.value, exc
 const error = computed(() => validateRecruitmentConditions(conditions.value))
 const signature = computed(() => recruitmentConditionSignature(conditions.value))
 const confirmed = ref(null)
-const run = computed(() => confirmed.value?.signature === signature.value ? confirmed.value : null)
+const run = computed(() => !needsDraftConfirmation.value && confirmed.value?.signature === signature.value ? confirmed.value : null)
 const queue = ref('met')
 const list = ref(null)
 const detail = ref(null)
@@ -199,6 +201,7 @@ function applyDraft(items, provenance) {
   included.value = items.filter(item => item.zone === 'include')
   excluded.value = items.filter(item => item.zone === 'exclude')
   adopted.value = provenance
+  aiPending.value = false
   confirmed.value = null
 }
 function clear() {
@@ -207,7 +210,7 @@ function clear() {
   excluded.value = []
 }
 function filter() {
-  if (error.value) return
+  if (error.value || needsDraftConfirmation.value) return
   if (run.value) {
     const current = run.value
     confirmed.value = { ...current, rows: runRecruitmentConditions(prescreenCasesV2, current.conditions) }
@@ -231,7 +234,9 @@ function closeCase() {
   else router.replace(destination)
 }
 function primaryReason(row) {
-  return (row.clauses.find(clause => clause.outcome === row.outcome) || row.clauses[0]).reason
+  const clause = row.clauses.find(item => item.outcome === row.outcome) || row.clauses[0]
+  const condition = run.value.conditions.find(item => item.id === clause.conditionId)
+  return `${recruitmentClauseLabel(condition.zone, clause.outcome)} · ${clause.reason}`
 }
 </script>
 
@@ -273,7 +278,7 @@ function primaryReason(row) {
             </el-tab-pane>
             <el-tab-pane label="AI 自然语言筛选" name="ai">
               <HospitalRecruitmentDraft :conditions="conditions" :suspended="props.suspended || caseDetail || tab !== 'ai'"
-                @apply="applyDraft" @manual="tab = 'builder'" />
+                @pending="aiPending = $event" @apply="applyDraft" @manual="tab = 'builder'" />
             </el-tab-pane>
           </el-tabs>
           <section v-if="tab === 'ai' && conditions.length" class="shared-query" aria-label="当前筛选草稿">
@@ -296,16 +301,16 @@ function primaryReason(row) {
             <p v-if="adopted.issues.length">未纳入的待澄清片段 {{ adopted.issues.map(item => `「${item.quote}」`).join('、') }}</p>
           </details>
           <div class="query-submit">
-            <el-button type="primary" :disabled="!!error" @click="filter">{{ run ? '同版重跑' : '确认并筛选' }}</el-button>
+            <el-button type="primary" :disabled="!!error || needsDraftConfirmation" @click="filter">{{ run ? '同版重跑' : '确认并筛选' }}</el-button>
             <span role="status" :class="{ 'query-error': error && conditions.length }">
-              {{ error || (run ? `条件 v${run.version} 已确认 · ${PRESCREEN_CASE_VERSION_V2}` : '条件待确认。') }}
+              {{ (needsDraftConfirmation ? '请先澄清并采用本次解析条件。' : error) || (run ? `条件 v${run.version} 已确认 · ${PRESCREEN_CASE_VERSION_V2}` : '条件待确认。') }}
             </span>
           </div>
         </section>
 
         <section v-if="run" class="query-section" aria-labelledby="query-results">
           <div class="query-heading">
-            <div><h2 id="query-results">预筛结果</h2><p>共 {{ run.rows.length }} 例 · 结论限于本次预筛</p></div>
+            <div><h2 id="query-results">预筛结果</h2><p>共 {{ run.rows.length }} 例 · 按人工标注判定 · 模型事实抽取仅供核对</p></div>
           </div>
           <div class="query-actions query-queues" role="group" aria-label="结果队列">
             <el-button v-for="group in groups" :key="group.key" :data-queue="group.key"
@@ -335,7 +340,7 @@ function primaryReason(row) {
           <h2>条件依据</h2>
           <div v-for="{ condition, clause } in selectedClauses" :key="condition.id" class="query-clause">
             <h3><span>{{ condition.zone === 'include' ? '纳入' : '排除' }} · {{ conditionText(condition) }}</span>
-              <el-tag size="small" :type="tones[clause.outcome]" effect="plain">{{ queueLabels[clause.outcome] }}</el-tag></h3>
+              <el-tag size="small" :type="tones[clause.outcome]" effect="plain">{{ recruitmentClauseLabel(condition.zone, clause.outcome) }}</el-tag></h3>
             <p>{{ clause.reason }}</p>
             <blockquote v-for="(source, index) in clause.evidence" :key="index">
               <small>{{ source.id }} · {{ source.date }} · {{ source.location }} · {{ source.subject === 'family' ? '亲属' : '本人' }}</small>

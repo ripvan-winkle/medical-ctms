@@ -12,8 +12,7 @@ export function createPrescreenTaskProvenance(now = Date.now) {
   const issued = new Map()
   return {
     remember(scope, draft, trace) {
-      if (!scope || !draft?.clauses?.length ||
-          draft.issues.some(item => ['mismatch', 'omitted', 'conflict'].includes(item.reason))) return
+      if (!scope || draft?.status !== 'draft' || !draft.clauses?.length || draft.issues.length) return
       const source = trace.mode === 'fixture' ? 'ai-fixture' : 'ai'
       const entry = {
         scope, expires: now() + VALID_MS, trace: { requestId: trace.requestId, mode: trace.mode,

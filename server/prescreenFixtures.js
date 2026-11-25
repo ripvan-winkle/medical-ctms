@@ -15,11 +15,11 @@ export function fixtureDraft(text) {
   return fourClauses(sample.quotes)
 }
 
-function fourClauses([age, sex, diabetes, hypertension]) {
+function fourClauses([age, sex, diabetes, hypertension], range = [20, 45], gender = 'female') {
   return {
     clauses: [
-      { field: 'age', direction: 'include', subject: 'self', operator: 'betweenInclusive', value: [20, 45], quote: age },
-      { field: 'sex', direction: 'include', subject: 'self', operator: 'equals', value: 'female', quote: sex },
+      { field: 'age', direction: 'include', subject: 'self', operator: 'betweenInclusive', value: range, quote: age },
+      { field: 'sex', direction: 'include', subject: 'self', operator: 'equals', value: gender, quote: sex },
       { field: 'diabetes', direction: 'include', subject: 'self', operator: 'history', value: 'yes', quote: diabetes },
       { field: 'hypertension', direction: 'exclude', subject: 'self', operator: 'history', value: 'yes', quote: hypertension }
     ],
@@ -28,6 +28,14 @@ function fourClauses([age, sex, diabetes, hypertension]) {
 }
 
 const querySamples = new Map([
+  ['纳入18至65周岁、患有二型糖尿病的女性；排除本人有高血压史者。', fourClauses(['纳入18至65周岁', '女性', '患有二型糖尿病', '排除本人有高血压史'], [18, 65])],
+  ['仅纳入18至65周岁的女性，确诊二型糖尿病；排除本人有高血压史', fourClauses(['仅纳入18至65周岁', '女性', '确诊二型糖尿病', '排除本人有高血压史'], [18, 65])],
+  ['纳入18至65周岁、患有二型糖尿病的男性；排除本人有高血压史者', fourClauses(['纳入18至65周岁', '男性', '患有二型糖尿病', '排除本人有高血压史'], [18, 65], 'male')],
+  ...['有', '无'].map(polarity => {
+    const quote = `排除本人${polarity}高血压史`
+    return [quote, { clauses: [{ field: 'hypertension', direction: 'exclude', subject: 'self', operator: 'history',
+      value: polarity === '有' ? 'yes' : 'no', quote }], issues: [] }]
+  }),
   [DEFAULT_QUERY_TEXT, fourClauses(['20-45周岁', '女性', '有二型糖尿病', '没有高血压'])],
   [QUERY_DRAFT_EXAMPLE, fourClauses(['20–45周岁', '女性', '拥有二型糖尿病', '不含有高血压'])],
   [FIXTURE_PARAPHRASE, fixtureDraft(FIXTURE_PARAPHRASE)],

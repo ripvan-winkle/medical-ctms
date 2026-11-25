@@ -30,7 +30,7 @@ function excerpt(text, start, end) {
 
 function classify(span) {
   const phrase = span.quote.normalize('NFKC').replace(/\s/g, '')
-  const age = /^(\d{1,3})(?:周?岁)?(?:[-‐‑‒–—−~〜至到])(\d{1,3})(?:周?岁)?(?:(?:[（(])?(?:含两端|包含两端|含端点|包含端点)(?:[）)])?)?$/.exec(phrase)
+  const age = /^(?:仅纳入|纳入)?(\d{1,3})(?:周?岁)?(?:[-‐‑‒–—−~〜至到])(\d{1,3})(?:周?岁)?(?:(?:[（(])?(?:含两端|包含两端|含端点|包含端点)(?:[）)])?)?$/.exec(phrase)
   if (age) {
     const value = [Number(age[1]), Number(age[2])]
     if (value[0] <= value[1] && value[1] <= 120) {
@@ -91,9 +91,10 @@ function splitAdjacent(text, offset, raw) {
       if (!condition || (sexOnly && condition.field !== 'sex')) continue
       const gap = /^\s*(?:(并|和|与|及|的)\s*)?/.exec(raw.slice(end))
       const next = end + gap[0].length
-      const ageToSex = gap[1] === '的'
-      if ((gap[1] && next === raw.length) || (ageToSex && condition.field !== 'age')) continue
-      for (const tail of read(next, ageToSex)) readings.push([{ span, condition }, ...tail])
+      const modifiesSex = gap[1] === '的'
+      const positiveDiabetes = condition.field === 'diabetes' && condition.direction === 'include' && condition.value === 'yes'
+      if ((gap[1] && next === raw.length) || (modifiesSex && condition.field !== 'age' && !positiveDiabetes)) continue
+      for (const tail of read(next, modifiesSex)) readings.push([{ span, condition }, ...tail])
       if (readings.length > 1) break
     }
     memo.set(key, readings)
@@ -177,11 +178,22 @@ export function validateQueryDraft(payload, text) {
   for (const clause of payload.clauses) {
     if (!validClause(clause)) return null
     const span = locate(text, clause.quote, used)
-    if (!span) return null
+    if (!span) {
+      const repeated = locate(text, clause.quote, [])
+      const sameField = parts.filter(part => part.condition?.field === clause.field)
+      const related = repeated ? parts.find(part => overlaps(part.span, repeated))
+        : sameField.length === 1 ? sameField[0] : null
+      if (!related) return null
+      rejected.add(related)
+      addIssue('mismatch', related.span)
+      continue
+    }
     used.push(span)
     const part = parts.find(({ span: full }) => span.start <= full.start && full.end <= span.end &&
       !parts.some(other => other.span !== full && overlaps(other.span, span)))
-    if (!part?.condition || !sameMeaning(clause, part.condition)) {
+    const hasOffsets = Object.hasOwn(clause, 'start') || Object.hasOwn(clause, 'end')
+    if (!part?.condition || !sameMeaning(clause, part.condition) ||
+        (hasOffsets && (clause.start !== span.start || clause.end !== span.end))) {
       const related = part ?? parts.find(candidate => overlaps(candidate.span, span))
       if (!related) return null
       rejected.add(related)
@@ -190,7 +202,7 @@ export function validateQueryDraft(payload, text) {
     }
     if (matched.has(part)) return null
     matched.add(part)
-    candidates.push({ ...part.condition, ...part.span })
+    candidates.push(part)
   }
   for (const issue of payload.issues) {
     if (!['ambiguous', 'unsupported'].includes(issue?.reason)) return null
@@ -204,13 +216,14 @@ export function validateQueryDraft(payload, text) {
     addIssue(reason, part.span)
   }
   if (!parts.length && !issues.length) addIssue('unsupported', excerpt(text, 0, text.length))
-  if (candidates.length && validateRecruitmentConditions(candidates.map((item, i) => toQueryCondition(item, String(i), 'ai')))) {
+  const clauses = candidates.filter(part => !rejected.has(part)).map(part => ({ ...part.condition, ...part.span }))
+  if (clauses.length && validateRecruitmentConditions(clauses.map((item, i) => toQueryCondition(item, String(i), 'ai')))) {
     const range = excerpt(text, 0, text.length)
     issues.push({ ...range, reason: 'conflict', message: messages.conflict })
   }
   return {
     status: issues.length ? 'needs_clarification' : 'draft',
-    clauses: candidates.sort((a, b) => a.start - b.start),
+    clauses: clauses.sort((a, b) => a.start - b.start),
     issues: issues.sort((a, b) => a.start - b.start)
   }
 }
@@ -220,7 +233,9 @@ export function summarizeQueryDraft(text, response) {
   const checked = validateQueryDraft(payload, text)
   // Server can report an omitted segment as a semantic mismatch using its raw model output.
   if (!checked || checked.status !== response.status || checked.clauses.length !== response.clauses.length ||
-      !Array.isArray(response.issues) || response.issues.length !== checked.issues.length) return null
+      !Array.isArray(response.issues) || response.issues.length !== checked.issues.length ||
+      checked.clauses.some((item, i) => response.clauses[i].start !== item.start || response.clauses[i].end !== item.end ||
+        response.clauses[i].quote !== item.quote)) return null
   const issues = checked.issues.map(issue => {
     const server = response.issues.find(item => item?.start === issue.start && item.end === issue.end && item.quote === issue.quote)
     if (server?.reason === 'mismatch' && issue.reason === 'omitted') return { ...issue, reason: 'mismatch', message: messages.mismatch }

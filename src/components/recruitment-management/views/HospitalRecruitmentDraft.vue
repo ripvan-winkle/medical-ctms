@@ -8,7 +8,7 @@ const props = defineProps({
   conditions: { type: Array, required: true },
   suspended: Boolean
 })
-const emit = defineEmits(['apply', 'manual'])
+const emit = defineEmits(['apply', 'manual', 'pending'])
 const original = ref('')
 const showLive = ref(false)
 const form = ref(null)
@@ -24,7 +24,7 @@ const proposal = computed(() => parsed.value?.draft.clauses.map((clause, index) 
   toQueryCondition(clause, `ai-${parsed.value.trace.requestId}-${index}`, parsed.value.trace.mode === 'fixture' ? 'ai-fixture' : 'ai')) ?? [])
 const issues = computed(() => parsed.value?.draft.issues ?? [])
 const hasOutputError = computed(() => issues.value.some(issue => ['omitted', 'mismatch'].includes(issue.reason)))
-const canApply = computed(() => !hasOutputError.value && !validateRecruitmentConditions(proposal.value))
+const canApply = computed(() => parsed.value?.draft.status === 'draft' && !validateRecruitmentConditions(proposal.value))
 const label = item => `${item.zone === 'include' ? '纳入' : '排除'} · ${conditionText(item)}`
 const difference = computed(() => {
   const oldLabels = props.conditions.map(label), nextLabels = proposal.value.map(label)
@@ -45,6 +45,7 @@ function cancelRequest() {
   loading.value = false
 }
 watch(original, () => {
+  emit('pending', !!original.value.trim())
   cancelRequest()
   parsed.value = null
   trace.value = null
@@ -68,6 +69,7 @@ async function parse(source) {
   if (source === 'fixed') original.value = QUERY_DRAFT_EXAMPLE
   const text = original.value.trim()
   if (!text) return
+  emit('pending', true)
   parsed.value = null
   trace.value = null
   failure.value = ''
@@ -92,7 +94,7 @@ async function parse(source) {
 
 function beginApply() {
   if (!canApply.value || applied.value) return
-  if (props.conditions.length || issues.value.length) review.value = true
+  if (props.conditions.length) review.value = true
   else apply()
 }
 function apply() {
@@ -128,7 +130,7 @@ function locate(span) {
       <p v-if="showLive">实时解析需配置模型，公网模式还需账号获授权。「近期控制良好」等表述需要澄清。病例缺少明确证据时进入待复核。</p>
       <el-form-item label="筛选原句" for="hospital-query-prompt">
         <el-input id="hospital-query-prompt" v-model="original" :rows="3" type="textarea" maxlength="500" show-word-limit
-          :readonly="!showLive" placeholder="例如：20–45 周岁的女性。" />
+          :readonly="!showLive" placeholder="例如：纳入18至65周岁、患有二型糖尿病的女性。" />
       </el-form-item>
       <el-button v-if="showLive" native-type="submit" :disabled="!original.trim() || loading">解析条件</el-button>
     </el-form>
@@ -159,20 +161,18 @@ function locate(span) {
       </section>
       <el-alert v-if="hasOutputError" class="draft-output-error" type="warning" :closable="false"
         title="本次解析存在遗漏或与原文不符，无法采用这份草稿。请重试或转到条件编排。" />
-      <el-button v-if="!review && !applied" :disabled="!canApply" type="primary" @click="beginApply">
-        {{ issues.length ? '仅采用已识别条件' : '采用识别条件' }}
-      </el-button>
+      <p v-if="issues.length && !hasOutputError">请先澄清原句中的待核对片段，或转到条件编排明确设置。</p>
+      <el-button v-if="!review && !applied" :disabled="!canApply" type="primary" @click="beginApply">采用识别条件</el-button>
       <p v-if="applied" role="status">已采用。可以在条件编排中编辑，再确认并筛选。</p>
       <section v-if="review" class="draft-review" aria-label="确认草稿变更">
-        <h3>{{ conditions.length ? '确认替换现有草稿' : '确认仅采用已识别条件' }}</h3>
-        <p v-if="issues.length">需澄清的片段会保留在此处，本次不参与筛选。</p>
+        <h3>确认替换现有草稿</h3>
         <dl>
           <template v-if="difference.remove.length"><dt>移除</dt><dd>{{ difference.remove.join('、') }}</dd></template>
           <template v-if="difference.add.length"><dt>加入</dt><dd>{{ difference.add.join('、') }}</dd></template>
           <template v-if="difference.keep.length"><dt>筛选口径相同</dt><dd>{{ difference.keep.join('、') }}</dd></template>
         </dl>
         <div class="ai-actions">
-          <el-button type="primary" :disabled="!canApply" @click="apply">{{ conditions.length ? '确认替换' : '确认采用' }}</el-button>
+          <el-button type="primary" :disabled="!canApply" @click="apply">确认替换</el-button>
           <el-button @click="review = false">保留现有草稿</el-button>
         </div>
       </section>

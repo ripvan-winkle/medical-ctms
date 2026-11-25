@@ -21,6 +21,12 @@ export function conditionText({ field, value, subject }) {
   return `${subject === 'family' ? '亲属' : '本人'}${value === 'yes' ? '有' : '无'}${label}`
 }
 
+export function recruitmentClauseLabel(zone, outcome) {
+  if (outcome === 'pending') return '证据不足'
+  if (zone === 'exclude') return outcome === 'conflict' ? '排除项命中' : '排除项未命中'
+  return outcome === 'conflict' ? '纳入项不满足' : '纳入项满足'
+}
+
 const conditionKey = ({ field, subject }) => `${field}:${subject}`
 const ageRange = Array.from({ length: 121 }, (_, age) => age)
 const choices = { age: ageRange, sex: ['female', 'male'], diabetes: ['yes', 'no'], hypertension: ['yes', 'no'] }
